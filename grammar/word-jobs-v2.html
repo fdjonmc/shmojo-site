@@ -1,0 +1,1743 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Word Jobs: nine short lessons on the English parts of speech.">
+<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15171b" media="(prefers-color-scheme: dark)">
+<title>Word Jobs</title>
+<style>
+:root{
+  --bg:#f6f4ef; --surface:#ffffff; --surface-2:#eeebe3; --text:#1b1d22; --muted:#4b5059;
+  --border:#cfcabf; --accent:#1f4fd1; --accent-text:#ffffff; --focus:#1f4fd1;
+  --ok:#17692f; --ok-bg:#e5f3e9; --bad:#a8231b; --bad-bg:#fbe9e7;
+  --shadow:0 1px 2px rgba(0,0,0,.06),0 6px 18px rgba(0,0,0,.06);
+  --radius:16px; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171b; --surface:#1f2228; --surface-2:#2a2e36; --text:#eef0f3; --muted:#b9bfc9;
+    --border:#434955; --accent:#9db8ff; --accent-text:#0d1220; --focus:#9db8ff;
+    --ok:#86dba1; --ok-bg:#1a3123; --bad:#ffa59b; --bad-bg:#3a1f1c;
+    --shadow:0 1px 2px rgba(0,0,0,.4); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171b; --surface:#1f2228; --surface-2:#2a2e36; --text:#eef0f3; --muted:#b9bfc9;
+  --border:#434955; --accent:#9db8ff; --accent-text:#0d1220; --focus:#9db8ff;
+  --ok:#86dba1; --ok-bg:#1a3123; --bad:#ffa59b; --bad-bg:#3a1f1c;
+  --shadow:0 1px 2px rgba(0,0,0,.4); color-scheme:dark;
+}
+:root[data-size="large"]{ font-size:118.75%; }
+
+*{ box-sizing:border-box; }
+[hidden]{ display:none !important; }
+html{ -webkit-text-size-adjust:100%; }
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  font-size:1.0625rem; line-height:1.55;
+}
+a{ color:var(--accent); }
+button,input,select,textarea{ font:inherit; color:inherit; }
+button{ touch-action:manipulation; cursor:pointer; }
+:focus-visible{ outline:3px solid var(--focus); outline-offset:3px; border-radius:6px; }
+.sr-only{ position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.skip{ position:absolute; left:16px; top:-60px; background:var(--accent); color:var(--accent-text); padding:10px 16px; border-radius:10px; z-index:10; text-decoration:none; font-weight:700; }
+.skip:focus{ top:10px; }
+
+/* header */
+header.top{ position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--border); }
+.bar{ max-width:960px; margin:0 auto; padding:8px 16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.brand{ display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font-weight:800; font-size:1.15rem; min-height:44px; }
+.logo{ width:34px; height:34px; border-radius:10px; background:var(--accent); color:var(--accent-text); display:grid; place-items:center; font-weight:900; font-size:.95rem; }
+nav.main{ margin-left:auto; display:flex; gap:4px; }
+nav.main a{ display:inline-flex; align-items:center; min-height:44px; padding:0 12px; border-radius:10px; text-decoration:none; color:var(--text); font-weight:600; }
+nav.main a[aria-current="page"]{ background:var(--surface-2); box-shadow:inset 0 -3px 0 var(--accent); }
+nav.main a:hover{ background:var(--surface-2); }
+
+main{ max-width:960px; margin:0 auto; padding:20px 16px 64px; }
+main:focus{ outline:none; }
+h1{ font-size:clamp(1.6rem,4.5vw,2.2rem); line-height:1.2; margin:.2em 0 .4em; }
+h2{ font-size:clamp(1.25rem,3.4vw,1.5rem); line-height:1.3; margin:.2em 0 .5em; }
+h1:focus,h2:focus{ outline:none; }
+p{ margin:.5em 0 .8em; }
+.muted{ color:var(--muted); }
+.card{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:clamp(16px,3.5vw,28px); }
+
+/* buttons */
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 20px; border-radius:12px; border:2px solid var(--border); background:var(--surface); font-weight:700; text-decoration:none; color:var(--text); }
+.btn:hover{ background:var(--surface-2); }
+.btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--accent-text); }
+.btn.primary:hover{ filter:brightness(1.08); }
+.btn.small{ min-height:44px; padding:6px 14px; font-size:.95rem; }
+.actions{ display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; align-items:center; }
+.actions .spacer{ flex:1; }
+
+/* home */
+.hero{ display:grid; gap:16px; grid-template-columns:1fr; margin-bottom:24px; }
+@media (min-width:720px){ .hero{ grid-template-columns:1.4fr 1fr; align-items:stretch; } }
+.stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center; }
+.stat b{ display:block; font-size:1.6rem; line-height:1.1; }
+.stat span{ font-size:.85rem; color:var(--muted); }
+progress{ width:100%; height:14px; appearance:none; -webkit-appearance:none; border:none; border-radius:99px; background:var(--surface-2); overflow:hidden; }
+progress::-webkit-progress-bar{ background:var(--surface-2); border-radius:99px; }
+progress::-webkit-progress-value{ background:var(--accent); border-radius:99px; }
+progress::-moz-progress-bar{ background:var(--accent); border-radius:99px; }
+.grid{ list-style:none; padding:0; margin:0; display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); }
+.lesson{ display:flex; gap:14px; align-items:flex-start; height:100%; text-decoration:none; color:var(--text); background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow); border-left:6px solid var(--lc); min-height:44px; }
+a.lesson:hover{ transform:translateY(-1px); }
+.lesson.locked{ opacity:.75; border-left-color:var(--border); box-shadow:none; }
+.lesson h3{ margin:0; font-size:1.1rem; }
+.lesson p{ margin:2px 0 6px; font-size:.95rem; color:var(--muted); }
+.num{ flex:none; width:44px; height:44px; border-radius:12px; display:grid; place-items:center; font-weight:800; background:var(--lc); color:#fff; }
+.locked .num{ background:var(--surface-2); color:var(--muted); }
+.status{ font-size:.9rem; font-weight:700; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.pill{ display:inline-block; padding:2px 10px; border-radius:99px; font-size:.82rem; font-weight:700; border:1.5px solid currentColor; }
+.pill.done{ color:var(--ok); }
+.pill.next{ color:var(--accent); }
+.pill.lock{ color:var(--muted); }
+.stars{ color:#b07800; letter-spacing:1px; font-size:1.05rem; }
+:root[data-theme="dark"] .stars{ color:#ffcc4d; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .stars{ color:#ffcc4d; } }
+.stars .off{ color:var(--border); }
+.stars.big{ font-size:2.6rem; letter-spacing:6px; }
+
+/* lesson */
+.crumb{ font-size:.92rem; color:var(--muted); font-weight:600; margin:0 0 4px; }
+.lesson-wrap{ border-top:6px solid var(--lc); }
+.dots{ display:flex; gap:6px; margin:4px 0 12px; }
+.dots i{ width:28px; height:6px; border-radius:99px; background:var(--surface-2); }
+.dots i.on{ background:var(--lc); }
+em.hl{ font-style:normal; font-weight:700; background:var(--lc); color:#fff; padding:1px 7px; border-radius:7px; white-space:nowrap; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+.cols{ list-style:none; padding:0; margin:12px 0; display:grid; gap:10px; grid-template-columns:1fr; }
+@media (min-width:560px){ .cols{ grid-template-columns:1fr 1fr; } }
+.cols li{ background:var(--surface-2); border-radius:12px; padding:10px 14px; line-height:2; }
+.lab{ display:block; font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; font-weight:800; color:var(--muted); line-height:1.4; }
+.ex{ background:var(--surface-2); border-radius:12px; padding:10px 14px; margin:10px 0; line-height:2.1; }
+.tip{ border:2px dashed var(--lc); border-radius:12px; padding:10px 14px; margin:14px 0 4px; }
+.tip strong:first-child{ color:var(--text); }
+.builds{ font-size:.92rem; color:var(--muted); }
+table.recap{ width:100%; border-collapse:collapse; margin:8px 0; font-size:.98rem; }
+table.recap th, table.recap td{ text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+table.recap th{ font-size:.85rem; color:var(--muted); }
+.speak{ margin-left:auto; }
+.qhead{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:6px; }
+.qcount{ font-weight:700; color:var(--muted); font-size:.95rem; }
+
+/* tap words */
+.sentence{ font-size:clamp(1.15rem,3.6vw,1.4rem); line-height:2.3; margin:14px 0 4px; display:flex; flex-wrap:wrap; column-gap:.35em; row-gap:6px; align-items:center; }
+.tok{ white-space:nowrap; }
+.chip{ min-height:44px; min-width:44px; padding:2px 12px; border:2px solid var(--border); border-radius:10px; background:var(--surface); font-size:inherit; line-height:1.4; }
+.chip:hover{ border-color:var(--lc); }
+.chip[aria-pressed="true"]{ background:var(--lc); border-color:var(--lc); color:#fff; font-weight:700; }
+.chip[aria-pressed="true"]::before{ content:"✓ "; }
+.chip.wrong{ border-style:dashed; border-color:var(--bad); background:var(--bad-bg); color:var(--text); }
+.chip.wrong::before{ content:"✗ "; color:var(--bad); }
+.chip.found{ background:var(--lc); border-color:var(--lc); color:#fff; font-weight:700; }
+.chip.found::before{ content:"✓ "; }
+.chip[aria-disabled="true"]{ cursor:default; }
+
+/* choices */
+.options{ display:grid; gap:10px; margin-top:14px; grid-template-columns:1fr; }
+@media (min-width:600px){ .options.two{ grid-template-columns:1fr 1fr; } }
+.opt{ text-align:left; min-height:52px; padding:10px 16px; border:2px solid var(--border); border-radius:12px; background:var(--surface); font-size:1.08rem; display:flex; gap:10px; align-items:center; }
+.opt:hover{ border-color:var(--lc); }
+.opt .mk{ flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:.85rem; background:var(--surface-2); color:var(--muted); }
+.opt.wrong{ border-style:dashed; border-color:var(--bad); background:var(--bad-bg); }
+.opt.wrong .mk{ background:var(--bad); color:var(--surface); }
+.opt.right{ border-color:var(--ok); background:var(--ok-bg); font-weight:700; }
+.opt.right .mk{ background:var(--ok); color:var(--surface); }
+.opt[aria-disabled="true"]{ cursor:default; }
+
+.feedback{ margin-top:16px; border-radius:12px; padding:0 16px; }
+.feedback:empty{ display:none; }
+.feedback.ok{ background:var(--ok-bg); border:2px solid var(--ok); padding:12px 16px; }
+.feedback.bad{ background:var(--bad-bg); border:2px solid var(--bad); padding:12px 16px; }
+.feedback.info{ background:var(--surface-2); border:2px solid var(--border); padding:12px 16px; }
+.feedback p{ margin:.2em 0; }
+.feedback .v{ font-weight:800; }
+.feedback.ok .v{ color:var(--ok); }
+.feedback.bad .v{ color:var(--bad); }
+
+/* results & badges */
+.result{ text-align:center; }
+.result .stars{ display:block; margin:8px 0; }
+.badges{ list-style:none; padding:0; margin:0; display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); }
+.badge{ display:flex; gap:12px; align-items:center; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:12px 14px; text-align:left; }
+.bic{ flex:none; width:56px; height:56px; border-radius:50%; display:grid; place-items:center; font-weight:900; font-size:1.25rem; color:#fff; background:var(--lc); box-shadow:inset 0 0 0 4px rgba(255,255,255,.35), 0 0 0 3px var(--lc); }
+.badge.no .bic{ background:var(--surface-2); color:var(--muted); box-shadow:inset 0 0 0 2px var(--border); }
+.badge h3{ margin:0; font-size:1rem; }
+.badge p{ margin:2px 0 0; font-size:.88rem; color:var(--muted); }
+.badge .state{ font-size:.8rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em; }
+.badge.yes .state{ color:var(--ok); }
+.badge.no .state{ color:var(--muted); }
+.newbadges{ margin:18px auto 0; max-width:520px; }
+.newbadges .badge{ border-width:2px; }
+
+/* settings */
+fieldset{ border:1px solid var(--border); border-radius:12px; padding:12px 16px 14px; margin:0 0 16px; }
+legend{ font-weight:800; padding:0 6px; }
+.radio{ display:flex; flex-wrap:wrap; gap:8px; }
+.radio label, .check{ display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:4px 14px 4px 10px; border:2px solid var(--border); border-radius:10px; cursor:pointer; background:var(--surface); }
+.radio input, .check input{ width:22px; height:22px; accent-color:var(--accent); margin:0; }
+.radio label:has(input:checked){ border-color:var(--accent); }
+textarea{ width:100%; min-height:90px; padding:10px 12px; border:2px solid var(--border); border-radius:10px; background:var(--surface); font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.9rem; word-break:break-all; }
+label.block{ display:block; font-weight:700; margin:12px 0 6px; }
+.stack > * + *{ margin-top:16px; }
+footer.foot{ max-width:960px; margin:0 auto; padding:0 16px 32px; font-size:.88rem; color:var(--muted); }
+
+@media (prefers-reduced-motion: no-preference){
+  a.lesson,.btn,.opt,.chip,.tile,.card-w{ transition:transform .12s ease, background-color .12s ease, border-color .12s ease; }
+  .pop{ animation:pop .45s ease-out both; }
+  @keyframes pop{ 0%{ transform:scale(.6); opacity:0 } 70%{ transform:scale(1.08); opacity:1 } 100%{ transform:scale(1) } }
+}
+@media (max-width:480px){
+  nav.main a{ padding:0 9px; font-size:.95rem; }
+  .brand span.full{ display:none; }
+}
+@media (forced-colors: active){
+  .chip[aria-pressed="true"], .chip.found{ border:3px solid Highlight; }
+  .opt.wrong, .chip.wrong{ border:3px dashed GrayText; }
+  em.hl{ border:1px solid CanvasText; }
+}
+
+/* ---------- version 2 additions ---------- */
+.coach{ flex:none; display:block; }
+.hero{ grid-template-columns:minmax(0,1fr); }
+@media (min-width:720px){ .hero{ grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); } }
+.guide{ display:flex; gap:12px; align-items:flex-start; }
+.bubble{ position:relative; background:var(--surface-2); border-radius:14px; padding:10px 14px; margin:0; flex:1; min-width:0; }
+.bubble::before{ content:""; position:absolute; left:-8px; top:18px; border:8px solid transparent; border-right-color:var(--surface-2); border-left:0; }
+.bubble p{ margin:.15em 0; }
+.ask{ display:flex; gap:12px; align-items:center; margin:12px 0 0; }
+.ask h2{ margin:0; flex:1; min-width:0; }
+.tools{ display:flex; gap:8px; margin-left:auto; }
+.tools .btn{ padding:6px 12px; }
+.punch{ display:flex; gap:5px; margin:6px 0 0; padding:6px 8px; background:var(--surface-2); border-radius:10px; }
+.punch i{ flex:1 1 0; min-width:0; overflow:hidden; max-width:44px; height:24px; border-radius:7px; background:var(--surface); border:2px solid var(--border); display:grid; place-items:center; font-style:normal; font-weight:800; font-size:.85rem; line-height:1; color:var(--text); }
+.punch i.now{ border-color:var(--text); }
+.punch i.hit{ border-color:var(--ok); }
+.punch i.late{ border-style:dashed; border-color:var(--muted); }
+details.more{ margin:10px 0 0; }
+details.more summary{ cursor:pointer; min-height:44px; display:flex; align-items:center; font-weight:700; color:var(--accent); }
+details.more summary::before{ content:"＋"; margin-right:8px; }
+details.more[open] summary::before{ content:"－"; }
+
+/* sort */
+.how{ margin:10px 0 0; font-size:.95rem; color:var(--muted); }
+.how + .tray{ margin-top:8px; }
+.tray{ display:flex; flex-wrap:wrap; gap:8px; min-height:52px; margin:14px 0 12px; }
+.tray:empty::after{ content:"All sorted! Tap Check answer."; color:var(--muted); align-self:center; }
+.card-w{ min-height:44px; padding:4px 14px; border:2px solid var(--border); border-radius:10px; background:var(--surface); line-height:1.35; }
+.card-w:hover{ border-color:var(--lc); }
+.card-w[aria-pressed="true"]{ border-color:var(--text); box-shadow:0 0 0 2px var(--text); }
+.card-w.ok{ border-color:var(--ok); background:var(--ok-bg); cursor:default; }
+.card-w.ok::before{ content:"✓ "; color:var(--ok); font-weight:800; }
+.bins{ display:grid; gap:10px; grid-template-columns:repeat(var(--n),minmax(0,1fr)); }
+.bin{ border:2px solid var(--bc); border-radius:14px; background:var(--surface-2); display:flex; flex-direction:column; cursor:pointer; min-width:0; }
+.binbtn{ background:var(--bc); color:#fff; border:0; border-radius:10px 10px 0 0; min-height:48px; padding:6px 8px; font-weight:800; width:100%; line-height:1.25; overflow-wrap:anywhere; }
+.binlist{ padding:8px; min-height:118px; display:flex; flex-direction:column; gap:6px; }
+.binlist .card-w{ width:100%; padding:4px 8px; overflow-wrap:anywhere; }
+@media (max-width:480px){ .bins.three .binbtn{ font-size:.82rem; padding:6px 3px; } .bins.three{ gap:6px; } .bins.three .binlist{ padding:5px; } .bins.three .card-w{ font-size:.92rem; padding:4px; } }
+/* build */
+.line{ min-height:60px; border:2px dashed var(--muted); border-radius:12px; padding:7px; margin:14px 0 4px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:1.12rem; }
+.line .end{ font-weight:800; font-size:1.3rem; }
+.line.ok{ border-style:solid; border-color:var(--ok); background:var(--ok-bg); }
+.line .ph{ color:var(--muted); font-size:1rem; padding:0 6px; }
+.tile{ min-height:44px; min-width:44px; padding:4px 12px; border:2px solid var(--border); border-bottom-width:4px; border-radius:10px; background:var(--surface); font-weight:600; }
+.tile:hover{ border-color:var(--lc); }
+.tile.ok{ cursor:default; border-color:var(--ok); }
+.panel2{ border-top:1px solid var(--border); margin-top:14px; padding-top:12px; }
+.panel2 h3{ margin:0; font-size:1.05rem; }
+
+/* feedback with guide */
+.fbrow{ display:flex; gap:12px; align-items:flex-start; }
+.fbrow > div{ flex:1; min-width:0; }
+
+/* resume code */
+.codebox{ border:3px solid var(--accent); border-radius:14px; padding:12px 14px; margin:16px auto 0; max-width:520px; text-align:center; background:var(--surface); }
+.codebox h2{ font-size:1.05rem; margin:0; }
+.coderow{ display:flex; gap:12px; align-items:center; justify-content:center; flex-wrap:wrap; margin:6px 0; }
+.code{ font-family:ui-monospace,Menlo,Consolas,monospace; font-weight:800; font-size:1.55rem; letter-spacing:.06em; white-space:nowrap; user-select:all; -webkit-user-select:all; }
+.codebox p{ margin:0; font-size:.95rem; }
+.loadrow{ display:flex; gap:8px; }
+.loadrow input{ flex:1; width:0; min-width:0; min-height:46px; padding:6px 12px; border:2px solid var(--muted); border-radius:10px; background:var(--surface); font-family:ui-monospace,Menlo,Consolas,monospace; }
+.loadmsg p{ margin:8px 0 0; font-weight:600; }
+
+/* job card dialog */
+dialog.job{ border:2px solid var(--lc,var(--border)); border-top-width:10px; border-radius:var(--radius); background:var(--surface); color:var(--text); padding:16px 18px 18px; width:min(520px,calc(100vw - 24px)); max-height:calc(100dvh - 32px); overflow:auto; }
+dialog.job::backdrop{ background:rgba(0,0,0,.55); }
+dialog.job .actions{ position:sticky; bottom:-18px; background:var(--surface); padding:10px 0 18px; margin-bottom:-18px; }
+dialog.job h2{ margin:0 0 .3em; }
+.jobs8{ list-style:none; margin:8px 0; padding:0; }
+.jobs8 li{ padding:5px 0; border-bottom:1px solid var(--border); font-size:.98rem; }
+
+.result .guide{ justify-content:center; text-align:left; max-width:520px; margin:6px auto 0; }
+.result h1{ margin:.1em 0; }
+.result .stars{ margin:0; line-height:1.3; }
+.result .actions{ margin-top:12px; }
+.confetti{ position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:9; }
+.confetti b{ position:absolute; top:-40px; width:26px; height:26px; border-radius:7px; display:grid; place-items:center; color:#fff; font-size:.9rem; }
+.bossintro{ display:flex; justify-content:center; gap:8px; }
+.learnbody p:first-child{ margin-top:.2em; }
+
+@media (max-width:389px){ .bins.three{ grid-template-columns:1fr; } .bins.three .binbtn{ font-size:1rem; } .bins.three .binlist{ min-height:56px; flex-direction:row; flex-wrap:wrap; } .bins.three .binlist .card-w{ width:auto; padding:4px 12px; } }
+@media (max-width:480px){
+  header.top{ position:static; }
+  .bar{ padding:4px 12px; gap:4px; }
+  .brand{ font-size:1rem; gap:6px; }
+  nav.main{ gap:0; }
+  nav.main a{ padding:0 7px; font-size:.92rem; }
+  main{ padding:12px 12px 32px; }
+  .stars.big{ font-size:2.1rem; }
+  .hidephone{ display:none; }
+}
+@media (max-width:380px){ .brand span:last-child{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); } }
+@media (max-width:480px){ .tools .btn span{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); } .tools .btn.jobbtn span{ position:static; width:auto; height:auto; clip:auto; } .tools .btn{ min-width:44px; } }
+
+@media (prefers-reduced-motion: no-preference){
+  :root:not([data-anim="off"]) .drop{ animation:drop .22s ease-out both; }
+  :root:not([data-anim="off"]) .stamp{ animation:stamp .4s ease-out both; }
+  :root:not([data-anim="off"]) .coach.yay{ animation:hop .5s ease-out 2; }
+  :root:not([data-anim="off"]) .coach.oops{ animation:shake .4s ease-out 1; }
+  :root:not([data-anim="off"]) .confetti b{ animation:fall 2.4s linear both; }
+  @keyframes drop{ from{ transform:translateY(-14px); opacity:.3 } to{ transform:none; opacity:1 } }
+  @keyframes stamp{ 0%{ transform:scale(2.2); opacity:0 } 60%{ transform:scale(.85); opacity:1 } 100%{ transform:none } }
+  @keyframes hop{ 0%,100%{ transform:none } 45%{ transform:translateY(-9px) rotate(-5deg) } }
+  @keyframes shake{ 0%,100%{ transform:none } 25%{ transform:rotate(-7deg) } 70%{ transform:rotate(6deg) } }
+  @keyframes fall{ to{ transform:translateY(115vh) rotate(500deg) } }
+}
+:root[data-anim="off"] *{ transition:none !important; animation:none !important; }
+:root[data-anim="off"] .confetti{ display:none; }
+@media (prefers-reduced-motion: reduce){ .confetti{ display:none; } }
+@media (forced-colors: active){
+  .card-w[aria-pressed="true"]{ outline:3px solid Highlight; }
+  .binbtn{ border:2px solid ButtonText; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#/"><span class="logo" aria-hidden="true">Wj</span><span>Word Jobs</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="#/" data-nav="home">Lessons</a>
+      <a href="#/badges" data-nav="badges">Badges</a>
+      <a href="#/settings" data-nav="settings">Settings</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <noscript><div class="card"><h1>Word Jobs needs JavaScript</h1><p>Please open this file in a web browser such as Safari, Chrome, Edge or Firefox with JavaScript turned on.</p></div></noscript>
+</main>
+<dialog id="jobdlg" class="job" aria-labelledby="jobh"></dialog>
+<footer class="foot"><p>Works offline. Progress stays on this device. Nothing is collected or sent.</p></footer>
+
+<script>
+"use strict";
+/* ------------------------------------------------------------------ *
+ *  QUESTION BANKS                                                     *
+ *  Ids are permanent: they key the "seen" counts. Never reuse one.    *
+ *  T tap · C choice · O sort into bins · F fix · B build              *
+ *  Every word in a tap sentence carries its job after a slash:        *
+ *  n noun, p pronoun, v action or main verb, h helping verb,          *
+ *  l linking verb, a adjective, r adverb, e preposition,              *
+ *  c conjunction, i interjection, d article or possessive, t "to"     *
+ * ------------------------------------------------------------------ */
+const T = (id,target,s,hint,explain,o={}) => ({t:"tap",id,target,s,hint,explain,...o});
+const C = (id,prompt,right,wrong,hint,explain,o={}) => ({t:"choice",id,prompt,right,wrong,hint,explain,...o});
+const O = (id,prompt,bins,cards,hint,explain,o={}) => ({t:"sort",id,prompt,bins,cards,hint,explain,...o});
+const F = (id,prompt,s,right,wrong,hint,explain,o={}) => ({t:"fix",id,prompt,s,right,wrong,hint,explain,...o});
+const B = (id,tiles,hint,explain,o={}) => ({t:"build",id,tiles,hint,explain,...o});
+const TELL = {tell:true};
+
+const BANK = {
+nouns:[
+  T("n-t1","n","The/d dog/n chased/v a/d ball/n across/e the/d yard/n.","Which words name an animal, a thing, and a place?","Dog, ball, and yard all name things you could point at."),
+  T("n-t2","n","Maya/n visited/v Paris/n with/e her/d grandmother/n.","Find a person's name, a place's name, and one more person.","Maya and Paris are proper nouns. Grandmother is a common noun for a person."),
+  T("n-t3","n","My/d brother/n found/v the/d courage/n to/t sing/v at/e the/d concert/n.","Look for a person, an idea, and an event.","Brother names a person, courage names an idea, and concert names an event.",{note:"One is an idea!"}),
+  T("n-t4","n","A/d raccoon/n stole/v the/d sandwich/n from/e my/d backpack/n.","Who did it? What got stolen? Where was it?","Raccoon, sandwich, and backpack each name something."),
+  T("n-t5","n","The/d robot/n spilled/v soup/n on/e the/d carpet/n.","Try \"the\" in front of each word.","The robot, the soup, the carpet: all three pass the \"the\" test."),
+  T("n-t6","n","Patience/n and/c luck/n saved/v the/d goalie/n.","Two of them are ideas you can't touch.","Patience and luck name ideas. Goalie names a person.",{note:"Two are ideas!"}),
+  T("n-t7","n","Penguins/n slid/v down/e the/d hill/n toward/e the/d ocean/n.","Look for one animal and two places.","Penguins names animals. Hill and ocean name places."),
+  T("n-t8","n","Kenji/n wrote/v a/d poem/n about/e loyalty/n.","Find a person, a thing, and an idea.","Kenji is a proper noun, poem names a thing, and loyalty names an idea."),
+  C("n-c1","Which word is a noun?","island",[["quickly","\"The quickly\" makes no sense."],["explain","\"The explain\" makes no sense."],["sleepy","Sleepy describes something. It doesn't name it."]],"Put \"the\" in front of each word. Which one makes sense?","\"The island\" makes sense, and you can have two islands.",TELL),
+  C("n-c2","**Friendship** is a noun. What does it name?","An idea",[["A person","A friend is a person. Friendship is what you share."],["A place","You can't visit friendship on a map."],["A thing you can touch","You can't pick friendship up."]],"Can you hold friendship in your hand?","Friendship is an idea. You can't touch it, but it still has a name."),
+  C("n-c3","Which one is a proper noun?","Amazon",[["river","River is a general name for lots of rivers."],["forest","Forest is a general name."],["country","Country is a general name."]],"Proper nouns start with a capital letter.","Amazon is the name of one particular river, so it is a proper noun."),
+  C("n-c4","One **goose**, two ___.","geese",[["gooses","Goose doesn't just add -s."],["geeses","Geese is already more than one, so it needs no extra -s."]],"This noun changes in the middle.","One goose, two geese. It is a rule breaker."),
+  C("n-c5","Which noun names a **place**?","library",[["teacher","A teacher is a person."],["sandwich","A sandwich is a thing. A tasty one."]],"Which one could you walk into?","You can go to a library, so it names a place."),
+  C("n-c6","Which noun names an **idea**?","honesty",[["trumpet","You can touch a trumpet, and hear it too."],["dentist","A dentist is a person."]],"Which one can't you touch?","Honesty is an idea. You can show it, but you can't hold it."),
+  C("n-c7","Which group is **all** nouns?","pizza, cousin, beach",[["pizza, eat, hungry","Eat and hungry don't name anything."],["cousin, loud, because","Loud and because don't name anything."]],"Test every word in the group with \"the.\"","The pizza, the cousin, the beach. All three pass.",TELL),
+  C("n-c8","Which noun needs a capital letter?","london",[["museum","Museum is a general name, so it stays lowercase."],["bridge","Bridge is a general name, so it stays lowercase."]],"Which one is the special name of one place?","London is the name of one particular city, so it needs a capital L."),
+  C("n-c9","\"The tiny dragon sneezed.\" Which word is the noun?","dragon",[["tiny","Tiny tells what kind of dragon."],["sneezed","Sneezed tells what happened."]],"Which word names a creature?","Dragon names the creature. The other words tell us about it.",TELL),
+  C("n-c10","\"The ___ was hiding in the closet.\" Which word can do that job?","spider",[["suddenly","\"The suddenly was hiding\" makes no sense."],["funny","The funny what? We need a name."]],"The blank needs a word that names who or what.","\"The spider\" names who was hiding.",TELL),
+  C("n-c11","One **box**, two ___.","boxes",[["boxs","That is hard to say! Words ending in x need -es."],["boxies","No -ies here, because box doesn't end in y."]],"Words that end in x need two extra letters.","Add -es to nouns that end in x: one box, two boxes."),
+  C("n-c12","**Saturn** is a proper noun. Which common noun fits it?","planet",[["star","Saturn doesn't shine with its own light the way stars do."],["Jupiter","That is another proper noun."]],"What general kind of thing is Saturn?","Planet is the general name. Saturn is the name of one particular planet."),
+  O("n-s1","Noun, or not a noun?",["Noun","Not a noun"],[["courage","bicycle","dentist"],["borrow","sleepy","quickly"]],"Try \"the\" in front. The nouns will sound fine.","Courage, bicycle, and dentist all name something.",TELL),
+  O("n-s2","General name, or one special name?",["Common noun","Proper noun"],[["river","teacher","planet"],["Toronto","Friday","Antarctica"]],"Special names start with a capital letter.","Toronto, Friday, and Antarctica each name one particular place or day."),
+  O("n-s3","Can you touch it?",["Thing","Idea"],[["pancake","skateboard","trumpet"],["bravery","justice","curiosity"]],"Could you drop it on your foot? Then it's a thing.","They are all nouns, even the ones you can't touch."),
+  O("n-s4","Check the **bold** word. Noun, or not a noun?",["Noun","Not a noun"],[["the **island**","a **mistake**","some **luck**"],["they **swim**","very **brave**","a **tiny** frog"]],"Does the bold word name something?","Island, mistake, and luck are names. The others do different jobs.",TELL),
+  F("n-f1","One noun is broken. Tap it.","Three *childs* built a rocket out of boxes.","children",[["childrens","Children is already more than one."],["childes","This noun doesn't use -es."]],"There are three of them. Is that how we say more than one child?","One child, three children."),
+  F("n-f2","One noun is broken. Tap it.","We flew to *canada* to see the polar bears.","Canada",[["canadas","There is only one, and it still needs a capital."],["CANADA","Only the first letter needs to be big."]],"One noun is a special name. How should it start?","Canada is a proper noun, so it starts with a capital letter."),
+  F("n-f3","One noun is broken. Tap it.","The dentist counted my *tooths* twice.","teeth",[["toothes","This noun changes in the middle, not at the end."],["teeths","Teeth is already more than one."]],"What do you call more than one tooth?","One tooth, two teeth."),
+  F("n-f4","One noun is broken. Tap it.","Two *foxs* stole the picnic basket.","foxes",[["fox's","That shows something belongs to a fox."],["foxies","Cute, but fox ends in x, so add -es."]],"Say the noun that means more than one fox.","Fox ends in x, so add -es: foxes."),
+  F("n-f5","One noun is broken. Tap it.","Two *mouses* danced on the cheese.","mice",[["mices","Mice is already more than one."],["mousies","The word changes in the middle."]],"What do you call more than one mouse?","One mouse, two mice. It breaks the rule."),
+  B("n-b1",["Two","mice","raced across","the","kitchen"],"Who raced? How many were there?","Mice and kitchen are the nouns that name who and where.",{extra:["mouses","Mouses isn't the word for more than one mouse."]}),
+  B("n-b2",["My","uncle","wears","socks","shaped like","tacos"],"Start with who is wearing something.","Uncle, socks, and tacos are the nouns.",{alt:["My uncle wears tacos shaped like socks"]}),
+  B("n-b3",["Honesty","is","a kind","of","superpower"],"Start with the idea.","Honesty and superpower are nouns. So is kind!"),
+  B("n-b4",["Three","geese","blocked","the","bus","to Denver"],"How many of which animal did it?","Geese, bus, and Denver are the nouns. Denver is a proper noun.",{extra:["gooses","Goose doesn't just add -s."]}),
+  B("n-b5",["Curiosity","led","the","twins","into","a cave"],"Start with the idea. Who did it lead?","Curiosity is an idea, twins are people, and cave is a place.",{alt:["Curiosity led a cave into the twins"]})
+],
+pronouns:[
+  T("p-t1","p","She/p gave/v him/p the/d map/n before/c they/p left/v.","Look for short words that stand in for people.","She, him, and they all stand in for people's names."),
+  T("p-t2","p","I/p lent/v you/p a/d pencil/n, and/c you/p broke/v it/p.","Who lent? To whom? Who broke what? One word shows up twice.","I, you, and it are pronouns. \"You\" clocks in twice!"),
+  T("p-t3","p","We/p waved/v at/e them/p, but/c they/p ignored/v us/p.","Two do the action. Two receive it.","We and they are doers. Them and us are receivers."),
+  T("p-t4","p","He/p found/v the/d spider/n and/c named/v it/p Kevin/n.","Kevin is a name. What stands in for the spider?","He stands in for a person. It stands in for the spider. Kevin is a noun."),
+  T("p-t5","p","The/d cookies/n are/l mine/p, so/c you/p can/h look/v at/e them/p.","One pronoun shows who owns the cookies.","Mine shows who owns them, you is the looker, and them means the cookies."),
+  T("p-t6","p","They/p invited/v me/p to/e the/d party/n by/e mistake/n.","One is a doer. One is a receiver.","They did the inviting. Me got invited."),
+  T("p-t7","p","Omar/n told/v her/p a/d joke/n, and/c she/p snorted/v milk/n.","Omar is a noun. Who heard the joke?","Her and she both stand in for the same person."),
+  T("p-t8","p","It/p followed/v us/p through/e the/d museum/n.","What followed? Whom did it follow?","It is the doer and us is the receiver. We never learn what \"it\" is. Creepy!"),
+  C("p-c1","\"Lena and I went home. ___ were tired.\"","We",[["Us","Us receives the action. Here we need a doer."],["Them","Them leaves out \"I.\""],["Him","Him is only one person, and a receiver."]],"The pronoun has to stand in for \"Lena and I.\"","We is a subject pronoun that stands in for \"Lena and I.\""),
+  C("p-c2","The book belongs to me. \"The book is ___.\"","mine",[["me","Me doesn't show who owns something."],["I","I is a doer, not an owner."],["mine's","Possessive pronouns never need an apostrophe."]],"You need a pronoun that shows who owns it.","Mine shows the book belongs to me."),
+  C("p-c3","\"Jordan fed the cat because **it** was hungry.\" What does **it** mean?","the cat",[["Jordan","Jordan did the feeding. We don't call a person \"it.\""],["the food","Food doesn't get hungry."]],"Who was hungry?","It stands in for the cat. The cat is the antecedent."),
+  C("p-c4","Which sentence is correct?","He and I played chess.",[["Him and me played chess.","\"Me played\" sounds wrong on its own."],["He and me played chess.","Cover up \"He and.\" Would you say \"me played\"?"],["Him and I played chess.","Cover up \"and I.\" Would you say \"him played\"?"]],"Cover up one person at a time and listen.","\"He played\" and \"I played\" both work, so \"He and I\" is correct."),
+  C("p-c5","Which word is a pronoun?","they",[["Jordan","Jordan is a name, so it's a noun."],["robot","Robot names a thing, so it's a noun."]],"Which word could stand in for lots of different nouns?","They can stand in for robots, friends, or ducks. That's a pronoun's job.",TELL),
+  C("p-c6","\"Priya hid the last taco. ___ was very sneaky.\"","She",[["Her","Her receives the action. We need a doer here."],["Hers","Hers shows who owns something."]],"Would you say \"her was sneaky\"?","She is a subject pronoun. It stands in for Priya."),
+  C("p-c7","\"Save a seat for ___!\"","me",[["I","I is a doer. The seat is for the receiver."],["my","My needs a noun after it, like \"my friend.\""]],"You need a receiver.","Me is an object pronoun. It receives the seat."),
+  C("p-c8","\"The twins lost their shoes. Now ___ are barefoot.\"","they",[["them","Would you say \"them are barefoot\"?"],["it","It stands in for just one thing."]],"The pronoun stands in for \"the twins.\"","They stands in for the twins and does the being."),
+  C("p-c9","\"The ducks chased Theo and ___.\"","me",[["I","Cover up \"Theo and.\" Would you say \"chased I\"?"],["we","Would you say \"chased we\"?"]],"Cover up \"Theo and.\" What sounds right?","\"The ducks chased me.\" Me receives the chasing."),
+  C("p-c10","Which sentence has **no** pronoun?","The wizard sneezed glitter.",[["He sneezed glitter.","He stands in for the wizard."],["The wizard sneezed on them.","Them stands in for some unlucky people."]],"Hunt for a word that stands in for a noun.","Wizard and glitter are both nouns. Nothing stands in for them.",TELL),
+  C("p-c11","\"Is this sandwich ___?\"","yours",[["your's","Possessive pronouns never use an apostrophe."],["your","Your needs a noun after it, like \"your sandwich.\""]],"It has to stand alone and show who owns it.","Yours stands alone and shows who owns the sandwich."),
+  C("p-c12","\"The bus was late, so **it** missed the ferry.\" What does **it** mean?","the bus",[["the ferry","The ferry is what got missed."],["the driver","The sentence never mentions a driver."]],"What missed the ferry?","It stands in for the bus, the noun that came earlier."),
+  C("p-c13","\"Zoe dropped the lamp, and it exploded.\" Which word is a pronoun?","it",[["Zoe","Zoe is a name, so it's a noun."],["lamp","Lamp names a thing, so it's a noun."]],"Which word stands in for another word?","It stands in for the lamp. Rest in peace, lamp.",TELL),
+  O("p-s1","Namer or stand-in?",["Noun","Pronoun"],[["Canada","pilot","friendship"],["we","them","hers"]],"Nouns name. Pronouns stand in.","We, them, and hers stand in for nouns we already know.",TELL),
+  O("p-s2","Does it do the action, or receive it?",["Doer","Receiver"],[["he","they","we"],["him","them","us"]],"Try \"___ waved\" and \"Mia saw ___.\"","He, they, and we wave. Mia saw him, them, and us."),
+  O("p-s3","What job does the **bold** word do?",["Noun","Pronoun"],[["**Grandpa** snored","the **taco** fell","a **ninja** waved"],["**she** snored","a crab bit **me**","victory is **ours**"]],"Is it a name, or is it standing in for a name?","She, me, and ours stand in for people without naming them.",TELL),
+  O("p-s4","Namer or stand-in?",["Noun","Pronoun"],[["robot","Toronto","courage"],["it","us","theirs"]],"Would \"the\" fit in front? Is it a special name?","It, us, and theirs could stand in for almost anyone or anything.",TELL),
+  F("p-f1","One pronoun is wrong. Tap it.","*Him* built a castle out of waffles.","He",[["His","His what? It shows an owner, not a doer."],["Them","Them receives. We need a doer."]],"Who built it? Use a doer.","He is a subject pronoun, so it can do the building."),
+  F("p-f2","One pronoun is wrong. Tap it.","My sister and *me* adopted a lizard.","I",[["us","Would you say \"us adopted\"?"],["mine","Mine shows an owner, not a doer."]],"Cover up \"My sister and.\" What sounds right?","\"I adopted a lizard\" works, so \"My sister and I\" is correct."),
+  F("p-f3","One pronoun is wrong. Tap it.","The goat followed Ben and *I* home.","me",[["we","Would you say \"followed we\"?"],["he","Would you say \"followed he\"?"]],"Cover up \"Ben and.\" What sounds right?","\"The goat followed me.\" Me receives the action."),
+  F("p-f4","One pronoun is wrong. Tap it.","That trophy is *her's*.","hers",[["she","She is a doer, not an owner."],["hers'","No apostrophe at all, not even at the end."]],"Do possessive pronouns need an apostrophe?","Hers never has an apostrophe. Neither do yours, ours, or theirs."),
+  F("p-f5","One pronoun is wrong. Tap it.","*Us* won the pie-eating contest.","We",[["Our","Our needs a noun after it, like \"our team.\""],["Them","Them receives. We need a doer."]],"Would you say \"us won\"?","We is a subject pronoun, so it can do the winning."),
+  B("p-b1",["She","told","us","a","spooky","story"],"Who told? Whom did she tell?","She is the doer and us is the receiver.",{extra:["we","We is a doer. She told us, not \"told we.\""]}),
+  B("p-b2",["Mia and","I","sneezed","all","day"],"Cover up \"Mia and.\" Who sneezed?","\"I sneezed\" sounds right, so it's \"Mia and I.\"",{extra:["me","\"Me sneezed\" sounds wrong on its own."]}),
+  B("p-b3",["They","found","him","behind","the","sofa"],"Start with the doers.","They did the finding. Him got found.",{extra:["he","He is a doer. They found him, not \"found he.\""],alt:["They found the sofa behind him"]}),
+  B("p-b4",["The","last","taco","is","mine"],"End with the owner.","Mine stands alone and shows who owns the taco.",{extra:["mine's","Mine never needs an apostrophe."]}),
+  B("p-b5",["We","saw","them","on","the","roof"],"Start with the doers.","We did the seeing. Them got seen.",{extra:["they","They is a doer. We saw them, not \"saw they.\""],alt:["We saw the roof on them"]})
+],
+verbs:[
+  T("v-t1","V","The/d puppy/n jumped/v and/c barked/v at/e the/d neighbor/n.","What did the puppy do? It did two things.","Jumped and barked tell what the puppy did."),
+  T("v-t2","V","We/p will/h visit/v the/d museum/n tomorrow/r.","One helps show future time. The other is the action.","Will is the helping verb and visit is the main verb.",{note:"One is a helper."}),
+  T("v-t3","V","Leo/n thinks/v about/e space/n and/c dreams/v of/e rockets/n.","What does Leo do in his head?","Thinks and dreams are actions, even though you can't see them.",{note:"You can't see these actions!"}),
+  T("v-t4","V","The/d soup/n was/l purple/a, but/c Dad/n ate/v it/p.","One verb links. One verb is an action.","Was links the soup to purple. Ate is what Dad did."),
+  T("v-t5","V","A/d squirrel/n grabbed/v the/d remote/n and/c changed/v the/d channel/n.","The squirrel did two things.","Grabbed and changed are both actions."),
+  T("v-t6","V","My/d hamster/n has/h escaped/v again/r.","One is a helper. It teams up with the main verb.","Has helps escaped. Together they make a verb phrase.",{note:"One is a helper."}),
+  T("v-t7","V","The/d hallway/n smells/l weird/a, so/c we/p blame/v the/d fish/n.","One verb links. One tells what we do.","Smells links the hallway to weird. Blame is what we do."),
+  T("v-t8","V","Ninjas/n can/h vanish/v, but/c they/p never/r forget/v lunch/n.","Look for one helper and two actions.","Can helps vanish. Forget is the other action."),
+  T("v-t9","l","The/d frog/n became/l a/d prince/n, but/c he/p missed/v the/d pond/n.","Which verb works like an equals sign?","Frog = prince, so became links them. Missed is an action."),
+  T("v-t10","h","The/d aliens/n are/h dancing/v on/e the/d moon/n.","Dancing is the main verb. What teams up with it?","Are helps dancing. Together they tell what's happening now."),
+  C("v-c1","Which word is a verb?","explore",[["happy","\"Will happy\" makes no sense."],["mountain","Mountain names a place."],["famous","\"Will famous\" makes no sense."]],"Put \"will\" in front of each word.","\"Will explore\" makes sense. Explore is an action.",TELL),
+  C("v-c2","\"The cookies **smell** delicious.\" What kind of verb is **smell**?","Linking verb",[["Action verb","The cookies aren't sniffing anything!"],["Helping verb","There is no main verb for it to help."]],"Swap it with \"are.\" Does it still work?","\"The cookies are delicious\" works, so smell links here."),
+  C("v-c3","\"Yesterday I ___ in the lake.\"","swam",[["swimmed","Swim is a rule breaker, so no -ed."],["swims","Swims is for now, not yesterday."],["swimming","Swimming needs a helper, like \"was swimming.\""]],"This verb changes in the middle.","Today I swim. Yesterday I swam."),
+  C("v-c4","Which sentence is about the **future**?","I will bake bread.",[["I baked bread.","Baked already happened."],["I bake bread.","Bake is the present."],["I was baking bread.","Was baking is in the past."]],"Look for the helper that points to later.","Will bake shows something that hasn't happened yet."),
+  C("v-c5","\"The chef **smells** the soup.\" What kind of verb is **smells**?","Action verb",[["Linking verb","\"The chef is the soup\" makes no sense!"],["Helping verb","There is no main verb for it to help."]],"Swap it with \"is.\" Does it still make sense?","The chef is doing the sniffing, so it's an action here."),
+  C("v-c6","\"The bees **are** angry.\" What kind of verb is **are**?","Linking verb",[["Helping verb","There is no main verb after it."],["Action verb","It doesn't show anyone doing anything."]],"Is there another verb for it to help?","Are links the bees to a word that describes them: angry."),
+  C("v-c7","\"The bees **are** chasing Kyle.\" What kind of verb is **are**?","Helping verb",[["Linking verb","It isn't linking to a describing word. Look at what comes next."],["Action verb","Chasing is the action."]],"Look right after it. Is there a main verb?","Are helps the main verb, chasing."),
+  C("v-c8","\"Grandma ___ a motorcycle to school yesterday.\"","rode",[["rided","Ride is a rule breaker, so no -ed."],["rides","Rides is for now. This was yesterday."]],"It happened yesterday, and it's a rule breaker.","Today she rides. Yesterday she rode."),
+  C("v-c9","Which one is missing its verb?","The giant squid under the boat",[["The giant squid waved","Waved is the verb."],["The giant squid is shy","Is is a linking verb."]],"Which one leaves you asking \"What about it?\"","We never find out what the squid does. Every sentence needs a verb."),
+  C("v-c10","\"My parrot sings opera.\" Which word is the verb?","sings",[["parrot","Parrot names an animal, so it's a noun."],["opera","Opera names a kind of music, so it's a noun."]],"What does the parrot do?","Sings is the action. Parrot and opera are nouns.",TELL),
+  C("v-c11","Which word can go after \"will\"?","borrow",[["library","\"I will library\" makes no sense. It's a noun."],["gentle","\"I will gentle\" makes no sense."]],"Say \"I will ___.\"","\"I will borrow\" works, so borrow is a verb.",TELL),
+  C("v-c12","\"They **have** finished the puzzle.\" What kind of verb is **have**?","Helping verb",[["Linking verb","It isn't linking to a describing word."],["Action verb","Finished is the action."]],"What comes right after it?","Have helps the main verb, finished."),
+  O("v-s1","Action or name?",["Verb","Noun"],[["explore","forget","borrow"],["kitchen","courage","dentist"]],"Try \"will ___\" and \"the ___.\"","I will explore, forget, and borrow. The others are names.",TELL),
+  O("v-s2","What does the **bold** verb do?",["Links","Shows action"],[["Soup **is** hot","You **seem** tired","She **became** captain"],["Max **kicked** it","We **built** a fort","Ana **laughed**"]],"Linking verbs work like an equals sign.","Soup = hot. You = tired. She = captain. The others are actions.",TELL),
+  O("v-s3","Same little verbs, two jobs. Look at the next word!",["Helps","Links"],[["He **is** running","They **were** singing","We **are** hiding"],["He **is** tall","They **were** hungry","We **are** brave"]],"A helper has a main verb after it. A linker has a describing word.","Running, singing, and hiding are main verbs, so they get helpers.",TELL),
+  O("v-s4","When does it happen?",["Past","Present"],[["swam","built","went"],["swim","build","go"]],"Try \"Yesterday I ___\" and \"Every day I ___.\"","Yesterday I swam, built, and went. Rule breakers, all three!"),
+  O("v-s5","Same word, two jobs! What is the **bold** word?",["Verb","Noun"],[["they **dance** daily","we **race** home","I **paint** dragons"],["a slow **dance**","the big **race**","some red **paint**"]],"Is somebody doing it, or is it a thing?","When somebody does it, it's a verb. When it's a thing, it's a noun.",TELL),
+  F("v-f1","One verb is broken. Tap it.","Yesterday I *swimmed* with a turtle.","swam",[["swims","Swims is for now, and not for \"I.\""],["swimming","Swimming needs a helper."]],"It happened yesterday. Which verb sounds odd?","Swim is a rule breaker: swim, swam."),
+  F("v-f2","One verb is broken. Tap it.","Last night the cat *eated* my taco.","ate",[["eats","Eats is for now. This was last night."],["ated","Ate is already in the past."]],"What is the past of eat?","Eat is a rule breaker: eat, ate."),
+  F("v-f3","One verb is in the wrong time. Tap it.","Tomorrow we *visited* the moon base.","will visit",[["were visiting","That is still in the past."],["have visited","That already happened."]],"Tomorrow hasn't happened yet.","Will visit shows the future."),
+  F("v-f4","One verb is broken. Tap it.","The robots *is* dancing in the kitchen.","are",[["am","Am only goes with \"I.\""],["be","\"The robots be dancing\" isn't standard English."]],"There is more than one robot.","The robot is, but the robots are."),
+  F("v-f5","One verb is broken. Tap it.","She *goed* to the dentist dressed as a shark.","went",[["gone","Gone needs a helper, like \"has gone.\""],["wented","Went is already in the past."]],"What is the past of go?","Go is a big rule breaker: go, went."),
+  B("v-b1",["We","will","see","the","parade","tomorrow"],"Put the helper right before the main verb.","Will helps see. Together they show the future.",{extra:["seen","Seen goes with have, not will."],alt:["We will tomorrow see the parade"]}),
+  B("v-b2",["They","have","eaten","all","the","tacos"],"Put the helper before the main verb.","Have helps eaten.",{extra:["ate","Ate doesn't take a helper. Have goes with eaten."],alt:["They have all eaten the tacos","They all have eaten the tacos"]}),
+  B("v-b3",["The","soup","smells","like","old","socks"],"What smells? What does it smell like?","Smells links the soup to what it's like.",{alt:["The old soup smells like socks"]}),
+  B("v-b4",["Grandpa","can","juggle","three","watermelons"],"The helper goes before the main verb.","Can helps juggle.",{extra:["juggles","After can, use juggle with no -s."]}),
+  B("v-b5",["The","clowns","were","hiding","in","the fridge"],"Who was hiding? Put the helper first.","Were helps hiding.",{alt:["The hiding clowns were in the fridge","The clowns in the fridge were hiding","The clowns were in the fridge hiding"]})
+],
+adjectives:[
+  T("a-t1","a","Hungry/a bears/n love/v sweet/a berries/n.","What kind of bears? What kind of berries?","Hungry describes the bears and sweet describes the berries."),
+  T("a-t2","a","Old/a dogs/n are/l often/r gentle/a and/c patient/a.","One comes before the noun. Two come after the linking verb.","Old, gentle, and patient all describe the dogs. Often tells when, so it doesn't count."),
+  T("a-t3","a","The/d grumpy/a troll/n guards/v a/d tiny/a bridge/n.","What kind of troll? What kind of bridge?","Grumpy describes the troll and tiny describes the bridge."),
+  T("a-t4","a","Three/a sleepy/a owls/n stared/v at/e the/d bright/a lamp/n.","How many owls? What kind? What kind of lamp?","Three tells how many. Sleepy and bright tell what kind.",{note:"One tells how many."}),
+  T("a-t5","a","The/d pizza/n was/l cold/a and/c soggy/a.","Look after the linking verb.","Cold and soggy both describe the pizza."),
+  T("a-t6","a","A/d clever/a fox/n opened/v the/d heavy/a door/n.","What kind of fox? What kind of door?","Clever describes the fox and heavy describes the door."),
+  T("a-t7","a","Loud/a music/n shook/v the/d small/a house/n.","What kind of music? What kind of house?","Loud describes the music and small describes the house."),
+  T("a-t8","a","The/d new/a robot/n seems/l friendly/a but/c clumsy/a.","One comes before the noun. Two come after the linking verb.","New, friendly, and clumsy all describe the robot."),
+  C("a-c1","Which word is an adjective?","fuzzy",[["arrive","Arrive is a verb. You can say \"will arrive.\""],["kitchen","Kitchen names a place, so it's a noun."],["they","They stands in for a noun, so it's a pronoun."]],"Try \"the ___ thing.\"","\"The fuzzy thing\" works. Fuzzy tells what kind.",TELL),
+  C("a-c2","\"That movie was ___ than the book.\"","more exciting",[["exciting","Than tells you we're comparing two things."],["most exciting","Most is for three or more."],["excitinger","Long words use more, not -er."]],"You're comparing two things, and it's a long word.","Two things and a long adjective: use more."),
+  C("a-c3","\"The water felt **cold**.\" Which word does **cold** describe?","water",[["felt","Felt is the linking verb here."],["the","The only points to the noun."]],"What is cold?","Felt links cold to the water."),
+  C("a-c4","Which adjective tells **how many**?","several",[["bright","Bright tells what kind."],["wooden","Wooden tells what kind."],["loud","Loud tells what kind."]],"Which one could go with counting cookies?","\"Several cookies\" tells how many."),
+  C("a-c5","\"Of all five dragons, Blaze is the ___.\"","smallest",[["smaller","Smaller compares just two."],["most small","Small is short, so use -est."]],"There are five dragons. That's more than two.","Use -est to compare three or more."),
+  C("a-c6","\"My joke was bad, but yours was ___.\"","worse",[["badder","Bad is a rule breaker."],["worst","Worst is for three or more jokes."]],"Bad breaks the rules. You're comparing two jokes.","Bad, worse, worst. Two jokes means worse."),
+  C("a-c7","\"The ___ ghost asked for directions.\"","polite",[["politeness","Politeness is a noun. It names an idea."],["apologize","Apologize is a verb."]],"The blank tells what kind of ghost.","Polite describes the ghost.",TELL),
+  C("a-c8","\"The giant pickle won.\" Which word is the adjective?","giant",[["pickle","Pickle names a thing, so it's a noun."],["won","Won is the verb."]],"What kind of pickle was it?","Giant describes the pickle.",TELL),
+  C("a-c9","Which sentence has an adjective **after** a linking verb?","The cave is dark.",[["The dark cave echoes.","Here dark comes before the noun."],["Bats love caves.","There is no adjective in this one."]],"Find \"is,\" then a describing word.","Is links the cave to dark."),
+  C("a-c10","\"Six green frogs sang.\" Which word tells **what kind**?","green",[["Six","Six tells how many."],["frogs","Frogs is the noun being described."]],"What did the frogs look like?","Green tells what kind. Six tells how many."),
+  C("a-c11","\"This is the ___ sandwich in the whole world.\"","best",[["better","Better compares only two sandwiches."],["goodest","Good is a rule breaker."]],"Good breaks the rules. You're comparing every sandwich.","Good, better, best. The whole world means best."),
+  C("a-c12","Which one has a word that describes a noun?","a wobbly chair",[["a chair","A only points to the noun."],["they sat","That's a pronoun and a verb."]],"What kind of chair?","Wobbly tells what kind of chair.",TELL),
+  O("a-s1","Describer or name?",["Adjective","Noun"],[["fuzzy","enormous","polite"],["teapot","friendship","island"]],"Try \"the ___ thing.\"","Fuzzy, enormous, and polite describe things.",TELL),
+  O("a-s2","Describer or action?",["Adjective","Verb"],[["famous","lazy","gigantic"],["explain","forget","arrive"]],"Try \"will ___.\" Only verbs fit.","Famous, lazy, and gigantic describe. The others are actions.",TELL),
+  O("a-s3","How many things are being compared?",["Just two","Three or more"],[["taller","better","more exciting"],["tallest","best","most exciting"]],"Look for -er or more, and -est or most.","-er and more compare two. -est and most compare three or more."),
+  O("a-s4","Same word, two jobs! What is the **bold** word?",["Adjective","Noun"],[["an **orange** sock","a **cold** drink","a **light** box"],["eat an **orange**","catch a **cold**","turn on a **light**"]],"Is another noun right after it, getting described?","An orange sock describes a sock. Eating an orange names a fruit.",TELL),
+  F("a-f1","One adjective is wrong. Tap it.","My dog is *fastest* than a scooter.","faster",[["fast","Than tells you we're comparing."],["fasterer","One -er is enough!"]],"Than means you're comparing two.","Two things, so use -er: faster."),
+  F("a-f2","One adjective is wrong. Tap it.","This is the *goodest* pie in town.","best",[["gooder","Good is a rule breaker."],["bestest","Best is already the top!"]],"Good is a rule breaker.","Good, better, best."),
+  F("a-f3","One adjective is wrong. Tap it.","My first pancake was bad, but the second was *badder*.","worse",[["worst","Worst is for three or more."],["worser","Worse already compares, so no -er."]],"Bad is a rule breaker.","Bad, worse, worst. Two pancakes means worse."),
+  F("a-f4","One adjective is wrong. Tap it.","Of the three trolls, Grub is the *taller*.","tallest",[["most tall","Tall is short, so use -est."],["tallerest","Pick one ending, not two."]],"How many trolls are there?","Three trolls, so use -est: tallest."),
+  F("a-f5","One adjective is wrong. Tap it.","We saw the *excitingest* game of the year.","most exciting",[["excitinger","Long words don't take -er."],["most excitingest","Use most or -est, never both."]],"It's a long word. Long words don't take -est.","Long adjectives use most: most exciting."),
+  B("a-b1",["The","tiny","mouse","scared","an","elephant"],"\"An\" goes right before a vowel sound.","Tiny describes the mouse."),
+  B("a-b2",["My","brother","is","taller","than","the fridge"],"Who is taller? What comes after than?","Than compares two, so use taller.",{extra:["tallest","Tallest is for three or more, and it doesn't go with than."]}),
+  B("a-b3",["This","cave","feels","cold","and","spooky"],"Feels links the cave to two describing words.","Cold and spooky both describe the cave.",{alt:["This cave feels spooky and cold"]}),
+  B("a-b4",["Six","hungry","raccoons","raided","the","kitchen"],"How many? What kind? Of what?","Six tells how many and hungry tells what kind.",{alt:["Six raccoons raided the hungry kitchen"]}),
+  B("a-b5",["Grandma","tells","the","funniest","jokes"],"What kind of jokes does she tell?","Funny becomes funniest: the y changes to i.",{extra:["funnyest","Change the y to i before you add -est."]})
+],
+adverbs:[
+  T("r-t1","r","The/d cat/n crept/v silently/r and/c carefully/r toward/e the/d bowl/n.","How did the cat creep?","Silently and carefully tell how the cat crept."),
+  T("r-t2","r","Yesterday/r the/d team/n played/v really/r well/r.","One tells when. One tells how. One tells how much.","Yesterday tells when, well tells how they played, and really tells how well."),
+  T("r-t3","r","The/d turtle/n slowly/r crossed/v the/d busy/a street/n.","How did the turtle cross?","Slowly tells how it crossed. Busy describes the street, so it's an adjective."),
+  T("r-t4","r","My/d cat/n always/r sleeps/v upstairs/r.","One tells how often. One tells where.","Always tells how often and upstairs tells where."),
+  T("r-t5","r","The/d very/r tall/a giant/n sneezed/v loudly/r.","How did he sneeze? How tall was he?","Loudly tells how he sneezed. Very tells how tall."),
+  T("r-t6","r","Soon/r the/d friendly/a ghost/n vanished/v completely/r.","One -ly word describes the ghost. Skip that one.","Soon tells when and completely tells how much. Friendly describes a noun.",{note:"One -ly word is a trap!"}),
+  T("r-t7","r","We/p arrived/v early/r, but/c they/p never/r came/v.","When did we arrive? How often did they come?","Early tells when. Never tells how often."),
+  T("r-t8","r","The/d lonely/a robot/n danced/v gracefully/r outside/r.","How did it dance? Where?","Gracefully tells how and outside tells where. Lonely describes the robot.",{note:"One -ly word is a trap!"}),
+  C("r-c1","Which word is an adverb?","carefully",[["careful","Careful describes a noun: a careful driver."],["care","Care is a noun or a verb."]],"Which one tells how someone does something?","\"She worked carefully.\" It tells how.",TELL),
+  C("r-c2","\"We left **early**.\" What question does **early** answer?","When?",[["How?","It doesn't tell in what way we left."],["Where?","It isn't a place."],["How often?","It doesn't count how many times."]],"Think about time.","Early tells when we left."),
+  C("r-c3","Which -ly word is an **adjective**?","friendly",[["quickly","Quickly tells how you do something."],["softly","Softly tells how you do something."],["loudly","Loudly tells how you do something."]],"Which one fits in \"a ___ dog\"?","\"A friendly dog\" works. It describes a noun.",TELL),
+  C("r-c4","\"This puzzle is ___ hard.\"","very",[["happy","Happy can't tell how hard."],["puzzle","Puzzle is a noun."],["them","Them is a pronoun."]],"You need a word that tells how hard.","Very is an adverb describing the adjective hard."),
+  C("r-c5","\"She sings ___.\"","beautifully",[["beautiful","Beautiful describes a noun, like \"a beautiful song.\""],["beauty","Beauty is a noun."]],"How does she sing?","Beautifully describes the verb sings.",TELL),
+  C("r-c6","\"The knight fought ___.\"","bravely",[["brave","Brave describes a noun, like \"a brave knight.\""],["bravery","Bravery is a noun."]],"How did the knight fight?","Bravely describes the verb fought.",TELL),
+  C("r-c7","\"The llama waited **outside**.\" What question does **outside** answer?","Where?",[["When?","It doesn't tell about time."],["How?","It doesn't tell in what way."]],"Is it about a time, a way, or a place?","Outside tells where the llama waited."),
+  C("r-c8","\"The goalie played ___.\"","well",[["good","Good is an adjective: a good goalie."],["goodly","That isn't how good becomes an adverb."]],"Good or well? You're describing the verb.","Well is the adverb. It tells how the goalie played.",TELL),
+  C("r-c9","\"The old house looked ___.\" Careful: looked is a linking verb here!","spooky",[["spookily","Spookily would mean the house was staring at you."],["spook","Spook is a noun or a verb."]],"Swap looked with \"was.\" What fits?","The house was spooky. Linking verbs take adjectives.",TELL),
+  C("r-c10","\"The tower is **really** tall.\" Which word does **really** describe?","tall",[["tower","Adverbs don't describe nouns."],["is","It isn't telling how the tower \"ises.\""]],"Really what?","Really tells how tall. Adverbs can describe adjectives."),
+  C("r-c11","Which sentence has an adverb?","The dog barked loudly.",[["The loud dog barked.","Loud describes the dog, so it's an adjective."],["The dog is loud.","Loud describes the dog, so it's an adjective."]],"Which one tells how the dog barked?","Loudly describes the verb barked.",TELL),
+  C("r-c12","\"He is a **fast** runner.\" What is **fast** here?","adjective",[["adverb","It would be an adverb in \"He runs fast.\""],["noun","Runner is the noun."]],"What is fast describing?","Fast describes the noun runner, so it's an adjective.",TELL),
+  C("r-c13","Which adverb tells **how often**?","sometimes",[["quietly","Quietly tells how."],["here","Here tells where."]],"Which one could answer \"Do you eat pizza?\"","Sometimes tells how often."),
+  O("r-s1","What does it describe?",["Adjective","Adverb"],[["quick","gentle","brave"],["quickly","gently","bravely"]],"Try \"a ___ knight\" and \"she did it ___.\"","A brave knight fights bravely.",TELL),
+  O("r-s2","Same word, two jobs! What is the **bold** word?",["Adjective","Adverb"],[["a **fast** car","a **hard** test","an **early** bus"],["she runs **fast**","we worked **hard**","he left **early**"]],"Is it describing a noun or a verb?","A fast car describes a noun. Runs fast describes a verb.",TELL),
+  O("r-s3","Which question does each adverb answer?",["How?","When?"],[["softly","bravely","carefully"],["yesterday","soon","tonight"]],"Is it about time, or about the way it's done?","Yesterday, soon, and tonight are all about time."),
+  O("r-s4","Watch the -ly traps!",["Adjective","Adverb"],[["friendly","lonely","silly"],["softly","loudly","slowly"]],"Try \"a ___ dog.\" Only adjectives fit.","A friendly, lonely, silly dog works. A softly dog doesn't.",TELL),
+  F("r-f1","A describing word is in the wrong form. Tap it.","She sings *beautiful* in the shower.","beautifully",[["beauty","Beauty is a noun."],["beautifuller","That's not a word, but it's a fun try."]],"How does she sing?","Beautifully describes the verb sings."),
+  F("r-f2","A describing word is in the wrong form. Tap it.","The goalie played *good* last night.","well",[["goodly","Good has a special adverb."],["gooder","That compares, and it's not a word."]],"Good describes nouns. How did the goalie play?","Well is the adverb that goes with good."),
+  F("r-f3","A describing word is in the wrong form. Tap it.","The chef chopped the onions *careful*.","carefully",[["care","Care doesn't tell how."],["carefuller","That still isn't an adverb."]],"How did the chef chop?","Carefully describes the verb chopped."),
+  F("r-f4","A describing word is in the wrong form. Tap it.","My parrot talks *constant* about snacks.","constantly",[["constanter","That still isn't an adverb."],["constants","That's a noun."]],"How often does the parrot talk?","Constantly tells how often."),
+  F("r-f5","A describing word is in the wrong form. Tap it.","The volcano was *extreme* loud.","extremely",[["extremer","That still isn't an adverb."],["extremes","That's a noun."]],"How loud was it? One word needs an ending.","Extremely is an adverb. It tells how loud."),
+  B("r-b1",["The","snail","slowly","crossed","the road"],"Who crossed? Tell how, too.","Slowly tells how. Many adverbs can move around!",{alt:["The snail crossed the road slowly"]}),
+  B("r-b2",["This","volcano","is","extremely","grumpy"],"Put the adverb right before the word it describes.","Extremely tells how grumpy."),
+  B("r-b3",["Vampires","never","eat","garlic","bread"],"The \"how often\" word goes before the verb.","Never tells how often."),
+  B("r-b4",["We","almost","always","win","the race"],"Two adverbs work together here.","Always tells how often. Almost tells how close to always.",{alt:["We always almost win the race","We win the race almost always"]}),
+  B("r-b5",["Our","dog","barks","very","loudly","at squirrels"],"How does the dog bark? How loudly?","Loudly describes barks. Very describes loudly.",{alt:["Our dog barks at squirrels very loudly","Our dog very loudly barks at squirrels"]})
+],
+prepositions:[
+  T("e-t1","e","The/d keys/n were/l under/e the/d cushion/n on/e the/d couch/n.","Where were the keys? Where was the cushion?","Under and on show where things are."),
+  T("e-t2","e","During/e the/d storm/n, the/d dog/n hid/v behind/e the/d sofa/n.","One tells when. One tells where.","During tells when and behind tells where."),
+  T("e-t3","e","A/d frog/n jumped/v over/e the/d log/n and/c into/e the/d pond/n.","Over what? Into what?","Over the log and into the pond are prepositional phrases."),
+  T("e-t4","e","The/d note/n from/e Zoe/n fell/v between/e the/d seats/n.","Who sent the note? Where did it fall?","From Zoe and between the seats are prepositional phrases."),
+  T("e-t5","e","We/p hiked/v through/e the/d forest/n with/e a/d llama/n.","Where did we hike? Who came along?","Through the forest and with a llama are prepositional phrases."),
+  T("e-t6","e","After/e lunch/n, the/d wizard/n napped/v beside/e the/d river/n.","One tells when. One tells where.","After tells when and beside tells where."),
+  T("e-t7","e","Grandpa/n quickly/r hid/v a/d sandwich/n inside/e the/d piano/n.","Where did the sandwich go?","Inside the piano tells where. Quickly is an adverb."),
+  T("e-t8","e","The/d kite/n flew/v above/e the/d trees/n and/c toward/e the/d sun/n.","Above what? Toward what?","Above and toward each have an object: trees and sun."),
+  C("e-c1","Which word is a preposition?","between",[["quickly","Quickly is an adverb."],["bright","Bright is an adjective."],["laugh","Laugh is a verb or a noun."]],"Try \"The squirrel ran ___ the trees.\"","\"Between the trees\" shows position.",TELL),
+  C("e-c2","\"We swam after lunch.\" Which part is the prepositional phrase?","after lunch",[["We swam","That's a pronoun and a verb."],["swam after","It needs its object, not the verb."]],"Find the preposition, then its object.","After is the preposition and lunch is its object."),
+  C("e-c3","\"This secret is between you and ___.\"","me",[["I","I is a doer. After a preposition, use a receiver."],["we","We is a doer. After a preposition, use a receiver."]],"Use an object pronoun after a preposition.","Between is a preposition, so it takes me."),
+  C("e-c4","\"The bird flew over the fence.\" What is the object of the preposition?","fence",[["bird","Bird is the doer."],["over","Over is the preposition itself."],["flew","Flew is the verb."]],"Over what?","Over is the preposition and fence is its object."),
+  C("e-c5","\"The spider crawled ___ the pipe.\"","through",[["quietly","\"Crawled quietly the pipe\" is missing a connector."],["tiny","Tiny is an adjective."]],"Connect the spider to the pipe.","Through connects crawled to the pipe.",TELL),
+  C("e-c6","\"This cupcake is for ___.\"","them",[["they","They is a doer. Use a receiver after for."],["he","He is a doer. Use a receiver after for."]],"For is a preposition. What kind of pronoun follows it?","Them is an object pronoun, so it fits after for."),
+  C("e-c7","\"The cat climbed **up** the curtain.\" What is **up**?","preposition",[["adverb","It has an object: the curtain."],["verb","Climbed is the verb."]],"Up what? Is there an object?","Up has an object, the curtain, so it's a preposition.",TELL),
+  C("e-c8","\"The balloon floated **up**.\" What is **up**?","adverb",[["preposition","Up what? There's no object."],["verb","Floated is the verb."]],"Up what? Is there an object?","There's no object. Up just tells where it floated.",TELL),
+  C("e-c9","Which phrase tells **when**?","before dinner",[["under the bed","That tells where."],["beside the bus","That tells where."]],"Which one is about time?","Before dinner tells when."),
+  C("e-c10","Which one is a prepositional phrase?","under the volcano",[["the huge volcano","That's a noun with an adjective."],["erupted loudly","That's a verb with an adverb."]],"It has to start with a preposition.","Under is the preposition and volcano is its object.",TELL),
+  C("e-c11","\"The magician pulled a duck ___ the hat.\"","from",[["during","During is for time. A hat isn't a time."],["until","Until is for time. A hat isn't a time."]],"Where did the duck come from?","From shows where the duck came from."),
+  C("e-c12","\"Nobody talked ___ the movie.\"","during",[["between","Between needs two things."],["into","Into is for moving inside something."]],"The phrase tells when.","During the movie tells when nobody talked."),
+  C("e-c13","\"The moose on the porch ate my hat.\" Which word is the preposition?","on",[["ate","Ate is the verb."],["porch","Porch is a noun, the object of the preposition."]],"Which word tells where the moose was?","On connects the moose to the porch.",TELL),
+  O("e-s1","Which job does it do?",["Preposition","Adverb"],[["from","with","toward"],["always","never","slowly"]],"Try \"___ the tree.\" Prepositions need an object.","From, with, and toward need an object after them.",TELL),
+  O("e-s2","Same word, two jobs! Is there an object?",["Preposition","Adverb"],[["**up** the ladder","**inside** the box","**down** the slide"],["look **up**","wait **inside**","sit **down**"]],"Look after the bold word. Is there a noun?","With an object, it's a preposition. Without one, it's an adverb.",TELL),
+  O("e-s3","Which question does each phrase answer?",["Where?","When?"],[["under the sofa","behind the barn","on the roof"],["after lunch","during the storm","until midnight"]],"Could you find it on a map or on a clock?","Lunch, the storm, and midnight are times."),
+  O("e-s4","Does it fit in \"Come with ___\"?",["Fits","Doesn't fit"],[["me","him","them"],["I","he","they"]],"With is a preposition. It needs a receiver.","Me, him, and them are object pronouns."),
+  F("e-f1","One pronoun is wrong. Tap it.","The secret is between you and *I*.","me",[["we","We is a doer. Use a receiver."],["he","He is a doer. Use a receiver."]],"Between is a preposition. What follows it?","After a preposition, use an object pronoun: me."),
+  F("e-f2","One pronoun is wrong. Tap it.","This pizza is for *they*.","them",[["he","He is a doer. Use a receiver."],["their","Their needs a noun after it."]],"For is a preposition. What follows it?","After a preposition, use an object pronoun: them."),
+  F("e-f3","One preposition makes no sense. Tap it.","The submarine dove *above* the waves.","below",[["during","Waves aren't a time."],["until","Waves aren't a time."]],"Where do submarines dive?","Submarines go below the waves. Above would be a plane!"),
+  F("e-f4","One preposition makes no sense. Tap it.","Put the bread *during* the toaster.","into",[["until","Until is about time."],["of","Of doesn't tell where."]],"A toaster isn't a time.","Into shows where the bread goes."),
+  F("e-f5","One pronoun is wrong. Tap it.","Come to the lake with Ava and *I*.","me",[["she","She is a doer. Use a receiver."],["we","We is a doer. Use a receiver."]],"Cover up \"Ava and.\" What sounds right?","\"Come with me\" works. With takes an object pronoun."),
+  F("e-f6","One preposition makes no sense. Tap it.","The pigeon sat *until* the statue.","on",[["during","A statue isn't a time."],["of","Of doesn't tell where."]],"A statue isn't a time. Where do pigeons sit?","On tells where the pigeon sat."),
+  B("e-b1",["A","duck","sat","between","him and","me"],"After between, use two receivers.","Between takes object pronouns: him and me.",{extra:["I","I is a doer. After between, use me."]}),
+  B("e-b2",["The","cake","fell","onto","the","cat"],"What fell? Onto what?","Onto connects fell to its object.",{alt:["The cat fell onto the cake"]}),
+  B("e-b3",["The","bus","drove","through","an","enormous","puddle"],"Through what? What kind?","Through an enormous puddle is a prepositional phrase.",{alt:["The puddle drove through an enormous bus"]}),
+  B("e-b4",["Nobody","talks","during","the","movie"],"Start with who. End with when.","During the movie tells when.",{extra:["between","Between needs two things. There's only one movie."]}),
+  B("e-b5",["This","taco","is","for","Ben and","me"],"For whom? Use a receiver.","For is a preposition, so it takes me.",{extra:["I","I is a doer. After for, use me."]})
+],
+conjunctions:[
+  T("c-t1","c","Mia/n and/c Zeke/n raced/v, but/c Zeke/n tripped/v.","One joins two names. One joins two ideas.","And joins Mia and Zeke. But joins two complete ideas."),
+  T("c-t2","c","Although/c it/p was/l late/a, we/p kept/v reading/v because/c the/d story/n was/l exciting/a.","Both start helper ideas.","Although and because are subordinating conjunctions."),
+  T("c-t3","c","The/d soup/n was/l cold/a, so/c I/p gave/v it/p to/e the/d cat/n.","Which word shows a result?","So joins two complete ideas and shows the result."),
+  T("c-t4","c","We/p can/h bake/v cookies/n or/c brownies/n if/c the/d oven/n works/v.","One joins two snacks. One starts a helper idea.","Or joins cookies and brownies. If starts the helper idea."),
+  T("c-t5","c","The/d ghost/n was/l lonely/a until/c it/p met/v us/p.","Which word starts a helper idea with its own verb?","Until is followed by \"it met,\" so it's a conjunction here."),
+  T("c-t6","c","After/c we/p lost/v the/d map/n, we/p followed/v a/d squirrel/n through/e the/d woods/n.","Which word is followed by a subject and a verb?","After is followed by \"we lost.\" Through only has a noun, so it's a preposition.",{note:"Watch out for a preposition!"}),
+  T("c-t7","c","The/d troll/n was/l huge/a, yet/c he/p whispered/v when/c babies/n slept/v.","One is from FANBOYS. One starts a helper idea.","Yet joins two ideas. When starts the helper idea."),
+  T("c-t8","c","Dad/n sings/v and/c dances/v while/c he/p cooks/v.","One joins two verbs. One starts a helper idea.","And joins sings and dances. While starts the helper idea."),
+  C("c-c1","Which one is a FANBOYS conjunction?","yet",[["because","Because starts a helper idea. It isn't in FANBOYS."],["although","Although starts a helper idea. It isn't in FANBOYS."],["if","If starts a helper idea. It isn't in FANBOYS."]],"For, And, Nor, But, Or, ...","Yet is the Y in FANBOYS."),
+  C("c-c2","\"I forgot my umbrella, ___ I got soaked.\"","so",[["or","Or gives a choice. Nobody chose this."],["nor","Nor joins two \"nots.\""]],"The second idea is a result of the first.","So shows a result."),
+  C("c-c3","\"We'll miss the bus ___ we leave now.\"","unless",[["or","Leaving now isn't a second choice. It's the way to catch it."],["so","So shows a result. Missing the bus doesn't make us leave."]],"Which word means \"except if\"?","Unless means \"except if.\" Leave now and you'll catch it."),
+  C("c-c4","\"We played games **after** we finished dinner.\" What is **after**?","conjunction",[["preposition","Look at what comes next: \"we finished.\""],["adverb","It joins two ideas here."]],"Is it followed by a subject and a verb?","After is followed by \"we finished,\" so it's a conjunction.",TELL),
+  C("c-c5","\"We left **after** the movie.\" What is **after**?","preposition",[["conjunction","There's no verb after it, only a noun."],["adverb","It has an object, the movie."]],"What follows it: just a noun, or a subject and a verb?","After the movie is a prepositional phrase.",TELL),
+  C("c-c6","\"The cat hid ___ it heard the vacuum.\"","because",[["or","Or gives a choice. The cat had no choice."],["nor","Nor joins two \"nots.\""]],"Which word gives a reason?","Because gives the reason the cat hid."),
+  C("c-c7","Which comma is in the right place?","I was hungry, so I ate a pickle.",[["I was hungry so, I ate a pickle.","The comma goes before so, not after it."],["I was, hungry so I ate a pickle.","That comma splits the first idea."]],"The comma goes before the FANBOYS word.","Put a comma before so when it joins two complete sentences."),
+  C("c-c8","\"I've been awake **since** midnight.\" What is **since**?","preposition",[["conjunction","There's no verb after it, only a noun."],["adverb","It has an object, midnight."]],"What follows it?","Since is followed by just a noun, so it's a preposition.",TELL),
+  C("c-c9","\"**Before** the show started, the clown cried.\" What is **before**?","conjunction",[["preposition","Look at what comes next: \"the show started.\""],["adverb","It joins two ideas here."]],"Is there a subject and a verb after it?","\"The show started\" has a subject and a verb, so before is a conjunction.",TELL),
+  C("c-c10","\"Do you want soup ___ salad?\"","or",[["so","So shows a result."],["because","Because gives a reason."]],"The question offers a choice.","Or joins two choices."),
+  C("c-c11","\"___ the dragon was tiny, everyone feared it.\"","Although",[["Or","Or gives a choice."],["Nor","Nor joins two \"nots.\""]],"Fearing something tiny is a surprise. Which word fits?","Although shows a surprise: tiny, but scary."),
+  C("c-c12","\"We hid with the snacks, but Dad found us.\" Which word is a conjunction?","but",[["with","With has an object, the snacks. It's a preposition."],["us","Us is a pronoun."]],"Which word joins two complete ideas?","But joins \"we hid\" and \"Dad found us.\"",TELL),
+  C("c-c13","Which idea **can't** stand alone?","because the goat escaped",[["the goat escaped","That's a complete idea."],["the goat is on the roof","That's a complete idea, and a problem."]],"Which one leaves you waiting for more?","Because makes it a helper idea. It needs a main idea."),
+  O("c-s1","Which job does it do?",["Preposition","Conjunction"],[["with","from","into"],["and","because","although"]],"Try \"___ the box.\" Prepositions fit.","And, because, and although join words and ideas.",TELL),
+  O("c-s2","Same word, two jobs! Look at what comes next.",["Preposition","Conjunction"],[["**after** lunch","**before** the game","**until** Friday"],["**after** we ate","**before** it rained","**until** he left"]],"Just a noun? Or a subject and a verb?","We ate, it rained, and he left all have verbs, so those are conjunctions.",TELL),
+  O("c-s3","FANBOYS, or a helper-idea starter?",["FANBOYS","Helper idea"],[["and","but","or"],["because","although","unless"]],"For, And, Nor, But, Or, Yet, So.","Because, although, and unless start ideas that can't stand alone."),
+  O("c-s4","Same word, two jobs! Look at what comes next.",["Preposition","Conjunction"],[["**since** Monday","**after** the storm","**before** bed"],["**since** you left","**after** she sang","**before** they won"]],"Is there a verb after the noun or pronoun?","You left, she sang, and they won all have verbs.",TELL),
+  F("c-f1","One conjunction makes no sense. Tap it.","I wore two coats *or* it was freezing.","because",[["nor","Nor joins two \"nots.\""],["unless","That says you'd skip the coats when it froze!"]],"The second idea is the reason.","Because gives the reason for two coats."),
+  F("c-f2","One conjunction makes no sense. Tap it.","*Because* the pizza was burnt, we happily ate every slice.","Although",[["Or","Or gives a choice."],["Nor","Nor joins two \"nots.\""]],"Eating it happily is a surprise, not a result.","Although shows a surprise."),
+  F("c-f3","One conjunction makes no sense. Tap it.","Do you want one taco *so* two?","or",[["because","Because gives a reason."],["although","Although shows a surprise."]],"The question offers a choice.","Or joins two choices. The answer is two."),
+  F("c-f4","One conjunction makes no sense. Tap it.","My bike was broken, *or* I walked.","so",[["nor","Nor joins two \"nots.\""],["unless","Unless means \"except if.\""]],"Walking was the result.","So shows a result."),
+  F("c-f5","One conjunction makes no sense. Tap it.","Take an umbrella *unless* it is pouring.","if",[["or","Or gives a choice."],["nor","Nor joins two \"nots.\""]],"When do you need an umbrella?","If it is pouring, you'll want that umbrella."),
+  B("c-b1",["I","tripped,","but","nobody","noticed","me"],"The comma comes before the FANBOYS word.","But joins two complete ideas."),
+  B("c-b2",["Cats","nap","because","they","are","tired"],"Main idea first, then the reason.","Because starts the reason.",{alt:["Cats are tired because they nap"]}),
+  B("c-b3",["Although","it","rained,","we","played","outside"],"The helper idea comes first and ends with the comma.","Although starts the helper idea. The comma comes after it."),
+  B("c-b4",["We","left","before","the clown","arrived"],"Start with the main idea.","Before is followed by a subject and a verb, so it's a conjunction.",{alt:["We arrived before the clown left"]}),
+  B("c-b5",["The","robot","sings","when","it","is","happy"],"What does the robot do? When?","When starts the helper idea.",{alt:["The robot is happy when it sings"]})
+],
+interjections:[
+  T("i-t1","i","Oops/i, I/p spilled/v the/d paint/n!","Which word is a burst of feeling?","Oops shows a quick reaction to a mistake."),
+  T("i-t2","i","Hmm/i, this/a map/n looks/l wrong/a. Uh-oh/i, we/p are/l lost/a!","Look at the start of each sentence.","Hmm shows thinking and uh-oh shows worry."),
+  T("i-t3","i","Wow/i! The/d whale/n waved/v at/e us/p.","Which word could you shout by itself?","Wow shows surprise."),
+  T("i-t4","i","Ouch/i! A/d crab/n pinched/v my/d toe/n.","Which word is a burst of feeling?","Ouch shows pain. Poor toe."),
+  T("i-t5","i","Yikes/i, the/d bus/n is/h leaving/v!","Which word could you take out?","Take out yikes and the sentence still works."),
+  T("i-t6","i","Hooray/i! We/p won/v the/d game/n. Phew/i, the/d score/n was/l close/a.","One shows joy. One shows relief.","Hooray shows joy and phew shows relief."),
+  T("i-t7","i","Well/i, the/d cat/n sings/v very/r well/r.","One word is here twice, doing two jobs. Which one could you take out?","The first well is a burst of feeling. The second tells how the cat sings.",{note:"Watch for a word with two jobs!"}),
+  T("i-t8","i","Ugh/i, the/d milk/n smells/l awful/a. Yuck/i!","Two words show disgust.","Ugh and yuck are both reactions to that milk."),
+  T("i-t9","r","Yikes/i, the/d goat/n escaped/v quickly/r!","Yikes shows feeling. Which word tells how?","Quickly tells how the goat escaped. Yikes is the interjection."),
+  C("i-c1","Which word is an interjection?","Hooray",[["Happy","Happy is an adjective. It describes."],["Hurry","Hurry is a verb or a noun."],["House","House is a noun."]],"Which one is a cheer?","\"Hooray!\" is a burst of joy.",TELL),
+  C("i-c2","Which one is punctuated correctly?","Wow! What a goal!",[["Wow what a goal!","Wow needs its own punctuation."],["Wow what! A goal!","The mark goes right after the interjection."]],"Strong feelings get a strong mark, right after the word.","A strong interjection is followed by an exclamation point."),
+  C("i-c3","\"**Well**, I guess we can try.\" What is **well**?","interjection",[["noun","It isn't a hole full of water here."],["adverb","It isn't telling how someone does something."]],"Could you take it out?","Take it out and the sentence still works, so it's an interjection.",TELL),
+  C("i-c4","Your game crashes at level 99. What do you say?","Ugh!",[["Hooray!","That's for good news."],["Yum!","That's for food."],["Bravo!","That's for a great performance."]],"Which one shows frustration?","Ugh shows frustration."),
+  C("i-c5","\"___! I stubbed my toe!\"","Ouch",[["Yum","Yum is for tasty food, not toes."],["Hooray","That's for good news."]],"Which one shows pain?","Ouch shows pain."),
+  C("i-c6","You're scared! \"___, that shark is huge!\"","Yikes",[["Yum","Is the shark dinner? Or are you?"],["Oops","Oops is for a mistake."]],"Which one shows fear or alarm?","Yikes shows alarm."),
+  C("i-c7","\"She sings **well**.\" What is **well**?","adverb",[["interjection","Take it out and we lose how she sings."],["noun","It isn't naming anything here."]],"Which word is it describing?","Well tells how she sings, so it's an adverb.",TELL),
+  C("i-c8","\"A bucket fell into the **well**.\" What is **well**?","noun",[["adverb","It isn't telling how something is done."],["interjection","It isn't a burst of feeling."]],"Notice the word \"the\" in front of it.","The well names a place, so it's a noun.",TELL),
+  C("i-c9","Take the interjection out of \"Yikes, the tent is leaking!\" What's left?","The tent is leaking!",[["Yikes, the tent!","Yikes is the interjection, and it's still there."],["Is leaking!","The tent isn't an interjection."]],"Find the burst of feeling and take out only that.","The sentence still works without yikes."),
+  C("i-c10","Which one shows a **mild** feeling, punctuated correctly?","Well, I guess so.",[["Well I, guess so.","The comma goes right after well."],["Well I guess, so.","The comma goes right after well."]],"Mild feelings get a comma right after the word.","A mild interjection is followed by a comma."),
+  C("i-c11","Which sentence has an interjection?","Phew, we made it.",[["We were relieved.","It tells a feeling, but there's no burst."],["We made it safely.","Safely is an adverb."]],"Find a word you could take out.","Phew is a burst of relief.",TELL),
+  C("i-c12","\"Wow, that was a **loud** burp.\" What is **loud**?","adjective",[["interjection","Wow is the interjection."],["adverb","It describes burp, and burp is a noun here."]],"What is loud describing?","Loud describes the noun burp.",TELL),
+  O("i-s1","Which job does it do?",["Interjection","Adverb"],[["wow","oops","yikes"],["quickly","never","softly"]],"Which ones could you shout all by themselves?","Wow, oops, and yikes are bursts of feeling.",TELL),
+  O("i-s2","Which job does it do?",["Interjection","Conjunction"],[["ouch","hooray","phew"],["because","although","and"]],"Does it show a feeling, or join ideas?","Because, although, and and join ideas. The others show feeling.",TELL),
+  O("i-s3","Good news or bad news?",["Good news","Bad news"],[["hooray","yay","yippee"],["ugh","ouch","yuck"]],"Which ones would you shout after winning?","They're all interjections. The feeling is what changes."),
+  O("i-s4","Is the **bold** word an interjection?",["Interjection","Other job"],[["**Well**, okay then","**Boy**, it's hot","**Man**, I'm tired"],["she sings **well**","the **boy** waved","a tall **man**"]],"Could you take the bold word out?","If you can take it out and the sentence still works, it's an interjection.",TELL),
+  F("i-f1","One interjection shows the wrong feeling. Tap it.","*Hooray*! I dropped my taco in the mud.","Ugh",[["Yum","A muddy taco isn't yummy."],["Yay","Losing a taco isn't good news."]],"Is that good news?","Ugh fits a sad, muddy taco."),
+  F("i-f2","One interjection shows the wrong feeling. Tap it.","*Yuck*, this chocolate cake is delicious!","Yum",[["Ouch","Delicious cake doesn't hurt."],["Ugh","Ugh is for things you don't like."]],"Does the speaker like the cake?","Yum fits delicious cake."),
+  F("i-f3","One interjection shows the wrong feeling. Tap it.","*Ouch*! Our team won the finals.","Hooray",[["Ugh","Winning isn't bad news."],["Oops","Winning wasn't a mistake."]],"How does winning feel?","Hooray fits a big win."),
+  F("i-f4","One interjection shows the wrong feeling. Tap it.","*Yum*, there is a slug in my shoe.","Yuck",[["Bravo","The slug didn't put on a show."],["Yippee","Most people don't cheer for slugs."]],"Is that something you'd eat?","Yuck fits a slug in a shoe."),
+  F("i-f5","One interjection shows the wrong feeling. Tap it.","*Bravo*! I bit my tongue.","Ouch",[["Yum","Your tongue isn't a snack."],["Hooray","That isn't good news."]],"How does that feel?","Ouch shows pain."),
+  B("i-b1",["Wow!","That","goat","can","skateboard"],"Start with the burst of feeling.","Wow is a strong interjection, so it gets an exclamation point."),
+  B("i-b2",["Oops,","I","sat","on","your","sandwich"],"Start with the burst of feeling.","Oops is followed by a comma, then the sentence."),
+  B("i-b3",["Yikes,","the","bus","is","leaving","early"],"Start with the burst of feeling.","Take out yikes and you still have a sentence.",{alt:["Yikes, the early bus is leaving","Yikes, the leaving bus is early"]}),
+  B("i-b4",["Phew,","we","finally","found","the","exit"],"Start with the burst of feeling.","Phew shows relief. Finally is the adverb.",{alt:["Phew, we found the exit finally","Phew, finally we found the exit"]}),
+  B("i-b5",["Hmm,","my","homework","smells","like","bacon"],"Start with the burst of feeling.","Hmm shows wondering. We're wondering too.",{alt:["Hmm, my bacon smells like homework"]})
+],
+review:[
+  T("b-t1","r","The/d tiny/a kitten/n purred/v softly/r.","How did the kitten purr?","Softly describes purred. Tiny describes the kitten, so it's an adjective.",{jobs:"r"}),
+  T("b-t2","V","Dad/n cooked/v while/c we/p washed/v the/d dishes/n.","Two people are each doing something.","Cooked and washed are verbs. While is a conjunction.",{jobs:"v"}),
+  T("b-t3","c","I/p wanted/v to/t swim/v, but/c the/d pool/n was/l closed/a.","Which word joins the two ideas?","But joins two complete ideas.",{jobs:"c"}),
+  T("b-t4","n","The/d pirate/n hid/v his/d treasure/n under/e a/d waterfall/n.","Who hid it? Hid what? Under what?","Pirate, treasure, and waterfall each name something.",{jobs:"n"}),
+  T("b-t5","n","Wow/i, kindness/n really/r is/l a/d superpower/n.","One is an idea.","Kindness and superpower both name something.",{jobs:"n"}),
+  T("b-t6","p","They/p told/v us/p a/d secret/n, and/c we/p laughed/v.","Who told? Who heard? Who laughed?","They, us, and we stand in for people.",{jobs:"p"}),
+  T("b-t7","p","Quinn/n found/v it/p behind/e the/d shed/n and/c gave/v it/p a/d name/n.","One word shows up twice.","It clocks in twice. Quinn is a noun.",{jobs:"p"}),
+  T("b-t8","V","The/d cheese/n smells/l funny/a, but/c Rosa/n ate/v it/p.","One verb links. One is an action.","Smells links the cheese to funny. Ate is the action.",{jobs:"v"}),
+  T("b-t9","a","A/d nervous/a knight/n rode/v a/d purple/a scooter/n.","What kind of knight? What kind of scooter?","Nervous and purple describe nouns.",{jobs:"a"}),
+  T("b-t10","a","The/d cave/n was/l dark/a, and/c the/d old/a bats/n snored/v loudly/r.","One comes after a linking verb.","Dark describes the cave and old describes the bats. Loudly is an adverb.",{jobs:"a"}),
+  T("b-t11","r","Yesterday/r the/d lonely/a robot/n finally/r laughed/v.","One -ly word describes the robot. Skip it.","Yesterday and finally tell when. Lonely is an adjective.",{jobs:"r"}),
+  T("b-t12","e","The/d acrobat/n swung/v over/e the/d crowd/n with/e a/d banana/n.","Look for words with an object after them.","Over the crowd and with a banana are prepositional phrases.",{jobs:"e"}),
+  T("b-t13","e","After/e dinner/n, we/p danced/v around/e the/d kitchen/n because/c we/p won/v.","Which words are followed by just a noun?","After dinner and around the kitchen are phrases. Because joins ideas.",{jobs:"e"}),
+  T("b-t14","c","Although/c the/d map/n was/l old/a, it/p worked/v, so/c we/p followed/v it/p.","One shows a surprise. One shows a result.","Although and so join the ideas together.",{jobs:"c"}),
+  T("b-t15","i","Oops/i, I/p deleted/v the/d big/a report/n.","Which word could you take out?","Oops is a burst of feeling.",{jobs:"i"}),
+  T("b-t16","i","Well/i, they/p played/v well/r. Phew/i!","One word is here twice, with two jobs.","The first well and phew show feeling. The second well tells how they played.",{jobs:"i"}),
+  C("b-c1","\"We **play** in the park.\" What is **play**?","verb",[["noun","Here it's something we do."],["adjective","It doesn't describe a noun."]],"Is it something we do?","Here play is an action, so it's a verb.",{jobs:"v",tell:true}),
+  C("b-c2","\"We watched a **play** at school.\" What is **play**?","noun",[["verb","Watched is the verb."],["adjective","It doesn't describe a noun."]],"Notice the \"a\" in front of it.","A play is a show, so here it's a noun.",{jobs:"n",tell:true}),
+  C("b-c3","\"She ran **fast**.\" What is **fast**?","adverb",[["adjective","It describes ran, not a noun."],["verb","Ran is the verb."]],"What is fast describing?","Fast tells how she ran, so it's an adverb here.",{jobs:"r",tell:true}),
+  C("b-c4","\"He climbed **up** the ladder.\" What is **up**?","preposition",[["adverb","It has an object, the ladder."],["verb","Climbed is the verb."]],"Does it have an object?","Up the ladder is a prepositional phrase.",{jobs:"e",tell:true}),
+  C("b-c5","Which sentence uses **light** as an adjective?","I carried a light box.",[["Please light the fire.","Here light is a verb."],["The light is bright.","Here light is a noun."]],"Which one describes a noun?","Light describes the box, so it's an adjective.",{jobs:"a",tell:true}),
+  C("b-c6","\"The **kind** guard shared her lunch.\" What is **kind**?","adjective",[["noun","It isn't naming a type here."],["verb","Shared is the verb."]],"Which word is it describing?","Kind describes the guard.",{jobs:"a",tell:true}),
+  C("b-c7","\"What **kind** of cheese is that?\" What is **kind**?","noun",[["adjective","It isn't saying the cheese is nice."],["verb","Is is the verb."]],"Could you say \"two kinds\"?","Kind means a type here, so it names something.",{jobs:"n",tell:true}),
+  C("b-c8","\"Everyone left **after** the cake ran out.\" What is **after**?","conjunction",[["preposition","Look past the noun. There's a verb too."],["adverb","It joins two ideas here."]],"Is there a subject and a verb after it?","The cake ran out has a verb, so after is a conjunction.",{jobs:"c",tell:true}),
+  C("b-c9","\"Nobody spoke **after** the explosion.\" What is **after**?","preposition",[["conjunction","There's no verb after it, only a noun."],["verb","Spoke is the verb."]],"What follows it?","After the explosion is a prepositional phrase.",{jobs:"e",tell:true}),
+  C("b-c10","\"That last donut is **yours**.\" What is **yours**?","pronoun",[["noun","It doesn't name anything."],["conjunction","It doesn't join anything."]],"Does it name something, or stand in?","Yours stands in for \"your donut.\"",{jobs:"p",tell:true}),
+  C("b-c11","\"**Yikes**, the Big Cheese is coming!\" What is **yikes**?","interjection",[["verb","Coming is the main verb."],["adverb","It doesn't tell how, when, or where."]],"Could you take it out?","Yikes is a burst of feeling.",{jobs:"i"}),
+  C("b-c12","\"The bees **are** using the elevator.\" What kind of verb is **are**?","helping verb",[["linking verb","There's a main verb after it."],["action verb","Using is the action."]],"Look right after it.","Are helps the main verb, using.",{jobs:"v",tell:true}),
+  C("b-c13","\"The manager **seems** happy.\" What kind of verb is **seems**?","linking verb",[["action verb","She isn't doing anything."],["helping verb","There's no main verb for it to help."]],"Swap it with \"is.\"","The manager is happy works, so seems links.",{jobs:"v",tell:true}),
+  C("b-c14","\"Lee and ___ fixed the copier.\"","I",[["me","Would you say \"me fixed\"?"],["mine","Mine shows an owner, not a doer."]],"Cover up \"Lee and.\"","I fixed the copier works, so it's Lee and I.",{jobs:"p"}),
+  C("b-c15","\"A **friendly** ghost fixed the printer.\" What is **friendly**?","adjective",[["adverb","Don't fall for the -ly! It describes a noun."],["noun","Ghost is the noun."]],"What is it describing?","Friendly describes the ghost.",{jobs:"a",tell:true}),
+  C("b-c16","\"Please **water** the office plants.\" What is **water**?","verb",[["noun","It isn't the wet stuff here. It's something you do."],["adjective","It doesn't describe the plants."]],"What are you being asked to do?","Water is the action here, so it's a verb.",{jobs:"v",tell:true}),
+  O("b-s1","Send each word to its department.",["Noun","Verb","Adjective"],[["courage","teapot"],["explain","forget"],["fuzzy","polite"]],"Try \"the ___,\" \"will ___,\" and \"the ___ thing.\"","Nouns name, verbs act, and adjectives describe.",{jobs:"nva",tell:true}),
+  O("b-s2","Same word, two jobs!",["Adjective","Adverb"],[["a **hard** hat","a **daily** walk","a **late** bus"],["we work **hard**","we walk **daily**","he arrived **late**"]],"Is it describing a noun or a verb?","Hats, walks, and buses are nouns. Work, walk, and arrived are verbs.",{jobs:"ar",tell:true}),
+  O("b-s3","Send each word to its department.",["Preposition","Conjunction","Interjection"],[["with","from"],["because","although"],["oops","hooray"]],"Which ones need an object? Which ones join ideas?","With and from need objects. Because and although join. Oops and hooray burst out.",{jobs:"eci",tell:true}),
+  O("b-s4","Send each word to its department.",["Noun","Pronoun","Verb"],[["library","honesty"],["they","us"],["arrive","borrow"]],"Names, stand-ins, or actions?","Library and honesty name, they and us stand in, and arrive and borrow are actions.",{jobs:"npv",tell:true}),
+  O("b-s5","Same word, two jobs!",["Noun","Verb"],[["a loud **laugh**","the last **dance**","a long **walk**"],["they **laugh**","we **dance**","I **walk**"]],"Is it a thing, or is someone doing it?","When someone does it, it's a verb.",{jobs:"nv",tell:true}),
+  O("b-s6","Look at what comes after the **bold** word.",["Preposition","Adverb","Conjunction"],[["**inside** the vault","**down** the hall"],["wait **inside**","sit **down**"],["**because** it rained","**unless** you win"]],"An object? Nothing? A subject and a verb?","Prepositions have objects. Conjunctions start an idea with a verb.",{jobs:"erc",tell:true}),
+  O("b-s7","Is the **bold** verb linking or helping?",["Links","Helps"],[["she **is** brave","they **were** late","I **am** hungry"],["she **is** singing","they **were** hiding","I **am** winning"]],"A helper has a main verb after it.","Singing, hiding, and winning are main verbs, so they have helpers.",{jobs:"v",tell:true}),
+  O("b-s8","Send each word to its department.",["Pronoun","Adjective","Adverb"],[["them","hers"],["enormous","jealous"],["never","loudly"]],"Stand-in, noun describer, or verb describer?","Them and hers stand in. Enormous and jealous describe nouns.",{jobs:"par",tell:true}),
+  F("b-f1","One pronoun is wrong. Tap it.","The manager promoted Lee and *I*.","me",[["we","Would you say \"promoted we\"?"],["he","Would you say \"promoted he\"?"]],"Cover up \"Lee and.\"","\"Promoted me\" works. Me receives the action.",{jobs:"p"}),
+  F("b-f2","A describing word is in the wrong form. Tap it.","The printer hummed *quiet* all night.","quietly",[["quietness","That's a noun."],["quiets","That's a verb."]],"How did the printer hum?","Quietly describes the verb hummed.",{jobs:"r"}),
+  F("b-f3","One verb is broken. Tap it.","Yesterday the elevator *breaked* again.","broke",[["broked","Broke is already in the past."],["broken","Broken needs a helper, like \"has broken.\""]],"What is the past of break?","Break is a rule breaker. How fitting: break, broke.",{jobs:"v"}),
+  F("b-f4","One noun is broken. Tap it.","Two *wolfs* applied for the job.","wolves",[["wolfes","The f changes to another letter."],["wolve","There are two of them, so it needs an s."]],"What do you call more than one wolf?","One wolf, two wolves.",{jobs:"n"}),
+  F("b-f5","One conjunction makes no sense. Tap it.","We took the stairs *or* the elevator was full of bees.","because",[["nor","Nor joins two \"nots.\""],["although","Bees aren't a surprise reason. They're a very good reason!"]],"The second idea is the reason.","Because gives a very good reason.",{jobs:"c"}),
+  F("b-f6","One adjective is wrong. Tap it.","This is the *goodest* office in the whole city.","best",[["gooder","Good is a rule breaker."],["bestest","Best is already the top!"]],"Good is a rule breaker.","Good, better, best.",{jobs:"a"}),
+  F("b-f7","One interjection shows the wrong feeling. Tap it.","*Hooray*, the computer ate my report.","Ugh",[["Yum","The computer enjoyed it. You didn't."],["Bravo","That's for a great performance."]],"Is that good news?","Ugh fits a lost report.",{jobs:"i"}),
+  F("b-f8","One preposition makes no sense. Tap it.","The mail goes *during* the green box.","into",[["until","Until is about time."],["of","Of doesn't tell where."]],"A box isn't a time.","Into shows where the mail goes.",{jobs:"e"}),
+  B("b-b1",["Oops,","I","accidentally","promoted","the","hamster"],"Start with the burst of feeling.","Interjection, pronoun, adverb, verb, article, noun. What a team!",{alt:["Oops, I promoted the hamster accidentally","Oops, accidentally I promoted the hamster"],jobs:"iprvn"}),
+  B("b-b2",["She","quickly","hid","under","the","desk"],"Who? How? Did what? Where?","Quickly tells how, and under the desk tells where.",{alt:["She hid quickly under the desk","She hid under the desk quickly"],jobs:"prven"}),
+  B("b-b3",["We","cheered","because","the","boss","smiled"],"Main idea first, then the reason.","Because joins the two ideas.",{alt:["We smiled because the boss cheered"],jobs:"pvcn"}),
+  B("b-b4",["The","sleepy","guard","snored","during","the movie"],"What kind of guard? When did he snore?","Sleepy describes the guard. During the movie tells when.",{jobs:"anve"}),
+  B("b-b5",["Wow!","My","boss","dances","like","a","noodle"],"Start with the burst of feeling.","Wow is the interjection, and like is a preposition here.",{alt:["Wow! My noodle dances like a boss"],jobs:"inve"}),
+  B("b-b6",["They","were","late,","but","nobody","cared"],"The comma comes before the FANBOYS word.","But joins two complete ideas.",{jobs:"pvac"}),
+  B("b-b7",["He","keeps","a","trumpet","behind","the","door"],"Who keeps what? Where?","Behind the door is a prepositional phrase.",{alt:["He keeps a door behind the trumpet"],jobs:"pvne"})
+]
+};
+
+/* ------------------------------------------------------------------ *
+ *  LESSONS                                                            *
+ * ------------------------------------------------------------------ */
+const w = t => `<em class="hl">${t}</em>`;
+const more = (sum, html) => `<details class="more"><summary>${sum}</summary>${html}</details>`;
+
+const LESSONS = [
+{
+  id:"nouns", title:"Nouns", tag:"Words that name", letter:"N", color:"#1d4ed8", badge:"Noun Spotter", builds:null,
+  hello:"First up: nouns! They work the name-tag desk and name everything.",
+  def:"A noun names a person, place, thing, or idea.",
+  test:'Put "the" in front of the word. If it makes sense, it is probably a noun.',
+  ex:`the ${w("island")} · ${w("Maya")} · ${w("courage")}`,
+  learn:[
+    {h:"Nouns name things", body:`<ul class="cols">
+        <li><span class="lab">Person</span>${w("teacher")} ${w("Maya")}</li>
+        <li><span class="lab">Place</span>${w("library")} ${w("Canada")}</li>
+        <li><span class="lab">Thing</span>${w("bicycle")} ${w("sandwich")}</li>
+        <li><span class="lab">Idea</span>${w("courage")} ${w("friendship")}</li>
+      </ul>
+      <p>Ideas are the sneaky ones. You can't touch courage, but it's still a noun.</p>`},
+    {h:"Common and proper nouns", body:`<ul class="cols">
+        <li><span class="lab">Common: a general name</span>${w("city")} ${w("dog")} ${w("ocean")}</li>
+        <li><span class="lab">Proper: one special name</span>${w("Toronto")} ${w("Biscuit")} ${w("Pacific")}</li>
+      </ul>
+      <p>Proper nouns always start with a capital letter.</p>`},
+    {h:"One or more than one", body:`<p>Most nouns add <strong>-s</strong> or <strong>-es</strong>. Some break the rules!</p>
+      <ul class="cols">
+        <li><span class="lab">Rule followers</span>${w("cat")} → ${w("cats")}<br>${w("box")} → ${w("boxes")}</li>
+        <li><span class="lab">Rule breakers</span>${w("child")} → ${w("children")}<br>${w("mouse")} → ${w("mice")}</li>
+      </ul>`},
+    {h:"The noun test", body:`<div class="tip"><strong>The "the" test.</strong><br>"the ${w("island")}" ✓<br>"the quickly" ✗</div>
+      ${more("Another test",`<p><strong>The plural test.</strong> Can you make it mean more than one? "${w("islands")}" ✓ "quicklys" ✗</p>`)}`}
+  ]
+},
+{
+  id:"pronouns", title:"Pronouns", tag:"Words that stand in for nouns", letter:"P", color:"#6d28d9", badge:"Pronoun Pro", builds:"Nouns",
+  hello:"Even nouns need a break. Pronouns are their substitutes!",
+  def:"A pronoun stands in for a noun.",
+  test:"Ask which noun the word is standing in for.",
+  ex:`Doers: ${w("he")} ${w("we")} · Receivers: ${w("him")} ${w("us")} · Owners: ${w("mine")}`,
+  learn:[
+    {h:"Pronouns replace nouns", body:`<div class="ex">Sam lost a hat, so <strong>Sam</strong> looked for <strong>the hat</strong>.</div>
+      <div class="ex">Sam lost a hat, so ${w("he")} looked for ${w("it")}.</div>
+      <p>Much better! <em>He</em> stands in for Sam, and <em>it</em> stands in for the hat.</p>`},
+    {h:"Doers and receivers", body:`<ul class="cols">
+        <li><span class="lab">Subject: does the action</span>${w("I")} ${w("he")} ${w("she")} ${w("we")} ${w("they")}</li>
+        <li><span class="lab">Object: receives it</span>${w("me")} ${w("him")} ${w("her")} ${w("us")} ${w("them")}</li>
+      </ul>
+      <div class="ex">${w("She")} called ${w("him")}.</div>
+      <p><em>You</em> and <em>it</em> can do both.</p>`},
+    {h:"Pronouns that own things", body:`<div class="ex">That bike is ${w("mine")}. The win was ${w("theirs")}.</div>
+      <p>These stand alone: <em>mine, yours, his, hers, ours, theirs</em>.</p>
+      <div class="tip">Never use an apostrophe: <em>yours</em> ✓ <em>your's</em> ✗</div>`},
+    {h:"The cover-up trick", body:`<div class="tip">"He and me played." Cover up <em>He and</em>.<br>"Me played" ✗ &nbsp; "${w("I")} played" ✓</div>
+      ${more("What does \"it\" mean?",`<p>The noun a pronoun stands in for is its <strong>antecedent</strong> (an-tuh-SEE-dent).</p><div class="ex"><strong>The kids</strong> grabbed coats because ${w("they")} were cold.</div>`)}`}
+  ]
+},
+{
+  id:"verbs", title:"Verbs", tag:"Action and being words", letter:"V", color:"#b45309", badge:"Verb Voyager", builds:"Nouns and pronouns",
+  hello:"This is the engine room. No verb, no sentence!",
+  def:"A verb shows action or being.",
+  test:'Put "will" in front of the word. If it makes sense, it is probably a verb.',
+  ex:`Action: Max ${w("kicked")} it. · Links: Soup ${w("is")} hot. · Helps: He ${w("is")} running.`,
+  learn:[
+    {h:"Verbs show action", body:`<div class="ex">The dog ${w("runs")}. We ${w("built")} a fort.</div>
+      <p>Actions you can't see still count: ${w("think")} ${w("dream")}</p>
+      <div class="tip"><strong>Verb test.</strong> Put "will" in front.<br>"will ${w("explore")}" ✓ &nbsp; "will mountain" ✗</div>`},
+    {h:"Linking verbs", body:`<p>A <strong>linking verb</strong> works like an equals sign.</p>
+      <div class="ex">The soup ${w("is")} hot. (soup = hot)<br>She ${w("became")} captain. (she = captain)</div>
+      <div class="tip"><strong>Swap test.</strong> Swap in "is."<br>"The soup <u>tastes</u> hot" → "The soup <u>is</u> hot" ✓</div>`},
+    {h:"Helping verbs", body:`<p>A <strong>helping verb</strong> teams up with a main verb.</p>
+      <div class="ex">We ${w("will")} ${w("win")}. They ${w("have")} ${w("finished")}.</div>
+      <ul class="cols">
+        <li><span class="lab">Helping: a main verb is next</span>He ${w("is")} running.</li>
+        <li><span class="lab">Linking: a describing word is next</span>He ${w("is")} tall.</li>
+      </ul>`},
+    {h:"Verbs show time", body:`<ul class="cols">
+        <li><span class="lab">Past</span>I ${w("walked")}. I ${w("swam")}.</li>
+        <li><span class="lab">Present</span>I ${w("walk")}. I ${w("swim")}.</li>
+        <li><span class="lab">Future</span>I ${w("will walk")}. I ${w("will swim")}.</li>
+      </ul>
+      <p>Some are rule breakers: swim → swam, go → went, eat → ate.</p>`}
+  ]
+},
+{
+  id:"adjectives", title:"Adjectives", tag:"Words that describe nouns", letter:"Aj", color:"#0f766e", badge:"Adjective Artist", builds:"Nouns and linking verbs",
+  hello:"I love this one. Adjectives are the paint shop for plain nouns.",
+  def:"An adjective describes a noun or pronoun.",
+  test:'Try "the ___ thing." If the word fits and describes, it is probably an adjective.',
+  ex:`a ${w("shiny")} car · ${w("three")} apples · The cave is ${w("dark")}.`,
+  learn:[
+    {h:"Adjectives describe nouns", body:`<ul class="cols">
+        <li><span class="lab">What kind?</span>a ${w("shiny")} car</li>
+        <li><span class="lab">Which one?</span>${w("that")} book</li>
+        <li><span class="lab">How many?</span>${w("three")} apples</li>
+        <li><span class="lab">How much?</span>${w("some")} juice</li>
+      </ul>
+      <div class="tip"><strong>Adjective test.</strong><br>"the ${w("purple")} thing" ✓ &nbsp; "the explain thing" ✗</div>`},
+    {h:"Where adjectives sit", body:`<ul class="cols">
+        <li><span class="lab">Before the noun</span>the ${w("tall")} tree</li>
+        <li><span class="lab">After a linking verb</span>The tree is ${w("tall")}.</li>
+      </ul>
+      <p>Same job, different chair.</p>`},
+    {h:"Comparing with adjectives", body:`<ul class="cols">
+        <li><span class="lab">Short words</span>${w("tall")} ${w("taller")} ${w("tallest")}</li>
+        <li><span class="lab">Long words</span>${w("exciting")} ${w("more exciting")} ${w("most exciting")}</li>
+        <li><span class="lab">Rule breaker</span>${w("good")} ${w("better")} ${w("best")}</li>
+        <li><span class="lab">Rule breaker</span>${w("bad")} ${w("worse")} ${w("worst")}</li>
+      </ul>
+      <p>Two things: taller. Three or more: tallest.</p>`},
+    {h:"A, an, the", body:`<p>These tiny words are called <strong>articles</strong>. They only point to a noun.</p>
+      <div class="ex">a dog · an egg · the moon</div>
+      <p>When you hunt for adjectives here, skip the articles.</p>`}
+  ]
+},
+{
+  id:"adverbs", title:"Adverbs", tag:"Words that describe verbs", letter:"Av", color:"#9d174d", badge:"Adverb Ace", builds:"Verbs and adjectives",
+  hello:"Adverbs are the coaches. They tell verbs how, when, and where.",
+  def:"An adverb describes a verb, an adjective, or another adverb.",
+  test:"Find the verb. Then ask how, when, where, or how often.",
+  ex:`She whispered ${w("quietly")}. · We left ${w("early")}. · ${w("very")} tall`,
+  learn:[
+    {h:"Adverbs describe verbs", body:`<ul class="cols">
+        <li><span class="lab">How?</span>She whispered ${w("quietly")}.</li>
+        <li><span class="lab">When?</span>We left ${w("yesterday")}.</li>
+        <li><span class="lab">Where?</span>Let's play ${w("outside")}.</li>
+        <li><span class="lab">How often?</span>He ${w("always")} smiles.</li>
+      </ul>`},
+    {h:"The -ly clue and its traps", body:`<p>Many adverbs end in <strong>-ly</strong>: ${w("quickly")} ${w("softly")}</p>
+      <div class="tip"><strong>Trap 1:</strong> Some have no -ly: ${w("fast")} ${w("soon")} ${w("never")}</div>
+      <div class="tip"><strong>Trap 2:</strong> Some -ly words are adjectives: a <em>friendly</em> dog, a <em>lonely</em> robot.</div>`},
+    {h:"How much?", body:`<p>Adverbs can also describe adjectives and other adverbs.</p>
+      <div class="ex">The tower is ${w("very")} tall.</div>
+      <div class="ex">She ran ${w("really")} quickly.</div>`},
+    {h:"Adjective or adverb?", body:`<ul class="cols">
+        <li><span class="lab">Describes a noun: adjective</span>She is a <strong>quick</strong> runner. A <strong>good</strong> song.</li>
+        <li><span class="lab">Describes a verb: adverb</span>She runs ${w("quickly")}. She sings ${w("well")}.</li>
+      </ul>
+      ${more("What about linking verbs?",`<p>A linking verb takes an <strong>adjective</strong>: The house looked <strong>spooky</strong>. (house = spooky)</p>`)}`}
+  ]
+},
+{
+  id:"prepositions", title:"Prepositions", tag:"Words that show position", letter:"Pr", color:"#3f6212", badge:"Preposition Pathfinder", builds:"Nouns, pronouns, and adverbs",
+  hello:"Prepositions run the map room. They tell you where and when.",
+  def:"A preposition connects a noun or pronoun to the sentence. It always has an object.",
+  test:'Try "The squirrel ran ___ the tree." Words that fit (up, around, behind) are often prepositions.',
+  ex:`${w("under")} the bridge · ${w("after")} lunch · ${w("with")} us`,
+  learn:[
+    {h:"Prepositions show where and when", body:`<div class="ex">The cat is ${w("under")} the table.<br>We'll eat ${w("after")} practice.</div>
+      <div class="tip"><strong>Squirrel test.</strong> "The squirrel ran ___ the tree."<br>${w("up")} ${w("around")} ${w("behind")} all fit!</div>
+      ${more("See a longer list",`<p>about, above, across, after, against, along, among, around, at, before, behind, below, beside, between, by, down, during, for, from, in, inside, into, near, of, off, on, over, through, to, toward, under, until, up, with, without</p>`)}`},
+    {h:"Prepositions need an object", body:`<p>Preposition + noun or pronoun = <strong>prepositional phrase</strong>.</p>
+      <div class="ex">${w("under")} the old <strong>bridge</strong><br>${w("after")} <strong>lunch</strong></div>
+      <p>The bold word is the object.</p>`},
+    {h:"Preposition or adverb?", body:`<p>Look for an object after the word.</p>
+      <ul class="cols">
+        <li><span class="lab">Object: preposition</span>He climbed ${w("up")} <strong>the ladder</strong>.</li>
+        <li><span class="lab">No object: adverb</span>He looked <strong>up</strong>.</li>
+      </ul>`},
+    {h:"Pronouns after prepositions", body:`<p>After a preposition, use a receiver: <em>me, him, her, us, them</em>.</p>
+      <div class="ex">${w("between")} you and <strong>me</strong> ✓<br>between you and I ✗</div>`}
+  ]
+},
+{
+  id:"conjunctions", title:"Conjunctions", tag:"Words that join", letter:"C", color:"#0e7490", badge:"Conjunction Connector", builds:"Prepositions",
+  hello:"Grab the glue! Conjunctions stick words and ideas together.",
+  def:"A conjunction joins words, groups of words, or ideas.",
+  test:"Look at what comes next. A subject and a verb after it? It's a conjunction. Just a noun? It's a preposition.",
+  ex:`peanut butter ${w("and")} jelly · We hid ${w("because")} it rained.`,
+  learn:[
+    {h:"Conjunctions join", body:`<div class="ex">peanut butter ${w("and")} jelly<br>tired ${w("but")} happy<br>now ${w("or")} never</div>`},
+    {h:"FANBOYS", body:`<div class="ex">${w("for")} ${w("and")} ${w("nor")} ${w("but")} ${w("or")} ${w("yet")} ${w("so")}</div>
+      <p>Joining two complete sentences? Put a comma before it.</p>
+      <div class="ex">I was hungry, ${w("so")} I made a snack.</div>
+      ${more("Their official name",`<p>These seven are called <strong>coordinating conjunctions</strong>.</p>`)}`},
+    {h:"Starting a helper idea", body:`<p>Some conjunctions start an idea that can't stand alone.</p>
+      <div class="ex">We stayed in ${w("because")} it rained.<br>${w("Although")} it was late, we kept reading.</div>
+      ${more("More of these",`<p>Also <em>if, when, unless, since, while, after, before, until</em>. They're called <strong>subordinating conjunctions</strong>.</p>`)}`},
+    {h:"Preposition or conjunction?", body:`<p><em>After, before, since,</em> and <em>until</em> can do both jobs. Look at what comes next.</p>
+      <ul class="cols">
+        <li><span class="lab">Just a noun: preposition</span>We left after <strong>lunch</strong>.</li>
+        <li><span class="lab">Subject + verb: conjunction</span>We left ${w("after")} <strong>we ate</strong>.</li>
+      </ul>`}
+  ]
+},
+{
+  id:"interjections", title:"Interjections", tag:"Words that show feeling", letter:"I", color:"#a21caf", badge:"Interjection Expert", builds:"Everything so far",
+  hello:"Wow! Oops! Yikes! Meet the loudest workers in the building.",
+  def:"An interjection is a burst of feeling.",
+  test:"Take the word out. If the sentence still works and only the feeling is gone, it is an interjection.",
+  ex:`${w("Wow")}! · ${w("Oops")}, I slipped. · ${w("Well")}, I guess so.`,
+  learn:[
+    {h:"Bursts of feeling", body:`<div class="ex">${w("Wow")}! ${w("Oops")}! ${w("Ouch")}! ${w("Hooray")}! ${w("Hmm")}, ${w("Ugh")}!</div>
+      <p>You could shout most of these all by themselves.</p>`},
+    {h:"Big feeling, small feeling", body:`<ul class="cols">
+        <li><span class="lab">Strong: exclamation point</span>${w("Wow")}! Look at that comet.</li>
+        <li><span class="lab">Mild: comma</span>${w("Well")}, I'm not sure.</li>
+      </ul>`},
+    {h:"The take-it-out test", body:`<div class="ex">${w("Yikes")}, the bus is leaving!<br>The bus is leaving! ✓</div>
+      <p>Take it out and the sentence still works.</p>`},
+    {h:"Same word, different job", body:`<ul class="cols">
+        <li><span class="lab">Interjection</span>${w("Well")}, that was fun.</li>
+        <li><span class="lab">Adverb</span>She sings <strong>well</strong>.</li>
+        <li><span class="lab">Noun</span>Water came from the <strong>well</strong>.</li>
+      </ul>
+      <p>Always check the job, not just the word.</p>`}
+  ]
+},
+{
+  id:"review", title:"Every Word Has a Job", tag:"Boss level: face the Big Cheese", letter:"★", color:"#374151", badge:"Word Jobs Master", builds:"All eight parts of speech", boss:true,
+  hello:"Inspection day! The boss is a real Big Cheese, but you're ready.",
+  def:"Every word in a sentence is doing a job.",
+  test:"Find the verb first. Then ask what job each other word is doing.",
+  learn:[
+    {h:"Meet the Big Cheese", body:`<p>The Big Cheese runs the whole Word Works. Today you'll be tested on <strong>all eight jobs</strong>.</p>
+      <p>Need help? Tap <strong>Job card</strong> any time. Even experts check their notes.</p>`},
+    {h:"It's the job that counts", body:`<p>One word can have different jobs. Look at <em>light</em>:</p>
+      <ul class="cols">
+        <li><span class="lab">Noun</span>Turn on the ${w("light")}.</li>
+        <li><span class="lab">Verb</span>Please ${w("light")} the candle.</li>
+        <li><span class="lab">Adjective</span>a ${w("light")} backpack</li>
+      </ul>`},
+    {h:"How experts do it", body:`<ol>
+        <li><strong>Find the verb.</strong></li>
+        <li><strong>Find the doer.</strong> It's a noun or pronoun.</li>
+        <li><strong>Find the describers.</strong> Adjectives, adverbs.</li>
+        <li><strong>Find the connectors.</strong> Prepositions, conjunctions.</li>
+        <li><strong>Any bursts of feeling?</strong></li>
+      </ol>`}
+  ]
+}
+];
+const ALL_JOBS = [["Noun","names","library"],["Pronoun","stands in for a noun","they"],["Verb","shows action or being","explore, is"],["Adjective","describes a noun","purple"],["Adverb","tells how, when, where","quickly"],["Preposition","needs an object","under the bed"],["Conjunction","joins","and, because"],["Interjection","bursts with feeling","Wow!"]];
+
+/* ---- resume codes ---- */
+/* Short resume codes. Fields: [[value, bits], ...] in a fixed order. No personal data.
+   Alphabet leaves out I, L, O and U. Typing O, I, L or U is read as 0, 1, 1 or V. */
+const RC_ABC = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+function rcCheck(prefix, body){
+  let h = 7;
+  for (const c of prefix + body) h = (h * 37 + c.charCodeAt(0)) % 1021;
+  return RC_ABC[h >> 5] + RC_ABC[h & 31];
+}
+function rcEncode(prefix, fields){
+  let bits = '';
+  for (const [v, n] of fields) bits += Math.max(0, Math.min(2 ** n - 1, v | 0)).toString(2).padStart(n, '0');
+  while (bits.length % 5) bits += '0';
+  let body = '';
+  for (let i = 0; i < bits.length; i += 5) body += RC_ABC[parseInt(bits.slice(i, i + 5), 2)];
+  return prefix + '-' + (body + rcCheck(prefix, body)).replace(/(.{4})(?=.)/g, '$1-');
+}
+/* Returns the values in order, or null when the code is mistyped or for another game. */
+function rcDecode(prefix, sizes, text){
+  const s = String(text || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
+  if (!s.startsWith(prefix)) return null;
+  const t = s.slice(prefix.length).replace(/O/g, '0').replace(/[IL]/g, '1').replace(/U/g, 'V');
+  const total = sizes.reduce((a, b) => a + b, 0), len = Math.ceil(total / 5);
+  if (t.length !== len + 2) return null;
+  const body = t.slice(0, len);
+  if (rcCheck(prefix, body) !== t.slice(len)) return null;
+  let bits = '';
+  for (const c of body) bits += RC_ABC.indexOf(c).toString(2).padStart(5, '0');
+  let p = 0;
+  return sizes.map(n => { const v = parseInt(bits.slice(p, p + n), 2); p += n; return v; });
+}
+
+const BONUS = [
+  {id:"first", name:"First Step", desc:"Finish your first lesson.", icon:"1", test:s=>doneCount(s)>=1},
+  {id:"sharp", name:"Sharp Eye", desc:"Earn 3 stars on any lesson.", icon:"★", test:s=>LESSONS.some(l=>(s.l[l.id]||{}).stars===3)},
+  {id:"second", name:"Second Look", desc:"Replay a lesson you already finished.", icon:"↻", test:s=>s.replays>0},
+  {id:"half", name:"Halfway There", desc:"Finish 5 lessons.", icon:"5", test:s=>doneCount(s)>=5},
+  {id:"collector", name:"Star Collector", desc:"Earn 20 stars in total.", icon:"20", test:s=>starCount(s)>=20},
+  {id:"flawless", name:"Flawless", desc:"Earn 3 stars on every lesson.", icon:"✓", test:s=>LESSONS.every(l=>(s.l[l.id]||{}).stars===3)}
+];
+const BONUS_COLOR = "#8a5a00";
+
+/* ------------------------------------------------------------------ *
+ *  STATE & STORAGE (no personal data; this device only)               *
+ * ------------------------------------------------------------------ */
+const KEY = "wordjobs.v2", OLD_KEY = "wordjobs.v1";
+let storageOK = true;
+function blank(){ return {v:2, m:0, l:{}, replays:0, seen:{}, last:{}, settings:{theme:"system", size:"normal", unlockAll:false, sound:true, anim:true}}; }
+const isObj = x => !!x && typeof x==="object" && !Array.isArray(x);
+function cleanLessons(src){
+  const out = {};
+  if(isObj(src)) LESSONS.forEach(l=>{
+    const x = src[l.id];
+    if(x && x.done) out[l.id] = {done:true, stars:Math.min(3, Math.max(1, Math.round(+x.stars||1)))};
+  });
+  return out;
+}
+function mergeInto(s, lessons, replays){
+  Object.entries(lessons).forEach(([id,x])=>{ s.l[id] = {done:true, stars:Math.max(x.stars, (s.l[id]||{}).stars||0)}; });
+  s.replays = Math.max(s.replays||0, Math.floor(+replays)||0);
+}
+function mergeSettings(s, from){
+  if(!isObj(from)) return;
+  if(["system","light","dark"].includes(from.theme)) s.theme = from.theme;
+  if(["normal","large"].includes(from.size)) s.size = from.size;
+  ["unlockAll","sound","anim"].forEach(k=>{ if(typeof from[k]==="boolean") s[k] = from[k]; });
+}
+function readKey(k){
+  let raw; try{ raw = localStorage.getItem(k); }catch(e){ storageOK = false; return null; }
+  try{ const d = JSON.parse(raw); return isObj(d) ? d : null; }catch(e){ return null; }
+}
+function load(){
+  const s = blank(), d = readKey(KEY);
+  if(d){
+    mergeInto(s, cleanLessons(d.l), d.replays);
+    if(isObj(d.seen)) s.seen = d.seen;
+    if(isObj(d.last)) s.last = d.last;
+    s.m = d.m ? 1 : 0; mergeSettings(s.settings, d.settings);
+  }
+  if(!s.m){ /* bring in version 1 progress, once. The old key is only read. */
+    const o = readKey(OLD_KEY);
+    if(o){ mergeInto(s, cleanLessons(o.l), o.replays); if(!d) mergeSettings(s.settings, o.settings); }
+    s.m = 1;
+  }
+  return s;
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); storageOK = true; }
+  catch(e){ storageOK = false; }
+}
+let state = load();
+save();
+
+const doneCount = s => LESSONS.filter(l=>(s.l[l.id]||{}).done).length;
+const starCount = s => LESSONS.reduce((n,l)=>n+((s.l[l.id]||{}).stars||0),0);
+const isDone = id => !!(state.l[id]||{}).done;
+const isUnlocked = i => state.settings.unlockAll || i===0 || isDone(LESSONS[i].id) || isDone(LESSONS[i-1].id);
+function earnedBadges(s){
+  const out = new Set();
+  LESSONS.forEach(l=>{ if((s.l[l.id]||{}).done) out.add("L:"+l.id); });
+  BONUS.forEach(b=>{ if(b.test(s)) out.add("B:"+b.id); });
+  return out;
+}
+
+/* ------------------------------------------------------------------ *
+ *  RESUME CODES: 2 bits of stars per lesson, 1 bit for a replay       *
+ * ------------------------------------------------------------------ */
+const CODE_SIZES = LESSONS.map(()=>2).concat(1);
+const progressCode = () => rcEncode("WJ2", LESSONS.map(l=>[(state.l[l.id]||{}).stars||0, 2]).concat([[state.replays>0?1:0, 1]]));
+function readCode(text){
+  const t = String(text||"").replace(/\s+/g,"");
+  if(/^wj1-/i.test(t)){ /* version 1 code: base64 JSON, capital letters matter */
+    try{
+      const d = JSON.parse(decodeURIComponent(escape(atob(t.slice(4)))));
+      return isObj(d) && isObj(d.l) ? {l:cleanLessons(d.l), r:Math.max(0,+d.r||0)} : null;
+    }catch(e){ return null; }
+  }
+  const v = rcDecode("WJ2", CODE_SIZES, t);
+  if(!v) return null;
+  const l = {};
+  LESSONS.forEach((x,i)=>{ if(v[i]) l[x.id] = {done:true, stars:v[i]}; });
+  return {l, r:v[LESSONS.length]};
+}
+const codePanel = () => `<section class="codebox" aria-labelledby="code-h">
+    <h2 id="code-h">Your resume code</h2>
+    <div class="coderow"><span class="code" id="mycode">${progressCode()}</span><button type="button" class="btn small" id="copy">Copy</button></div>
+    <p>Write this down to keep going on any device.</p>
+    <div id="copymsg" role="status" aria-live="polite"></div>
+  </section>`;
+function wireCopy(){
+  const b = $("#copy"); if(!b) return;
+  b.onclick = async ()=>{
+    const el = $("#mycode"), say = t => { $("#copymsg").innerHTML = `<p><strong>${t}</strong></p>`; };
+    try{ await navigator.clipboard.writeText(el.textContent); say("Copied!"); }
+    catch(e){
+      const r = document.createRange(); r.selectNodeContents(el);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      let ok = false; try{ ok = document.execCommand("copy"); }catch(e2){}
+      say(ok ? "Copied!" : "The code is selected. Copy it, or write it down.");
+    }
+  };
+}
+const loadPanel = () => `<form id="loadform" autocomplete="off">
+    <label class="block" for="incode" style="margin-top:14px">Have a resume code?</label>
+    <div class="loadrow"><input id="incode" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" placeholder="WJ2-..."><button class="btn small primary" type="submit">Load</button></div>
+    <div class="loadmsg" id="loadmsg" role="status" aria-live="polite"></div>
+  </form>`;
+function wireLoad(after){
+  $("#loadform").onsubmit = e=>{
+    e.preventDefault();
+    const txt = $("#incode").value, d = readCode(txt), tell = t => { const m = $("#loadmsg"); m.textContent = ""; setTimeout(()=>{ m.innerHTML = `<p>${t}</p>`; }, 60); };
+    if(!txt.trim()) return tell("Type or paste your code first.");
+    if(!d) return tell("Hmm, that code doesn't match. Check each letter and number, then try again. Your progress here is safe.");
+    const stars = starCount(state), rep = state.replays;
+    mergeInto(state, d.l, d.r); save(); sfx("win");
+    const gain = starCount(state)-stars;
+    after();
+    tell(gain>0 || (!rep && state.replays) ? `Welcome back! You have ${doneCount(state)} lesson${doneCount(state)===1?"":"s"} finished and ${starCount(state)} star${starCount(state)===1?"":"s"}.`
+                : "Good code! You already have all of that progress here, so nothing changed.");
+    $("#incode").focus({preventScroll:true});
+  };
+}
+
+/* ------------------------------------------------------------------ *
+ *  HELPERS                                                            *
+ * ------------------------------------------------------------------ */
+const $ = (sel,root=document) => root.querySelector(sel);
+const $$ = (sel,root=document) => Array.from(root.querySelectorAll(sel));
+const esc = s => String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+const bare = s => s.replace(/\*/g,"");
+const plain = html => { const d=document.createElement("div"); d.innerHTML=html.replace(/<(br|\/li|\/p|\/div|\/span)>/g," $&"); return d.textContent.replace(/\s+/g," ").trim(); };
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const listOf = a => a.length>1 ? a.slice(0,-1).join(", ")+" and "+a[a.length-1] : a[0];
+function starsHTML(n, big){
+  let s=""; for(let i=1;i<=3;i++) s += i<=n ? "★" : '<span class="off">★</span>';
+  return `<span class="stars${big?" big":""}" role="img" aria-label="${n} of 3 stars">${s}</span>`;
+}
+const canSpeak = "speechSynthesis" in window && typeof SpeechSynthesisUtterance!=="undefined";
+function speak(text){
+  if(!canSpeak) return;
+  try{
+    if(speechSynthesis.speaking){ speechSynthesis.cancel(); return; }
+    const u = new SpeechSynthesisUtterance(text); u.lang="en-US"; u.rate=.92;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function stopSpeaking(){ if(canSpeak){ try{ speechSynthesis.cancel(); }catch(e){} } }
+
+/* Sounds are made on the spot with Web Audio. Nothing is downloaded. */
+let AC = null;
+const NOTES = { tap:[[520,0,.05]], drop:[[300,0,.06],[420,.05,.06]], yes:[[660,0,.1],[880,.09,.16]], no:[[240,0,.12],[200,.1,.16]], win:[[523,0,.12],[659,.11,.12],[784,.22,.12],[1047,.33,.28]] };
+function sfx(name){
+  if(!state.settings.sound) return;
+  try{
+    AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==="suspended") AC.resume();
+    NOTES[name].forEach(([f,at,len])=>{
+      const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime+at;
+      o.type = "triangle"; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.12,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+len);
+      o.connect(g).connect(AC.destination); o.start(t); o.stop(t+len+.02);
+    });
+  }catch(e){}
+}
+
+/* Ms. Vega teaches the lessons. The Big Cheese is, well, cheese. */
+function vega(mood="hi", size=64){
+  const ink = "#2a1820", skin = "#c07f55", shade = "#a5673f";
+  const eye = x => mood==="yay" ? `<path d="M${x-3.6} 41q3.6-5 7.2 0" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>`
+    : `<ellipse cx="${x}" cy="40" rx="2.5" ry="3.1" fill="${ink}"/><circle cx="${x+.9}" cy="38.8" r=".95" fill="#fff"/>`;
+  const brows = {hi:"M28 32.500q4-2.8 8-.8M44 31q4-2.6 8 .4", yay:"M28 31q4-3.2 8-1.200M44 29.800q4-2 8 1.2", oops:"M28.5 33.500q3.5-.8 7-3.200M44.5 30.300q3.5 2.4 7 3.2"}[mood];
+  const mouth = {hi:'<path d="M33 48.500q7.5 1.5 14-1.2-1.5 7.2-7.5 7.2-5 0-6.5-6z" fill="#fff" stroke="#8c2f39" stroke-width="1.5" stroke-linejoin="round"/>',
+    yay:'<path d="M31.5 47.500h17q-1 9.5-8.5 9.500t-8.5-9.500z" fill="#8c2f39"/><path d="M32.5 48h15l-.6 2.600h-13.800z" fill="#fff"/><path d="M35.5 55q4.5-3 9 0-4.5 3.4-9 0z" fill="#ee7f83"/>',
+    oops:'<path d="M35 51.500q4.5 2.4 9.5-.8" fill="none" stroke="#8c2f39" stroke-width="2.2" stroke-linecap="round"/>'}[mood];
+  const arm = mood==="yay" ? `<path d="M63 82q7-8 6-21" fill="none" stroke="#2f6fb5" stroke-width="9" stroke-linecap="round"/><circle cx="69" cy="54" r="5" fill="${skin}"/><path d="M66 51.500l-2.4-5M69 50.500V44.500M72 51.500l2.2-5" stroke="${skin}" stroke-width="3" stroke-linecap="round"/>` : "";
+  return `<svg class="coach ${mood}" width="${size}" height="${size}" viewBox="0 0 80 84" aria-hidden="true" focusable="false">
+    <circle cx="40" cy="42" r="40" fill="#ffd166"/>
+    <path d="M40 1c-5-2-10 0-12 4-5 0-8 5-6 9-2 5 2 9 6 9h24c4 0 8-4 6-9 2-4-1-9-6-9-2-4-7-6-12-4z" fill="${ink}"/>
+    <path d="M30 9q3-4 8-3M48 7q4 1 5 5" fill="none" stroke="#6b4350" stroke-width="2" stroke-linecap="round"/>
+    <path d="M12 84c0-12 9-17 20-18h16c11 1 20 6 20 18z" fill="#2f6fb5"/><path d="M33 64h14l5 20H28z" fill="#ff6b57"/>
+    <path d="M32 65l-7 5 5 14M48 65l7 5-5 14" fill="#4b8ad0" stroke="#17457d" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M34.5 55h11v10q-5.5 6-11 0z" fill="${shade}"/>
+    <path d="M21 42c-3-14 6-24 19-24s22 10 19 24c-1 4-3 6-5 6H26c-2 0-4-2-5-6z" fill="${ink}"/>
+    <path d="M24 38c0-9 7-13 16-13s16 4 16 13v4c0 10-8 18-16 18s-16-8-16-18z" fill="${skin}"/><circle cx="23" cy="43" r="3" fill="${skin}"/><circle cx="57" cy="43" r="3" fill="${skin}"/>
+    <path d="M23 34c0-7 6-12 17-12s17 5 17 12c-4-1-7-4-9-7-6 2.5-19 2-25 7z" fill="${ink}"/>
+    <path d="M24.5 27Q40 13 55.5 27" fill="none" stroke="#12b5a5" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 38q-3 5-1 9M58 38q3 5 1 9" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>
+    <path d="${brows}" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>${eye(32.5)}${eye(47.5)}
+    <circle cx="32.5" cy="40" r="6.7" fill="none" stroke="#c2255c" stroke-width="1.7"/><circle cx="47.5" cy="40" r="6.7" fill="none" stroke="#c2255c" stroke-width="1.7"/><path d="M39.2 39.500q.8-1 1.6 0" fill="none" stroke="#c2255c" stroke-width="1.7"/>
+    <path d="M39 45q1.2 1.4 2.6.2" fill="none" stroke="${shade}" stroke-width="1.6" stroke-linecap="round"/>${mouth}
+    <circle cx="22.5" cy="50" r="3.2" fill="none" stroke="#fff3bf" stroke-width="1.8"/><circle cx="57.5" cy="50" r="3.2" fill="none" stroke="#fff3bf" stroke-width="1.8"/>${arm}</svg>`;
+}
+function cheese(size=56){
+  return `<svg class="coach" width="${size}" height="${size}" viewBox="0 0 64 68" aria-hidden="true" focusable="false">
+    <path d="M4 26 50 8q9 5 10 18v34q0 4-4 4H8q-4 0-4-4z" fill="#ffd34d" stroke="#7a5600" stroke-width="2.5" stroke-linejoin="round"/><path d="M4 27h56" stroke="#7a5600" stroke-width="2"/>
+    <circle cx="51" cy="50" r="5" fill="#e0a91a"/><circle cx="12" cy="57" r="4" fill="#e0a91a"/><circle cx="40" cy="19" r="3.5" fill="#e0a91a"/>
+    <circle cx="22" cy="38" r="5.5" fill="#fff"/><circle cx="40" cy="38" r="5.5" fill="#fff"/><circle cx="23" cy="39" r="2.6" fill="#10141f"/><circle cx="39" cy="39" r="2.6" fill="#10141f"/>
+    <path d="M15 31l12 3M47 31l-12 3" stroke="#4a3300" stroke-width="3" stroke-linecap="round"/><path d="M25 48h12" stroke="#4a3300" stroke-width="3" stroke-linecap="round"/>
+    <path d="M28 54h6l-1.500 3 2.500 7h-8l2.500-7z" fill="#a8231b"/></svg>`;
+}
+
+function applySettings(){
+  const r = document.documentElement, st = state.settings;
+  if(st.theme==="light"||st.theme==="dark") r.dataset.theme = st.theme; else delete r.dataset.theme;
+  if(st.size==="large") r.dataset.size="large"; else delete r.dataset.size;
+  if(!st.anim) r.dataset.anim="off"; else delete r.dataset.anim;
+}
+
+const main = $("#main");
+function setView(html, title, nav, focusSel){
+  stopSpeaking(); closeJob();
+  main.innerHTML = html;
+  document.title = (title ? title+" · " : "") + "Word Jobs";
+  $$("nav.main a").forEach(a=>{ if(a.dataset.nav===nav) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  window.scrollTo(0,0);
+  const f = $(focusSel||"h1", main);
+  if(f){ f.setAttribute("tabindex","-1"); f.focus({preventScroll:true}); }
+}
+
+/* ------------------------------------------------------------------ *
+ *  JOB CARD: a refresher over the page, so nothing underneath changes *
+ * ------------------------------------------------------------------ */
+const toolBtns = () => `<div class="tools"><button type="button" class="btn small jobbtn" id="jobbtn" aria-haspopup="dialog">📋 <span>Job card</span></button>${canSpeak ? `<button type="button" class="btn small" data-speak>🔊<span> Read aloud</span></button>` : ""}</div>`;
+function closeJob(){ const d = $("#jobdlg"); if(d && d.open) d.close(); }
+function openJob(L){
+  const d = $("#jobdlg"), i = LESSONS.indexOf(L);
+  d.style.setProperty("--lc", L.color);
+  const table = rows => `<ul class="jobs8">${rows.map(([a,b,c])=>`<li><strong>${a}</strong> ${b}: <em>${c}</em></li>`).join("")}</ul>`;
+  d.innerHTML = `<h2 id="jobh">Job card: ${L.boss?"all eight jobs":esc(L.title)}</h2>
+    ${L.boss ? table(ALL_JOBS) : `<p>${esc(L.def)}</p><div class="ex">${L.ex}</div>`}
+    <div class="tip"><strong>Quick test.</strong> ${esc(L.test)}</div>
+    ${!L.boss && i>0 ? more("Jobs from earlier lessons", table(ALL_JOBS.slice(0,i))) : ""}
+    <div class="actions" style="margin-top:14px"><button type="button" class="btn primary" id="jobclose">Got it, back to work</button></div>`;
+  $("#jobclose").onclick = ()=>d.close();
+  d.onclick = e=>{ if(e.target===d) d.close(); };
+  if(d.showModal) d.showModal(); else d.setAttribute("open","");
+  $("#jobclose").focus({preventScroll:true}); d.scrollTop = 0;
+}
+function wireTools(L, text){
+  $("#jobbtn").onclick = ()=>openJob(L);
+  const sp = $("[data-speak]"); if(sp) sp.onclick = ()=>speak(text());
+}
+
+/* ------------------------------------------------------------------ *
+ *  HOME                                                               *
+ * ------------------------------------------------------------------ */
+function renderHome(){
+  const done = doneCount(state), total = LESSONS.length;
+  const nextIdx = LESSONS.findIndex((l,i)=>!isDone(l.id) && isUnlocked(i));
+  const next = nextIdx>=0 ? LESSONS[nextIdx] : null;
+  const badgeN = earnedBadges(state).size, badgeT = LESSONS.length + BONUS.length;
+  const cards = LESSONS.map((l,i)=>{
+    const p = state.l[l.id]||{}, open = isUnlocked(i);
+    let status;
+    if(p.done) status = `<span class="pill done">✓ Done</span>${starsHTML(p.stars||1)}`;
+    else if(open) status = `<span class="pill next">${i===nextIdx?"Up next":"Ready"}</span>`;
+    else status = `<span class="pill lock">🔒 Locked</span><span class="muted" style="font-weight:600">Finish ${esc(LESSONS[i-1].title)} first</span>`;
+    const inner = `<span class="num" aria-hidden="true">${i+1}</span><div><h3>Lesson ${i+1}: ${esc(l.title)}</h3><p>${esc(l.tag)}</p><div class="status">${status}</div></div>`;
+    return `<li>${open ? `<a class="lesson" style="--lc:${l.color}" href="#/lesson/${l.id}">${inner}</a>`
+                       : `<div class="lesson locked" style="--lc:${l.color}">${inner}</div>`}</li>`;
+  }).join("");
+  setView(`
+    <section class="hero">
+      <div class="card">
+        <h1>Every word has a job</h1>
+        <div class="guide">${vega(done===total?"yay":"hi",96)}<div class="bubble"><p>${done===total ? "You know every job in the building. I'm so proud! Replay any lesson for new questions."
+          : done ? "Good to see you! I've got your next lesson ready." : "Hey, I'm Ms. Vega! In here, every word has a job. Let's go meet them."}</p></div></div>
+        <div class="actions" style="margin-top:14px">
+          ${next ? `<a class="btn primary" href="#/lesson/${next.id}">${done?"Continue":"Start"}: ${esc(next.title)} →</a>`
+                 : `<a class="btn primary" href="#/badges">See your badges →</a>`}
+        </div>
+      </div>
+      <section class="card" aria-labelledby="prog-h">
+        <h2 id="prog-h" style="font-size:1.1rem">Your progress</h2>
+        <progress max="${total}" value="${done}" aria-label="Lessons finished">${done} of ${total}</progress>
+        <div class="stats" style="margin-top:10px">
+          <div class="stat"><b>${done}</b><span>lessons of ${total}</span></div>
+          <div class="stat"><b>${starCount(state)}</b><span>stars of ${total*3}</span></div>
+          <div class="stat"><b>${badgeN}</b><span>badges of ${badgeT}</span></div>
+        </div>
+        ${loadPanel()}
+      </section>
+    </section>
+    <h2>Lessons</h2>
+    <ul class="grid">${cards}</ul>
+  `, "", "home");
+  wireLoad(renderHome);
+}
+
+/* ------------------------------------------------------------------ *
+ *  PICKING A ROUND: least seen first, mixed types                     *
+ * ------------------------------------------------------------------ */
+const PATTERNS = ["CTSCFTCB","TCSCTFCB","CTFCSTBC","TCBCFTSC"], BOSS_PATTERNS = ["CTSCTFCSTB","TCSCTBCSTF"];
+const TYPE = {C:"choice",T:"tap",S:"sort",F:"fix",B:"build"};
+function pickRound(L){
+  const bank = BANK[L.id], last = new Set(state.last[L.id]||[]);
+  const jit = new Map(bank.map(q=>[q.id,Math.random()]));
+  const rank = q => (+state.seen[q.id]||0) + (last.has(q.id)?1e6:0) + jit.get(q.id)*.1;
+  const pat = shuffle(L.boss?BOSS_PATTERNS:PATTERNS)[0];
+  const picks = [];
+  const best = (type, ok=()=>true) => bank.filter(q=>q.t===type && !picks.includes(q) && ok(q)).sort((a,b)=>rank(a)-rank(b))[0];
+  for(const c of pat) picks.push(best(TYPE[c]));
+  const swap = (i, q) => { if(q) picks[i] = q; };
+  if(L.boss){ /* every one of the eight jobs clocks in each round */
+    const count = j => picks.filter(q=>q.jobs.includes(j)).length;
+    for(const j of "npvareci"){
+      if(count(j)) continue;
+      const opts = [];
+      picks.forEach((q,i)=>{ if([...q.jobs].every(k=>count(k)>1)){ const r = best(q.t, x=>x.jobs.includes(j)); if(r) opts.push([rank(r),i,r]); } });
+      opts.sort((a,b)=>a[0]-b[0]); if(opts[0]) swap(opts[0][1], opts[0][2]);
+    }
+  }
+  if(!picks.some(q=>q.tell)){ const i = picks.findIndex(q=>q.t==="choice"); swap(i, best("choice", q=>q.tell)); }
+  return picks;
+}
+function markSeen(q){
+  const id = S.lesson.id;
+  state.seen[q.id] = (+state.seen[q.id]||0)+1;
+  state.last[id] = S.qi===0 ? [q.id] : (state.last[id]||[]).concat(q.id);
+  save();
+}
+
+/* ------------------------------------------------------------------ *
+ *  LESSON FLOW                                                        *
+ * ------------------------------------------------------------------ */
+let S = null; // current session
+
+function startLesson(id){
+  const idx = LESSONS.findIndex(l=>l.id===id);
+  if(idx<0){ location.hash="#/"; return; }
+  if(!isUnlocked(idx)){
+    setView(`<div class="card"><h1>That lesson is locked</h1><div class="guide">${vega("oops",72)}<div class="bubble"><p>Finish <strong>${esc(LESSONS[idx-1].title)}</strong> first. Each lesson builds on the one before it.</p></div></div><div class="actions"><a class="btn primary" href="#/lesson/${LESSONS[idx-1].id}">Go to ${esc(LESSONS[idx-1].title)}</a><a class="btn" href="#/">All lessons</a></div></div>`, "Locked", "home");
+    return;
+  }
+  S = {lesson:LESSONS[idx], idx, page:0};
+  renderLearn();
+}
+function startPractice(){
+  S.qi = 0; S.first = []; S.quiz = pickRound(S.lesson);
+  renderQuestion();
+}
+
+function renderLearn(){
+  const L = S.lesson, pg = L.learn[S.page], n = L.learn.length;
+  const dots = L.learn.map((_,i)=>`<i class="${i<=S.page?"on":""}"></i>`).join("");
+  const first = S.page===0, lastPg = S.page===n-1;
+  setView(`
+    <article class="card lesson-wrap" style="--lc:${L.color}">
+      <p class="crumb">Lesson ${S.idx+1} · ${esc(L.title)}</p>
+      <div class="dots" aria-hidden="true">${dots}</div>
+      <div class="qhead"><span class="qcount">Learn · card ${S.page+1} of ${n}</span>${toolBtns()}</div>
+      ${first ? `<div class="guide" style="margin:8px 0 4px">${L.boss?cheese(60):vega("hi",76)}<div class="bubble"><p>${esc(L.hello)}</p></div></div>` : ""}
+      <h1>${esc(pg.h)}</h1>
+      <div class="learnbody">${pg.body}</div>
+      <div class="actions">
+        ${S.page>0 ? `<button type="button" class="btn" id="back">← Back</button>` : `<a class="btn" href="#/">← All lessons</a>`}
+        <span class="spacer"></span>
+        <button type="button" class="btn primary" id="fwd">${lastPg ? "Clock in to practice →" : "Next →"}</button>
+      </div>
+      ${first && isDone(L.id) ? `<div class="actions"><button type="button" class="btn small" id="skipq">Skip to new questions</button></div>` : ""}
+    </article>`, L.title, "home");
+  wireTools(L, ()=>pg.h+". "+plain(pg.body));
+  const b = $("#back"); if(b) b.onclick = ()=>{ S.page--; renderLearn(); };
+  const k = $("#skipq"); if(k) k.onclick = startPractice;
+  $("#fwd").onclick = ()=>{ sfx("tap"); if(!lastPg){ S.page++; renderLearn(); } else startPractice(); };
+}
+
+/* ---- sentence parsing ---- */
+const TARGETS = {n:["n"],p:["p"],V:["v","h","l"],h:["h"],l:["l"],a:["a"],r:["r"],e:["e"],c:["c"],i:["i"]};
+const NAMES = {n:"noun",p:"pronoun",V:"verb",h:"helping verb",l:"linking verb",a:"adjective",r:"adverb",e:"preposition",c:"conjunction",i:"interjection"};
+function parseTagged(s){
+  return s.split(" ").map(t=>{ const m = t.match(/^([\w'’-]+)\/([npvhlarecidt])(\W*)$/); if(!m) throw new Error("Bad token: "+t); return {word:m[1], tag:m[2], post:m[3]}; });
+}
+function parseStarred(s){
+  return s.split(" ").map(t=>{ const m = t.match(/^(\*?)([\w'’-]+)\*?(\W*)$/); if(!m) throw new Error("Bad token: "+t); return {word:m[2], post:m[3], target:m[1]==="*"}; });
+}
+/* Says what a wrongly tapped word is doing. Job names are used only once they've been taught. */
+function whatItDoes(t, idx){
+  const v = "a verb", J = {n:["a noun",0,"it names something"],p:["a pronoun",1,"it stands in for a noun"],v:[v,2,"it shows an action"],h:["a helping verb",2,"it helps the main verb"],l:["a linking verb",2,"it links the subject to a description"],
+    a:["an adjective",3,"it describes a noun"],r:["an adverb",4,"it tells how, when, where, or how much"],e:["a preposition",5,"it connects its object to the sentence"],c:["a conjunction",6,"it joins words or ideas"],i:["an interjection",7,"it bursts out a feeling"]};
+  if(t.tag==="d") return /^(a|an|the)$/i.test(t.word) ? "only points to the noun" : "tells whose it is";
+  if(t.tag==="t") return "is part of the action that comes next";
+  const [name, at, does] = J[t.tag];
+  return idx>=at ? `is ${name}: ${does}` : does.replace(/^it /,"");
+}
+
+const SOUND = q => q.t==="tap" ? parseTagged(q.s).map(t=>t.word+t.post).join(" ") : q.t==="fix" ? bare(q.s) : "";
+function promptOf(q){
+  if(q.t==="tap"){
+    const n = parseTagged(q.s).filter(t=>TARGETS[q.target].includes(t.tag)).length, name = NAMES[q.target];
+    const base = n>1 ? `Tap all ${n} ${name}s.` : `Tap the ${name}.`;
+    return base + (q.target==="a" ? " Skip a, an, and the." : "") + (q.note ? " "+q.note : "");
+  }
+  if(q.t==="build") return "Build the sentence." + (q.extra ? " One tile won't fit!" : "");
+  return q.prompt;
+}
+function punchCard(){
+  const n = S.quiz.length, boss = S.lesson.boss;
+  const cells = S.quiz.map((_,i)=>{
+    const f = S.first[i];
+    return f===true ? `<i class="hit${i===S.qi-1?" stamp":""}">${boss?"🧀":"★"}</i>` : f===false ? `<i class="late${i===S.qi-1?" stamp":""}">✓</i>` : `<i class="${i===S.qi?"now":""}"></i>`;
+  }).join("");
+  return `<div class="punch" role="img" aria-label="Punch card: ${S.qi} of ${n} done, ${S.first.filter(Boolean).length} right on the first try">${cells}</div>`;
+}
+
+function renderQuestion(){
+  const L = S.lesson, q = S.q = S.quiz[S.qi], n = S.quiz.length;
+  S.attempts = 0; S.answered = false;
+  markSeen(q);
+  let inter = "";
+  const check = `<div class="actions" id="checkwrap"><button type="button" class="btn primary" id="check">Check answer</button><button type="button" class="btn" id="show" hidden>Show me how</button></div>`;
+  if(q.t==="tap"){
+    S.sel = new Set(); S.toks = parseTagged(q.s).map(t=>({...t, target:TARGETS[q.target].includes(t.tag)}));
+    inter = `<div class="sentence" role="group" aria-labelledby="qh">${S.toks.map((t,i)=>
+        `<span class="tok"><button type="button" class="chip" data-i="${i}" aria-pressed="false">${esc(t.word)}</button>${esc(t.post)}</span>`).join(" ")}</div>${check}`;
+  } else if(q.t==="choice"){
+    S.opts = shuffle([[q.right,null]].concat(q.wrong));
+    inter = `<div class="options${S.opts.every(o=>o[0].length<26)?" two":""}" role="group" aria-labelledby="qh">${S.opts.map(optHTML).join("")}</div>`;
+  } else if(q.t==="sort"){
+    S.cards = shuffle(q.cards.flatMap((g,b)=>g.map(t=>({t, b, at:null, ok:false})))); S.cur = 0;
+    const colorOf = b => { const l = LESSONS.find(x=>x.title===b+"s"); return l ? l.color : L.color; };
+    inter = `<p class="how">Tap a word, then tap its bin.</p><div id="tray" class="tray" role="group" aria-label="Words to sort"></div>
+      <div class="bins${q.bins.length>2?" three":""}" style="--n:${q.bins.length}">${q.bins.map((b,i)=>
+        `<div class="bin" data-b="${i}" style="--bc:${colorOf(b)}"><button type="button" class="binbtn">${esc(b)}</button><div class="binlist" role="group" aria-label="${esc(b)} bin"></div></div>`).join("")}</div>
+      <p class="sr-only" id="live" role="status" aria-live="polite"></p>${check}`;
+  } else if(q.t==="fix"){
+    S.toks = parseStarred(q.s); S.opts = shuffle([[q.right,null]].concat(q.wrong)); S.stage = 1;
+    inter = `<div class="sentence" role="group" aria-labelledby="qh">${S.toks.map((t,i)=>
+        `<span class="tok"><button type="button" class="chip" data-i="${i}">${esc(t.word)}</button>${esc(t.post)}</span>`).join(" ")}</div>
+      <div id="fixer"></div><div class="actions" id="checkwrap"><button type="button" class="btn" id="show" hidden>Show me how</button></div>`;
+  } else {
+    S.tiles = q.tiles.concat(q.extra?[q.extra[0]]:[]); S.order = shuffle(S.tiles.map((_,i)=>i)); S.line = [];
+    if(S.order.slice(0,q.tiles.length).every((x,i)=>x===i)) S.order.reverse();
+    inter = `<div id="line" class="line" role="group" aria-label="Your sentence"></div>
+      <div id="tray" class="tray build" role="group" aria-label="Word tiles"></div><p class="sr-only" id="live" role="status" aria-live="polite"></p>${check}`;
+  }
+  setView(`
+    <article class="card lesson-wrap" style="--lc:${L.color}">
+      <h1 class="sr-only">${esc(L.title)} practice</h1>
+      <div class="qhead"><span class="qcount">${L.boss?"Boss level":esc(L.title)} · ${S.qi+1} of ${n}</span>${toolBtns()}</div>
+      ${punchCard()}
+      <div class="ask"><span id="face">${L.boss?cheese(52):vega("hi",64)}</span><h2 id="qh">${fmt(promptOf(q))}</h2></div>
+      ${inter}
+      <div id="fb" class="feedback" role="status" aria-live="polite"></div>
+      <div class="actions" id="nextwrap" hidden>
+        <span class="spacer"></span>
+        <button type="button" class="btn primary" id="next">${S.qi<n-1 ? "Next question →" : "See results →"}</button>
+      </div>
+    </article>`, L.title+" practice", "home", "#qh");
+  wireTools(L, ()=>bare(promptOf(q))+" "+(q.t==="choice"||(q.t==="fix"&&S.stage===2) ? S.opts.map((o,i)=>String.fromCharCode(65+i)+": "+o[0]).join(". ") : q.t==="sort" ? "Bins: "+q.bins.join(", ")+". Words: "+S.cards.map(c=>bare(c.t)).join(", ")
+     : q.t==="build" ? S.order.map(i=>S.tiles[i]).join(", ") : SOUND(q)));
+  $("#next").onclick = ()=>{ S.qi++; if(S.qi>=n) finishLesson(); else renderQuestion(); };
+  const sh = $("#show"); if(sh) sh.onclick = showMe;
+  if(q.t==="tap"){
+    $$(".chip").forEach(c=>c.onclick = ()=>{
+      if(S.answered) return;
+      const i = +c.dataset.i; sfx("tap");
+      if(S.sel.has(i)) S.sel.delete(i); else S.sel.add(i);
+      c.setAttribute("aria-pressed", String(S.sel.has(i))); c.classList.remove("wrong");
+    });
+    $("#check").onclick = checkTap;
+  } else if(q.t==="choice") wireOptions();
+  else if(q.t==="sort"){ drawSort(); $("#check").onclick = checkSort; $$(".bin").forEach(b=>b.onclick = e=>{ if(!e.target.closest(".card-w")) placeCard(+b.dataset.b); }); }
+  else if(q.t==="fix") $$(".chip").forEach(c=>c.onclick = ()=>tapBroken(c));
+  else { drawBuild(); $("#check").onclick = checkBuild; }
+}
+
+/* ---- feedback ---- */
+function feedback(cls, html){
+  const fb = $("#fb"), mood = cls==="ok"?"yay":cls==="bad"?"oops":"hi";
+  if(!fb) return;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if(!S.lesson.boss) $("#face").innerHTML = vega(mood,64);
+  setTimeout(()=>{ fb.className = "feedback "+cls; fb.innerHTML = `<div class="fbrow">${S.lesson.boss?vega(mood,52):""}<div>${html}</div></div>`;
+    if(cls!=="ok") fb.scrollIntoView({block:"nearest"}); }, 60);
+}
+function miss(why){
+  S.attempts++; sfx("no");
+  feedback("bad", `<p><span class="v">✗ Not quite.</span> ${why}</p><p><strong>Hint:</strong> ${fmt(S.q.hint)}</p>`);
+  const sh = $("#show"); if(sh && S.attempts>=2) sh.hidden = false;
+}
+const PRAISE = ["Correct!","Nice work!","That's right!","Exactly!","Spot on!","Yes, you got it!","Love it!"];
+function correct(extra=""){
+  if(S.answered) return;
+  S.answered = true;
+  const q = S.q, first = S.attempts===0;
+  S.first[S.qi] = first; sfx("yes");
+  const cw = $("#checkwrap"); if(cw) cw.hidden = true;
+  const word = S.shown ? "Here's how it works." : first ? PRAISE[S.qi % PRAISE.length] : "Got it!";
+  feedback("ok", `<p><span class="v">✓ ${word}</span> ${extra?extra+" ":""}${fmt(q.explain)}</p>`);
+  S.shown = false;
+  const nw = $("#nextwrap"), nx = $("#next"); nw.hidden = false;
+  setTimeout(()=>{ if(nx.isConnected && !$("#jobdlg").open) nx.focus({preventScroll:false}); }, 80);
+}
+function showMe(){
+  const q = S.q; S.shown = true;
+  if(q.t==="tap"){ S.sel = new Set(S.toks.map((t,i)=>t.target?i:-1).filter(i=>i>=0)); checkTap(); }
+  else if(q.t==="sort"){ S.cards.forEach(c=>{ c.at=c.b; }); checkSort(); }
+  else if(q.t==="build"){ S.line = q.tiles.map((_,i)=>i); drawBuild(); checkBuild(); }
+  else finishFix();
+}
+
+/* ---- tap ---- */
+function checkTap(){
+  if(S.answered) return;
+  const q = S.q, name = NAMES[q.target], targets = S.toks.map((t,i)=>t.target?i:-1).filter(i=>i>=0);
+  if(S.sel.size===0){ feedback("info", `<p>Tap at least one word first, then check your answer.</p>`); return; }
+  const wrong = [...S.sel].filter(i=>!S.toks[i].target).sort((a,b)=>a-b), found = targets.filter(i=>S.sel.has(i));
+  if(!wrong.length && found.length===targets.length){
+    $$(".chip").forEach(c=>{
+      const i = +c.dataset.i; c.setAttribute("aria-disabled","true"); c.classList.remove("wrong");
+      if(S.toks[i].target){ c.classList.add("found"); c.setAttribute("aria-pressed","true"); } else c.setAttribute("aria-pressed","false");
+    });
+    return correct();
+  }
+  $$(".chip").forEach(c=>c.classList.toggle("wrong", wrong.includes(+c.dataset.i)));
+  const parts = [];
+  if(wrong.length){ const t = S.toks[wrong[0]]; parts.push(`"${esc(t.word)}" ${whatItDoes(t, S.idx)}.`); if(wrong.length>1) parts.push(`${wrong.length} words need to be untapped.`); }
+  if(found.length<targets.length) parts.push(`You found ${found.length} of ${targets.length} ${name}${targets.length>1?"s":""}.`);
+  miss(parts.join(" "));
+}
+
+/* ---- choice (also used by the second step of fix) ---- */
+const optHTML = (o,i) => `<button type="button" class="opt" data-i="${i}"><span class="mk" aria-hidden="true">${String.fromCharCode(65+i)}</span><span>${fmt(o[0])}</span></button>`;
+function wireOptions(){ $$(".opt").forEach(b=>b.onclick = ()=>chooseOption(b)); }
+function chooseOption(b){
+  if(S.answered || b.getAttribute("aria-disabled")==="true") return;
+  const [, why] = S.opts[+b.dataset.i];
+  if(why===null){
+    b.classList.add("right"); b.insertAdjacentHTML("beforeend",'<span class="sr-only"> (correct)</span>');
+    $(".mk", b).textContent = "✓"; $$(".opt").forEach(o=>o.setAttribute("aria-disabled","true"));
+    return S.q.t==="fix" ? finishFix() : correct();
+  }
+  b.classList.add("wrong"); b.setAttribute("aria-disabled","true");
+  b.insertAdjacentHTML("beforeend",'<span class="sr-only"> (not correct)</span>');
+  $(".mk", b).textContent = "✗";
+  miss(fmt(why));
+}
+
+/* ---- sort ---- */
+function drawSort(){
+  const tray = $("#tray"), btn = (c,i) => `<button type="button" class="card-w${c.ok?" ok":""}${c.fresh?" drop":""}" data-i="${i}" ${c.ok?'aria-disabled="true"':c.at===null?`aria-pressed="${i===S.cur}"`:""}>${fmt(c.t)}${c.at!==null&&!c.ok?'<span class="sr-only"> (tap to take back)</span>':""}</button>`;
+  tray.innerHTML = S.cards.map((c,i)=>c.at===null?btn(c,i):"").join("");
+  const all = S.cards.every(c=>c.ok); tray.hidden = all; $(".how").hidden = all;
+  $$(".bin").forEach((b,k)=>{ $(".binlist",b).innerHTML = S.cards.map((c,i)=>c.at===k?btn(c,i):"").join(""); });
+  S.cards.forEach(c=>c.fresh=false);
+  $$(".card-w").forEach(b=>b.onclick = ()=>{
+    const i = +b.dataset.i, c = S.cards[i]; if(S.answered || c.ok) return;
+    sfx("tap"); c.at = null; S.cur = i; drawSort();
+    const nb = $(`#tray .card-w[data-i="${i}"]`); if(nb) nb.focus({preventScroll:true});
+  });
+}
+function placeCard(k){
+  if(S.answered) return;
+  const c = S.cards[S.cur]; if(!c || c.at!==null) return;
+  c.at = k; c.fresh = true; sfx("drop");
+  S.cur = S.cards.findIndex(x=>x.at===null);
+  drawSort();
+  $("#live").textContent = `${bare(c.t)} is in ${S.q.bins[k]}. ` + (S.cur>=0 ? `Next word: ${bare(S.cards[S.cur].t)}.` : "All sorted. Check your answer.");
+}
+function checkSort(){
+  if(S.answered) return;
+  if(S.cards.some(c=>c.at===null)){ feedback("info", `<p>Some words still need a bin. Tap a word, then tap its bin.</p>`); return; }
+  const bad = S.cards.filter(c=>c.at!==c.b);
+  S.cards.forEach(c=>{ if(c.at===c.b) c.ok = true; });
+  bad.forEach(c=>{ c.at = null; });
+  S.cur = S.cards.findIndex(c=>c.at===null);
+  drawSort();
+  if(!bad.length) return correct();
+  miss(`I put ${bad.length} back: ${listOf(bad.map(c=>`"${fmt(c.t)}"`))}. The rest are right!`);
+}
+
+/* ---- fix ---- */
+function tapBroken(c){
+  if(S.answered || S.stage!==1) return;
+  const t = S.toks[+c.dataset.i];
+  if(!t.target){ c.classList.add("wrong"); return miss(`"${esc(t.word)}" is doing fine. Leave it alone.`); }
+  S.stage = 2; sfx("tap");
+  $$(".chip").forEach(x=>{ x.classList.remove("wrong"); x.setAttribute("aria-disabled","true"); });
+  c.classList.add("wrong"); c.insertAdjacentHTML("beforeend",'<span class="sr-only"> (needs fixing)</span>');
+  $("#fb").className = "feedback"; $("#fb").innerHTML = "";
+  $("#fixer").innerHTML = `<div class="panel2"><h3 id="fixh" tabindex="-1">Found it! Which word should take over?</h3><div class="options two" role="group" aria-labelledby="fixh">${S.opts.map(optHTML).join("")}</div></div>`;
+  wireOptions(); $("#fixh").focus({preventScroll:true});
+}
+function finishFix(){
+  const i = S.toks.findIndex(t=>t.target), c = $(`.chip[data-i="${i}"]`);
+  $$(".chip").forEach(x=>{ x.classList.remove("wrong"); x.setAttribute("aria-disabled","true"); });
+  c.textContent = S.q.right; c.classList.add("found","stamp"); $("#fixer").innerHTML = "";
+  S.stage = 3; correct();
+}
+
+/* ---- build ---- */
+function drawBuild(focusId){
+  const done = S.answered, q = S.q, used = new Set(S.line);
+  $("#line").innerHTML = (S.line.length ? S.line.map((i,k)=>`<button type="button" class="tile${done?" ok":""}${i===focusId?" drop":""}" data-i="${i}" ${done?'aria-disabled="true"':""}>${esc(S.tiles[i])}${done?"":'<span class="sr-only"> (tap to take back)</span>'}</button>`).join("") : `<span class="ph">Tap the tiles in order. The capital letter goes first.</span>`) + (S.line.length ? `<span class="end">.</span>` : "");
+  $("#tray").innerHTML = done ? "" : S.order.filter(i=>!used.has(i)).map(i=>`<button type="button" class="tile" data-i="${i}">${esc(S.tiles[i])}</button>`).join("");
+  $("#tray").hidden = done;
+  if(done) return;
+  $$("#tray .tile").forEach(b=>b.onclick = ()=>{
+    if(S.answered) return;
+    if(S.line.length>=q.tiles.length) return feedback("info", `<p>Your sentence is full. Tap a tile in it to take it back.</p>`);
+    const i = +b.dataset.i; S.line.push(i); sfx("drop"); drawBuild(i);
+    $("#live").textContent = "Your sentence: "+S.line.map(x=>S.tiles[x]).join(" ");
+    const nx = S.line.length>=q.tiles.length ? $("#check") : $("#tray .tile"); if(nx) nx.focus({preventScroll:true});
+  });
+  $$("#line .tile").forEach(b=>b.onclick = ()=>{
+    if(S.answered) return;
+    const i = +b.dataset.i; S.line = S.line.filter(x=>x!==i); sfx("tap"); drawBuild();
+    const nb = $(`#tray .tile[data-i="${i}"]`); if(nb) nb.focus({preventScroll:true});
+  });
+}
+function checkBuild(){
+  if(S.answered) return;
+  const q = S.q, words = S.line.map(i=>S.tiles[i]), all = [q.tiles.join(" ")].concat(q.alt||[]);
+  if(q.extra && S.line.includes(q.tiles.length)) return miss(`"${esc(q.extra[0])}" doesn't belong. ${esc(q.extra[1])}`);
+  if(words.length<q.tiles.length){ feedback("info", `<p>Your sentence needs ${q.tiles.length} tiles. Keep building!</p>`); return; }
+  const at = all.indexOf(words.join(" "));
+  if(at>=0){ correct(at>0 ? "That order works too!" : ""); drawBuild(); $("#line").classList.add("ok"); return; }
+  let good = 0; /* how many tiles from the left match a sentence that works */
+  all.forEach(a=>{ let k=0; while(k<words.length && (a+" ").startsWith(words.slice(0,k+1).join(" ")+" ")) k++; good = Math.max(good,k); });
+  miss(good>0 ? `The first ${good>1?good+" tiles are":"tile is"} right. Check what comes next.` : "The tile with the capital letter goes first.");
+}
+
+/* ------------------------------------------------------------------ *
+ *  RESULTS                                                            *
+ * ------------------------------------------------------------------ */
+function finishLesson(){
+  const L = S.lesson, n = S.quiz.length;
+  const firstRight = S.first.filter(Boolean).length, ratio = firstRight / n;
+  const stars = ratio===1 ? 3 : ratio>=0.7 ? 2 : 1;
+  const before = earnedBadges(state), prev = state.l[L.id];
+  if(prev && prev.done) state.replays = (state.replays||0)+1;
+  const best = Math.max(stars, (prev&&prev.stars)||0);
+  state.l[L.id] = {done:true, stars:best};
+  save(); sfx("win");
+  const after = earnedBadges(state), fresh = [...after].filter(b=>!before.has(b)), nextL = LESSONS[S.idx+1];
+  const msg = L.boss ? (stars===3 ? "The Big Cheese is melting with pride. Perfect inspection!" : stars===2 ? "The Big Cheese nodded. Cheese almost never nods!" : "You survived inspection! Another round can win over the Big Cheese.")
+    : stars===3 ? "Every single one. That was awesome!"
+    : stars===2 ? "Really strong work! Three stars is within reach."
+    : "You stuck with it, and that's how it clicks. Want another go?";
+  const letters = "NPVACI";
+  setView(`
+    <article class="card result lesson-wrap" style="--lc:${L.color}">
+      <h1>${L.boss?"Inspection complete!":"Shift complete!"}</h1>
+      <div class="pop">${starsHTML(stars,true)}</div>
+      <div class="guide">${vega(stars>1?"yay":"hi",80)}<div class="bubble"><p><strong>${firstRight} of ${n}</strong> right on the first try. ${msg}</p>${best>stars ? `<p>Your best is still ${best} stars.</p>` : ""}</div></div>
+      <div class="actions" style="justify-content:center">
+        ${nextL ? `<a class="btn primary" href="#/lesson/${nextL.id}">Next: ${esc(nextL.title)} →</a>` : `<a class="btn primary" href="#/badges">See all your badges →</a>`}
+        <button type="button" class="btn" id="again">↻ Play again with new questions</button>
+      </div>
+      ${codePanel()}
+      ${fresh.length ? `<div class="newbadges"><h2 style="font-size:1.15rem">New badge${fresh.length>1?"s":""} earned</h2><ul class="badges" style="grid-template-columns:1fr">${fresh.map(id=>badgeCard(id,true)).join("")}</ul></div>` : ""}
+      <div class="actions" style="justify-content:center"><a class="btn" href="#/">All lessons</a><button type="button" class="btn" id="jobbtn" aria-haspopup="dialog">📋 Job card</button></div>
+      ${stars===3 ? `<div class="confetti" aria-hidden="true">${Array.from({length:14},(_,i)=>`<b style="left:${(i*7+2).toFixed(1)}%;background:${LESSONS[i%8].color};animation-delay:${(i*7%10)/10}s">${letters[i%6]}</b>`).join("")}</div>` : ""}
+    </article>`, L.boss?"Inspection complete":"Shift complete", "home");
+  wireCopy();
+  $("#jobbtn").onclick = ()=>openJob(L);
+  $("#again").onclick = startPractice;
+  const c = $(".confetti"); if(c) setTimeout(()=>c.remove(), 3600);
+}
+
+/* ------------------------------------------------------------------ *
+ *  BADGES                                                             *
+ * ------------------------------------------------------------------ */
+function badgeCard(id, earned){
+  let name, desc, icon, color;
+  if(id.startsWith("L:")){
+    const l = LESSONS.find(x=>x.id===id.slice(2));
+    name = l.badge; desc = l.boss ? "Finish the boss level." : `Finish the ${l.title} lesson.`; icon = l.letter; color = l.color;
+  } else {
+    const b = BONUS.find(x=>x.id===id.slice(2));
+    name = b.name; desc = b.desc; icon = b.icon; color = BONUS_COLOR;
+  }
+  return `<li class="badge ${earned?"yes":"no"}" style="--lc:${color}">
+    <span class="bic${earned?" pop":""}" aria-hidden="true">${esc(icon)}</span>
+    <div><span class="state">${earned?"Earned":"Not yet"}</span><h3>${esc(name)}</h3><p>${esc(desc)}</p></div></li>`;
+}
+function renderBadges(){
+  const got = earnedBadges(state);
+  const lessonB = LESSONS.map(l=>badgeCard("L:"+l.id, got.has("L:"+l.id))).join("");
+  const bonusB = BONUS.map(b=>badgeCard("B:"+b.id, got.has("B:"+b.id))).join("");
+  setView(`
+    <h1>Badges</h1>
+    <p>You have <strong>${got.size}</strong> of ${LESSONS.length+BONUS.length} badges and <strong>${starCount(state)}</strong> of ${LESSONS.length*3} stars.</p>
+    <h2>Lesson badges</h2>
+    <ul class="badges">${lessonB}</ul>
+    <h2 style="margin-top:28px">Bonus badges</h2>
+    <ul class="badges">${bonusB}</ul>
+  `, "Badges", "badges");
+}
+
+/* ------------------------------------------------------------------ *
+ *  SETTINGS                                                           *
+ * ------------------------------------------------------------------ */
+function renderSettings(){
+  const st = state.settings;
+  const radio = (name, val, label) => `<label><input type="radio" name="${name}" value="${val}" ${st[name]===val?"checked":""}> ${label}</label>`;
+  const check = (id, on, label) => `<label class="check"><input type="checkbox" id="${id}" ${on?"checked":""}> ${label}</label>`;
+  setView(`
+    <h1>Settings</h1>
+    <div class="stack">
+    <section class="card">
+      <h2>Display and sound</h2>
+      <fieldset><legend>Color theme</legend><div class="radio">${radio("theme","system","Match device")}${radio("theme","light","Light")}${radio("theme","dark","Dark")}</div></fieldset>
+      <fieldset><legend>Text size</legend><div class="radio">${radio("size","normal","Normal")}${radio("size","large","Larger")}</div></fieldset>
+      <fieldset><legend>Sound and motion</legend><div class="radio">${check("sound",st.sound,"Sound effects")}${check("anim",st.anim,"Animations")}</div></fieldset>
+      ${check("unlock",st.unlockAll,"Open all lessons (skip the lesson order)")}
+    </section>
+    <section class="card">
+      <h2>Move progress to another device</h2>
+      ${codePanel()}
+      ${loadPanel()}
+      <p class="muted" style="font-size:.92rem">Loading a code keeps the best result for each lesson, so nothing is lost. Older codes that start with WJ1 work too.</p>
+    </section>
+    <section class="card">
+      <h2>Privacy</h2>
+      <p>No accounts, names, ads, or tracking. Nothing is sent over the internet. Your results stay in this browser on this device.</p>
+      ${storageOK?"":"<p><strong>This browser isn't allowing saving right now. Use your resume code to keep your progress.</strong></p>"}
+      <h2 style="margin-top:20px">Start over</h2>
+      <p>This erases all lesson results, stars, and badges on this device.</p>
+      <button type="button" class="btn" id="reset">Reset all progress</button>
+    </section>
+    <p class="muted" style="font-size:.88rem">Word Jobs, version 2</p>
+    </div>
+  `, "Settings", "settings");
+  $$('input[name="theme"],input[name="size"]').forEach(r=>r.onchange = ()=>{ state.settings[r.name]=r.value; save(); applySettings(); });
+  $("#unlock").onchange = e=>{ state.settings.unlockAll = e.target.checked; save(); };
+  $("#sound").onchange = e=>{ state.settings.sound = e.target.checked; save(); sfx("yes"); };
+  $("#anim").onchange = e=>{ state.settings.anim = e.target.checked; save(); applySettings(); };
+  wireCopy(); wireLoad(()=>{ $("#mycode").textContent = progressCode(); });
+  $("#reset").onclick = ()=>{
+    if(confirm("Erase all progress, stars, and badges on this device? This cannot be undone.")){
+      const keep = state.settings; state = blank(); state.settings = keep; state.m = 1; save();
+      location.hash = "#/";
+    }
+  };
+}
+
+/* ------------------------------------------------------------------ *
+ *  ROUTER                                                             *
+ * ------------------------------------------------------------------ */
+function route(){
+  const parts = (location.hash.replace(/^#\/?/,"")).split("/").filter(Boolean);
+  if(parts[0]==="lesson" && parts[1]) startLesson(parts[1]);
+  else if(parts[0]==="badges") renderBadges();
+  else if(parts[0]==="settings") renderSettings();
+  else renderHome();
+}
+window.addEventListener("hashchange", route);
+applySettings();
+route();
+</script>
+</body>
+</html>

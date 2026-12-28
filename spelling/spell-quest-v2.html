@@ -1,0 +1,2307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spell Quest</title>
+<meta name="description" content="A spelling adventure for kids, from Grades 1–2 up to Grade 6. Works offline and collects no personal data.">
+<meta name="theme-color" content="#5b3cc4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%89%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#fff8ec; --bg2:#ffe9c7; --card:#ffffff; --ink:#1f2340; --muted:#4a5070;
+  --primary:#5b3cc4; --primary-hover:#4a2fa8; --primary-ink:#ffffff;
+  --accent:#ff7a3d; --good:#11713a; --good-bg:#e1f6e7; --bad:#a8231b; --bad-bg:#fde6e3;
+  --line:#d9cfbd; --focus:#ffbf00; --star:#b07600; --lock:#5f6480;
+  --lvl1:#23854c; --lvl2:#16707f; --lvl3:#6d43c9; --lvl4:#2a62c4; --lvl5:#b33a0b;
+  --radius:18px; --shadow:0 4px 0 rgba(31,35,64,.14);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15172b; --bg2:#1d2040; --card:#22264a; --ink:#f3f1ff; --muted:#c3c6e2;
+    --primary:#9d86ff; --primary-hover:#b3a1ff; --primary-ink:#14122a;
+    --good:#7ee2a2; --good-bg:#16392a; --bad:#ff9f95; --bad-bg:#45201f;
+    --line:#3c4170; --star:#ffcf4d; --lock:#a6aacb;
+    --lvl1:#6fd99a; --lvl2:#6ad2e0; --lvl3:#c2a8ff; --lvl4:#8fb4ff; --lvl5:#ffa577;
+    --shadow:0 4px 0 rgba(0,0,0,.35); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15172b; --bg2:#1d2040; --card:#22264a; --ink:#f3f1ff; --muted:#c3c6e2;
+  --primary:#9d86ff; --primary-hover:#b3a1ff; --primary-ink:#14122a;
+  --good:#7ee2a2; --good-bg:#16392a; --bad:#ff9f95; --bad-bg:#45201f;
+  --line:#3c4170; --star:#ffcf4d; --lock:#a6aacb;
+  --lvl1:#6fd99a; --lvl2:#6ad2e0; --lvl3:#c2a8ff; --lvl4:#8fb4ff; --lvl5:#ffa577;
+  --shadow:0 4px 0 rgba(0,0,0,.35); color-scheme: dark;
+}
+html[data-size="l"]{font-size:118%}
+html[data-size="xl"]{font-size:136%}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", "Trebuchet MS", system-ui, sans-serif;
+  font-size:1.05rem; line-height:1.55; min-height:100vh;
+  -webkit-text-size-adjust:100%;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+body.easy{font-family: Verdana, Tahoma, "Segoe UI", sans-serif; letter-spacing:.05em; word-spacing:.14em; line-height:1.8}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:100;font-weight:700}
+.skip:focus{top:12px}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--ink); outline-offset:2px; box-shadow:0 0 0 7px var(--focus); border-radius:12px}
+h1,h2,h3{line-height:1.2; margin:0 0 .5rem}
+h1{font-size:clamp(1.6rem,4.5vw,2.3rem)}
+h2{font-size:clamp(1.25rem,3.4vw,1.6rem)}
+p{margin:.35rem 0 .8rem}
+a{color:var(--primary)}
+
+/* Top bar */
+.topbar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:2px solid var(--line);
+  padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));}
+.topbar-inner{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.25rem;background:none;border:0;color:var(--ink);cursor:pointer;padding:6px 8px;min-height:48px;font-family:inherit}
+.brand .logo{font-size:1.7rem}
+.hdr-stars{margin-left:auto;font-weight:800;background:var(--bg2);border-radius:999px;padding:6px 14px;white-space:nowrap}
+nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.navbtn{min-height:48px;min-width:48px;padding:6px 12px;border-radius:14px;border:2px solid transparent;background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px}
+.navbtn[aria-current="page"]{background:var(--bg2);border-color:var(--line)}
+.navbtn:hover{background:var(--bg2)}
+@media (max-width:560px){
+  .navbtn .lbl-txt{font-size:.85rem}
+  nav{width:100%} nav ul{justify-content:space-around} .navbtn{flex-direction:column;gap:0;padding:4px 10px}
+  .brand{font-size:1.1rem}
+}
+
+main{max-width:1040px;margin:0 auto;padding:16px max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left))}
+.card{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(16px,3vw,28px)}
+.small{font-size:.92rem;color:var(--muted)}
+.muted{color:var(--muted)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:14px;
+  border:2px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;font-weight:800;cursor:pointer;
+  box-shadow:0 3px 0 var(--ink);touch-action:manipulation;text-decoration:none;transition:transform .08s}
+.btn:hover{background:var(--bg2)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.btn.primary{background:var(--primary);color:var(--primary-ink);border-color:var(--primary);box-shadow:0 3px 0 var(--ink)}
+.btn.primary:hover{background:var(--primary-hover)}
+.btn.big{font-size:1.15rem;padding:14px 24px;min-height:56px}
+.btn.ghost{border-color:var(--line);box-shadow:none}
+.btn[aria-disabled="true"], .btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin-bottom:24px;
+  background:linear-gradient(135deg,var(--card),var(--bg2))}
+.buddy{font-size:clamp(3.5rem,12vw,6rem);line-height:1;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+@media (max-width:520px){.hero{grid-template-columns:1fr;text-align:center}.hero .btn-row{justify-content:center}}
+.bar{height:16px;background:var(--bg2);border:2px solid var(--line);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar > span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--primary));border-radius:999px;transition:width .4s}
+
+/* Levels & lessons */
+.level{margin:28px 0}
+.level-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:3px dashed var(--line);padding-bottom:6px;margin-bottom:14px}
+.level-head .grade{font-size:.95rem;font-weight:700;color:var(--muted)}
+.lesson-grid{list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.lesson-card{width:100%;height:100%;text-align:left;display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:var(--radius);
+  background:var(--card);color:var(--ink);border:2px solid var(--line);border-left:10px solid var(--lc);box-shadow:var(--shadow);
+  font:inherit;cursor:pointer;touch-action:manipulation;min-height:140px;transition:transform .12s}
+.lesson-card:hover{transform:translateY(-3px)}
+.lesson-card .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lesson-card .num{font-weight:800;color:var(--lc)}
+.lesson-card .em{font-size:2rem;line-height:1}
+.lesson-card .ttl{font-weight:800;font-size:1.1rem}
+.lesson-card[aria-disabled="true"]{cursor:not-allowed;opacity:.72;border-left-color:var(--lock)}
+.lesson-card[aria-disabled="true"]:hover{transform:none}
+.pill{display:inline-block;font-size:.85rem;font-weight:800;padding:2px 10px;border-radius:999px;border:2px solid currentColor;margin-top:auto;align-self:flex-start}
+.pill.done{color:var(--good);background:var(--good-bg)}
+.pill.next{color:var(--primary)}
+.pill.locked{color:var(--lock)}
+.stars{color:var(--star);font-size:1.25rem;letter-spacing:2px;white-space:nowrap}
+.stars.big{font-size:clamp(2.6rem,10vw,4rem)}
+
+/* Study */
+.tip{background:var(--bg2);border-style:dashed;margin:14px 0 20px}
+.word-grid{list-style:none;padding:0;margin:12px 0 20px;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}
+.word-chip{width:100%;display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);
+  background:var(--card);color:var(--ink);font:inherit;font-size:1.25rem;font-weight:800;cursor:pointer;text-align:left;touch-action:manipulation}
+.word-chip:hover{border-color:var(--primary)}
+.word-chip .ic{font-size:1.1rem}
+
+/* Quiz */
+.quiz-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.qprog{flex:1;min-width:0}
+.qprog p{margin:0;font-weight:800}
+.score{font-weight:800;white-space:nowrap;margin:0}
+.qcard{text-align:center}
+.mode-tag{display:inline-block;font-size:.9rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.listen{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+.clue{font-size:clamp(1.15rem,3.6vw,1.45rem);font-weight:600;margin:14px auto 18px;max-width:40ch}
+.blank{display:inline-block;width:4.5em;border-bottom:4px solid var(--accent);margin:0 .2em;vertical-align:baseline}
+.answer-input{width:100%;max-width:520px;font:inherit;font-size:clamp(1.6rem,6vw,2.2rem);font-weight:800;text-align:center;letter-spacing:.08em;
+  padding:12px 14px;border-radius:16px;border:3px solid var(--ink);background:var(--card);color:var(--ink)}
+.answer-input:focus-visible{border-color:var(--primary)}
+.lbl{display:block;font-weight:800;margin:8px 0}
+.slots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0 18px;min-height:60px}
+.slot{width:clamp(34px,8vw,48px);height:clamp(46px,10vw,58px);border-bottom:4px solid var(--line);display:flex;align-items:center;justify-content:center;
+  font-size:clamp(1.5rem,5vw,2rem);font-weight:800;border-radius:8px 8px 0 0}
+.slot.filled{background:var(--bg2);border-bottom-color:var(--primary)}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:8px}
+.tile{width:clamp(48px,12vw,60px);height:clamp(52px,13vw,64px);border-radius:14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);
+  font:inherit;font-size:clamp(1.5rem,5vw,1.9rem);font-weight:800;cursor:pointer;box-shadow:0 4px 0 var(--ink);touch-action:manipulation}
+.tile:hover{background:var(--bg2)}
+.tile.used{opacity:.25;box-shadow:none;cursor:default}
+.options{border:0;padding:0;margin:0 auto;max-width:620px}
+.options legend{font-weight:800;margin:0 auto 10px;padding:0}
+.opt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:420px){.opt-grid{grid-template-columns:1fr}}
+.opt{min-height:64px;font:inherit;font-size:clamp(1.3rem,4.5vw,1.6rem);font-weight:800;border-radius:16px;border:2px solid var(--ink);background:var(--card);color:var(--ink);
+  cursor:pointer;box-shadow:0 4px 0 var(--ink);touch-action:manipulation;padding:8px}
+.opt:hover{background:var(--bg2)}
+.opt.correct{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.opt.gone{opacity:.3;text-decoration:line-through}
+.feedback{min-height:1.5em;margin:16px auto 6px;max-width:560px;font-size:1.1rem}
+.fb{border-radius:14px;padding:12px 16px;font-weight:700}
+.fb.good{background:var(--good-bg);color:var(--good);border:2px solid var(--good)}
+.fb.bad{background:var(--bad-bg);color:var(--bad);border:2px solid var(--bad)}
+.fb.info{background:var(--bg2);border:2px solid var(--line)}
+.diff{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:3px;font-size:clamp(1.7rem,6vw,2.4rem);font-weight:800;margin:6px 0;color:var(--ink)}
+.diff span{padding:0 3px;border-radius:6px}
+.diff .fix{background:var(--bad-bg);color:var(--bad);text-decoration:underline wavy;text-underline-offset:6px;outline:2px solid var(--bad)}
+.peekword{font-size:clamp(1.8rem,7vw,2.6rem);font-weight:800;letter-spacing:.06em}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+
+/* Results */
+.results{text-align:center}
+.results .big-emoji{font-size:clamp(4rem,14vw,6rem);line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;list-style:none;padding:0}
+.chips li{background:var(--bg2);border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:800}
+
+/* Badges */
+.badge-grid{list-style:none;padding:0;margin:16px 0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}
+.badge{text-align:center;padding:16px;border-radius:var(--radius);border:2px solid var(--line);background:var(--card);box-shadow:var(--shadow);height:100%}
+.badge .be{font-size:3rem;line-height:1.1}
+.badge.locked .be{filter:grayscale(1);opacity:.35}
+.badge h3{font-size:1.05rem;margin:.4rem 0 .2rem}
+.badge p{font-size:.92rem;color:var(--muted);margin:0 0 .5rem}
+.badge .st{font-weight:800;font-size:.85rem}
+.badge.earned{border-color:var(--star)}
+.badge.earned .st{color:var(--good)}
+.newbadges .badge{animation:pop .6s ease-out}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+
+/* Settings */
+.settings-grid{display:grid;gap:16px}
+fieldset.set{border:2px solid var(--line);border-radius:var(--radius);padding:14px 18px;background:var(--card)}
+fieldset.set legend{font-weight:800;padding:0 6px;font-size:1.1rem}
+.radio-row{display:flex;flex-wrap:wrap;gap:8px}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;width:1px;height:1px}
+.choice span{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:8px 16px;border-radius:14px;border:2px solid var(--line);font-weight:700;cursor:pointer;background:var(--card)}
+.choice input:checked + span{border-color:var(--primary);background:var(--bg2);box-shadow:inset 0 0 0 2px var(--primary)}
+.choice input:checked + span::before{content:"✓";font-weight:900}
+.choice input:focus-visible + span{outline:3px solid var(--ink);box-shadow:0 0 0 7px var(--focus)}
+.switch{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:700;cursor:pointer}
+.switch input{width:28px;height:28px;accent-color:var(--primary);flex:none}
+textarea{width:100%;min-height:90px;font:inherit;font-size:.9rem;border-radius:12px;border:2px solid var(--line);padding:10px;background:var(--card);color:var(--ink)}
+details{border:2px solid var(--line);border-radius:14px;padding:10px 16px;background:var(--card);margin:8px 0}
+summary{font-weight:800;cursor:pointer;min-height:40px;display:flex;align-items:center}
+
+/* Toast & confetti */
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;max-width:min(92vw,480px);pointer-events:none}
+#toast .t{background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:pop .4s}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%}
+.warn{background:var(--bad-bg);color:var(--bad);border:2px solid var(--bad);border-radius:14px;padding:10px 14px;font-weight:700}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media (forced-colors: active){
+  .btn,.tile,.opt,.lesson-card,.word-chip{border:2px solid ButtonText}
+  .bar > span{background:Highlight}
+}
+
+/* ---------- version 2 additions ---------- */
+.lbl{margin:8px 0}
+.center{text-align:center}
+summary{min-height:44px}
+.quiz-head .btn{min-width:48px}
+.word-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,10.4rem),1fr))}
+.word-chip{overflow-wrap:anywhere;min-width:0}
+.quiz-head{flex-wrap:wrap;gap:8px 12px}
+.qprog{flex:1 1 5.5rem}
+.qprog p{white-space:nowrap}
+@media (min-width:561px){.word-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,13.5rem),1fr))}.opt-grid.three .opt{font-size:1.3rem}html[data-size="l"] .opt-grid.three{grid-template-columns:1fr}}
+@media (max-width:560px){.word-chip{font-size:1.05rem;padding:8px 8px;gap:6px}.sortword .word-chip{padding:8px 16px}}
+.card + p{margin-top:16px}
+.choice span span{display:inline;min-height:0;padding:0;border:0;background:none}
+.choice input:checked + span span{box-shadow:none}
+.codeform{margin-bottom:8px;padding:14px 18px}
+.codeform .lbl{margin-top:0}
+.coderow{display:flex;gap:10px}
+.coderow input{flex:1;min-width:0;min-height:48px;font:inherit;font-family:ui-monospace,Consolas,monospace;padding:8px 12px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink)}
+#code-msg{margin:.4rem 0 0;color:var(--ink);font-weight:700}
+#code-msg:empty{display:none}
+.codebox{border:3px dashed var(--primary);border-radius:var(--radius);background:var(--bg2);padding:14px;margin:18px auto 8px;max-width:460px}
+.codebox h2{font-size:1.15rem}
+.bigcode{font-family:ui-monospace,Consolas,"Courier New",monospace;font-weight:800;font-size:clamp(1.15rem,5.4vw,1.7rem);letter-spacing:.04em;margin:.2rem 0 .6rem;overflow-wrap:anywhere}
+.codebox .small{margin:.5rem 0 0;color:var(--ink)}
+.study-top{margin:12px 0 8px}
+.study-top p,.study-top h1{margin:0}
+.idea{display:flex;gap:14px;align-items:flex-start}
+.buddy.sm{font-size:clamp(2.4rem,9vw,3.6rem);flex:none}
+.bubble{flex:1;min-width:0;background:var(--bg2);border-radius:var(--radius);padding:14px 18px;font-size:1.12rem}
+.bubble p{margin:.3rem 0}
+.bubble .ex{font-size:1.3rem;font-weight:800;margin-top:.7rem}
+.stepno{text-align:center;margin:.8rem 0 0}
+.guide{font-size:1.25em}
+.recur{margin:.2rem 0;font-weight:700}
+.quiz-head .score{font-size:1.05rem}
+.quiz-head .btn{padding:8px 12px;flex:none}
+.qcard{padding-top:14px}
+.qcard h1{margin:.2rem 0;font-size:clamp(1.35rem,4.5vw,1.9rem)}
+.qcard h1:focus{outline:none;box-shadow:none}
+.clue:empty{display:none}
+.clue .filled{color:var(--good);text-decoration:underline;text-underline-offset:4px}
+.goofed{color:var(--bad);font-weight:800}
+.goofline{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 4px;max-width:560px;margin:0 auto}
+.gword{min-height:46px;min-width:44px;font:inherit;font-size:clamp(1.2rem,4.4vw,1.5rem);font-weight:700;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:4px 10px;cursor:pointer;touch-action:manipulation}
+.gword:hover{background:var(--bg2)}
+.slot{border-bottom-color:var(--muted)}
+.slots.wide .slot{width:auto;min-width:72px;padding:0 10px}
+.tile.part{width:auto;min-width:64px;padding:0 16px}
+.opt-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt{overflow-wrap:anywhere}
+@media (max-width:560px){.opt-grid.three{grid-template-columns:1fr}.opt-grid.three .opt{min-height:54px}}
+@media (max-width:420px){.opt-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.opt{font-size:1.1rem;padding:6px 4px}}
+@media (max-width:360px){.opt-grid{grid-template-columns:1fr}}
+html[data-size="xl"] .opt-grid{grid-template-columns:1fr}
+@media (max-width:420px){html[data-size="l"] .opt-grid,body.easy .opt-grid{grid-template-columns:1fr}}
+.options legend{font-size:clamp(1.1rem,3.6vw,1.35rem);text-align:center;width:100%}
+.sortword{margin:6px 0 14px;min-height:60px}
+.sortword .word-chip{width:auto;display:inline-flex;font-size:1.6rem;border-color:var(--ink)}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:620px;margin:0 auto}
+.box{font:inherit;background:var(--bg2);color:var(--ink);border:2px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);padding:12px 8px;min-height:150px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;touch-action:manipulation;overflow-wrap:anywhere}
+.box:hover{border-color:var(--primary)}
+.boxed{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.inbox{background:var(--card);border-radius:10px;padding:0 8px;font-weight:700;font-size:.98rem}
+.inbox.moved{color:var(--bad)}
+.feedback{min-height:0}
+.fb p{margin:0 0 .3rem}
+.fb .why{color:var(--ink);font-weight:500}
+.answer-input{max-width:min(520px,100%)}
+dialog#tips{border:3px solid var(--ink);border-radius:var(--radius);background:var(--card);color:var(--ink);padding:16px;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto}
+dialog#tips::backdrop{background:rgba(10,10,30,.6)}
+.tip-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.tip-top p{margin:0}
+.results .big-emoji{font-size:clamp(3rem,11vw,5rem)}
+.results details{text-align:left}
+#toast{bottom:auto;top:calc(76px + env(safe-area-inset-top))}
+@media (max-width:560px){.wide-only{display:none} body.in-quiz nav{display:none} body.in-quiz main{padding-top:10px} .listen{gap:8px;margin:8px 0} .listen .btn{padding:8px 12px} .clue{margin:8px auto 10px} .hero{gap:6px} .hero .buddy{font-size:3rem} .hero p{margin:.2rem 0 .4rem} main{padding-left:12px;padding-right:12px}}
+html[data-anim="off"] *,html[data-anim="off"] *::before,html[data-anim="off"] *::after{animation:none!important;transition:none!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="brand" data-act="nav" data-to="map" aria-label="Spell Quest home"><span class="logo" aria-hidden="true">🐉</span> Spell Quest</button>
+    <span class="hdr-stars" id="hdr-stars" aria-live="off"></span>
+    <nav aria-label="Main">
+      <ul>
+        <li><button class="navbtn" data-act="nav" data-to="map"><span aria-hidden="true">🗺️</span><span class="lbl-txt">Map</span></button></li>
+        <li><button class="navbtn" data-act="nav" data-to="badges"><span aria-hidden="true">🏅</span><span class="lbl-txt">Badges</span></button></li>
+        <li><button class="navbtn" data-act="nav" data-to="settings"><span aria-hidden="true">⚙️</span><span class="lbl-txt">Settings</span></button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section id="screen-map" aria-label="Lesson map"></section>
+  <section id="screen-study" aria-label="Study words" hidden></section>
+  <section id="screen-quiz" aria-label="Spelling challenge" hidden></section>
+  <section id="screen-results" aria-label="Lesson results" hidden></section>
+  <section id="screen-badges" aria-label="Badges" hidden></section>
+  <section id="screen-settings" aria-label="Settings" hidden></section>
+</main>
+
+<div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<dialog id="tips" aria-label="Spelling ideas"></dialog>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+'use strict';
+/* ============================================================
+   Spell Quest, version 2. An offline spelling adventure.
+   No personal data is collected. Progress is stored only in this
+   browser's local storage on this device.
+   ============================================================ */
+
+const LEVELS = [
+  {id:1, grade:'Grades 1–2', title:'Sprout Meadow', emoji:'🌱', color:'var(--lvl1)'},
+  {id:2, grade:'Grade 3',    title:'Puzzle Forest', emoji:'🌲', color:'var(--lvl2)'},
+  {id:3, grade:'Grade 4',    title:'Crystal Caves', emoji:'💎', color:'var(--lvl3)'},
+  {id:4, grade:'Grade 5',    title:'Sky Islands',   emoji:'☁️', color:'var(--lvl4)'},
+  {id:5, grade:'Grade 6',    title:'Dragon Peak',   emoji:'🐉', color:'var(--lvl5)'},
+  {id:6, grade:'All grades', title:'Dragon’s Lair', emoji:'🐲',  color:'var(--lvl5)'}
+];
+
+const LESSONS = [
+  {id:'L1', level:1, emoji:'🐱', title:'Short Vowel Sounds'},
+  {id:'L2', level:1, emoji:'🎂', title:'Magic E & Vowel Teams'},
+  {id:'L3', level:1, emoji:'👀', title:'Sight Word Stars'},
+  {id:'L4', level:2, emoji:'⛈️', title:'Blends & Digraphs'},
+  {id:'L5', level:2, emoji:'📦', title:'Plurals & Endings'},
+  {id:'L6', level:2, emoji:'🌻', title:'Compound Words'},
+  {id:'L7', level:3, emoji:'🔦', title:'Tricky Vowel Teams'},
+  {id:'L8', level:3, emoji:'🧩', title:'Prefixes & Suffixes'},
+  {id:'L9', level:3, emoji:'👯', title:'Sound-Alike Words'},
+  {id:'L10', level:4, emoji:'🎈', title:'Double Trouble'},
+  {id:'L11', level:4, emoji:'🏰', title:'Silent Letters'},
+  {id:'L12', level:4, emoji:'📺', title:'The \u201cShun\u201d Sound'},
+  {id:'L13', level:5, emoji:'🔭', title:'Greek & Latin Roots'},
+  {id:'L14', level:5, emoji:'🛋️', title:'Tricky Endings'},
+  {id:'L15', level:5, emoji:'🏆', title:'Champion Challenge'},
+  {id:'L16', level:6, emoji:'🐲', title:'Dragon Boss', boss:true}
+];
+/* Word banks. One word per line:  word | sentence | likely misspellings | why note (optional)
+   "sun+flower~flour,son" also gives the parts, and spare parts that do not belong.
+   A line that starts with @ is the "why" for the words under it. "=their" marks a real sound-alike word. */
+const BANK = {
+L1:`
+@The a is short and quick, like the a in apple.
+cat|The ___ curled up on the warm rug.|catt cet catte caat
+hand|Raise your ___ if you know the answer.|hannd hande hnad haand
+crab|The ___ walked sideways across the sand.|crabb crabe crrab craab
+lamp|Turn on the ___ so we can see in the dark.|lammp lampe lemp laamp
+snack|I ate a crunchy ___ after school.|snak snac snacke snakc
+flag|Our school ___ flaps at the top of the pole.|flagg flage falg flaag
+@The e is short and quick, like the e in egg.
+bed|I read a book in ___ every night.|bedd behd bde beid
+tent|We slept in a ___ on our camping trip.|tennt tente tetn tynt
+nest|Three blue eggs sat in the robin’s ___.|nesst neste nist nesht
+belt|My pants fall down if I forget my ___.|bellt belte bilt beltt
+sled|My ___ zoomed down the icy hill.|sledd slede sleed slled
+@The i is short and quick, like the i in igloo.
+fish|A gold ___ swam around the bowl.|fich fissh fishe fihs
+milk|I poured ___ on my cereal.|millk milck melk mikl
+swim|Ducks can ___ before they can fly.|swimm swime siwm swem
+grin|The clown had a huge ___ on his face.|grinn grine griin grinne
+stick|My dog will fetch any ___ I throw.|stik stic stikc stike
+ship|The pirate ___ had tall black sails.|shipp shipe sihp chipp
+@The o is short and quick, like the o in octopus.
+dog|My ___ wags his tail when I get home.|dogg dawg dogh
+frog|The green ___ hopped onto a lily pad.|frogg froge forg frawg
+stop|The bus will ___ at the corner.|stopp sotp stawp stoap
+clock|The ___ on the wall says it is noon.|clok cloc klock clokc
+sock|There is a hole in my left ___.|sok socc sockk sokc
+spot|The dog has a black ___ over one eye.|spott spote psot spawt
+@The u is short and quick, like the u in up.
+sun|The ___ is shining brightly today.|sune zun snu suun
+jump|Can you ___ over the puddle?|jummp jumpe jupm jumpp
+drum|She taps the ___ with two sticks.|drumm drume jrum durm
+truck|A big ___ carried the dirt away.|truk truc chruck trukc
+brush|Use a ___ to untangle your hair.|brussh bruch brushe bursh
+plum|I bit into a juicy purple ___.|plumm pulm plam plumn
+duck|The ___ went quack at my sandwich.|duk duc dukc duckk
+`,
+L2:`
+@Magic e: the silent e at the end makes the vowel say its name.
+cake|We baked a chocolate ___ for the party.|caik kake cayk cakke
+bike|I ride my ___ to the park.|bick biek bikke biike
+home|After school, we walked ___ together.|hoam hoem hoome
+cute|The puppy is so small and ___.|kute cuet qute cutte
+grape|I tossed a ___ into the air and caught it in my mouth.|grapp graep greap
+whale|The blue ___ is bigger than a bus.|whael whail wayle whalle
+smile|Look at the camera and ___!|smyle smiel smille smial
+slide|I zoomed down the ___ at the playground.|slied slyde slidde
+stone|She skipped a flat ___ across the pond.|stoen stoan stoon
+rope|Hold the ___ tight and climb up.|roap roep roppe roope
+flute|My sister plays the ___ in the school band.|floot fluet flutte fluit
+cube|A ___ has six square sides.|qube cueb kube cubbe
+@The team ai or ay says the name of the letter a. Use ay at the end of a word.
+rain|Bring an umbrella in case of ___.|rayn rian rainn
+play|Let’s ___ tag at recess.|plai pley plaiy playe
+train|The ___ rolled along its tracks.|trayn traine trian treyn
+paint|We used blue ___ on the bedroom walls.|paynt painte piant paent
+snail|A ___ carries its house on its back.|snayl snaile snial snael
+spray|A skunk can ___ something very stinky.|sprai sprey spraiy spraye
+@The team ee or ea says the name of the letter e.
+feet|My ___ got wet in the snow.|feate feete feit feett
+tree|A bird built a nest in the ___.|trea trei treee treei
+sleep|Bats ___ upside down all day.|sleap slepe sleip slepp
+wheel|My hamster runs all night on his squeaky ___.|whele wheil weehl
+beach|We built a sandcastle at the ___.|beche beich baech beachh
+dream|I had a ___ that I could fly.|dreem dreme driem dreamm
+@The team oa or ow says the name of the letter o. Use ow at the end of a word.
+boat|We sailed the little ___ across the lake.|boate baot boatt
+snow|We built a fort out of ___.|snoe snoa snowe snwo
+toast|I spread jam on my ___.|toste taost toest
+goat|The ___ tried to eat my homework.|gote goate gaot goet
+road|The car drove down the bumpy ___.|roade raod roadd
+glow|Fireflies ___ in the dark.|gloe gloa glowe golw
+`,
+L3:`
+said|Mom ___ we could have pizza tonight.|sed sayd siad sedd|Say “sed,” but spell it s-a-i-d.
+have|I ___ two pet hamsters.|hav haev havv hafe|No English word likes to end in v, so a silent e helps out.
+they|Where are ___ going after lunch?|thay thei tehy thaye|Look for “the” at the start, then add y.
+were|We ___ late because of the traffic.|wer wur whur werre|Were has no h. It is the past of are.
+friend|My best ___ sits next to me in class.|freind frend frende|Remember: a friend to the end. Fri + end.
+there|Put your backpack over ___ by the door.|thier ther thare theer|There is a place word. It has here inside it.
+could|I wish I ___ fly like a bird.|cood culd coud kould|O, U, Lucky Duck! Could, would and should all end in ould.
+again|Can we play that game ___?|agian agenn againe|It rhymes with ten, but it is spelled like a + gain.
+because|I wore a coat ___ it was cold.|becuz becuase becaus becase|Big Elephants Can Always Understand Small Elephants.
+what|Do you know ___ time it is?|wut whut waht whatt|It has hat inside: w + hat.
+does|My robot ___ all my chores.|duz dus doess|It is do + es, even though it says “duz.”
+gone|The cookies are all ___, and the dog looks guilty.|gawn goen gonn gonne|It is go + ne. The e is quiet and does not make a long o.
+every|I brush my teeth ___ morning.|evry evrey everey evary|Ever is hiding inside: ever + y.
+people|Hundreds of ___ came to the parade.|peeple peple poeple peopel|There is a sneaky silent o: pe-o-ple.
+once|I have been to the zoo only ___.|wunce onse wonce onec|It sounds like “wunss,” but it starts like one.
+where|Do you know ___ I left my shoe?|wher wehre whare|Where asks about a place, and it has here inside it.
+who|Guess ___ is at the door!|whoo hwo whu whoe|The w is silent, and the o says “oo.”
+would|I ___ love a pet dragon.|wuld woud wolud woulde|O, U, Lucky Duck! It is in the ould family.
+should|You ___ wear a helmet on your bike.|shood shuld shoud shulde|O, U, Lucky Duck! It is in the ould family.
+many|How ___ jelly beans are in the jar?|meny manny mennie maney|It sounds like “menny,” but it starts like man.
+always|My cat ___ wakes me up too early.|allways alwayz alwaz alweys|One l only: al + ways.
+another|May I have ___ taco, please?|anuther anothor anothur annother|It is an + other pushed together.
+school|Our ___ has a new playground.|skool scool schol shcool|The ch says “k” here: s-ch-ool.
+your|Is this ___ jacket or mine?|yor yoor yuor youre|It is you + r. It means it belongs to you.
+only|There is ___ one slice of pizza left.|onely onley ownly olny|It comes from one, but it drops the e: on + ly.
+come|Please ___ to my birthday party.|kome comme coem|The o says “uh,” and the e is quiet.
+give|I will ___ you half of my sandwich.|giv gieve givv geve|It ends in v + silent e, just like have.
+two|A bicycle has ___ wheels.|twoo tuw twu twoe|The w is silent. Think of twin and twice.
+any|Do we have ___ popcorn left?|eny anny enny aney|It sounds like “enny,” but it starts like an.
+walk|I ___ my dog around the block.|wawk walke wakl walck|The l is quiet, just like in talk and chalk.
+`,
+L4:`
+@Two letters team up to make one new sound: ch, sh or th.
+chicken|The ___ laid an egg in the barn.|chiken chikin chickin shicken
+shadow|My ___ follows me on sunny days.|shaddow shado chadow shadoe
+thunder|The ___ was so loud it shook the windows.|thundr thundur tunder thunnder
+cheese|A pizza is not a pizza without gooey ___.|chease cheeze cheess sheese
+lunch|I ate my ___ in the school cafeteria.|lunsh lunche luntch lunhc
+branch|The owl sat on a ___ of the old oak.|bransh brantch branche barnch
+shell|The turtle hid inside its ___.|shel shelle chell shehl
+shampoo|Use ___ to wash your hair.|shampu shampo champoo shammpoo
+thirsty|Drink some water if you are ___.|thursty thirstey tirsty
+tooth|My loose ___ finally fell out.|tuth toothe toof tooht
+@The team wh starts many words. The h is hard to hear, so remember to write it.
+whistle|The coach blew her ___ to start the game.|wistle whissle whistel whisle
+whisper|Please ___, because the baby is asleep.|wisper whispur whispper whispir
+wheat|Farmers grow ___ to make bread.|wheet wheate wheit whaet
+@The team ph makes the f sound.
+phone|Grandpa called us on the ___.|fone phoan phonne foan
+elephant|The ___ sprayed water from its trunk.|elefant elephent eliphant elaphant
+dolphin|A ___ jumped out of the ocean waves.|dolfin dolphen dolphinn dalphin
+alphabet|There are 26 letters in the ___.|alfabet alphabit alphebet alphabeet
+@The letters gh can sound like f at the end of a word.
+laugh|His silly jokes always make me ___.|laff lauf laghf laughf
+@The first letter is hiding. In kn the k is silent, and in wr the w is silent.
+knock|Please ___ on the door before you come in.|nock knok knoc konck
+knee|I fell and scraped my ___.|kneee knea knei nkee
+knife|Cut the bread with a ___.|nife knyfe knief kniffe
+wrist|I wear a watch on my ___.|rist wrisst wirst wriste
+@This word has a blend. Say it slowly so you catch every sound.
+splash|The kids love to ___ in the pool.|spash splach splashe spalsh
+stretch|Always ___ before you go for a run.|strech stretsh strecth sretch
+sprinkle|Let’s ___ cheese on the pasta.|sprinkel sprincle sprinkul springkle
+strong|You must be ___ to lift that heavy box.|stronge srong strawng
+squeeze|If you ___ the lemon, juice squirts out.|sqeeze squeze squeaze skweeze
+scratch|My cat will ___ the couch with her claws.|scrach skratch scracth scrath
+thread|Mom used a needle and ___ to fix my shirt.|thred threed thraed threadd
+spring|Flowers bloom in the ___, after winter.|sping spirng sprign
+`,
+L5:`
+@Words that end in x, s, sh or ch need es. You can hear an extra beat.
+box+es~s,ies|We packed our toys into ___.|boxs boxxes boxis boxies
+dish+es~s,ies|I helped wash the ___ after dinner.|dishs dishis disches dishies
+fox+es~s,ies|Two red ___ peeked out of their den.|foxs foxxes foxis
+lunch+es~s,ies|We packed two ___ for the field trip.|lunchs lunchis lunchies lunshes
+glass+es~s,ies|I need my ___ to read the board.|glasss glases glassis
+peach+es~s,ies|We picked fuzzy ___ to make a pie.|peachs peechs peachis peachies
+@The word ended in a consonant + y, so the y turned into i before es.
+bab+ies~ys,yes|The ___ were sleeping in the nursery.|babys babyes babbies babeis
+stor+ies~ys,yes|Grandma tells the best ___.|storys storyes storries
+pupp+ies~ys,yes|The dog had five wiggly ___.|puppys puppyes pupies puppeys
+cherr+ies~ys,yes|I put two red ___ on my sundae.|cherrys cherryes cheries cherreys
+cit+ies~ys,yes|Paris and Tokyo are big ___.|citys cityes citties citees
+@The f sound changed to v, and then es was added.
+lea+ves~fs,fes|The ___ turn orange in the fall.|leafs leefs leavs leeves
+wol+ves~fs,fes|The ___ howled at the moon.|wolfs wolfes wolvs woolves
+kni+ves~fs,fes|Be careful, because those ___ are sharp.|knifes knifs knivs nives
+shel+ves~fs,fes|The library ___ are full of books.|shelfs shelfes shelvs shellves
+@Short vowel + one consonant, so the last letter doubled before the ending.
+hop+ping~ing,eing|The bunny went ___ across the yard.|hoppin hoppng hopeing hoppeing
+run+ning~ing,eing|She was ___ to catch the bus.|runing runnin runeing runnning
+swim+ming~ing,eing|We went ___ in the lake all summer.|swiming swimmin swimeing swimmming
+clap+ping~ing,eing|Everyone was ___ after the show.|claping clappin clapeing clappping
+stop+ped~ed,d|The rain ___ just in time for our game.|stoped stopd stoppd
+@The silent e dropped off before the new ending.
+smil+ed~eed,led|The baby ___ at me.|smild smileed smilled smiyled
+bak+ing~eing,king|We are ___ cookies for the class party.|bakeing bakking bakin backeing
+danc+ed~eed,ced|We ___ until our feet hurt.|danceed danct dansed dancd
+hik+ing~eing,king|We went ___ up a steep mountain trail.|hikeing hikking hikin hyking
+@The word ended in a consonant + y, so the y turned into i before ed.
+carr+ied~yed,yd|Dad ___ the heavy bags inside.|carryed caried carryd carreed
+cr+ied~yed,yd|The baby ___ until she got her bottle.|cryed cryd crid criyed
+hurr+ied~yed,yd|We ___ so we would not miss the bus.|hurryed huried hurryd hurreed
+tr+ied~yed,yd|I ___ sushi for the first time.|tryed tryd triedd triyed
+@A vowel comes before the y, so the y stays and you just add s.
+monkey+s~es,ies|The ___ swung from branch to branch.|monkies monkeyes munkeys monkeis
+turkey+s~es,ies|Wild ___ gobbled in the field.|turkeyes turkys terkeys
+`,
+L6:`
+@It is two small words glued together. Spell each one, then join them.
+sun+flower~flour,son|The ___ grew taller than the fence.|sunflour sonflower sunnflower sunflowr
+rain+bow~boa,rane|A ___ appeared after the storm.|rainebow ranebow rainbo raynbow
+foot+ball~bawl,fut|We played ___ in the backyard.|footbal futball foottball footboll
+home+work~werk,hoam|I finished my ___ before dinner.|homwork homewurk homewerk hoamwork
+birth+day~berth,dey|My ___ party is on Saturday.|birfday berthday brithday birthdey
+cup+cake~cap,kake|I put sprinkles on my ___.|cupcaik cuppcake cupkake cubcake
+note+book~not,bok|Write your answers in your ___.|notbook notebok noatbook noteboock
+back+pack~bak,pak|My ___ is full of books.|bakpack backpak backpakc
+pop+corn~pap,korn|We ate ___ at the movies.|popcorne poppcorn popkorn papcorn
+tooth+brush~teeth,brus|Don’t forget to pack your ___.|toothbrus tothbrush toothbruch toofbrush
+snow+man~sno,men|We gave our ___ a carrot nose.|snoman snowmann sknowman
+bed+room~bad,rume|Clean your ___ before your friends sleep over.|bedrom beddroom bedrume badroom
+sea+shell~see,shel|I found a pink ___ on the beach.|seashel seeshell seashelle seeshel
+grass+hopper~gras,hoper|A green ___ jumped off a blade of grass.|grashopper grasshoper grasshoppor grasshoppur
+skate+board~skat,bored|She did a trick on her ___.|skatebored skateborad skatboard skaitboard
+air+plane~are,plain|The ___ landed on the runway.|airplain airplan airoplain airplaine
+butter+fly~buter,flie|The caterpillar turned into a ___.|buterfly butterfli buttarfly butterflie
+pan+cake~pen,kake|I poured syrup on my ___.|pankake panncake pancaek pancacke
+light+house~lite,hows|The ___ warned ships about the rocks.|litehouse lighthous lihgthouse lighthowse
+basket+ball~baskit,bawl|She shot the ___ through the hoop.|basketbal baskitball baskettball baskeball
+jelly+fish~jely,fich|A ___ stung me in the ocean.|jelyfish jellifish jellyfich gellyfish
+side+walk~sid,wok|Ride your scooter on the ___, not in the street.|sidwalk sidewak sidewok sidewolk
+rain+coat~rane,cote|My yellow ___ kept me dry.|raincote raynecoat raincoate rainecoat
+door+bell~dor,bel|Ding dong! Someone rang the ___.|doorbel dorbell doorbelle dorebell
+thunder+storm~thunda,starm|Lightning flashed during the ___.|thunderstrom thundrstorm thundarstorm thunderstorme
+space+ship~spase,chip|The astronaut climbed into the ___.|spacship spaseship spaceshipp spaiceship
+book+shelf~buk,shelve|Put the novel back on the ___.|bookshelve bookself bukshelf bookshelff
+sail+boat~sale,bote|Wind pushed the ___ across the bay.|saleboat sailbote saylboat sailboate
+camp+fire~kamp,fier|We toasted marshmallows over the ___.|campfier kampfire campfyre camppfire
+earth+quake~erth,quack|The ___ shook the whole city.|earthqake erthquake earthquak earthquacke
+`,
+L7:`
+@Here the long e sound is spelled ie: i before e.
+believe|I ___ you can do it!|beleive beleeve bilieve
+piece|May I have a ___ of pie?|peice peece piese
+field|The cows ate grass in the ___.|feild feeld fieled fild
+shield|The knight blocked the sword with his ___.|sheild sheeld shild shielde
+thief|The ___ stole the diamond necklace.|theif theef thiefe thif
+relief|It was a ___ to find my lost homework.|releif releef relife relif
+@After c, the pair flips: e comes before i.
+receive|Did you ___ my letter?|recieve receve reseive receeve
+ceiling|A spider crawled across the ___.|cieling sieling ceeling cealing
+receipt|The store gave us a ___ after we paid.|reciept receit receet recete
+deceive|A spy uses a disguise to ___ people.|decieve deceve deseive deceeve
+@When the sound is a long a, the pair is ei, and gh is silent.
+neighbor|Our ___ waves to us every morning.|nieghbor nayber neigbor neighber
+eight|An octopus has ___ arms.|eigth eght ieght eaght
+weigh|Step on the scale to see how much you ___.|wiegh weih weygh weagh
+sleigh|Two horses pulled the ___ over the snow.|sliegh sleih slaigh sleygh
+@This word breaks the “i before e” rule, so learn it by heart.
+weird|That was a ___ dream about talking socks.|wierd weerd wierdd wird
+neither|I like ___ spinach nor mushrooms.|niether neether neithor
+seize|The pirates tried to ___ the treasure ship.|sieze seeze ceize
+@Here ough says a long o, like the o in go.
+though|It was sunny, even ___ the forecast said rain.|thow thogh thoe thouhg
+dough|Roll out the pizza ___ on the counter.|doughe dowgh dohgh duogh
+although|I finished the race, ___ I came in last.|allthough althogh althouhg althoh
+@Here ough says “oo,” like the oo in moon.
+through|The train went ___ the tunnel.|thruogh throo throogh throuhg
+@Here gh sounds like f.
+enough|Is there ___ cake for everyone?|enuff enouf enugh enouhg
+cough|Cover your mouth when you ___.|coff cof couhg kough
+tough|This steak is so ___ that I can hardly chew it.|touf toughf touhg tuffh
+rough|Sandpaper feels ___, not smooth.|ruf rouf rouhg roughf
+@The gh is silent in ought and aught words.
+thought|I ___ my socks matched, but they did not.|thougt thot thawt thout
+bought|We ___ snacks at the store.|bougt bawt bougth bouhgt
+caught|The goalie ___ the ball with both hands.|cought cawt caugt cauhgt
+daughter|The queen’s ___ is a princess.|dauter doughter daugter dawter
+taught|My uncle ___ me how to juggle.|tought taugt tauhgt
+`,
+L8:`
+@The prefix un- means not, or do the opposite. The base word stays whole.
+un+happy~dis,mis|The puppy looked ___ in the rain.|unhapy unnhappy unhappie onhappy
+un+lock~dis,mis|Use this key to ___ the treasure chest.|unlok unnlock unlocke onlock
+un+fair~dis,mis|It is ___ if one team gets extra players.|unfare unnfair unfaire unfear
+un+usual~dis,mis|A purple cow would be very ___.|unusal unnusual unusuall unushual
+@The prefix re- means again. The base word stays whole.
+re+write~un,dis|Please ___ your answer neatly.|rewright rewrit reewrite rerite
+re+build~un,mis|After the storm, we had to ___ the fort.|rebild rebuilde reebuild rebuid
+re+fill~un,mis|May I ___ my empty water bottle?|refil reefill refille reffill
+@The prefix dis- means not, or the opposite. The base word stays whole.
+dis+appear~un,mis|The magician made the coin ___.|dissappear disapear disappeer dissapear
+dis+like~mis,re|I love carrots, but I ___ beets.|dislik disslike dislyke deslike
+dis+agree~mis,un|We ___ about which movie is best.|dissagree disagre disagrea desagree
+dis+obey~mis,re|A well-trained dog will not ___ its owner.|dissobey disobay disobee desobey
+@The prefix mis- means wrongly. The base word stays whole.
+mis+spell~dis,spel|Try not to ___ your own name!|mispell misspel misspelle missspell
+mis+place~dis,un|If I ___ my keys again, I will be locked out.|missplace misplase misplaice messplace
+mis+understand~dis,re|Speak clearly so that nobody will ___ you.|missunderstand misunderstend misunderstande misundrstand
+mis+behave~dis,re|Puppies often ___ and chew on shoes.|missbehave misbehav misbehaive misbeehave
+@The prefix pre- means before. The base word stays whole.
+pre+view~un,vue|We watched a ___ of the new movie.|prevew preveiw preeview previewe
+pre+heat~un,mis|Did you ___ the oven before baking?|preheet prehete preeheat pryheat
+pre+school~re,skool|My little brother is four and goes to ___.|preskool prescool preeschool preschol
+@The suffix -ful means full of. As an ending, it has just one l.
+care+ful~full,less|Be ___ with the glass vase.|carefull cairful carefle
+thank+ful~full,less|I am ___ for my family.|thankfull thankfel thancful thankfle
+help+ful~full,less|A map is ___ when you are lost.|helpfull helpfel hepful helpfle
+power+ful~full,less|The ___ engine pulled fifty train cars.|powerfull powrful powerfle pouerful
+@The suffix -less means without. It always has two s’s.
+hope+less~ness,les|The puzzle seemed ___ until I found the corner piece.|hopless hopeles hoapless hopelesse
+fear+less~ness,les|The ___ firefighter ran into the smoke.|fearles feerless fierless fearlesse
+care+less~ness,les|A ___ painter spilled paint on the rug.|careles cairless carelesse carelss
+@The suffix -ly tells how something is done. Add it to the whole word.
+quick+ly~ley,li|The cheetah ran ___.|quikly quickley quicly quickli
+safe+ly~ley,li|The plane landed ___ in the storm.|safly safley saefly safeley
+@The suffix -ness turns a describing word into a thing.
+kind+ness~nes,less|Her ___ made everyone smile.|kindnes kyndness kindniss kindnest
+dark+ness~nes,less|A flashlight helps you see in the ___.|darknes darckness darkniss darknest
+ill+ness~nes,less|She stayed home from school with an ___.|illnes ilness illniss ellness
+`
+};
+Object.assign(BANK, {
+L9:`
+their|The kids put on ___ coats.|=there thier thair theer|Their means it belongs to them. There is a place.
+weather|The ___ is perfect for a picnic.|=whether weathur wheather weathor|Weather is rain or shine, and you eat outside in it: w-ea-ther. Whether means if.
+whether|I can’t decide ___ to read or draw.|=weather wheather whethur whather|Whether is about a choice. Weather is rain or shine.
+knight|The ___ rode a white horse.|=night knite nihgt knigth|A knight wears armor. Night is when it is dark.
+flour|You need ___ to bake bread.|=flower flowre flouer flowr|Flour is for baking. A flower grows in a garden.
+brake|Press the ___ to stop your bike.|=break braik brayk braek|A brake stops things. Break means to smash.
+break|Be careful not to ___ the window.|=brake braek breik breack|Break means to smash. A brake stops things.
+pair|I got a new ___ of sneakers.|=pear =pare payr paier|A pair is two. A pear is a fruit.
+hour|The movie lasts one ___.|=our houre hower howr|An hour is 60 minutes. Our means it belongs to us.
+waist|The belt was too big for my ___.|=waste wayst waiste weist|Your waist is your middle. Waste is trash.
+hole|My dog dug a deep ___ in the yard.|=whole hoal hoel holl|A hole is an empty space. Whole means all of it.
+whole|I ate the ___ pizza by myself!|=hole whoal hwole whoel|Whole means all of it. A hole is an empty space.
+meat|A lion eats ___, not plants.|=meet meate maet miet|Meat is food, and you eat it: m-eat. Meet means to get together.
+plane|The ___ flew above the clouds.|=plain playne plaen plaine|A plane flies. Plain means not fancy.
+plain|I like ___ toast with nothing on it.|=plane playn plaine plian|Plain means not fancy. A plane flies.
+tale|Grandpa told us a spooky ___ about a ghost.|=tail tayl taile taell|A tale is a story. A tail wags.
+write|Please ___ your name on the top line.|=right =rite writte wriet|Write means to put down words. Right means correct.
+wear|I will ___ my blue hat today.|=where =ware waer weare|You wear clothes. Where asks about a place.
+threw|The pitcher ___ the ball to home plate.|=through thrue threww trhew|Threw is the past of throw. Through means in one side and out the other.
+blew|The wind ___ my hat into the lake.|=blue bloo bleww bluw|Blew is the past of blow. Blue is a color.
+weight|The doctor checked my height and ___.|=wait wieght wayte weigth|Weight is how heavy something is. Wait means to stay.
+weak|I felt too ___ to lift the box.|=week waek weake weakk|Weak means not strong. A week is seven days.
+week|There are seven days in a ___.|=weak weeck weke wweek|A week is seven days: count the ee’s. Weak means not strong.
+heel|My sock has a hole near the ___.|=heal heele heell heeel|Your heel is the back of your foot. Heal means to get better.
+heal|A cut on your finger will ___ in a few days.|=heel heall hiel haeal|Heal means to get better, like health. Your heel is part of your foot.
+hear|I can ___ the music from upstairs.|=here heer hier haer|You hear with your ear: h-ear. Here is a place.
+aloud|The teacher read the story ___ to the class.|=allowed alowd aloude aluod|Aloud means out loud. Allowed means you may.
+allowed|No pets are ___ in this store.|=aloud alowed allowd alloud|Allowed means you may: allow + ed. Aloud means out loud.
+stare|It is rude to ___ at people.|=stair stayr staire starre|To stare is to look hard. A stair is a step.
+night|Owls hunt at ___, when it is dark.|=knight nihgt nigth nighte|Night is when it is dark. A knight wears armor.
+`,
+L10:`
+tomor+row~rrow,tommor,ow|We have a math test ___.|tommorow tommorrow tomorow tomorro|One m, two r’s: to-mor-row.
+ad+dress~dres,a|The letter had the wrong ___ on it.|adress addres addrese adresse|Two d’s and two s’s: add + ress.
+bal+loon~lon,ba|The red ___ floated up into the sky.|baloon ballon ballooon balloone|Two l’s and two o’s. The word ball is at the start.
+begin+ning~ing,beggin|The ___ of the book was exciting.|begining beginnning begginning beginnin|Begin ends with a strong beat, so the n doubles: begin + ning.
+dif+fer+ent~di,ant|Every snowflake is ___.|diferent diffrent differant diffarent|Two f’s, and differ is inside: differ + ent.
+suc+cess~suck,ces|The bake sale was a big ___.|sucess succes suckcess sucsess|Double c and double s: suc-cess.
+pos+sible~able,po|Anything is ___ if you practice.|posible possable possibel possibble|Two s’s, then ible.
+neces+sary~sery,necces|Sunscreen is ___ at the beach.|neccessary necesary neccesary necessery|One collar, two sleeves: one c, two s’s.
+ac+cident~a,cidant|I spilled the juice by ___.|acident accidant accedent accidient|Two c’s. The first says “k” and the second says “s.”
+col+lect~co,leck|I ___ shells at the beach.|colect collectt collekt collecte|Two l’s: col-lect.
+ar+rive~a,riv|What time will the train ___?|arive arrivve arrife errive|Two r’s: ar-rive.
+at+tack~a,tak|The knights planned to ___ the castle at dawn.|atack attak attackk attac|Two t’s, and tack is at the end: at + tack.
+sug+gest~su,jest|I ___ that we order tacos tonight.|sugest suggist sudgest suggect|Two g’s: sug-gest.
+op+posite~o,posit|Hot is the ___ of cold.|oposite oppisite opposit opposate|Two p’s, one s: op-po-site.
+bliz+zard~bli,erd|The ___ buried our car in snow.|blizard blizzerd blizzird blizzardd|Two z’s, like a dizzy snowstorm.
+spa+ghet+ti~get,ty|I twirled the ___ around my fork.|spagetti spaghetty spagheti spegetti|A silent h, then two t’s: spa-ghet-ti.
+broc+coli~bro,colli|These little green trees on my plate are ___.|brocoli broccolli brocolli brockoli|Two c’s, one l: broc-co-li.
+mat+tress~ma,tres|We bounced on the old ___ until a spring popped.|matress mattres matteress mattriss|Two t’s and two s’s: mat + tress.
+des+sert~de,zert|We ate ice cream for ___.|dessart dessertt dezzert dessurt|Two s’s, because you want seconds! A desert is dry and sandy.
+recom+mend~reccom,end|I ___ this book because it is so funny.|reccomend recomend reccommend recommand|One c, two m’s: re + commend.
+embar+rass~embarr,ras|Please don’t ___ me by singing in public, Dad!|embarass embarras embaress embarrasss|Two r’s and two s’s: you go Really Red and Smile Shyly.
+commit+tee~comit,ty|The party ___ picked the music and snacks.|comittee commitee committe commity|Double m, double t, double e!
+im+mediate+ly~i,ley|Call for help ___ if you see smoke.|imediately immediatly immediatley immedietly|Two m’s, then immediate + ly.
+an+noying~a,noing|That buzzing fly is so ___.|anoying annoing annoyying anoyying|Two n’s: an-noy-ing.
+ap+proach~a,proch|Walk slowly when you ___ a shy cat.|aproach approch approuch apporach|Two p’s, then roach. Eek!
+as+sign+ment~a,mint|Our reading ___ is due on Friday.|asignment assignmint assinment assignmant|Two s’s, and sign is hiding inside: as + sign + ment.
+um+brel+la~brell,umber|Open your ___ before you get soaked.|umbrela umberella umbrellla umbrealla|Two l’s in the middle: um-brel-la.
+gram+mar~mer,gra|A comma can save your ___ and your grandma.|grammer gramar gramer grammarr|Two m’s, and it ends in ar, not er.
+squir+rel~squi,rell|A gray ___ buried an acorn.|squirel squirrell squirral squirell|Two r’s, one l: squir-rel.
+gi+raffe~raf,gir|The ___ ate leaves from the tallest tree.|girafe girraffe giraff girrafe|One r, two f’s: gi-raffe.
+`,
+L11:`
+island|Pirates buried treasure on the ___.|iland ieland islend ilsand|The s is silent: is + land.
+castle|The queen lived in a stone ___.|cassle casle castel kastle|The t is silent. Say “cas-tle” to remember it.
+autumn|Leaves fall from the trees in ___.|autum autunm autumm awtumn|The n at the end is silent.
+knowledge|Reading books builds your ___.|nowledge knowlege knowlede knolwedge|The k is silent, and know is at the start.
+wrinkle|Iron the shirt to remove the ___.|rinkle wrinkel wrincle wrinkal|The w is silent.
+doubt|I have no ___ that you will win.|dout doutb doupt|The b is silent.
+listen|Please ___ carefully to the directions.|lisen lissen listin lisson|The t is silent. Silent uses the same letters as listen!
+honest|An ___ person tells the truth.|onest honnest honist honast|The h is silent.
+column|Add up the numbers in each ___.|colum collumn colunm columm|The n at the end is silent.
+scissors|Use ___ to cut the paper.|sissors scisors scissers sizzors|The c is silent, and there are four s’s.
+knuckle|I bent my finger and cracked my ___.|nuckle knukle knuckel knuckul|The k at the start is silent.
+kneel|You must ___ to tie your shoe.|neel kneal knele kneell|The k is silent, just like in knee.
+wrestle|The two bears began to ___ in the river.|restle wressle wrestel wresle|The w and the t are both silent.
+wreath|We hung a pine ___ on the front door.|reath wreeth wreth wraeth|The w is silent.
+answer|Raise your hand if you know the ___.|anser anwser ansewr answar|The w is silent.
+sword|The knight pulled out his shiny ___.|sord swoard sworde sowrd|The w is silent.
+climb|Monkeys can ___ trees quickly.|clim climm klimb climbe|The b is silent after m.
+thumb|I hit my ___ with a hammer. Ouch!|thum thumm thunb thumbe|The b is silent after m.
+plumber|The ___ fixed our leaky sink.|plummer plumer plumbber plumbar|The b is silent after m.
+debt|If you borrow money, you are in ___.|dett dete detb debbt|The b is silent.
+fasten|Please ___ your seat belt.|fassen fasen fastin fassten|The t is silent. Fast is inside it.
+gnome|A tiny garden ___ stood by the pond.|gnoam gnom gnomme ngome|The g is silent before n.
+design|I will ___ a poster for the school play.|desine dezign desing desighn|The g is silent. Sign is inside it.
+hymn|The choir sang a ___ at church.|hym himn hymm hynm|The n at the end is silent.
+calf|A baby cow is called a ___.|caf caulf caffe calph|The l is silent, just like in half.
+salmon|The bear caught a pink ___ in the river.|samon sammon salman salmen|The l is silent.
+ghost|A ___ floated through the wall and said boo.|gost goast ghoast gohst|The h is silent after g.
+muscle|You use a ___ in your arm to lift things.|mussle musle muscel mucsle|The c is silent.
+scene|My favorite ___ in the movie is the car chase.|sceen seene scean cene|The c is silent.
+aisle|The cereal is in the third ___ of the store.|aile asile ailse aysle|The s is silent.
+`,
+L12:`
+@The ending is spelled -tion. It is the most common way to write “shun.”
+sta+tion~sion,cian|The train pulled into the ___.|stasion stashun stacian staition
+vaca+tion~sion,cian|We went to the beach on ___.|vacasion vacashun vacatian vaication
+ques+tion~sion,chun|Raise your hand if you have a ___.|queschun quesion qwestion questian|It ends in -tion, even though it says “chun” here, not “shun.”
+atten+tion~sion,cian|Pay ___ to the teacher.|attension atention attenshun attentian
+inven+tion~sion,cian|The light bulb was an amazing ___.|invension invenshun inventian invetion
+direc+tion~sion,cian|Which ___ is north?|direcsion direcshun directian derection
+celebra+tion~sion,cian|We had a big ___ for Grandma.|celebrasion selebration celabration celebrashun
+ac+tion~sion,cian|The superhero jumped into ___ to save the city.|acsion akshun actian aktion
+collec+tion~sion,cian|He has a huge ___ of rare comic books.|colection collecsion collecshun collectian
+pollu+tion~sion,cian|Smoke from factories causes air ___.|polution pollusion pollushun pollutian
+educa+tion~sion,cian|Teachers help you get a good ___.|educasion educashun edjucation educatian
+imagina+tion~sion,cian|Use your ___ to invent a new planet.|imaginasion immagination imaginashun imagintion
+elec+tion~sion,cian|People voted for mayor in the ___.|elecsion elecshun electian ellection
+subtrac+tion~sion,cian|Ten minus four is a ___ problem.|subtracsion subtracshun subtractian subtracton
+destina+tion~sion,cian|The rocket’s ___ is the moon.|destinasion destanation destinashun destinatian
+emo+tion~sion,cian|Joy is a happy ___.|emosion emoshun emmotion emotian
+frac+tion~sion,cian|One half is a ___.|fracsion frakshun fractian fracktion
+televi+sion~tion,cian|We watched a show on ___.|televition telivision televishun televisian|Tele + vision. Vision is spelled with -sion, and it buzzes like “zhun.”
+deci+sion~tion,cian|Choosing a puppy was a hard ___.|decition desision decishun decisian|Decide ends in de, so it becomes -sion. It buzzes like “zhun.”
+explo+sion~tion,cian|The volcano erupted with a huge ___.|explotion exploshun explosian explossion|Explode ends in de, so it becomes -sion. It buzzes like “zhun.”
+confu+sion~tion,cian|The mixed-up signs caused a lot of ___.|confution confushun confusian confussion|Confuse ends in se, so it becomes -sion. It buzzes like “zhun.”
+divi+sion~tion,cian|Twelve split into three groups is a ___ problem.|divition devision divishun divisian|Divide ends in de, so it becomes -sion. It buzzes like “zhun.”
+conclu+sion~tion,cian|The ___ is the last part of your essay.|conclution conclushun conclusian concluzion|Conclude ends in de, so it becomes -sion. It buzzes like “zhun.”
+colli+sion~tion,cian|The two bumper cars had a loud ___.|collition colision collishun collisian|Collide ends in de, so it becomes -sion. It buzzes like “zhun.”
+@The base word ends in ss or mit (discuss, express, permit), so the ending is -ssion.
+discu+ssion~tion,sion|Our class had a ___ about the book.|discusion discution disscussion discushun
+permi+ssion~tion,sion|You need ___ from a parent to go on the trip.|permision permition permishun premission
+expre+ssion~tion,sion|The surprised ___ on his face made us laugh.|expresion expretion expreshun exppression
+@A person’s job is spelled -cian: music, magic and electric keep their c.
+musi+cian~tion,sion|The ___ played three songs on her violin.|musition musision musican musicion
+magi+cian~tion,sion|The ___ pulled a rabbit out of a hat.|magition magision magican majician
+electri+cian~tion,sion|The ___ fixed the wires in our house.|electrition electrision electrican elektrician
+`,
+L13:`
+tele+scope~micro,graph|We saw Saturn through a ___.|teliscope telascope telescoap telescop|tele (far) + scope (look) = look far away.
+micro+scope~tele,phone|Germs are visible under a ___.|microscoap mikroscope micrascope microscop|micro (tiny) + scope (look) = look at tiny things.
+bio+graphy~geo,logy|I read a ___ about a famous scientist.|biografy biographie byography biogrophy|bio (life) + graphy (writing) = writing about a life.
+auto+graph~tele,scope|The author signed her ___ in my book.|autograf autagraph awtograph autogragh|auto (self) + graph (write) = your own writing.
+geo+graphy~bio,scope|In ___ class we studied maps of the world.|geografy geogrophy jeography geographie|geo (earth) + graphy (writing) = describing the earth.
+thermo+meter~photo,graph|The ___ showed it was freezing outside.|thermometor thermomiter thurmometer thermameter|thermo (heat) + meter (measure) = measures heat.
+trans+port~tele,scope|Trucks ___ food to the grocery store.|transporte tranport transpourt transsport|trans (across) + port (carry) = carry across.
+specta+tor~ter,specti|Every ___ in the stadium cheered.|spectater specktator spektator spectatore|spect (look): a spectator is someone who looks on.
+demo+cracy~graphy,crasy|In a ___, people vote for their leaders.|democrasy demockracy demmocracy democracey|demo (people) + cracy (rule) = rule by the people.
+sym+phony~sim,fony|The orchestra played a beautiful ___.|symfony simphony symphonie symphany|sym (together) + phon (sound) = sounds together.
+photo+graph~bio,scope|Smile! I am taking a ___ of the team.|fotograph photograf photagraph photogragh|photo (light) + graph (write) = a picture made with light.
+para+graph~photo,scope|Indent the first line of each ___.|paragraf parragraph peragraph paragragh|para (beside) + graph (write). Start each one on a new line.
+bio+logy~geo,graphy|In ___ class we learned about cells and animals.|bioligy biollogy biologey byology|bio (life) + logy (study of) = the study of life.
+geo+logy~bio,meter|A scientist who studies rocks works in ___.|geoligy jeology geollogy geologey|geo (earth) + logy (study of) = the study of the earth.
+stetho+scope~tele,phone|The doctor listened to my heart with a ___.|stethascope stethiscope stethoscoap stethescope|stetho (chest) + scope (examine) = checks your chest.
+micro+phone~photo,scope|The singer tapped the ___ and said hello.|microfone mikrophone micraphone microphon|micro (small) + phone (sound) = helps small sounds get big.
+port+able~ible,pre|A ___ speaker is easy to take to the park.|portible portabel portabble poartable|port (carry) + able = able to be carried.
+ex+port~tele,scope|Countries ___ goods to sell in other countries.|exporte eksport exportt exspport|ex (out) + port (carry) = carry out.
+in+spec+tor~ter,ex|The ___ searched for clues with a magnifying glass.|inspecter inspektor insspector innspector|in (into) + spect (look) = someone who looks into things.
+spectac+ular~uler,spectic|The fireworks were ___!|spectaculer spektacular spectackular spectaculor|spect (look): it is amazing to look at.
+pre+dict~ex,port|Can you ___ who will win the game?|predickt predic predicte preddict|pre (before) + dict (say) = say it before it happens.
+diction+ary~ery,predict|Look up the word in a ___.|dictionery dictionarry dictionnary dictionairy|dict (say, word): a dictionary is a book of words.
+audi+ence~ance,aqua|The ___ clapped at the end of the play.|audiance audiense awdience|aud (hear): an audience comes to listen.
+audi+torium~aqua,tory|The concert is in the school ___.|auditoriam auditorum awditorium audatorium|aud (hear). The ending -orium names a place: a place to hear things.
+aqua+rium~audi,riam|We watched sharks swim at the ___.|aquariam acquarium aquareum aqwarium|aqua (water). The ending -arium names a place: a place for water animals.
+astro+naut~auto,not|The ___ floated inside the space station.|astronot astranaut astronaught astronawt|astro (star) + naut (sailor) = a star sailor.
+astro+nomy~geo,logy|In ___ we learn about stars and planets.|astronemy astronamy astronimy astronomey|astro (star) + nomy (laws) = the laws of the stars.
+manu+script~auto,scrip|The author mailed the ___ of her new novel.|manuscrip manascript manuskript mannuscript|manu (hand) + script (write). It once meant “written by hand.”
+con+struct~inter,strukt|Workers will ___ a new bridge over the river.|constuct konstruct construckt constrect|con (together) + struct (build) = build together.
+inter+rupt~con,rup|Please don’t ___ me while I am talking.|interupt interrup intterrupt interrupped|inter (between) + rupt (break) = break in between.
+`,
+L14:`
+@Comfort, enjoy, break and remark are whole words, so they take -able.
+comfort+able~ible,abel|This couch is very ___.|comfortible comfterble comfortabel comfertable
+enjoy+able~ible,abel|The trip was so ___ that nobody wanted to leave.|enjoyible injoyable enjoyabel enjoiable
+break+able~ible,abel|Pack the glass cups with care, because they are ___.|breakible brakeable breakabel breackable
+remark+able~ible,abel|A dog that can skateboard is truly ___!|remarkible remarcable remarkabel remarkeable
+@This one takes -able. The base word lost a silent e or a t: value, adore, avail.
+avail+able~ible,abel|Are there any seats ___?|availible avaliable availabel avalable|Avail is a whole (old) word, so it takes -able.
+valu+able~ible,abel|That rare coin is very ___.|valuible valueable valuabel vallueable|Value drops its e, then adds -able.
+ador+able~ible,abel|The tiny kitten in a hat is ___!|adorible adoreable adorabel addorable|Adore drops its e, then adds -able.
+@The part before the ending is not a whole word, so it takes -ible.
+respons+ible~able,ibel|I am ___ for feeding the cat.|responsable responsibel risponsible responcible
+invis+ible~able,ibel|The ghost in the story was ___.|invisable invisibel invisibble envisible
+terr+ible~able,ibel|That rotten egg smells ___!|terrable terribel terible terrabel
+horr+ible~able,ibel|The monster let out a ___ screech.|horrable horribel horible horrabel
+incred+ible~able,ibel|The acrobat did an ___ triple flip.|incredable incredibel increddible encredible
+@A rule breaker: this one takes -ible even though a whole word is hiding in it.
+sens+ible~able,ibel|Wearing a helmet is a ___ choice.|sensable sensibel sencible senssible|A rule breaker: sense loses its e and takes -ible.
+flex+ible~able,ibel|A gymnast has to be strong and ___.|flexable flexibel flexibble flecksible|A rule breaker: flex is a whole word, but it still takes -ible.
+@This noun ends in -ance. Say it with a strong “a” to remember it.
+appear+ance~ence,anse|The magician made a surprise ___.|appearence apearance appearanse appearince
+perform+ance~ence,anse|The band gave a great ___ on stage.|performence preformance performanse performince
+attend+ance~ence,anse|The teacher takes ___ every morning.|attendence atendance attendanse attendince
+dist+ance~ence,anse|The ___ from my house to school is one mile.|distence distanse disstance distince
+@This noun ends in -ence. Say it with a strong “e” to remember it.
+independ+ence~ance,ense|The country celebrated its ___.|independance indipendence independense indapendence
+differ+ence~ance,ense|Can you spot the ___ between the two pictures?|differance diference differense diffrence
+sil+ence~ance,ense|The library was full of ___.|silance silense sillence silince
+experi+ence~ance,ense|Riding a camel was a new ___ for me.|experiance expierence experiense expereince
+@This word ends in -ant.
+import+ant~ent,int|It is ___ to drink water.|importent inportant importint importantt
+assist+ant~ent,int|The scientist’s ___ held the test tubes.|assistent asistant assisstant assistint
+eleg+ant~ent,int|The queen wore an ___ silk gown.|elegent ellegant elagant elegint
+@This word ends in -ent.
+excell+ent~ant,int|You did an ___ job on your project!|excellant excelent exellent exsellent
+conveni+ent~ant,int|The store is in a ___ location.|conveniant convienent convenyent convinient
+intellig+ent~ant,int|Dolphins are ___ animals that learn quickly.|intelligant inteligent intellegent intelligint
+confid+ent~ant,int|I practiced a lot, so I feel ___ about the test.|confedent confidint conffident confidnt
+innoc+ent~ant,int|The jury decided that he was ___, so he went home.|innocant inocent innosent innocint
+`,
+L15:`
+rhythm|Clap your hands to the ___.|rythm rhythem rhythym rithm|Rhythm Helps Your Two Hips Move. Read the first letters!
+separate|Keep the eggs ___ from the flour.|seperate separete sepparate separat|There is “a rat” in sep-a-rat-e.
+definitely|I will ___ come to your party.|definately definitly definetly definitley|Finite is hiding inside: de + finite + ly.
+conscience|My ___ told me to return the lost wallet.|concience conshence consience conscence|It is con + science.
+guarantee|I ___ you will love this book.|garantee gaurantee guarentee guarrantee|It starts like guard: g-u-a-r.
+mischievous|The ___ kitten unrolled all the toilet paper.|mischevious mischievious mischeivous mischevous|Three beats, not four: mis-chie-vous.
+restaurant|We ate dinner at a pizza ___.|resturant restaraunt restarant resterant|Look for au in the middle: rest-au-rant.
+environment|We should protect the ___.|enviroment enviornment environmint invironment|Iron is hiding inside: env-iron-ment.
+especially|I love fruit, ___ strawberries.|especialy expecially espeshally especilly|Special is inside: e + special + ly.
+vacuum|Please ___ the carpet.|vaccum vacum vaccuum vacume|One c, two u’s: vac-u-um.
+government|The ___ builds roads and runs the post office.|goverment governmint govermint guvernment|Govern + ment. Don’t lose the n!
+calendar|I marked my birthday on the ___.|calender calandar calander callendar|It ends in ar: a calendar marks days, and there are two a’s.
+temperature|The ___ dropped below zero last night.|temprature tempature temperture temperatur|Temper is inside: temper + a + ture.
+parallel|Train tracks are ___ lines that never meet.|paralel parallell parrallel paralell|The two l’s in the middle stand side by side, like parallel lines.
+pronunciation|A good dictionary shows the ___ of each word.|pronounciation pronunceation pronunsiation pronuncation|Find nun in the middle: pro-nun-ciation. There is no noun!
+privilege|Staying up late is a special ___.|priviledge privelege privilige privlege|There is no d. Look for vile in the middle: pri-vile-ge.
+maintenance|The old roller coaster needs a lot of ___.|maintainance maintenence maintnance maintanance|Think main + ten + ance.
+lightning|We saw a flash of ___ in the storm.|lightnin litening lihgtning lightnning|Two beats: light-ning. There is no e.
+twelfth|December is the ___ month of the year.|twelth twelvth twelveth twelfeth|Remember the f: twelf + th.
+foreign|She speaks three ___ languages.|foriegn foregin forein forreign|The g is silent, and e comes before i.
+schedule|Our class ___ says that art is at noon.|schedual skedule shedule scedule|The ch says “k,” just like in school.
+leisure|In my ___ time, I like to read and draw.|liesure leasure leizure lesiure|It is e before i, like in weird.
+conscious|She was ___ of a spider crawling up her arm.|concious consious conshus consciuos|Look for sci in the middle: con-sci-ous.
+miniature|The dollhouse has ___ chairs and tables.|minature miniture minnature miniatur|Mini is first, and then an a hides: mini-a-ture.
+cemetery|The old ___ has gravestones from the 1800s.|cemetary cematery semetery cemetry|Three e’s, like a scary “e-e-e!” There is no a.
+souvenir|I bought a tiny Eiffel Tower as a ___ of our trip.|souviner suvenir souvenier soovenir|It starts with sou, like soup, and ends in ir.
+villain|The ___ in the movie had an evil laugh.|villian vilain villan villin|The villain lives in a villa: villa + in.
+amateur|She is an ___ singer who performs just for fun.|amature amatuer ammateur amatur|It ends in eur: am-a-teur.
+nuisance|The buzzing mosquito was a ___ all night.|nusance newsance nuisence nuisanse|Look for ui, like in fruit and suit.
+hygiene|Washing your hands is good ___.|hygeine hygene higiene hygine|It is hy + gi + ene, with i before e.
+`
+});
+/* Short idea cards (one idea each): title | text | examples */
+const CARDS = {
+L1:`Quick sounds|A short vowel makes a quick little sound.|cat, bed, fish, dog, sun
+One vowel in the middle|Many short words have just one vowel, tucked between other letters.|m-a-p, p-e-n, z-i-p
+Stretch it out|Say the word slowly. Write one letter for each sound, and use ck for the “k” sound right after a short vowel.|r-u-g, ro-ck`,
+L2:`Magic e|A silent e at the end makes the vowel before it say its name.|cap → cape, kit → kite
+Vowel teams|Two vowels can work as a team and make one long sound.|mail, seed, coat
+Middle or end?|Use ai in the middle and ay at the end. Use oa in the middle and ow at the end.|nail, day, soap, grow`,
+L3:`Rule breakers|Some words don’t sound the way they look. We learn them by sight.|one, eye, sure
+Spot the odd part|Find the letters that surprise you. Those are the ones to remember.|talk: the l is quiet
+Five steps|Look at it. Say it. Cover it. Write it. Check it.|👀 🗣️ ✋ ✏️ ✅`,
+L4:`Digraphs|Two letters can team up to make one new sound.|ch, sh, th, wh, ph
+Blends|In a blend, you still hear every letter.|plug, snap, grass
+Sneaky letters|Some letters hide. The k in kn and the w in wr are silent, and gh can sound like f.|knot, wrap`,
+L5:`Add s or es?|Most words just add s. Words that end in x, s, sh or ch add es.|two dogs, two benches
+When y turns to i|After a consonant, change y to i before es or ed. After a vowel, keep the y.|penny → pennies, toy → toys
+Double it or drop it|A short word with a short vowel doubles its last letter. A silent e drops off.|jog → jogging, drive → driving
+F can turn to v|Some words that end in f or fe change to ves.|wife → wives`,
+L6:`Word glue|A compound word is two small words glued together.|gold + fish = goldfish
+Keep both words whole|Spell the first word, then the second. Don’t drop or change letters.|bath + tub = bathtub
+Real or not?|Both parts must be real words that help the meaning. An ending like -er or -ing is not a word.|cowboy ✓, teacher ✗`,
+L7:`I before e|For the long e sound, i usually comes before e.|chief, niece, priest
+Except after c|After c, it flips to ei. It is also ei when it says long a.|conceited, veil
+Rule breakers|A few words break the rule. Learn them by heart.|weird, seize, neither
+Tricky ough|The letters ough can make many sounds. Learn each word on its own.|trough, ought, bough`,
+L8:`Prefixes go in front|A prefix changes the meaning of a word.|un = not, re = again, mis = wrongly
+Suffixes go at the end|A suffix changes how a word is used.|ful = full of, less = without
+Keep the base whole|Just snap the parts together. That is why some words get double letters.|dis + satisfy = dissatisfy`,
+L9:`Sound-alike words|Homophones sound the same, but they have different spellings and meanings.|sea and see
+Read the whole sentence|The sentence tells you which meaning you need.|I can see the sea.
+Find a clue inside|Some words hide a hint about what they mean.|You hear with your ear.`,
+L10:`Hidden doubles|You hear one sound, but you write two letters.|rabbit, muffin, coffee
+Clap the beats|Doubles often hide where two beats meet. Clap the word and split it there.|rab-bit, muf-fin
+Make up a trick|Silly sentences help you count the letters.|A dessert has two s’s, because you want seconds!`,
+L11:`Quiet letters|Some letters are written but not heard.|the b in lamb, the w in wrong
+Silly spelling voice|Say the quiet letter out loud in your head as you write.|“lam-B,” “K-not”
+Common quiet pairs|Watch for these teams, where one letter stays quiet.|kn, wr, gn, mb, mn`,
+L12:`Mostly -tion|The “shun” sound at the end of a word is usually spelled -tion.|invent → invention
+Sometimes -sion|If the base word ends in de or se, it is usually -sion. It often buzzes like “zhun.”|invade → invasion
+Double s|If the base word ends in ss or mit, use -ssion.|admit → admission
+Jobs are -cian|Many words for people with special skills end in -cian.|optician, politician`,
+L13:`Words have roots|Many long words are built from old Greek and Latin parts.|tele = far, scope = look
+Know a part, spell a lot|Once you know a root, you can spell a whole family of words.|port (carry): porter, import
+More parts to know|Look for these inside big words.|bio = life, geo = earth, aud = hear`,
+L14:`Able or ible?|If what is left is a whole word, the ending is usually -able. If not, it is often -ible.|wash + able, ed + ible
+Watch for rule breakers|A few words don’t follow the trick. Learn them by heart.|sense → sensible
+Ance or ence? Ant or ent?|These sound almost the same. Say the word with a strong a or e to lock it in.|guid-ANCE, stud-ENT`,
+L15:`Champion words|These words trip up even grown-ups. A memory trick makes them easy.|You can do this!
+Find a word inside|Look for a small word hiding in the big one.|There is “a rat” in sep-a-rat-e.
+Watch the look-alikes|Some pairs look almost the same. Check the meaning.|quiet and quite, lose and loose`,
+L16:`The Dragon Boss|This grumpy dragon collects spelling mistakes. Every right answer knocks out one of its flames.|🐲 🔥🔥🔥
+All 15 lessons|Every lesson sends one challenge. Think about which rule it uses.|Fifteen challenges, fifteen lessons`
+};
+/* One sorting game per lesson: question, then boxes: name | why | words. "sea=see" adds a note. */
+const SORTS = {
+L1:{q:'Which short vowel do you hear?', b:['short a, like apple|It has the quick a sound.|map bag hat van jam cap ham rat fan tag','short u, like up|It has the quick u sound.|bug cup rug hut bun tub mug nut run pup']},
+L2:{q:'Magic e or vowel team?', b:['Magic e|A silent e at the end makes the vowel say its name.|bake gate hide five nose bone mule wave time rose','Vowel team|Two vowels sit side by side and make one long sound.|seed meal nail soap pain team coat tray keep leaf']},
+L3:{q:'Say it out loud. Which sound does the vowel make?', b:['“uh,” as in cup|The vowel says “uh,” even though it is not spelled with a plain u.|some love other money son front month glove done honey','“oo,” as in moon|The vowel says “oo,” even though there may be no oo.|you shoe lose prove soup group move do to tomb']},
+L4:{q:'Look at how the word starts. Digraph or blend?', b:['Digraph: one new sound|Two letters team up to make one sound at the start.|chat thumb shop chin shed chess thin short think cheek','Blend: hear each letter|You can hear each letter at the start.|plug snap grass broom slip stove plant swing flame drip']},
+L5:{q:'How do you make it mean more than one?', b:['Just add s|This word just needs an s.|dog hat key boy book train desk lamp spoon ring','Add es|It ends in s, x, sh or ch, so it needs es.|bench brush class dress church tax inch wish kiss guess']},
+L6:{q:'Compound word, or base word plus an ending?', b:['Compound word|It is two whole words glued together.|bathtub haircut mailbox sunlight toenail bluebird snowball doghouse firefly teapot','Base word + ending|The last part is only an ending, not a word on its own.|farmer painter singing jumped taller playful walking helper singer colder']},
+L7:{q:'Say it out loud. Which sound do the vowels make?', b:['Long e, as in bee|This ie says long e.|chief niece priest yield grief belief shriek brief siege achieve','Long a, as in day|When it says long a, it is spelled ei.|veil vein beige reign eighteen eighty neigh freight reindeer unveil']},
+L8:{q:'Real prefix, or just a look-alike?', b:['Real prefix|Take off the prefix, and a whole base word with a matching meaning is left.|undo unpack unzip rewind reuse redraw distrust misread mislead prepay','Look-alike|Those first letters are just part of the word. They don’t change a base word.|uncle under reach ready dish missile mister press pretty reason']},
+L9:{q:'Does this word have a sound-alike twin?', b:['Has a twin|It sounds like another word with a different spelling.|sea=see sun=son eye=I ate=eight knot=not nose=knows ring=wring pail=pale deer=dear sew=so','No twin|No other word sounds just like it.|basket window dragon yellow kitchen tiger jacket banana garden monster']},
+L10:{q:'Count the double letters. One pair or two?', b:['One pair|It has just one set of double letters.|hello muffin button lesson kitten ladder rabbit pillow cherry soccer','Two pairs|It has two sets of double letters.|happiness=pp,ss goddess=dd,ss raccoon=cc,oo coffee=ff,ee possess=ss,ss aggressive=gg,ss tattoo=tt,oo zookeeper=oo,ee foolproof=oo,oo buttress=tt,ss']},
+L11:{q:'Can you hear the b?', b:['The b is silent|You write the b, but you don’t say it.|comb tomb limb crumb numb lamb subtle doubtful plumbing thumbs','You hear the b|Say the word, and you can hear the b.|table rubber cabin robot number timber lumber cobra tuba zebra']},
+L12:{q:'Add the “shun” or “zhun” ending. Which one will it be?', b:['-tion|The base word ends in t, so the ending is -tion.|react=reaction adopt=adoption object=objection reflect=reflection inject=injection connect=connection select=selection protect=protection infect=infection inspect=inspection','-sion|The base word ends in de or se, so the ending is -sion.|erode=erosion invade=invasion provide=provision persuade=persuasion revise=revision intrude=intrusion include=inclusion exclude=exclusion fuse=fusion supervise=supervision']},
+L13:{q:'Look for the root. Is it about seeing or hearing?', b:['Seeing: scope, spect, vis|This root is about looking or seeing.|periscope spectacles inspect vision visual kaleidoscope spectate visible microscopic revision','Hearing: phon, aud|This root is about sound or hearing.|telephone saxophone headphones phonics audio audition audible megaphone xylophone audiobook']},
+L14:{q:'Which ending finishes the word?', b:['-able|A whole word is left, so it takes -able.|read__=readable wash__=washable bend__=bendable fix__=fixable accept__=acceptable depend__=dependable afford__=affordable predict__=predictable work__=workable drink__=drinkable','-ible|What is left is not a whole word, so it takes -ible.|poss__=possible ed__=edible vis__=visible aud__=audible plaus__=plausible elig__=eligible indel__=indelible neglig__=negligible feas__=feasible compat__=compatible']},
+L15:{q:'You are the proofreader. Is this spelled right?', b:['Spelled right|This one is perfect as it is.|surprise beautiful familiar sincerely ninety category athlete license exercise actually','Needs fixing|This one has a mistake.|untill=until beleive=believe tommorow=tomorrow recieve=receive arguement=argument truely=truly libary=library finaly=finally basicly=basically probly=probably']}
+};
+/* "Tell it apart" questions: question | right answer | wrong | wrong | why */
+const TELLS = {
+L1:`Which word has the short a sound, like in apple?|map|cape|rain|Map has a quick a. In cape and rain, the a says its name.
+Which word has the short e sound, like in egg?|pen|green|she|Pen has a quick e. In green and she, the e says its name.
+Which word has the short i sound, like in igloo?|lip|kite|pine|Lip has a quick i. In kite and pine, the i says its name.
+Which word has the short o sound, like in octopus?|hop|hope|boat|Hop has a quick o. In hope and boat, the o says its name.
+Which word has the short u sound, like in up?|cub|cube|blue|Cub has a quick u. In cube and blue, the u is long.
+Which word does NOT have a short vowel?|game|gap|gum|In game, the a says its name. Gap and gum are quick and short.
+Which word has the same vowel sound as red?|web|bead|we|Red and web both have a short e. Bead and we have a long e.
+Which word has the same vowel sound as big?|zip|bike|bug|Big and zip both have a short i. Bike has a long i, and bug has a short u.
+Which word has the same vowel sound as mud?|rug|mule|road|Mud and rug both have a short u.
+Which word has the same vowel sound as map?|jam|name|men|Map and jam both have a short a. Name has a long a, and men has a short e.`,
+L2:`Which word has a magic e?|hope|help|bed|The silent e at the end of hope makes the o say its name.
+Which word has a magic e?|cane|can|candy|The silent e at the end of cane makes the a say its name.
+Which word has a long vowel sound?|seat|sit|set|The team ea says long e. Sit and set are short.
+Which word has the long o sound?|soap|sock|mop|The team oa says long o. Sock and mop have a short o.
+Which word has the long a sound?|mail|mat|map|The team ai says long a. Mat and map have a short a.
+Which word has the long i sound?|ripe|rip|trip|Magic e makes the i in ripe say its name.
+Which word has a vowel team?|leaf|lake|left|In leaf, e and a sit side by side as a team. Lake has a magic e.
+Which word has a vowel team?|coat|code|cot|In coat, o and a sit side by side as a team. Code has a magic e.
+Add a magic e to kit. What do you get?|kite|kitty|kitten|Kit + e = kite. Now the i says its name.
+Add a magic e to tub. What do you get?|tube|tubby|tug|Tub + e = tube. Now the u is long.`,
+L3:`___ is my other sock?|Where|Were|Wear|Where asks about a place. It has here inside it.
+We ___ first in line for the ride.|were|where|wear|Were is the past of are. Where asks about a place.
+I am taller ___ my sister.|than|then|them|Than compares two things. Then tells what happens next.
+First we eat, and ___ we play.|then|than|them|Then tells what happens next. Than compares two things.
+I ___ to be an astronaut someday.|want|what|went|Want means to wish for. What asks a question. Went is the past of go.
+The jar is full ___ buttons.|of|off|for|Of has one f and says “uv.” Off is the opposite of on.
+Turn ___ the light before bed.|off|of|for|Off, with two f’s, is the opposite of on.
+I can’t find ___ keys. Did you lose them?|your|you’re|you|Your means they belong to you. You’re means “you are.”
+I ate ___ much popcorn.|too|to|two|Too, with an extra o, means more than enough. Two is the number 2.
+He ran ___ fast that his hat flew off.|so|sew|saw|So tells how much. You sew with a needle and thread.`,
+L4:`In which word does ph sound like f?|graph|uphill|shop|In graph, ph makes one f sound. Uphill is up + hill, so you hear the p and the h.
+Which word has a silent k?|knob|kite|king|In kn, the k is silent.
+Which word has a silent w?|wrap|warm|with|In wr, the w is silent.
+Which word ends with the ch sound?|teach|wash|back|Teach ends in ch. Wash ends in sh, and back ends in ck.
+Which word starts with a digraph (two letters, one sound)?|chair|clap|frost|The ch in chair is one sound. In clap and frost, you hear both letters.
+Which word starts with a blend, where you hear both letters?|plug|shop|that|You can hear p and l in plug. Sh and th each make just one sound.
+In which word does gh sound like f?|rough|night|ghost|At the end of rough, gh says f. In night it is silent.
+Which word ends with the th sound?|bath|bat|bash|Bath ends in th. Bash ends in sh.
+Which word starts with a digraph (two letters, one sound)?|thin|trip|twin|The th in thin is one sound. In trip and twin, you hear both letters.`,
+L5:`One bench, two ___.|benches|benchs|benchies|Bench ends in ch, so add es.
+One toy, two ___.|toys|toies|toyes|There is a vowel before the y, so just add s.
+One penny, ten ___.|pennies|pennys|pennyes|There is a consonant before the y, so change y to i and add es.
+Which word just adds s to mean more than one?|key|party|bush|Key has a vowel before the y. Party becomes parties, and bush needs es.
+I am ___ around the park. (jog + ing)|jogging|joging|jogeing|Jog has a short vowel and one consonant at the end, so double the g.
+She is ___ the bus. (drive + ing)|driving|driveing|drivving|Drop the silent e before you add ing.
+Which word doubles its last letter before ing?|sit|jump|read|Sit has a short vowel and one consonant at the end: sitting. Jump ends in two consonants.
+We ___ chess after school. (play + ed)|played|plaied|playyed|There is a vowel before the y, so keep the y.
+One loaf of bread, two ___.|loaves|loafs|loafes|The f changes to v, and then you add es: loaf, loaves.
+One wish, three ___.|wishes|wishs|wishies|Wish ends in sh, so add es.`,
+L6:`Which one is a compound word?|cowboy|purple|candle|Cow + boy are two whole words glued together.
+Which one is a compound word?|toothpaste|teacher|table|Tooth + paste. Teacher is teach plus the ending -er.
+Which one is a compound word?|keyboard|kettle|kindness|Key + board. Kindness is kind plus the ending -ness.
+Which one is a compound word?|moonlight|monster|morning|Moon + light are two whole words.
+Which one is a compound word?|goldfish|golden|gopher|Gold + fish. Golden is gold plus the ending -en.
+Which one is a compound word?|sandcastle|sandy|sandal|Sand + castle. Sandy is sand plus the ending -y.
+Which one is a compound word?|lunchbox|lumpy|lizard|Lunch + box. Lumpy is lump plus the ending -y.
+Which word can join fire to make a compound word?|place|spoon|purple|Fire + place = fireplace.
+Which word can join sun to make a compound word?|shine|jump|table|Sun + shine = sunshine.
+Which one is NOT a compound word?|jumping|bathtub|mailbox|Jumping is jump plus the ending -ing. The others are two words glued together.`,
+L7:`My brother’s daughter is my ___.|niece|neice|neece|It says long e and there is no c right before it: i before e.
+The ___ rooster thinks he is a movie star.|conceited|concieted|conceeted|After c, the pair flips to ei.
+Which word rhymes with stuff?|rough|though|through|In rough, ough says “uff.” Though rhymes with go, and through rhymes with blue.
+Which word rhymes with off?|trough|though|bough|In trough, ough says “off.” Though rhymes with go, and bough rhymes with cow.
+Which word rhymes with blue?|through|tough|though|In through, ough says “oo.”
+Which word rhymes with snow?|dough|rough|bought|In dough, ough says a long o.
+In which word does ei say a long a?|reindeer|ceiling|seize|Rein sounds like rain. In ceiling and seize, ei says long e.
+Which word follows the rule “i before e”?|priest|weird|seize|Priest has ie. Weird and seize are rule breakers.
+Which word breaks the “i before e” rule?|weird|field|chief|Weird has ei, and there is no c before it.
+The bride wore a white ___ over her face.|veil|viel|vale|The long a sound is spelled ei here. A vale is a valley.`,
+L8:`Which word has a prefix that means “not”?|unsafe|uncle|under|Un + safe = not safe. Uncle and under just start with those letters.
+Which word has a prefix that means “again”?|repaint|ready|real|Re + paint = paint again. Ready and real have no prefix.
+Which word has the prefix dis-?|dishonest|dish|dizzy|Dis + honest = not honest. Dish is just dish.
+Which word has a suffix that means “without”?|spotless|lesson|smallest|Spot + less = without a spot. The less in lesson is not a suffix.
+Which word means “full of joy”?|joyful|joyless|enjoy|Joy + ful = full of joy. Joyless means without joy.
+Which word has a prefix that means “wrongly”?|misread|mister|mist|Mis + read = read wrongly. Mister and mist have no prefix.
+Which word has a prefix that means “before”?|pregame|pretty|press|Pre + game = before the game. Pretty and press have no prefix.
+Which word means “do again”?|redo|undo|outdo|Re means again. Undo means to reverse it.
+Dis + satisfied. Which spelling is right?|dissatisfied|disatisfied|dissatisfyed|Keep the prefix and the base word whole, so there are two s’s.
+Un + noticed. Which spelling is right?|unnoticed|unoticed|unnotised|Keep the prefix and the base word whole, so there are two n’s.`,
+L9:`The brown ___ growled in its cave.|bear|bare|baer|A bear is an animal. Bare means not covered.
+Please come over ___.|here|hear|heer|Here is a place. You hear with your ear.
+___ going to win the game!|They’re|Their|There|They’re means “they are.” Their means it belongs to them.
+The ___ of our school rang the bell.|principal|principle|princaple|The principal is your pal. A principle is a rule or belief.
+We ___ our bikes to the park.|rode|road|roed|Rode is the past of ride. A road is a street.
+The bee landed on a yellow ___.|flower|flour|flowar|A flower grows. Flour is for baking.
+___ the best speller I know!|You’re|Your|Yore|You’re means “you are.” Your means it belongs to you.
+The bridge is made of strong ___.|steel|steal|steil|Steel is a metal. To steal is to take what is not yours.
+Wind filled the ship’s ___.|sail|sale|sael|A sail catches wind. A sale has low prices.
+The dog wagged its ___.|tail|tale|tayl|A dog has a tail. A tale is a story.`,
+L10:`Camels walk across the hot, dry ___.|desert|dessert|desart|A desert is dry sand, with one s. Dessert has two s’s, because you want seconds!
+We ate burgers at the ___ by the highway.|diner|dinner|dinor|A diner is a place to eat. Dinner is a meal, with two n’s.
+I am ___ for snow tomorrow.|hoping|hopping|hopeing|Hoping comes from hope. Hopping is what bunnies do.
+We had soup and bread for ___.|supper|super|suppar|Supper is a meal, with two p’s. Super means great.
+See you ___, alligator!|later|latter|laiter|Later has a long a, so it has one t. Latter means the second of two.
+A birthday is a special ___.|occasion|ocassion|occassion|Two c’s, but only one s.
+My ___ squawked, “Polly wants a cracker!”|parrot|parott|parot|Two r’s, one t.
+The train went through a dark ___.|tunnel|tunel|tunnell|Two n’s, one l.
+We ___ our trip on a big map.|planned|planed|plannd|Plan has a short vowel, so the n doubles.
+The teacher taught us a math ___.|lesson|leson|lessonn|Two s’s, one n.`,
+L11:`Which word has a silent b?|lamb|label|cabin|In mb at the end of a word, the b is silent.
+Which word has a silent k?|knot|skip|kit|In kn, the k is silent.
+Which word has a silent w?|wrong|wagon|swing|In wr, the w is silent.
+Which word has a silent g?|gnat|goat|tiger|In gn, the g is silent.
+Which word has a silent t?|nestle|nest|mister|You don’t hear the t in nestle, but you do in nest.
+Which word has a silent l?|half|help|gold|You don’t hear the l in half.
+Which word has a silent h?|heir|hair|hand|Heir sounds just like air.
+Which word has a silent n?|condemn|lemon|demon|In mn at the end of a word, the n is silent.
+Which word has a silent p?|cupboard|cupcake|upset|Cupboard sounds like “cubberd.”
+Which word has a silent u?|guess|gust|gulf|In guess, the u is quiet after the g.`,
+L12:`The soup had a magic ___ in it.|potion|posion|pocian|Most “shun” words are spelled -tion.
+What does invade become?|invasion|invation|invacian|Invade ends in de, so it becomes -sion.
+A person who fits you for eyeglasses is an ___.|optician|optition|optision|Many people with special jobs end in -cian: optic, optician.
+What does erode become?|erosion|eroshun|erocian|Erode ends in de, so it becomes -sion.
+What does protect become?|protection|protecsion|protecian|Protect ends in ct, so it becomes -tion.
+What does admit become?|admission|admition|admitian|Words like admit and permit become -mission.
+Which word ends with the buzzy “zhun” sound?|vision|nation|mission|Vision buzzes. Nation and mission say “shun.”
+Which word does NOT end with a “shun” sound?|onion|lotion|nation|Onion ends with “yun.” Lotion and nation say “shun.”
+A person who works in politics is a ___.|politician|polition|politision|Many people with special jobs end in -cian: politic, politician.
+What does revise become?|revision|revition|revician|Revise ends in se, so it becomes -sion.`,
+L13:`Which word comes from the root that means heat?|thermos|theater|thunder|Therm means heat. A thermos keeps your soup hot.
+Which word uses the root tele, meaning far?|telegram|teller|title|A telegram is a message sent from far away.
+Which word uses port, meaning carry?|porter|poster|pottery|A porter carries bags.
+Which word uses bio, meaning life?|biosphere|bicycle|bingo|The biosphere is where living things are. The bi in bicycle means two.
+Which word uses aqua, meaning water?|aquatic|acrobat|equal|Aquatic animals live in water.
+What does graph mean in telegraph?|write|far|heat|Graph means write. Tele means far, so it is far-away writing.
+Which word uses astro, meaning star?|astrology|ashtray|adventure|Astro means star.
+Which word uses spect, meaning look?|spectacles|spicy|speaker|You look through spectacles.
+Which word uses geo, meaning earth?|geothermal|genius|gentle|Geothermal heat comes from inside the earth.
+Which word uses dict, meaning say?|dictate|ditch|direct|To dictate is to say words for someone to write down.`,
+L14:`Which spelling is right?|washable|washible|washeble|Wash is a whole word, so it takes -able.
+That joke is so funny, it is ___.|laughable|laughible|laugheble|Laugh is a whole word, so it takes -able.
+Which ending finishes vis__?|ible|able|eble|Vis is not a whole word, so it takes -ible: visible.
+Which ending finishes guid__, meaning help?|ance|ence|anse|Guidance ends in -ance.
+A group of words with a period is a sent__.|ence|ance|anse|Sentence ends in -ence. Say “sen-TENCE.”
+Which ending finishes eleph__?|ant|ent|int|There is an ant in every elephant!
+Which ending finishes stud__?|ent|ant|int|Student ends in -ent, just like dent and tent.
+Which ending finishes ed__, meaning safe to eat?|ible|able|eble|Ed is not the whole base word here, so it takes -ible: edible.
+Which word follows the trick “whole word + able”?|fixable|edible|visible|Fix is a whole word. Ed and vis are not base words on their own here.
+Which ending finishes dist__, meaning far away?|ant|ent|int|Distant ends in -ant, just like distance ends in -ance.`,
+L15:`Please be ___ in the library.|quiet|quite|quit|Quiet means no noise: qui-et has two beats. Quite means very.
+Don’t ___ your ticket!|lose|loose|loos|Lose means you can’t find it. Loose means not tight.
+Will the rain ___ our game?|affect|effect|afect|Affect is an action, with an a. An effect is a result.
+Grandpa gives great ___.|advice|advise|advize|Advice, with a c, is the thing you give. To advise is the action.
+Everyone came ___ Max, who was sick.|except|accept|exept|Except means but not. To accept is to say yes to something.
+We ___ the bakery on our way home.|passed|past|passt|Passed is an action. Past tells about time or place, as in “walked past.”
+Take a deep ___ before you dive.|breath|breathe|breeth|A breath is the thing you take. To breathe is the action.
+The hotel can ___ two hundred guests.|accommodate|accomodate|acommodate|This word has room for two c’s and two m’s.
+My cat hurt ___ paw.|its|it’s|its’|Its means it belongs to it. It’s means “it is.”
+The words “good” and “well” are ___ mixed up.|often|offen|oftin|You may not hear the t, but it is there.`
+};
+
+/* ---------- unpack the banks ---------- */
+const WORDS = {}; // word -> {s: sentence, lesson, level, parts, dec: spare parts, mis: misspellings, twins: sound-alikes, why}
+for (const l of LESSONS){
+  l.words = []; let why = '';
+  for (const line of (BANK[l.id] || '').trim().split('\n')){
+    if (!line) continue;
+    if (line[0] === '@'){ why = line.slice(1); continue; }
+    const [head, s, mis, note] = line.split('|'), [split, dec] = head.split('~');
+    const w = split.replace(/\+/g,''), all = mis.split(' ');
+    WORDS[w] = {s, lesson:l.id, level:l.level, parts:split.split('+'), dec:dec ? dec.split(',') : [],
+      mis:all.filter(x => x[0] !== '='), twins:all.filter(x => x[0] === '=').map(x => x.slice(1)), why:note || why};
+    l.words.push([w, s]);
+  }
+  CARDS[l.id] = CARDS[l.id].split('\n').map(x => { const [t, x2, ex] = x.split('|'); return {t, x:x2, ex}; });
+  if (l.boss) continue;
+  TELLS[l.id] = TELLS[l.id].split('\n').map(x => { const f = x.split('|'); return {q:f[0], opts:f.slice(1,4), why:f[4]}; });
+  SORTS[l.id].b = SORTS[l.id].b.map(x => { const [name, why2, items] = x.split('|');
+    return {name, why:why2, items:items.split(' ').map(y => { const [t, note] = y.split('='); return {t, note:note && note.replace(',', ', ')}; })}; });
+}
+/* Real words that sound the same, so the feedback can say why they do not fit. */
+const SOUND_ALIKE = {rode:'road',rowed:'road',reign:'rain',rein:'rain',peace:'piece',feat:'feet',plumb:'plum',beech:'beach',wood:'would',their:'there',too:'two',to:'two',wok:'walk',
+  ate:'eight',way:'weigh',slay:'sleigh',doe:'dough',threw:'through',him:'hymn',seen:'scene',isle:'aisle',mussel:'muscle',desert:'dessert',ruff:'rough',seas:'seize',wail:'whale'};
+for (const w in WORDS) for (const t of WORDS[w].twins) SOUND_ALIKE[t] = SOUND_ALIKE[t] || w;
+/* British spellings get a friendly nudge, not a miss. */
+const BRITISH = {neighbour:'neighbor'};
+const ALL_WORDS = new Set(Object.keys(WORDS));
+const LESSON_BY_ID = Object.fromEntries(LESSONS.map(l => [l.id, l]));
+const CORE = LESSONS.filter(l => !l.boss);   // the original 15 lessons
+const MAX_STARS = LESSONS.length * 3;
+const GRADE = {pass:8, two:11, max:12};      // 10 words + 1 sort + 1 tell-it-apart
+const BOSS_GRADE = {pass:10, two:13, max:15};
+const MASTER_TIMES = 3; // a misspelled word keeps coming back until it is spelled right this many times
+const TYPE_SHARE = [0.3, 0.4, 0.5, 0.6, 0.7, 0.4]; // share of "type it" words per level
+
+const RANKS = [[0,'Word Hatchling 🥚'],[5,'Letter Scout 🔎'],[12,'Word Explorer 🧭'],[20,'Spelling Ranger 🏹'],[30,'Word Wizard 🧙'],[40,'Spelling Legend 🐉'],[45,'Grand Champion 👑'],[48,'Dragon Master 🐲']];
+const BUDDIES = ['🦊','🐼','🐸','🦄','🐙','🐯','🤖','🦖'];
+const PRAISE = ['Awesome!','Nailed it!','Spell-tacular!','You got it!','Brilliant!','Super speller!','Fantastic!','Letter perfect!','Wow, nice!','Boom!'];
+
+const BADGES = [
+  {id:'first',   e:'🥾', n:'First Steps',        d:'Pass your first lesson.'},
+  {id:'nohint',  e:'🧠', n:'Brain Power',        d:'Pass a lesson without hints or peeks.'},
+  {id:'perfect', e:'🎯', n:'Perfect Score',      d:'Get every point in a lesson.'},
+  {id:'streak10',e:'🔥', n:'Hot Streak',         d:'Spell 10 words right in a row.'},
+  {id:'streak25',e:'☄️', n:'Unstoppable',        d:'Spell 25 words right in a row.'},
+  {id:'comeback',e:'💪', n:'Comeback Kid',       d:'Replay a lesson and beat your old stars.'},
+  {id:'hattrick',e:'🎩', n:'Hat Trick',          d:'Pass 3 lessons in one day.'},
+  {id:'doctor',  e:'🩺', n:'Word Doctor',        d:'Finish a Tricky Words Gym workout.'},
+  {id:'lvl1',    e:'🌱', n:'Meadow Medal',       d:'Finish all Grades 1–2 lessons.'},
+  {id:'lvl2',    e:'🌲', n:'Forest Medal',       d:'Finish all Grade 3 lessons.'},
+  {id:'lvl3',    e:'💎', n:'Crystal Medal',      d:'Finish all Grade 4 lessons.'},
+  {id:'lvl4',    e:'☁️', n:'Sky Medal',          d:'Finish all Grade 5 lessons.'},
+  {id:'lvl5',    e:'🐉', n:'Dragon Medal',       d:'Finish all Grade 6 lessons.'},
+  {id:'stars20', e:'⭐', n:'Star Collector',     d:'Earn 20 stars.'},
+  {id:'allstars',e:'🌟', n:'Superstar',          d:'Earn all 45 stars in Lessons 1 to 15.'},
+  {id:'champ',   e:'🏆', n:'Spelling Champion',  d:'Pass Lessons 1 to 15.'},
+  {id:'boss',    e:'🐲', n:'Dragon Tamer',       d:'Beat the Dragon Boss.'}
+];
+const BADGE_BY_ID = Object.fromEntries(BADGES.map(b => [b.id, b]));
+
+/* ---------- helpers ---------- */
+const $  = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const todayKey = () => { const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+const fmt = n => (Math.round(n*10)/10).toString();
+const reducedMotion = () => !S.settings.anim || window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const spelled = w => w.split('').join(', ');
+
+/* ---------- saved progress (this device only) ---------- */
+const KEY = 'spellquest-progress-v2';
+const OLD_KEY = 'spellquest-progress-v1'; // version 1: read once, never changed
+const DEFAULTS = () => ({v:1, lessons:{}, badges:{}, streak:0, bestStreak:0, tricky:{}, days:{}, seen:{}, last:{}, migrated:false,
+  settings:{sound:true, anim:true, autoSay:true, rate:'normal', theme:'auto', size:'m', easyRead:false, buddy:'🦊', unlockAll:false}});
+let S = DEFAULTS();
+let storageOK = true;
+
+function sanitize(o){
+  const d = DEFAULTS();
+  if (!o || typeof o !== 'object') return d;
+  if (o.lessons && typeof o.lessons === 'object') for (const l of LESSONS){
+    const r = o.lessons[l.id]; if (!r || typeof r !== 'object') continue;
+    d.lessons[l.id] = {stars:Math.max(0,Math.min(3,Math.floor(+r.stars)||0)), best:Math.max(0,Math.min(15,+r.best||0)), done:!!r.done, plays:Math.max(0,+r.plays||0)};
+  }
+  if (o.badges && typeof o.badges === 'object') for (const b of BADGES) if (o.badges[b.id]) d.badges[b.id] = String(o.badges[b.id]).slice(0,10);
+  if (o.tricky && typeof o.tricky === 'object') for (const w of Object.keys(o.tricky)) if (ALL_WORDS.has(w)) d.tricky[w] = Math.max(1,Math.min(MASTER_TIMES,+o.tricky[w]||MASTER_TIMES));
+  if (o.days && typeof o.days === 'object') { const t=todayKey(); if (o.days[t]) d.days[t] = +o.days[t]||0; }
+  d.streak = Math.max(0, +o.streak||0); d.bestStreak = Math.max(0, +o.bestStreak||0);
+  if (o.seen && typeof o.seen === 'object') for (const k of Object.keys(o.seen)) if (+o.seen[k] > 0) d.seen[k] = Math.floor(+o.seen[k]);
+  if (o.last && typeof o.last === 'object') for (const l of LESSONS) if (Array.isArray(o.last[l.id])) d.last[l.id] = o.last[l.id].map(String).slice(0,60);
+  d.migrated = !!o.migrated;
+  const s = o.settings || {};
+  if (typeof s.anim === 'boolean') d.settings.anim = s.anim;
+  if (typeof s.sound === 'boolean') d.settings.sound = s.sound;
+  if (typeof s.autoSay === 'boolean') d.settings.autoSay = s.autoSay;
+  if (['slow','normal'].includes(s.rate)) d.settings.rate = s.rate;
+  if (['auto','light','dark'].includes(s.theme)) d.settings.theme = s.theme;
+  if (['m','l','xl'].includes(s.size)) d.settings.size = s.size;
+  if (typeof s.easyRead === 'boolean') d.settings.easyRead = s.easyRead;
+  if (BUDDIES.includes(s.buddy)) d.settings.buddy = s.buddy;
+  if (typeof s.unlockAll === 'boolean') d.settings.unlockAll = s.unlockAll;
+  return d;
+}
+function readKey(k){
+  let raw = null;
+  try { raw = localStorage.getItem(k); } catch(e){ storageOK = false; }
+  try { return raw ? sanitize(JSON.parse(raw)) : null; } catch(e){ return null; }
+}
+function load(){
+  S = readKey(KEY) || DEFAULTS();
+  if (!S.migrated){
+    const old = readKey(OLD_KEY);
+    if (old) mergeIn(old, true);
+    S.migrated = true; save();
+  }
+}
+function save(){
+  if (!storageOK) return;
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){ storageOK = false; }
+}
+
+/* ---------- progress helpers ---------- */
+const isDone = id => !!(S.lessons[id] && S.lessons[id].done);
+const starsOf = id => (S.lessons[id] ? S.lessons[id].stars : 0);
+const totalStars = () => LESSONS.reduce((n,l) => n + starsOf(l.id), 0);
+const doneCount = () => LESSONS.filter(l => isDone(l.id)).length;
+const isUnlocked = i => S.settings.unlockAll || i === 0 || isDone(LESSONS[i].id) || isDone(LESSONS[i-1].id);
+const nextLesson = () => LESSONS.find(l => !isDone(l.id));
+const rankName = () => { const s=totalStars(); let r=RANKS[0][1]; for (const [n,name] of RANKS) if (s>=n) r=name; return r; };
+const trickyList = () => Object.keys(S.tricky).filter(w => ALL_WORDS.has(w)).sort((a,b) => S.tricky[b]-S.tricky[a]);
+
+function award(id, bucket){
+  if (S.badges[id]) return false;
+  S.badges[id] = todayKey();
+  if (bucket) bucket.push(id);
+  return true;
+}
+
+/* ---------- settings appliers ---------- */
+function applySettings(){
+  const root = document.documentElement;
+  if (S.settings.theme === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', S.settings.theme);
+  root.setAttribute('data-size', S.settings.size);
+  root.setAttribute('data-anim', S.settings.anim ? 'on' : 'off');
+  document.body.classList.toggle('easy', S.settings.easyRead);
+  updateHeader();
+}
+function updateHeader(){
+  $('#hdr-stars').innerHTML = `<span aria-hidden="true">⭐</span> ${totalStars()}<span class="sr-only"> stars earned</span>`;
+}
+
+/* ---------- speech ---------- */
+let voice = null;
+const canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+function loadVoices(){
+  if (!canSpeak) return;
+  const vs = speechSynthesis.getVoices() || [];
+  const en = vs.filter(v => /^en([-_]|$)/i.test(v.lang));
+  voice = en.find(v => /en[-_]US/i.test(v.lang) && /samantha|google|natural|aria|jenny|zira/i.test(v.name))
+       || en.find(v => /en[-_]US/i.test(v.lang)) || en.find(v => /en[-_](GB|AU|CA)/i.test(v.lang)) || en[0] || null;
+}
+if (canSpeak){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+/* Speaks a list of parts one after another, with a real pause between each part.
+   A new call (or stopSpeech) cancels anything still waiting to be spoken. */
+const PAUSE_MS = 1000;
+let speakToken = 0;
+function stopSpeech(){ speakToken++; if (canSpeak) { try { speechSynthesis.cancel(); } catch(e){} } }
+function speakParts(parts, slow){
+  if (!canSpeak) { toast('🔇 This device can’t read words aloud. Use the sentence clue or 👀 Peek.'); return false; }
+  stopSpeech();
+  const tok = speakToken, rate = slow ? 0.55 : (S.settings.rate === 'slow' ? 0.72 : 0.85);
+  let i = 0;
+  const next = () => {
+    if (tok !== speakToken || i >= parts.length) return;
+    const text = parts[i++];
+    let finished = false, safety = null;
+    const done = () => { if (finished) return; finished = true; clearTimeout(safety); setTimeout(next, PAUSE_MS); };
+    // Safety net for browsers that never fire "end": move on after a generous estimate.
+    safety = setTimeout(done, 1500 + text.length * 110 / rate);
+    try {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = (voice && voice.lang) || 'en-US';
+      if (voice) u.voice = voice;
+      u.rate = rate; u.pitch = 1.05;
+      u.onend = done; u.onerror = done;
+      speechSynthesis.speak(u);
+    } catch(e){ done(); }
+  };
+  next();
+  return true;
+}
+const speak = (text, slow) => speakParts([text], slow);
+// word … (pause) … sentence … (pause) … word
+const sayWord = w => speakParts([w + '.', WORDS[w].s.replace('___', w), w + '.']);
+const sayWordSlow = w => speak(w, true);
+
+/* ---------- sound effects ---------- */
+let actx = null;
+function tones(notes){
+  if (!S.settings.sound) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    let t = actx.currentTime + 0.01;
+    for (const [f,d] of notes){
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t+0.02); g.gain.exponentialRampToValueAtTime(0.0001, t+d);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+d+0.03); t += d*0.85;
+    }
+  } catch(e){}
+}
+const sfx = {
+  good: () => tones([[523,.12],[659,.12],[784,.2]]),
+  bad:  () => tones([[330,.18],[262,.25]]),
+  tap:  () => tones([[880,.05]]),
+  win:  () => tones([[523,.12],[659,.12],[784,.12],[1047,.35]]),
+  badge:() => tones([[784,.1],[988,.1],[1319,.3]])
+};
+
+/* ---------- toast, live region, confetti ---------- */
+let toastTimer = null;
+function toast(msg){
+  const t = $('#toast');
+  t.innerHTML = `<div class="t">${esc(msg)}</div>`;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.innerHTML = ''; }, 3500);
+}
+function announce(msg){ const l=$('#live'); l.textContent=''; setTimeout(() => { l.textContent = msg; }, 50); }
+
+let confettiRun = 0;
+function confetti(){
+  if (reducedMotion()) return;
+  const run = ++confettiRun;
+  const c = $('#confetti'), ctx = c.getContext('2d');
+  const W = c.width = innerWidth, H = c.height = innerHeight;
+  const colors = ['#ff7a3d','#5b3cc4','#23854c','#ffbf00','#2a62c4','#e84393'];
+  const ps = Array.from({length:140}, () => ({x:Math.random()*W, y:-20-Math.random()*H*0.5, r:4+Math.random()*6, c:pick(colors),
+    vx:-2+Math.random()*4, vy:2+Math.random()*4, a:Math.random()*6, va:-.2+Math.random()*.4}));
+  const start = performance.now();
+  (function frame(now){
+    ctx.clearRect(0,0,W,H);
+    for (const p of ps){ p.x+=p.vx; p.y+=p.vy; p.vy+=0.05; p.a+=p.va;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.a); ctx.fillStyle=p.c; ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6); ctx.restore(); }
+    if (run === confettiRun && now - start < 2800) requestAnimationFrame(frame); else ctx.clearRect(0,0,W,H);
+  })(start);
+}
+
+/* Short resume codes. Fields: [[value, bits], ...] in a fixed order. No personal data.
+   Alphabet leaves out I, L, O and U. Typing O, I, L or U is read as 0, 1, 1 or V. */
+const RC_ABC = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+function rcCheck(prefix, body){
+  let h = 7;
+  for (const c of prefix + body) h = (h * 37 + c.charCodeAt(0)) % 1021;
+  return RC_ABC[h >> 5] + RC_ABC[h & 31];
+}
+function rcEncode(prefix, fields){
+  let bits = '';
+  for (const [v, n] of fields) bits += Math.max(0, Math.min(2 ** n - 1, v | 0)).toString(2).padStart(n, '0');
+  while (bits.length % 5) bits += '0';
+  let body = '';
+  for (let i = 0; i < bits.length; i += 5) body += RC_ABC[parseInt(bits.slice(i, i + 5), 2)];
+  return prefix + '-' + (body + rcCheck(prefix, body)).replace(/(.{4})(?=.)/g, '$1-');
+}
+/* Returns the values in order, or null when the code is mistyped or for another game. */
+function rcDecode(prefix, sizes, text){
+  const s = String(text || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
+  if (!s.startsWith(prefix)) return null;
+  const t = s.slice(prefix.length).replace(/O/g, '0').replace(/[IL]/g, '1').replace(/U/g, 'V');
+  const total = sizes.reduce((a, b) => a + b, 0), len = Math.ceil(total / 5);
+  if (t.length !== len + 2) return null;
+  const body = t.slice(0, len);
+  if (rcCheck(prefix, body) !== t.slice(len)) return null;
+  let bits = '';
+  for (const c of body) bits += RC_ABC.indexOf(c).toString(2).padStart(5, '0');
+  let p = 0;
+  return sizes.map(n => { const v = parseInt(bits.slice(p, p + n), 2); p += n; return v; });
+}
+/* ---------- screens ---------- */
+const SCREENS = ['map','study','quiz','results','badges','settings'];
+let current = 'map';
+function show(name){
+  current = name;
+  document.body.classList.toggle('in-quiz', name === 'quiz');
+  confettiRun++;
+  for (const s of ['study','quiz','results','badges','settings']) if (s !== name) $('#screen-'+s).innerHTML = '';
+  for (const s of SCREENS) $('#screen-'+s).hidden = s !== name;
+  $$('.navbtn').forEach(b => { if (b.dataset.to === name) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+  window.scrollTo(0,0);
+  const h = $('#screen-'+name+' h1');
+  if (h) { h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
+}
+function go(name){
+  stopSpeech();
+  if (name === 'map') renderMap();
+  if (name === 'badges') renderBadges();
+  if (name === 'settings') renderSettings();
+  show(name);
+}
+
+function starsHTML(n, big){
+  return `<span class="stars${big?' big':''}"><span aria-hidden="true">${'★'.repeat(n)}${'☆'.repeat(3-n)}</span><span class="sr-only">${n} of 3 stars</span></span>`;
+}
+
+/* ---------- MAP ---------- */
+const buddyHTML = () => `<span class="guide" aria-hidden="true">${S.settings.buddy}</span>`;
+function renderMap(){
+  const done = doneCount(), stars = totalStars(), next = nextLesson(), tricky = trickyList();
+  let h = `<div class="card hero">
+    <div class="buddy" aria-hidden="true">${S.settings.buddy}</div>
+    <div>
+      <h1>Spell Quest</h1>
+      <p>Rank: <strong>${esc(rankName())}</strong> · <span aria-hidden="true">⭐</span> ${stars} of ${MAX_STARS} stars</p>
+      <div class="bar" role="progressbar" aria-label="Lessons completed" aria-valuemin="0" aria-valuemax="${LESSONS.length}" aria-valuenow="${done}" aria-valuetext="${done} of ${LESSONS.length} lessons completed"><span style="width:${done/LESSONS.length*100}%"></span></div>
+      <p class="small">${done} of ${LESSONS.length} lessons completed · ${LESSONS.length-done} to go</p>
+      <div class="btn-row">
+        ${next ? `<button class="btn primary big" data-act="study" data-id="${next.id}"><span aria-hidden="true">▶</span> ${done ? 'Continue' : 'Start'}: ${esc(next.title)}</button>`
+               : `<p><strong>🏆 You finished every lesson! Replay any lesson to collect more stars.</strong></p>`}
+        ${tricky.length ? `<button class="btn" data-act="review"><span aria-hidden="true">🏋️</span> Tricky Words Gym (${tricky.length})</button>` : ''}
+      </div>
+    </div>
+  </div>
+  <form class="card codeform" id="codeform">
+    <label for="code-in" class="lbl"><span aria-hidden="true">🗝️</span> Have a resume code?</label>
+    <div class="coderow"><input id="code-in" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="SQ2-…" aria-describedby="code-msg">
+    <button class="btn" type="submit">Load</button></div>
+    <p id="code-msg" class="small" role="status"></p>
+  </form>`;
+  if (!storageOK) h += `<p class="warn" role="alert">This browser isn’t letting Spell Quest save progress. You can still play. Write down your resume code before you close the page.</p>`;
+  for (const lv of LEVELS){
+    const ls = LESSONS.filter(l => l.level === lv.id);
+    const lvDone = ls.filter(l => isDone(l.id)).length;
+    h += `<section class="level" aria-labelledby="lvh-${lv.id}">
+      <div class="level-head"><h2 id="lvh-${lv.id}"><span aria-hidden="true">${lv.emoji}</span> ${esc(lv.title)}</h2>
+      <span class="grade">${esc(lv.grade)} · ${lvDone} of ${ls.length} done</span></div><ul class="lesson-grid">`;
+    for (const l of ls){
+      const i = LESSONS.indexOf(l), unlocked = isUnlocked(i), dn = isDone(l.id);
+      const isNext = next && next.id === l.id;
+      const status = dn ? `<span class="pill done">✓ Done</span>` : !unlocked ? `<span class="pill locked"><span aria-hidden="true">🔒</span> Locked</span>` : isNext ? `<span class="pill next">★ Up next</span>` : `<span class="pill next">Ready</span>`;
+      h += `<li><button class="lesson-card" style="--lc:${lv.color}" data-act="study" data-id="${l.id}" ${unlocked?'':'aria-disabled="true"'}
+          aria-describedby="ld-${l.id}">
+        <span class="top"><span class="num">${l.boss ? 'Boss level' : 'Lesson ' + (i+1)}</span><span class="em" aria-hidden="true">${unlocked ? l.emoji : '🔒'}</span></span>
+        <span class="ttl">${esc(l.title)}</span>
+        ${starsHTML(starsOf(l.id))}
+        ${status}
+        <span id="ld-${l.id}" class="sr-only">${dn ? 'Completed.' : unlocked ? 'Not completed yet.' : 'Locked. Finish lesson ' + i + ' first.'}</span>
+      </button></li>`;
+    }
+    h += `</ul></section>`;
+  }
+  h += `<details><summary>How stars work</summary><p>⭐ ${GRADE.pass} of ${GRADE.max} points passes a lesson. ⭐⭐ needs ${GRADE.two}. ⭐⭐⭐ needs all ${GRADE.max}. A hint makes a question worth half a point.</p>
+    <p>For the Dragon Boss: ⭐ ${BOSS_GRADE.pass}, ⭐⭐ ${BOSS_GRADE.two}, ⭐⭐⭐ all ${BOSS_GRADE.max}.</p>
+    <p>Misspelled words keep coming back until you spell them right ${MASTER_TIMES} times.</p></details>`;
+  $('#screen-map').innerHTML = h;
+}
+
+/* ---------- RESUME CODE ---------- */
+const CODE_SIZES = [...LESSONS.map(() => 2), ...BADGES.map(() => 1)];
+const resumeCode = () => rcEncode('SQ2', [...LESSONS.map(l => [starsOf(l.id), 2]), ...BADGES.map(b => [S.badges[b.id] ? 1 : 0, 1])]);
+function codePanel(){
+  return `<section class="codebox" aria-labelledby="code-h"><h2 id="code-h"><span aria-hidden="true">🗝️</span> Resume code</h2>
+    <p class="bigcode" id="resume-code">${resumeCode()}</p>
+    <button class="btn" data-act="copyresume"><span aria-hidden="true">📋</span> Copy</button>
+    <p class="small">Write this down to keep going on any device.</p></section>`;
+}
+/* Best of both. Never lowers a star and never removes a badge. */
+function mergeIn(o, withSettings){
+  for (const l of LESSONS){
+    const r = o.lessons[l.id]; if (!r) continue;
+    const m = S.lessons[l.id] || {stars:0, best:0, done:false, plays:0};
+    S.lessons[l.id] = {stars:Math.max(m.stars, r.stars), best:Math.max(m.best, r.best), done:m.done || r.done, plays:Math.max(m.plays, r.plays)};
+  }
+  for (const id in o.badges) if (!S.badges[id]) S.badges[id] = o.badges[id];
+  for (const w in o.tricky) S.tricky[w] = S.tricky[w] ? Math.min(S.tricky[w], o.tricky[w]) : o.tricky[w];
+  S.streak = Math.max(S.streak, o.streak); S.bestStreak = Math.max(S.bestStreak, o.bestStreak);
+  if (withSettings) S.settings = o.settings;
+  awardDerived();
+}
+/* Accepts new SQ2 codes and the long SQ1: codes from version 1. Returns false for a mistyped code. */
+function loadCode(text){
+  text = String(text || '');
+  if (/^\s*SQ1\s*:/i.test(text)){
+    try { mergeIn(importCode(text)); return true; } catch(e){ return false; }
+  }
+  const v = rcDecode('SQ2', CODE_SIZES, text);
+  if (!v) return false;
+  const o = DEFAULTS();
+  LESSONS.forEach((l,i) => { if (v[i]) o.lessons[l.id] = {stars:v[i], best:0, done:true, plays:1}; });
+  BADGES.forEach((b,i) => { if (v[LESSONS.length+i]) o.badges[b.id] = todayKey(); });
+  mergeIn(o);
+  return true;
+}
+function submitCode(){
+  const inp = $('#code-in'), msg = $('#code-msg');
+  if (!inp.value.trim()){ msg.textContent = 'Type your code first.'; inp.focus(); return; }
+  if (loadCode(inp.value)){
+    save(); updateHeader(); renderMap();
+    $('#code-msg').textContent = '✅ Loaded! Your best stars and badges are all here.';
+    $('#code-in').focus();
+  } else {
+    msg.textContent = 'Hmm, that code doesn’t match. Check each letter and number, then try again.';
+    inp.setAttribute('aria-invalid','true'); inp.focus();
+  }
+}
+
+/* ---------- PICKING QUESTIONS: least seen first, nothing from the last play ---------- */
+const seenOf = k => S.seen[k] || 0;
+function markSeen(k, id){ S.seen[k] = seenOf(k) + 1; (S.last[id] = S.last[id] || []).push(k); }
+function leastSeen(keys, n, last){
+  const old = new Set(last || []), fresh = keys.filter(k => !old.has(k));
+  const pool = fresh.length >= n ? fresh : keys;
+  return shuffle(pool).sort((a,b) => (seenOf(a) - seenOf(b))).slice(0, n);
+}
+const tellKey = (id,i) => `t:${id}:${i}`;
+function planTell(id, last){
+  const k = leastSeen(TELLS[id].map((_,i) => tellKey(id,i)), 1, last)[0];
+  return {mode:'tell', kind:'main', lesson:id, key:k, tell:TELLS[id][+k.split(':')[2]]};
+}
+function planSort(id, last){
+  const g = SORTS[id], items = [];
+  g.b.forEach((box,bi) => leastSeen(box.items.map(x => `s:${id}:${x.t}`), 3, last).forEach(k => {
+    items.push({...box.items.find(x => `s:${id}:${x.t}` === k), key:k, box:bi}); }));
+  return {mode:'sort', kind:'main', lesson:id, q:g.q, boxes:g.b, items:shuffle(items)};
+}
+/* Every word a sort or tell question shows, so that no quiz word is given away. */
+const shownIn = it => new Set((it.mode === 'tell' ? it.tell.opts.join(' ') : it.items.map(x => x.t + ' ' + (x.note||'')).join(' ')).toLowerCase().match(/[a-z]+/g));
+function planWords(id, n, last, avoid){
+  const all = LESSON_BY_ID[id].words.map(x => x[0]);
+  return leastSeen(all.filter(w => !avoid.has(w)), n, last);
+}
+function makePlan(id){
+  const last = S.last[id] || [], L = LESSON_BY_ID[id];
+  if (L.boss){
+    const ids = shuffle(CORE.map(l => l.id));
+    const extras = [...ids.slice(10,13).map(x => planTell(x, last)), ...ids.slice(13).map(x => planSort(x, last))];
+    const avoid = new Set(extras.flatMap(x => [...shownIn(x)]));
+    return {id, extras, words: ids.slice(0,10).flatMap(x => planWords(x, 1, last, avoid))};
+  }
+  const extras = [planSort(id, last), planTell(id, last)];
+  const avoid = new Set(extras.flatMap(x => [...shownIn(x)]));
+  return {id, extras, words: planWords(id, 10, last, avoid)};
+}
+
+/* ---------- IDEA CARDS (study screen and refresher) ---------- */
+function cardHTML(id, i, hide){
+  const c = CARDS[id][i];
+  const f = s => { let t = esc(s); if (hide) t = t.replace(new RegExp('\\b' + hide + '\\b', 'gi'), '•••'); return t; };
+  return `<div class="idea"><div class="buddy sm" aria-hidden="true">${S.settings.buddy}</div>
+    <div class="bubble"><h2 tabindex="-1" class="idea-h">${f(c.t)}</h2><p>${f(c.x)}</p><p class="ex">${f(c.ex)}</p></div></div>
+    <p class="small stepno">Idea ${i+1} of ${CARDS[id].length}</p>`;
+}
+let TIP = null, tipReturn = null;
+function openTip(){
+  if (!Q) return;
+  stopSpeech();
+  const it = curItem();
+  TIP = {id: it.lesson || WORDS[it.w].lesson, i:0, hide:it.w};
+  tipReturn = document.activeElement;
+  renderTip(); $('#tips').showModal(); $('#tips .idea-h').focus();
+}
+function renderTip(){
+  const n = CARDS[TIP.id].length;
+  $('#tips').innerHTML = `<div class="tip-top"><p class="mode-tag">${esc(LESSON_BY_ID[TIP.id].title)}</p><button class="btn ghost" data-act="tipclose"><span aria-hidden="true">✕</span> Close</button></div>
+    ${cardHTML(TIP.id, TIP.i, TIP.hide)}
+    <div class="actions">${n > 1 ? `<button class="btn" data-act="tipnext">${TIP.i+1 < n ? 'Next idea →' : '↺ First idea'}</button>` : ''}</div>`;
+}
+
+/* ---------- STUDY ---------- */
+let ST = null;
+function openStudy(id, toWords){
+  const l = LESSON_BY_ID[id]; if (!l) return;
+  const i = LESSONS.indexOf(l);
+  if (!isUnlocked(i)) { toast(`🔒 Finish Lesson ${i} (${LESSONS[i-1].title}) to unlock this one!`); return; }
+  ST = {id, step: toWords ? CARDS[id].length : 0, plan: makePlan(id)};
+  renderStudy();
+  show('study');
+}
+function renderStudy(){
+  const l = LESSON_BY_ID[ST.id], i = LESSONS.indexOf(l), lv = LEVELS[l.level-1], n = CARDS[ST.id].length;
+  const atWords = ST.step >= n;
+  let h = `<button class="btn ghost" data-act="nav" data-to="map"><span aria-hidden="true">←</span> Back to map</button>
+  <div class="study-top"><p class="mode-tag">${esc(lv.title)} · ${esc(lv.grade)}</p>
+  <h1><span aria-hidden="true">${l.emoji}</span> ${esc(l.title)}</h1></div>`;
+  if (!atWords){
+    h += `<div class="card">${cardHTML(ST.id, ST.step)}
+      <div class="actions">${ST.step ? `<button class="btn" data-act="ideaback"><span aria-hidden="true">←</span> Back</button>` : ''}
+      <button class="btn primary big" data-act="ideanext">${ST.step+1 < n ? 'Next idea' : l.boss ? 'I’m ready' : 'See my words'} <span aria-hidden="true">→</span></button></div></div>
+      ${ST.step+1 < n ? `<p class="center"><button class="btn ghost" data-act="ideaskip">Skip the ideas</button></p>` : ''}`;
+  } else {
+    h += l.boss ? `<div class="card qcard"><div class="buddy" aria-hidden="true">🐲</div><h2>“You will never beat my 15 flames!”</h2><p>Win ${BOSS_GRADE.pass} points to beat the dragon.</p>
+        <div class="actions"><button class="btn primary big" data-act="start" data-id="${l.id}"><span aria-hidden="true">⚔️</span> Face the dragon</button></div></div>`
+      : `<h2>Your words this time</h2><p class="muted">Tap a word to hear it.</p>
+      <ul class="word-grid">${ST.plan.words.map(w => `<li><button class="word-chip" data-act="say" data-word="${w}" aria-label="Hear ${w}"><span class="ic" aria-hidden="true">🔊</span>${w}</button></li>`).join('')}</ul>
+      <div class="btn-row"><button class="btn primary big" data-act="start" data-id="${l.id}"><span aria-hidden="true">🚀</span> Start the challenge</button></div>`;
+    h += `<p><button class="btn ghost" data-act="ideafirst"><span aria-hidden="true">💡</span> See the ideas</button></p>
+      ${!canSpeak ? `<p class="small">This device can’t read words aloud. Use the sentence clue and the 👀 Peek button.</p>` : ''}`;
+  }
+  $('#screen-study').innerHTML = h;
+}
+function stepStudy(to){
+  ST.step = to; renderStudy(); window.scrollTo(0,0);
+  const h = $('#screen-study .idea-h') || $('#screen-study h2'); if (h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
+}
+
+/* Wrong choices come from a hand-checked list (see BANK), never from random letters. */
+function wrongChoices(w){
+  const x = WORDS[w];
+  return [...x.twins, ...shuffle(x.mis)].slice(0, 3);
+}
+const goofFor = w => { const x = WORDS[w]; return x.twins.length ? pick(x.twins) : pick(x.mis.slice(0,3)); };
+
+/* ---------- spelling diff (which letters to fix) ---------- */
+function alignOk(attempt, target){
+  const a = attempt, t = target, n = a.length, m = t.length;
+  const d = Array.from({length:n+1}, () => new Array(m+1).fill(0));
+  for (let i=0;i<=n;i++) d[i][0]=i; for (let j=0;j<=m;j++) d[0][j]=j;
+  for (let i=1;i<=n;i++) for (let j=1;j<=m;j++)
+    d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1] + (a[i-1]===t[j-1]?0:1));
+  const ok = new Array(m).fill(false); let i=n, j=m;
+  while (i>0 || j>0){
+    if (i>0 && j>0 && a[i-1]===t[j-1] && d[i][j]===d[i-1][j-1]) { ok[j-1]=true; i--; j--; }
+    else if (i>0 && j>0 && d[i][j]===d[i-1][j-1]+1) { i--; j--; }
+    else if (j>0 && d[i][j]===d[i][j-1]+1) { j--; }
+    else { i--; }
+  }
+  return ok;
+}
+function diffHTML(attempt, target){
+  const ok = alignOk(attempt, target);
+  return `<span class="diff" aria-hidden="true">${[...target].map((c,k) => `<span class="${ok[k]?'':'fix'}">${c}</span>`).join('')}</span>`;
+}
+
+/* ---------- QUIZ ---------- */
+let Q = null;
+let clickGuard = 0;
+
+function startQuiz(id){
+  const isReview = id === 'review';
+  let lesson, queue;
+  if (isReview){
+    const words = shuffle(trickyList().slice(0,10));
+    if (!words.length) { toast('No tricky words right now. Great job!'); return; }
+    lesson = {id:'review', title:'Tricky Words Gym', emoji:'🏋️'};
+    queue = words.map(w => ({w, mode:'type', kind:'review'}));
+  } else {
+    lesson = LESSON_BY_ID[id]; if (!lesson || !isUnlocked(LESSONS.indexOf(lesson))) return;
+    const plan = ST && ST.id === id && ST.plan ? ST.plan : makePlan(id);
+    ST = null;
+    const n = plan.words.length, nType = Math.round(n * TYPE_SHARE[lesson.level-1]);
+    const HANDS = shuffle(['fix','build','pick']);
+    if (HANDS[0] === 'pick') HANDS.reverse(); // the first non-typing turn is always hands-on
+    queue = plan.words.map((w,i) => {
+      let mode = i < n - nType ? HANDS[i % 3] : 'type';
+      if (mode === 'build' && WORDS[w].parts.length > 1) mode = 'parts';
+      return {w, mode, kind:'main'};
+    });
+    if (lesson.boss) queue = shuffle([...queue, ...plan.extras]);
+    else { queue.splice(5, 0, plan.extras[1]); queue.unshift(plan.extras[0]); }
+    // Mix in up to 2 still-tricky words from earlier play, at random spots (never first).
+    const taken = new Set([...plan.words, ...plan.extras.flatMap(x => [...shownIn(x)])]);
+    const bonus = shuffle(trickyList().filter(w => !taken.has(w))).slice(0, 2);
+    for (const w of bonus) queue.splice(1 + Math.floor(Math.random() * queue.length), 0, {w, mode:'type', kind:'bonus'});
+    S.last[id] = [];
+  }
+  Q = {lesson, isReview, queue, idx:0, score:0, hintsUsed:0, missed:[], mastered:[], newBadges:[], cap: queue.length + 30,
+       grade: lesson.boss ? BOSS_GRADE : GRADE};
+  Q.prevPlayed = !!(S.lessons[lesson.id] && S.lessons[lesson.id].plays);
+  renderQuestion();
+  show('quiz');
+  setTimeout(focusQuestion, 30);
+}
+
+function curItem(){ return Q.queue[Q.idx]; }
+function curTotal(){ return Q.queue.length; }
+const blankHTML = '<span class="blank"><span class="sr-only">blank</span></span>';
+
+function renderQuestion(){
+  const item = curItem(), w = item.w, mode = item.mode, total = curTotal();
+  Q.cur = {w, mode, hints:0, slip:false, answered:false, copying:false, placed:[], tiles:[], units:[], options:[], gone:new Set(), i:0, miss:0};
+  if (mode === 'fix') Q.cur.goof = goofFor(w);
+  if (item.kind === 'main'){
+    if (mode === 'sort') item.items.forEach(x => markSeen(x.key, Q.lesson.id));
+    else markSeen(mode === 'tell' ? item.key : w, Q.lesson.id);
+    save();
+  }
+  const titles = {pick:'Pick the right spelling', build:'Build the word', parts:'Build it from parts', type:'Type the word', fix:'Find the goof', sort:'Sort the words', tell:'Tell it apart'};
+  const left = S.tricky[w] || 0;
+  const banner = item.kind === 'repeat' || (item.kind === 'review' && left)
+      ? `<p class="recur"><span aria-hidden="true">🔁</span> Comeback word! ${left} more to master it.</p>`
+    : item.kind === 'bonus'
+      ? `<p class="recur"><span aria-hidden="true">⭐</span> Bonus word from earlier. ${left} more to master it.</p>` : '';
+  const pct = (Q.idx/total)*100;
+  const flames = Math.max(0, Math.ceil(BOSS_GRADE.max - Q.score));
+  const score = Q.isReview ? '<span aria-hidden="true">🏋️</span><span class="sr-only">Workout</span>'
+    : Q.lesson.boss ? `<span aria-hidden="true">🐲🔥</span> ${flames}<span class="sr-only"> dragon flames left</span>`
+    : `<span aria-hidden="true">⭐</span> ${fmt(Q.score)}<span class="sr-only"> points</span>`;
+  const sub = item.lesson || (w && WORDS[w].lesson);
+  let h = `<div class="quiz-head">
+      <button class="btn ghost" data-act="quit" aria-label="Quit lesson"><span aria-hidden="true">✕</span><span class="wide-only" aria-hidden="true"> Quit</span></button>
+      <div class="qprog"><p>${Q.idx+1} of ${total}<span class="sr-only"> questions</span></p><div class="bar" aria-hidden="true"><span style="width:${pct}%"></span></div></div>
+      <button class="btn ghost" data-act="tip" aria-haspopup="dialog"><span aria-hidden="true">💡</span> Ideas</button>
+      <p class="score">${score}</p>
+    </div>
+    <div class="card qcard">
+      ${Q.lesson.boss || Q.isReview ? `<p class="mode-tag">${esc(LESSON_BY_ID[sub].title)}</p>` : ''}
+      ${banner}
+      <h1 id="qtitle">${buddyHTML()} ${titles[mode]}</h1>`;
+  if (w) h += `<div class="listen">
+        <button class="btn primary" data-act="hear"><span aria-hidden="true">🔊</span> Hear it</button>
+        <button class="btn" data-act="hear-slow"><span aria-hidden="true">🐢</span> Slow</button>
+        <button class="btn" data-act="peek" aria-describedby="peek-note"><span aria-hidden="true">👀</span> Peek</button>
+        <span id="peek-note" class="sr-only">Shows the word for a moment. Counts as a hint.</span>
+      </div>
+      <p class="clue" id="clue">${mode === 'fix' ? '' : '<span class="sr-only">Sentence clue: </span>' + esc(WORDS[w].s).replace('___', blankHTML)}</p>`;
+  h += `<div id="qbody"></div>
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+      <div class="actions" id="qactions"></div>
+    </div>`;
+  $('#screen-quiz').innerHTML = h;
+  renderBody();
+  if (S.settings.autoSay){ if (w) sayWord(w); else if (mode === 'sort') saySortWord(); else stopSpeech(); }
+}
+
+function focusQuestion(){
+  const c = Q && Q.cur; if (!c || c.answered) return;
+  if (c.mode === 'type') { const inp = $('#answer'); if (inp) { inp.focus(); return; } }
+  const t = $('#qtitle'); if (t) { t.setAttribute('tabindex','-1'); t.focus({preventScroll:true}); }
+}
+
+/* Letter tiles, or word-part tiles with a couple of spare parts mixed in. */
+function renderTiles(intro){
+  const c = Q.cur, x = WORDS[c.w], parts = c.mode === 'parts';
+  c.units = parts ? x.parts : [...c.w];
+  const all = parts ? [...x.parts, ...x.dec] : c.units;
+  c.tiles = shuffle(all.map((ch,i) => ({id:i, ch, used:false})));
+  if (c.tiles.slice(0, c.units.length).map(t=>t.ch).join('') === c.w) c.tiles.reverse();
+  $('#qbody').innerHTML = `<p class="lbl" id="build-lbl">${intro}</p>
+    <div class="slots${parts?' wide':''}" id="slots" aria-live="polite" aria-atomic="true"></div>
+    <div class="tiles" role="group" aria-labelledby="build-lbl">${c.tiles.map(t => `<button class="tile${parts?' part':''}" data-act="tile" data-tid="${t.id}" aria-label="${parts?'part':'letter'} ${t.ch}">${t.ch}</button>`).join('')}</div>`;
+  $('#qactions').innerHTML = `<button class="btn" data-act="undo"><span aria-hidden="true">↩</span> Undo</button>
+    <button class="btn" data-act="hint"><span aria-hidden="true">💡</span> Hint</button>`;
+  renderSlots();
+}
+function renderBody(){
+  const c = Q.cur, item = curItem(), body = $('#qbody'), acts = $('#qactions');
+  if (c.mode === 'type'){
+    body.innerHTML = `<label for="answer" class="lbl">Type the word you hear:</label>
+      <input id="answer" class="answer-input" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" inputmode="text" aria-describedby="feedback">`;
+    acts.innerHTML = `<button class="btn" data-act="hint"><span aria-hidden="true">💡</span> Hint</button>
+      <button class="btn primary big" data-act="check"><span aria-hidden="true">✔</span> Check</button>`;
+  } else if (c.mode === 'build') renderTiles('Tap the letters in order.');
+  else if (c.mode === 'parts') renderTiles('Tap the parts in order. Watch out for spare parts!');
+  else if (c.mode === 'fix'){
+    const toks = WORDS[c.w].s.split(' ');
+    body.innerHTML = `<p class="lbl" id="fix-lbl">One word is ${WORDS[c.w].twins.length ? 'the wrong sound-alike' : 'spelled wrong'}. Tap it!</p>
+      <div class="goofline" role="group" aria-labelledby="fix-lbl">${toks.map((t,i) => `<button class="gword" data-act="gword" data-gi="${i}">${esc(t.replace('___', c.goof))}</button>`).join(' ')}</div>`;
+    c.goofAt = toks.findIndex(t => t.includes('___'));
+    acts.innerHTML = `<button class="btn" data-act="hint"><span aria-hidden="true">💡</span> Hint</button>`;
+  } else if (c.mode === 'pick'){
+    c.options = shuffle([c.w, ...wrongChoices(c.w)]);
+    optionGrid(body, WORDS[c.w].twins.length ? 'Which one fits the sentence?' : 'Which spelling is right?');
+    acts.innerHTML = `<button class="btn" data-act="hint"><span aria-hidden="true">💡</span> Hint: remove one</button>`;
+  } else if (c.mode === 'tell'){
+    c.options = shuffle(item.tell.opts);
+    optionGrid(body, esc(item.tell.q).replace('___', blankHTML), true);
+    acts.innerHTML = `<button class="btn" data-act="readtell"><span aria-hidden="true">🔊</span> Read it</button>
+      <button class="btn" data-act="hint"><span aria-hidden="true">💡</span> Hint: remove one</button>`;
+  } else {
+    body.innerHTML = `<p class="lbl" id="sort-lbl">${esc(item.q)}</p>
+      <p class="sortword"><button class="word-chip" data-act="saysort" id="sortsay"></button></p>
+      <div class="boxes" role="group" aria-labelledby="sort-lbl">${item.boxes.map((b,i) => `<button class="box" data-act="box" data-bi="${i}"><strong>${esc(b.name)}</strong><span class="boxed" id="boxed-${i}"></span></button>`).join('')}</div>`;
+    renderSortWord();
+  }
+}
+function optionGrid(body, legend, three){
+  body.innerHTML = `<fieldset class="options"><legend>${legend}</legend>
+    <div class="opt-grid${three?' three':''}">${Q.cur.options.map((o,i) => `<button class="opt" data-act="opt" data-oi="${i}">${esc(o)}</button>`).join('')}</div></fieldset>`;
+}
+
+/* ---- sorting ---- */
+const sortSpoken = x => (x.t.includes('__') || (curItem().lesson === 'L15' && x.note)) ? x.note : x.t;
+function saySortWord(){ const x = curItem().items[Q.cur.i]; if (x) speak(sortSpoken(x)); }
+function renderSortWord(){
+  const item = curItem(), x = item.items[Q.cur.i], b = $('#sortsay');
+  if (!x){ b.parentNode.remove(); return; }
+  b.innerHTML = `<span aria-hidden="true">🔊</span> ${esc(x.t)}`;
+  b.setAttribute('aria-label', `Word ${Q.cur.i+1} of ${item.items.length}: ${x.t}. Hear it`);
+}
+function placeInBox(bi){
+  const c = Q.cur, item = curItem(), x = item.items[c.i]; if (c.answered || !x) return;
+  if (Date.now() < clickGuard) return;
+  clickGuard = Date.now() + 250;
+  const ok = bi === x.box, home = item.boxes[x.box];
+  if (!ok) c.miss++;
+  $('#boxed-' + x.box).insertAdjacentHTML('beforeend', `<span class="inbox ${ok?'':'moved'}">${ok?'✓':'↪'} ${esc(x.t)}<span class="sr-only">, </span></span>`);
+  c.i++;
+  const more = c.i < item.items.length, note = x.note ? ` (${esc(x.note)})` : '';
+  $('#feedback').innerHTML = `<p class="fb ${ok?'good':'bad'}"><span aria-hidden="true">${ok?'✅':'🤔'}</span> ${ok ? 'Yes!' : 'Not quite.'} <strong>${esc(x.t)}</strong>${note} goes in ${esc(home.name)}. <span class="why">${esc(home.why)}</span>${more ? `<span class="sr-only"> Next word: ${esc(item.items[c.i].t)}</span>` : ''}</p>`;
+  ok ? sfx.tap() : sfx.bad();
+  renderSortWord();
+  if (more){ if (S.settings.autoSay) saySortWord(); return; }
+  c.answered = true; stopSpeech();
+  const pts = c.miss === 0 ? 1 : c.miss <= 2 ? 0.5 : 0; Q.score += pts;
+  $$('.box').forEach(b => b.setAttribute('aria-disabled','true'));
+  $('#feedback').insertAdjacentHTML('beforeend', `<p class="center"><strong>${c.miss ? `${item.items.length - c.miss} of ${item.items.length} sorted.` : 'All sorted. Perfect!'}</strong> ${pts === 1 ? '+1 point' : pts ? '+half a point' : 'Tap 💡 Ideas for a quick refresher.'}</p>`);
+  if (pts) sfx.good();
+  clickGuard = Date.now() + 500;
+  showNext();
+}
+
+/* ---- tell it apart ---- */
+function answerTell(ans){
+  const c = Q.cur, t = curItem().tell; if (c.answered) return;
+  c.answered = true; clickGuard = Date.now() + 350; stopSpeech();
+  const right = t.opts[0], ok = ans === right;
+  markOptions(right, ok ? null : ans);
+  if (ok){ Q.score += c.hints ? 0.5 : 1; sfx.good(); } else sfx.bad();
+  $('#feedback').innerHTML = `<p class="fb ${ok?'good':'bad'}"><span aria-hidden="true">${ok?'✅':'🤔'}</span> ${ok ? pick(PRAISE) : 'Not quite.'} It’s <strong>${esc(right)}</strong>. <span class="why">${esc(t.why)}</span></p>`;
+  showNext();
+}
+function readTell(){
+  const it = curItem(), parts = [it.tell.q.replace('___','blank')];
+  if (LESSON_BY_ID[it.lesson].level === 1) parts.push(...Q.cur.options);
+  speakParts(parts);
+}
+
+/* ---- find the goof ---- */
+function tapGoof(i){
+  const c = Q.cur; if (c.answered || c.mode !== 'fix' || c.found) return;
+  if (i === c.goofAt){ foundGoof(); return; }
+  c.slip = true; sfx.bad();
+  const word = $(`.gword[data-gi="${i}"]`).textContent.replace(/[^A-Za-z’-]/g,'');
+  $('#feedback').innerHTML = `<p class="fb info">“${esc(word)}” is fine. Keep looking!</p>`;
+}
+function foundGoof(){
+  const c = Q.cur; c.found = true; sfx.tap();
+  $('#clue').innerHTML = esc(WORDS[c.w].s).replace('___', `<s class="goofed">${esc(c.goof)}</s>`);
+  $('#feedback').innerHTML = '';
+  renderTiles('You found it! Now tap the letters to fix it.');
+  const l = $('#build-lbl'); l.setAttribute('tabindex','-1'); l.focus({preventScroll:true});
+}
+
+function renderSlots(){
+  const c = Q.cur, el = $('#slots'); if (!el) return;
+  const got = c.placed.map(id => c.tiles.find(t => t.id === id).ch);
+  const what = c.mode === 'parts' ? 'parts' : 'letters';
+  el.innerHTML = c.units.map((_,i) => `<span class="slot ${got[i]?'filled':''}" aria-hidden="true">${got[i]||''}</span>`).join('')
+    + `<span class="sr-only">${got.length ? 'Your word so far: ' + got.join(', ') : 'Nothing placed yet'}. ${c.units.length} ${what} needed.</span>`;
+}
+function placeTile(tid){
+  const c = Q.cur; if (c.answered || c.placed.length >= c.units.length) return;
+  const t = c.tiles.find(x => x.id === tid); if (!t || t.used) return;
+  t.used = true; c.placed.push(tid); sfx.tap();
+  const b = $(`.tile[data-tid="${tid}"]`); if (b){ b.classList.add('used'); b.setAttribute('aria-disabled','true'); }
+  renderSlots();
+  if (c.placed.length === c.units.length) setTimeout(() => {
+    if (Q && Q.cur === c && !c.answered && c.placed.length === c.units.length) submit(c.placed.map(id => c.tiles.find(x=>x.id===id).ch).join(''));
+  }, 400);
+}
+function undoTile(){
+  const c = Q.cur; if (c.answered || !c.placed.length) return;
+  const tid = c.placed.pop(); const t = c.tiles.find(x => x.id === tid); t.used = false;
+  const b = $(`.tile[data-tid="${tid}"]`); if (b){ b.classList.remove('used'); b.removeAttribute('aria-disabled'); }
+  renderSlots();
+}
+
+function useHint(){
+  const c = Q.cur; if (c.answered) return;
+  if (c.mode === 'type'){
+    const inp = $('#answer'); const v = inp.value.trim().toLowerCase();
+    let p = 0; while (p < v.length && p < c.w.length && v[p] === c.w[p]) p++;
+    if (p >= c.w.length - 1) { toast('You’re almost there, just finish it!'); inp.focus(); return; }
+    inp.value = c.w.slice(0, p+1); c.hints++; Q.hintsUsed++;
+    inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length);
+    announce(`Hint: the word starts with ${spelled(inp.value)}.`);
+  } else if (c.mode === 'fix' && !c.found){
+    c.hints++; Q.hintsUsed++; announce(`Hint: the goof is ${spelled(c.goof)}.`); foundGoof();
+  } else if (['build','parts','fix'].includes(c.mode)){
+    const got = c.placed.map(id => c.tiles.find(t=>t.id===id).ch);
+    let p = 0; while (p < got.length && got[p] === c.units[p]) p++;
+    if (p >= c.units.length - 1 && c.mode !== 'parts') { toast('Just one letter left. You can do it!'); return; }
+    if (p >= c.units.length) return;
+    while (c.placed.length > p) undoTile();
+    const t = c.tiles.find(x => !x.used && x.ch === c.units[p]);
+    c.hints++; Q.hintsUsed++;
+    if (t) placeTile(t.id);
+    announce(`Hint: added ${c.units[p]}.`);
+  } else {
+    const right = c.mode === 'tell' ? curItem().tell.opts[0] : c.w;
+    const wrong = c.options.map((o,i) => ({o,i})).filter(x => x.o !== right && !c.gone.has(x.i));
+    if (wrong.length <= 1) { toast('Only two left. Trust your eyes!'); return; }
+    const x = pick(wrong); c.gone.add(x.i); c.hints++; Q.hintsUsed++;
+    const b = $(`.opt[data-oi="${x.i}"]`); if (b){ b.classList.add('gone'); b.setAttribute('aria-disabled','true'); b.setAttribute('aria-label', x.o + ', removed'); }
+    announce(`Hint: removed ${x.o}.`);
+  }
+}
+
+function peek(){
+  const c = Q.cur; if (c.answered) return;
+  c.hints++; Q.hintsUsed++;
+  const fb = $('#feedback');
+  fb.innerHTML = `<div class="fb info"><span class="sr-only">The word is spelled ${spelled(c.w)}. </span><span class="peekword" aria-hidden="true">${c.w}</span></div>`;
+  setTimeout(() => { if (Q && Q.cur === c && !c.answered) fb.innerHTML = `<p class="small">Peek used. Now spell it from memory!</p>`; }, 1800);
+}
+
+function submit(raw){
+  const c = Q.cur; if (!c || c.answered) return;
+  const ans = String(raw||'').trim().toLowerCase();
+  if (!ans){ $('#feedback').innerHTML = `<p class="fb info">Type the word first, then press Check.</p>`; return; }
+  if (c.mode === 'type' && BRITISH[ans] === c.w){
+    $('#feedback').innerHTML = `<p class="fb info">That’s the British spelling. Can you type the American one?</p>`; return;
+  }
+  c.answered = true; clickGuard = Date.now() + 350;
+  if (ans === c.w) onCorrect(); else onWrong(ans);
+}
+
+/* Put another try of word w at a random later spot in the lesson (one copy at a time). */
+function scheduleRepeat(w){
+  if (Q.queue.slice(Q.idx + 1).some(x => x.w === w)) return true;
+  if (Q.queue.length >= Q.cap) return false;
+  const min = Math.min(Q.idx + 2, Q.queue.length), max = Q.queue.length;
+  const pos = min + Math.floor(Math.random() * (max - min + 1));
+  Q.queue.splice(pos, 0, {w, mode:'type', kind:'repeat'});
+  return true;
+}
+function fillClue(){ const w = Q.cur.w; $('#clue').innerHTML = esc(WORDS[w].s).replace('___', `<strong class="filled">${w}</strong>`); }
+
+function onCorrect(){
+  const c = Q.cur, item = curItem(), half = c.hints || c.slip;
+  if (item.kind === 'main') Q.score += half ? 0.5 : 1;
+  S.streak++; S.bestStreak = Math.max(S.bestStreak, S.streak);
+  if (S.streak >= 10 && award('streak10', Q.newBadges)) { toast('🔥 New badge: Hot Streak!'); sfx.badge(); }
+  if (S.streak >= 25 && award('streak25', Q.newBadges)) { toast('☄️ New badge: Unstoppable!'); sfx.badge(); }
+  let note = '';
+  if (S.tricky[c.w]){
+    if (!c.hints){
+      S.tricky[c.w]--;
+      if (S.tricky[c.w] <= 0){
+        delete S.tricky[c.w];
+        if (!Q.mastered.includes(c.w)) Q.mastered.push(c.w);
+        note = `<span aria-hidden="true">🎉</span> Mastered!`;
+      } else {
+        note = `${S.tricky[c.w]} more to master it.`;
+        scheduleRepeat(c.w);
+      }
+    } else {
+      note = 'With a hint, it doesn’t count toward mastering, so it will come back.';
+      scheduleRepeat(c.w);
+    }
+  }
+  save();
+  if (c.mode === 'pick') markOptions(c.w);
+  fillClue();
+  sfx.good();
+  const streakNote = S.streak >= 3 ? ` <span aria-hidden="true">🔥</span> ${S.streak} in a row!` : '';
+  const hintNote = item.kind === 'main' && half ? (c.hints ? ' (Half a point for using a hint.)' : ' (Half a point after a wrong tap.)') : '';
+  $('#feedback').innerHTML = `<div class="fb good"><p><span aria-hidden="true">✅</span> ${pick(PRAISE)}${streakNote}${hintNote}</p><p class="why">${esc(WORDS[c.w].why)}</p>${note ? `<p class="why">${note}</p>` : ''}</div>`;
+  showNext();
+}
+
+function onWrong(ans){
+  const c = Q.cur;
+  S.streak = 0;
+  if (!S.tricky[c.w]) S.tricky[c.w] = MASTER_TIMES;
+  if (!Q.missed.includes(c.w)) Q.missed.push(c.w);
+  scheduleRepeat(c.w);
+  save();
+  sfx.bad();
+  c.copying = true;
+  const fb = $('#feedback'), body = $('#qbody'), real = SOUND_ALIKE[ans] === c.w;
+  $('.listen').hidden = true;
+  fillClue();
+  fb.innerHTML = `<div class="fb bad">
+      <p><span aria-hidden="true">🤔</span> Not quite. You spelled <strong>${esc(ans)}</strong>.${real ? ' That’s a real word, but it means something else.' : ''}</p>
+      ${diffHTML(ans, c.w)}
+      <span class="sr-only">${c.w} is spelled ${spelled(c.w)}.</span>
+      <p class="why">${esc(WORDS[c.w].why)}</p></div>`;
+  body.innerHTML = `<label for="copy" class="lbl">Type <strong>${c.w}</strong> to lock it in:</label>
+     <input id="copy" class="answer-input" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">`;
+  fb.after(body);
+  $('#qactions').innerHTML = `<button class="btn primary big" data-act="copycheck"><span aria-hidden="true">🔒</span> Lock it in</button>`;
+  $('#copy').focus();
+}
+
+function markOptions(correct, wrongAns){
+  $$('.opt').forEach(b => {
+    const o = Q.cur.options[+b.dataset.oi];
+    b.setAttribute('aria-disabled','true');
+    if (o === correct){ b.classList.remove('gone'); b.classList.add('correct'); b.setAttribute('aria-label', o + ', correct'); b.textContent = '✓ ' + o; }
+    else if (wrongAns && o === wrongAns){ b.classList.add('wrong'); b.setAttribute('aria-label', o + ', your choice, incorrect'); b.textContent = '✗ ' + o; }
+  });
+}
+
+function checkCopy(){
+  const c = Q.cur, inp = $('#copy'); if (!inp || !c.copying) return;
+  const v = inp.value.trim().toLowerCase();
+  if (v === c.w){
+    c.copying = false; inp.setAttribute('readonly',''); clickGuard = Date.now() + 350;
+    sfx.good();
+    const err = $('#copy-err'); if (err) err.remove();
+    inp.insertAdjacentHTML('afterend', `<p class="small" role="status"><span aria-hidden="true">🔒</span> Locked in! Watch for it to come back.</p>`);
+    showNext();
+  } else {
+    sfx.bad();
+    announce(`Not yet. ${c.w} is spelled ${spelled(c.w)}. Try again.`);
+    inp.select();
+    if (!$('#copy-err')) inp.insertAdjacentHTML('afterend', `<p id="copy-err" class="small">Check each letter and try again: <strong>${c.w}</strong></p>`);
+  }
+}
+
+function showNext(){
+  const last = Q.idx + 1 >= curTotal();
+  $('#qactions').innerHTML = `<button class="btn primary big" data-act="next" id="nextbtn">${last ? 'See results' : 'Next'} <span aria-hidden="true">→</span></button>`;
+  const ans = $('#answer'); if (ans) ans.setAttribute('readonly','');
+  $('#nextbtn').focus();
+}
+
+function nextQuestion(){
+  if (Date.now() < clickGuard) return;
+  Q.idx++;
+  if (Q.idx < curTotal()) { renderQuestion(); window.scrollTo(0,0); focusQuestion(); return; }
+  finishQuiz();
+}
+
+/* Badges that depend only on stars. Also used after loading a code, so two devices add up. */
+function awardDerived(nb){
+  if (doneCount() > 0) award('first', nb);
+  for (const lv of LEVELS) if (BADGE_BY_ID['lvl'+lv.id] && LESSONS.filter(l => l.level === lv.id).every(l => isDone(l.id))) award('lvl'+lv.id, nb);
+  if (totalStars() >= 20) award('stars20', nb);
+  if (CORE.every(l => starsOf(l.id) === 3)) award('allstars', nb);
+  if (CORE.every(l => isDone(l.id))) award('champ', nb);
+  if (isDone('L16')) award('boss', nb);
+}
+function finishQuiz(){
+  const L = Q.lesson, score = Q.score, nb = Q.newBadges, g = Q.grade;
+  let passed = false, stars = 0, improved = false;
+  stopSpeech();
+  if (Q.isReview){
+    award('doctor', nb);
+  } else {
+    passed = score >= g.pass;
+    stars = score >= g.max ? 3 : score >= g.two ? 2 : passed ? 1 : 0;
+    const rec = S.lessons[L.id] || {stars:0, best:0, done:false, plays:0};
+    improved = Q.prevPlayed && stars > rec.stars;
+    rec.plays++; rec.best = Math.max(rec.best, score); rec.stars = Math.max(rec.stars, stars); rec.done = rec.done || passed;
+    S.lessons[L.id] = rec;
+    if (passed){
+      const t = todayKey(); S.days = {[t]: ((S.days && S.days[t]) || 0) + 1};
+      if (Q.hintsUsed === 0) award('nohint', nb);
+      if (score >= g.max) award('perfect', nb);
+      if (improved) award('comeback', nb);
+      if (S.days[t] >= 3) award('hattrick', nb);
+      awardDerived(nb);
+    }
+  }
+  save(); updateHeader();
+  renderResults({passed, stars, score, improved});
+  show('results');
+  if (Q.isReview || passed){ sfx.win(); confetti(); }
+  if (nb.length) setTimeout(sfx.badge, 700);
+}
+
+function renderResults({passed, stars, score, improved}){
+  const L = Q.lesson, nb = Q.newBadges, g = Q.grade;
+  const i = LESSONS.findIndex(l => l.id === L.id);
+  const stillTricky = [...Q.missed, ...Q.queue.map(x => x.w)].filter((w,k,a) => w && a.indexOf(w) === k && S.tricky[w]);
+  const nxt = !Q.isReview && i >= 0 && i < LESSONS.length - 1 && isDone(L.id) ? LESSONS[i+1] : null;
+  let head, msg;
+  if (Q.isReview){ head = 'Workout complete!'; msg = `You mastered ${Q.mastered.length} tricky ${Q.mastered.length===1?'word':'words'}.`; }
+  else if (L.boss && passed){ head = stars === 3 ? 'PERFECT! Dragon tamed!' : 'You beat the dragon!'; msg = 'The dragon wants spelling lessons now. From you!'; }
+  else if (stars === 3){ head = 'PERFECT!'; msg = 'Every point, all yours. Legendary!'; }
+  else if (passed){ head = 'Lesson complete!'; msg = improved ? 'You beat your old score. Way to go!' : 'You passed! Replay to collect all 3 stars.'; }
+  else { head = L.boss ? 'The dragon got away!' : 'Keep going!'; msg = `You need ${g.pass} points to ${L.boss ? 'win' : 'pass'}. Each try makes you stronger.`; }
+  const emoji = Q.isReview ? '🩺' : L.boss ? '🐲' : stars === 3 ? '🏆' : passed ? '🎉' : '💪';
+  const again = Q.isReview ? '' : `<button class="btn ${nxt && passed ? '' : 'primary big'}" data-act="again" data-id="${L.id}"><span aria-hidden="true">🔄</span> Play again with new questions</button>`;
+  $('#screen-results').innerHTML = `<div class="card results">
+    <div class="big-emoji" aria-hidden="true">${emoji}</div>
+    <h1>${head}</h1>
+    ${!Q.isReview ? `${starsHTML(stars, true)}<p><strong>${fmt(score)} of ${g.max} points</strong></p>` : ''}
+    <p>${S.settings.buddy ? `<span aria-hidden="true">${S.settings.buddy}</span> ` : ''}${msg}</p>
+    <div class="actions">
+      ${nxt && passed ? `<button class="btn primary big" data-act="study" data-id="${nxt.id}">Next: ${esc(nxt.title)} <span aria-hidden="true">→</span></button>` : ''}
+      ${again}
+      ${nxt && !passed ? `<button class="btn" data-act="study" data-id="${nxt.id}">Next: ${esc(nxt.title)}</button>` : ''}
+      <button class="btn" data-act="nav" data-to="map"><span aria-hidden="true">🗺️</span> Map</button>
+    </div>
+    ${codePanel()}
+    ${nb.length ? `<h2><span aria-hidden="true">🏅</span> New badge${nb.length>1?'s':''}!</h2>
+      <ul class="chips newbadges">${nb.map(id => { const b = BADGE_BY_ID[id]; return `<li><span aria-hidden="true">${b.e}</span> ${esc(b.n)}</li>`; }).join('')}</ul>` : ''}
+    ${Q.mastered.length ? `<h2><span aria-hidden="true">🎉</span> Words you mastered</h2><ul class="chips">${Q.mastered.map(w=>`<li>${w}</li>`).join('')}</ul>` : ''}
+    ${stillTricky.length ? `<details><summary>Words to keep practicing (${stillTricky.length})</summary><ul class="chips">${stillTricky.map(w=>`<li>${w} <span class="small">· ${S.tricky[w]} more</span></li>`).join('')}</ul><p class="small">They will pop up in your next lessons and in the Tricky Words Gym.</p></details>` : ''}
+  </div>`;
+}
+
+/* ---------- BADGES ---------- */
+function renderBadges(){
+  const earned = BADGES.filter(b => S.badges[b.id]).length;
+  $('#screen-badges').innerHTML = `<h1><span aria-hidden="true">🏅</span> Badge Collection</h1>
+    <p>You\u2019ve earned <strong>${earned} of ${BADGES.length}</strong> badges. Rank: <strong>${esc(rankName())}</strong>. Best streak: <strong>${S.bestStreak}</strong> words in a row.</p>
+    <div class="bar" role="progressbar" aria-label="Badges earned" aria-valuemin="0" aria-valuemax="${BADGES.length}" aria-valuenow="${earned}"><span style="width:${earned/BADGES.length*100}%"></span></div>
+    <h2 class="sr-only">All badges</h2>
+    <ul class="badge-grid">${BADGES.map(b => { const e = S.badges[b.id]; return `<li class="badge ${e?'earned':'locked'}">
+      <div class="be" aria-hidden="true">${b.e}</div><h3>${esc(b.n)}</h3><p>${esc(b.d)}</p>
+      <span class="st">${e ? '✓ Earned' : 'Not yet'}</span></li>`; }).join('')}</ul>
+    <h2>Ranks</h2><p class="muted">Collect stars to climb the ranks:</p>
+    <ul class="chips" style="justify-content:flex-start">${RANKS.map(([n,name]) => `<li>${esc(name)} · ${n}<span aria-hidden="true">⭐</span><span class="sr-only"> stars</span></li>`).join('')}</ul>`;
+}
+
+/* ---------- SETTINGS ---------- */
+function radio(name, val, label, cur){ return `<label class="choice"><input type="radio" name="${name}" value="${val}" ${cur===val?'checked':''}><span>${label}</span></label>`; }
+function renderSettings(){
+  const s = S.settings;
+  $('#screen-settings').innerHTML = `<h1><span aria-hidden="true">⚙️</span> Settings</h1>
+  <div class="settings-grid">
+    <fieldset class="set"><legend>Pick your buddy</legend><div class="radio-row">${BUDDIES.map(b => radio('buddy', b, `<span style="font-size:1.6rem" aria-hidden="true">${b}</span><span class="sr-only">${({'🦊':'Fox','🐼':'Panda','🐸':'Frog','🦄':'Unicorn','🐙':'Octopus','🐯':'Tiger','🤖':'Robot','🦖':'Dinosaur'})[b]}</span>`, s.buddy)).join('')}</div></fieldset>
+    <fieldset class="set"><legend>Sound</legend>
+      <label class="switch"><input type="checkbox" id="set-sound" ${s.sound?'checked':''}> Sound effects</label>
+      <label class="switch"><input type="checkbox" id="set-autosay" ${s.autoSay?'checked':''}> Say each word automatically</label>
+      <p class="lbl">Reading voice speed</p>
+      <div class="radio-row">${radio('rate','normal','Normal',s.rate)}${radio('rate','slow','Slower',s.rate)}</div>
+      <button class="btn" data-act="testvoice" style="margin-top:8px"><span aria-hidden="true">🔊</span> Test the voice</button>
+      ${!canSpeak ? `<p class="small">This browser can\u2019t read words aloud. Lessons will use sentence clues and the 👀 Peek button instead.</p>` : ''}
+    </fieldset>
+    <fieldset class="set"><legend>Look &amp; feel</legend>
+      <p class="lbl">Colors</p><div class="radio-row">${radio('theme','auto','Match my device',s.theme)}${radio('theme','light','Light',s.theme)}${radio('theme','dark','Dark',s.theme)}</div>
+      <p class="lbl">Text size</p><div class="radio-row">${radio('size','m','Normal',s.size)}${radio('size','l','Large',s.size)}${radio('size','xl','Extra large',s.size)}</div>
+      <label class="switch" style="margin-top:8px"><input type="checkbox" id="set-anim" ${s.anim?'checked':''}> Animations and confetti</label>
+      <label class="switch"><input type="checkbox" id="set-easy" ${s.easyRead?'checked':''}> Easy-read text (extra spacing, helpful for dyslexia)</label>
+    </fieldset>
+    <fieldset class="set"><legend>For grown-ups</legend>
+      <label class="switch"><input type="checkbox" id="set-unlock" ${s.unlockAll?'checked':''}> Unlock all lessons (let your child jump to any level)</label>
+      <h2 style="font-size:1.15rem;margin-top:14px">Move progress to another device</h2>
+      ${codePanel()}
+      <p class="small">Type it into the box on the Map screen. It holds stars and badges only. Loading a code never erases anything.</p>
+      <details><summary>Full backup code (very long)</summary>
+        <p class="small">This one also keeps Tricky Words. Paste it into the same box on the Map screen. Codes from version 1 work there too.</p>
+        <label for="export-code" class="lbl">Full backup code</label>
+        <textarea id="export-code" readonly>${esc(exportCode())}</textarea>
+        <div class="btn-row"><button class="btn" data-act="copycode"><span aria-hidden="true">📋</span> Copy full code</button></div>
+      </details>
+      <h2 style="font-size:1.15rem;margin-top:14px">Start over</h2>
+      <div class="btn-row"><button class="btn" data-act="reset" style="border-color:var(--bad);color:var(--bad)"><span aria-hidden="true">🗑️</span> Erase all progress</button></div>
+    </fieldset>
+    <details><summary>How to set up Spell Quest on each device</summary>
+      <p><strong>Laptop or desktop (Windows, Mac, Chromebook):</strong> Save the <em>spell-quest-v2.html</em> file somewhere easy to find, then double-click it to open it in your web browser (Chrome, Edge, Safari or Firefox). Bookmark the page so it\u2019s one click away. No internet connection is needed.</p>
+      <p><strong>Android phone or tablet:</strong> Download the file, then open it from your Files or Downloads app and choose Chrome. Use Chrome\u2019s menu → \u201cAdd to Home screen\u201d for an app-style icon.</p>
+      <p><strong>iPhone or iPad:</strong> Apple\u2019s Files app shows HTML files as a preview that can\u2019t run games. The easiest way is to put the file on any simple web host (or use a hosted link), open it in Safari, then tap Share → \u201cAdd to Home Screen\u201d.</p>
+      <p><strong>Progress:</strong> Each device keeps its own progress. Use the resume code to move it between devices. Clearing your browser’s data erases progress, so write the code down first.</p>
+    </details>
+    <details><summary>Privacy &amp; accessibility</summary>
+      <p>Spell Quest collects no personal data, has no accounts, no ads and no tracking, and never sends anything over the internet. Everything stays on your device.</p>
+      <p>Designed with WCAG 2.2 level AA in mind: works with a keyboard, mouse, touch and screen readers; large tap targets; high-contrast colors in light and dark mode; adjustable text size; easy-read spacing; respects \u201creduce motion\u201d; nothing depends on color or sound alone.</p>
+    </details>
+    <p class="small center">Spell Quest, version 2</p>
+  </div>`;
+}
+function exportCode(){
+  const data = {v:1, lessons:S.lessons, badges:S.badges, streak:S.streak, bestStreak:S.bestStreak, tricky:S.tricky, settings:S.settings};
+  try { return 'SQ1:' + btoa(unescape(encodeURIComponent(JSON.stringify(data)))); } catch(e){ return ''; }
+}
+function importCode(code){
+  code = (code||'').replace(/\s+/g,'').replace(/^sq1:/i,'');
+  const obj = JSON.parse(decodeURIComponent(escape(atob(code))));
+  if (!obj || typeof obj !== 'object' || !obj.lessons) throw new Error('bad');
+  return sanitize(obj);
+}
+
+/* ---------- events ---------- */
+const LEAVE_MSG = 'Leave this lesson? Your score for this try won’t be saved.';
+function copyText(txt){
+  const ok = () => toast('📋 Code copied!'), no = () => toast('Couldn’t copy. Please write the code down.');
+  const old = () => {
+    const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    const back = document.activeElement; document.body.appendChild(ta); ta.select();
+    let done = false; try { done = document.execCommand('copy'); } catch(e){}
+    ta.remove(); if (back) back.focus(); done ? ok() : no();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, old); else old();
+}
+document.addEventListener('submit', e => { if (e.target.id === 'codeform'){ e.preventDefault(); submitCode(); } });
+$('#tips').addEventListener('click', e => { if (e.target.id === 'tips') $('#tips').close(); });
+$('#tips').addEventListener('close', () => { if (tipReturn && tipReturn.isConnected) tipReturn.focus(); tipReturn = null; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const act = b.dataset.act;
+  if (b.getAttribute('aria-disabled') === 'true' && !['study'].includes(act)) return;
+  switch (act){
+    case 'nav':
+      if (Q && current === 'quiz'){ if (!confirm(LEAVE_MSG)) break; Q = null; }
+      go(b.dataset.to); break;
+    case 'study': openStudy(b.dataset.id); break;
+    case 'say': speak(b.dataset.word); break;
+    case 'start': startQuiz(b.dataset.id); break;
+    case 'again': openStudy(b.dataset.id, true); break;
+    case 'ideanext': stepStudy(ST.step + 1); break;
+    case 'ideaback': stepStudy(ST.step - 1); break;
+    case 'ideafirst': stepStudy(0); break;
+    case 'ideaskip': stepStudy(CARDS[ST.id].length); break;
+    case 'tip': openTip(); break;
+    case 'tipnext': TIP.i = (TIP.i + 1) % CARDS[TIP.id].length; renderTip(); $('#tips .idea-h').focus(); break;
+    case 'tipclose': $('#tips').close(); break;
+    case 'gword': if (Q) tapGoof(+b.dataset.gi); break;
+    case 'box': if (Q) placeInBox(+b.dataset.bi); break;
+    case 'saysort': if (Q) saySortWord(); break;
+    case 'readtell': if (Q) readTell(); break;
+    case 'copyresume': copyText(resumeCode()); break;
+    case 'review': startQuiz('review'); break;
+    case 'hear': if (Q) sayWord(Q.cur.w); break;
+    case 'hear-slow': if (Q) sayWordSlow(Q.cur.w); break;
+    case 'peek': if (Q) peek(); break;
+    case 'hint': if (Q) useHint(); break;
+    case 'check': if (Q) submit($('#answer').value); break;
+    case 'tile': if (Q) placeTile(+b.dataset.tid); break;
+    case 'undo': if (Q) undoTile(); break;
+    case 'opt': if (Q && !Q.cur.answered && !Q.cur.gone.has(+b.dataset.oi)) (Q.cur.mode === 'tell' ? answerTell : submit)(Q.cur.options[+b.dataset.oi]); break;
+    case 'copycheck': if (Q) checkCopy(); break;
+    case 'next': if (Q) nextQuestion(); break;
+    case 'finish': finishQuiz(); break;
+    case 'quit':
+      if (confirm(LEAVE_MSG)) { Q = null; go('map'); }
+      break;
+    case 'testvoice': speak('Hello! Let\u2019s go on a spelling adventure!'); break;
+    case 'copycode': copyText($('#export-code').value); break;
+    case 'reset':
+      if (confirm('Erase ALL stars, badges and progress on this device? This can\u2019t be undone.')) {
+        const keep = S.settings; S = DEFAULTS(); S.migrated = true; S.settings = keep; S.settings.unlockAll = false; save(); updateHeader(); renderSettings(); toast('Progress erased. A fresh start!');
+        $('#screen-settings h1').focus();
+      }
+      break;
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (!Q || !Q.cur || current !== 'quiz') return;
+  const c = Q.cur, t = e.target;
+  if (e.key === 'Enter' && t && t.id === 'answer'){ e.preventDefault(); if (!c.answered) submit(t.value); return; }
+  if (e.key === 'Enter' && t && t.id === 'copy'){ e.preventDefault(); checkCopy(); return; }
+  if (!(c.mode === 'build' || c.mode === 'fix') || !c.units.length || c.answered || $('#tips').open) return;
+  if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (/^[a-z]$/i.test(e.key)){
+    const tile = c.tiles.find(x => !x.used && x.ch === e.key.toLowerCase());
+    if (tile){ e.preventDefault(); placeTile(tile.id); }
+  } else if (e.key === 'Backspace'){ e.preventDefault(); undoTile(); }
+});
+
+document.addEventListener('change', e => {
+  const t = e.target, s = S.settings;
+  if (t.name === 'buddy') s.buddy = t.value;
+  else if (t.name === 'rate') s.rate = t.value;
+  else if (t.name === 'theme') s.theme = t.value;
+  else if (t.name === 'size') s.size = t.value;
+  else if (t.id === 'set-sound') s.sound = t.checked;
+  else if (t.id === 'set-autosay') s.autoSay = t.checked;
+  else if (t.id === 'set-anim') s.anim = t.checked;
+  else if (t.id === 'set-easy') s.easyRead = t.checked;
+  else if (t.id === 'set-unlock') s.unlockAll = t.checked;
+  else return;
+  save(); applySettings();
+  const code = $('#export-code'); if (code) code.value = exportCode();
+});
+
+/* ---------- start ---------- */
+load();
+applySettings();
+renderMap();
+show('map');
+$('#screen-map h1').blur();
+</script>
+</body>
+</html>

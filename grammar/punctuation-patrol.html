@@ -133,6 +133,14 @@ progress::-moz-progress-bar{background:var(--go)}
 /* Learn */
 .learn-grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 .learn-grid > *{min-width:0}
+.savecard{margin:20px auto 6px;max-width:580px;text-align:center;border:3px dashed var(--primary);background:var(--primary-soft);border-radius:18px;padding:14px 16px}
+.savecard h2{font-size:1.25rem;margin:0 0 .3em}
+.savecard p{margin:0 0 .5em}
+.savecode{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(.92rem,4.6vw,1.75rem);font-weight:800;letter-spacing:.03em;white-space:nowrap;background:var(--surface);color:var(--ink);border:2px solid var(--border);border-radius:12px;padding:10px 4px;margin:8px 0 10px;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
+.savemsg{font-weight:800;min-height:1.4em;margin:8px 0 0}
+.row.center{justify-content:center}
+.homecode{margin:12px 0 0;font-weight:700;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.homecode code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;color:var(--ink);background:var(--surface-2);border:2px solid var(--border);border-radius:10px;padding:2px 8px;letter-spacing:.04em}
 .bankline{background:var(--surface);border:2px dashed var(--border);border-radius:14px;padding:10px 14px;font-weight:700;margin:0}
 .tip{border-left:6px solid var(--accent);background:var(--surface);border-radius:12px;padding:12px 16px;font-weight:700;margin:0}
 .examples{list-style:none;padding:0;margin:0;display:grid;gap:10px}
@@ -347,7 +355,8 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
         <progress id="mainProgress" max="9" value="0"></progress>
       </div>
       <div class="stats" id="homeStats"></div>
-      <div class="row"><button class="btn primary big" id="continueBtn" type="button">Start Lesson 1 →</button></div>
+      <div class="row"><button class="btn primary big" id="continueBtn" type="button">Start Lesson 1 →</button><button class="btn" id="resumeBtn" type="button">🔑 Enter save code</button></div>
+      <p class="homecode" id="homeCode" hidden></p>
     </div>
     <h2 style="margin-top:26px">Your patrol route</h2>
     <p class="howto" style="margin-top:0">Each lesson has 3 steps: <strong>Learn</strong>, a <strong>Warm-up</strong>, then <strong>Fix-it</strong> puzzles where you rescue run-on sentences. Each lesson unlocks the next. Earn up to 3 stars per lesson, and replay any lesson for a fresh mix of questions!</p>
@@ -428,6 +437,13 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
       <p id="doneMsg" style="font-weight:700"></p>
       <p id="doneStats" class="howto"></p>
       <div id="doneBadges"></div>
+      <div class="savecard" role="region" aria-labelledby="saveTitle">
+        <h2 id="saveTitle">💾 Save your spot!</h2>
+        <p>Write down this code, or take a picture of it. Next time, tap <strong>🔑 Enter save code</strong> on the home screen to pick up right where you left off, on any device.</p>
+        <p class="savecode" id="saveCode"></p>
+        <div class="row center"><button class="btn" id="saveCopy" type="button">📋 Copy code</button><button class="btn" id="saveFile" type="button">💾 Save as a file</button></div>
+        <p class="savemsg" id="saveMsg" role="status" aria-live="polite"></p>
+      </div>
       <div class="row" style="justify-content:center;margin-top:10px">
         <button class="btn primary big" id="doneNext" type="button">Next lesson →</button>
         <button class="btn" id="doneReplay" type="button">🔀 Play again with new questions</button>
@@ -443,6 +459,18 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
   <div class="dlg-body"><p id="badgeSummary" style="font-weight:800"></p><ul class="badge-grid" id="badgeGrid"></ul></div>
 </dialog>
 
+<dialog id="dlgResume" aria-labelledby="resumeTitle">
+  <div class="dlg-head"><h2 id="resumeTitle">🔑 Pick up where you left off</h2><button class="iconbtn" type="button" data-close aria-label="Close">✕</button></div>
+  <div class="dlg-body">
+    <p>Type the save code you got at the end of a lesson. It starts with <strong>PP2</strong>. Capital or small letters both work, and so do the dashes.</p>
+    <div class="field"><label for="resumeIn">Save code</label><input id="resumeIn" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PP2-XXXX-XXXX-XXXX-XX"></div>
+    <div class="row"><button class="btn primary" type="button" id="resumeLoad">Load my progress</button>
+      <label class="btn" for="resumeFile" style="cursor:pointer">📂 Open a save file</label><input id="resumeFile" type="file" accept=".txt,text/plain" class="sr-only"></div>
+    <p id="resumeMsg" role="status" aria-live="polite" style="font-weight:800;margin-top:10px"></p>
+    <p class="howto">Loading a code never erases anything. It adds your saved stars and badges to what’s already on this device.</p>
+  </div>
+</dialog>
+
 <dialog id="dlgSettings" aria-labelledby="settingsTitle">
   <div class="dlg-head"><h2 id="settingsTitle">⚙️ Settings</h2><button class="iconbtn" type="button" data-close aria-label="Close settings">✕</button></div>
   <div class="dlg-body">
@@ -450,7 +478,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
     <div class="setting"><input type="checkbox" id="optAssist"><label for="optAssist">Capital helper<span class="hint">In Lessons 1–4, a word wiggles when it comes right after a period but still needs its capital letter.</span></label></div>
     <h3 style="margin-top:18px">Move progress to another device</h3>
     <p class="howto" style="margin-top:0">Progress lives on each device separately. Copy this code here, then paste it on another device. Codes combine, so you never lose stars.</p>
-    <div class="field"><label for="codeOut">Your progress code</label><textarea id="codeOut" rows="2" readonly></textarea></div>
+    <div class="field"><label for="codeOut">Your save code</label><textarea id="codeOut" rows="2" readonly></textarea></div>
     <div class="row" style="margin-bottom:14px"><button class="btn" type="button" id="copyCode">📋 Copy code</button></div>
     <div class="field"><label for="codeIn">Paste a code from another device</label><input id="codeIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
     <div class="row"><button class="btn primary" type="button" id="loadCode">Load code</button></div>
@@ -462,6 +490,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
       <p>Punctuation Patrol is one self-contained file. It makes no network requests, has no ads or accounts, and collects no personal data. Stars, badges, counts of marks placed, and settings are stored only in this browser’s local storage on this device.</p>
       <p>The nine lessons build in order: periods ending sentences; capital letters; finding sentence boundaries in run-ons; commas in lists; commas after introductory words and in direct address; commas before <em>and/but/so/or</em> in compound sentences; fixing comma splices; commas in dates and places; and a mixed Boss Level. Each lesson has a bank of 9–12 warm-up questions (choose period, comma, or nothing for one spot, with an explanation) and 12 “Fix-it” puzzles. Every time a lesson starts it draws 3–4 warm-ups and 4 fix-its, picking the ones this device has shown least often (shortest fix-its first), so replays rotate through the whole bank. The Fix-it puzzles are unpunctuated, all-lowercase run-ons that the child repairs by placing periods and commas and switching capitals. Placing a period means the next word needs a capital, so every period forces a second change. The Oxford (serial) comma is accepted but not required.</p>
       <p>Stars count mistakes and hints across the whole lesson.</p>
+      <p><strong>Save codes:</strong> progress is kept in this browser automatically, but browsers can clear it (private browsing, clearing history, or opening the file a different way). So every finished lesson shows a short save code to write down, copy, or save as a small text file. “Enter save code” on the home screen restores it on any device. The code holds only stars, badges, and counts, nothing personal.</p>
     </details>
   </div>
 </dialog>
@@ -912,6 +941,9 @@ function renderHome(){
   const pr = $('#mainProgress'); pr.max = LESSONS.length; pr.value = dc;
   $('#homeStats').innerHTML = '<span class="stat"><span aria-hidden="true">⭐</span> ' + st + ' of ' + TOTAL_STARS + ' stars</span><span class="stat"><span aria-hidden="true">🏅</span> ' + bc + ' of ' + BADGES.length + ' badges</span><span class="stat"><span aria-hidden="true">🖊️</span> ' + P.marks + ' marks placed</span>';
   const nextIdx = LESSONS.findIndex(l => !P.lessons[l.id]);
+  const hc = $('#homeCode');
+  hc.hidden = dc === 0;
+  if (dc) hc.innerHTML = '💾 Your latest save code: <code>' + esc(makeCode()) + '</code>';
   const cb = $('#continueBtn');
   if (nextIdx === -1) { cb.textContent = '🏆 All done! Replay the Boss Level'; cb.dataset.l = LESSONS.length - 1; }
   else { cb.textContent = (dc ? 'Continue: Lesson ' : 'Start Lesson ') + (nextIdx + 1) + ' →'; cb.dataset.l = nextIdx; }
@@ -1298,6 +1330,7 @@ function finishLesson(){
     ' · 🚧 Fix-its: ' + run.mistakes + ' ' + plural(run.mistakes, 'mistake', 'mistakes') + ', ' + run.hints + ' ' + plural(run.hints, 'hint', 'hints') + (improved ? ' · New best score!' : '');
   $('#doneBadges').innerHTML = fresh.length ? '<h2 style="font-size:1.2rem;margin-top:12px">New badge' + (fresh.length > 1 ? 's' : '') + ' unlocked!</h2><ul class="newbadges">' + fresh.map(b => badgeHTML(b, true)).join('') + '</ul>' : '';
   $('#doneNext').hidden = run.li >= LESSONS.length - 1;
+  showSaveCard();
   show('scr-done');
   tone(SND.fanfare); confetti();
 }
@@ -1334,17 +1367,37 @@ $('#badgesBtn').addEventListener('click', () => {
   $('#badgeGrid').innerHTML = BADGES.map(b => badgeHTML(b, !!P.badges[b.id])).join('');
   openDlg($('#dlgBadges'));
 });
-function makeCode(){
-  const o = { l:{}, b:Object.keys(P.badges), s:P.bestStreak || 0, m:P.marks || 0, c:P.caps || 0 };
-  LESSONS.forEach(l => { if (P.lessons[l.id]) o.l[l.id] = P.lessons[l.id].stars; });
-  return 'PP1-' + btoa(JSON.stringify(o)).replace(/=+$/, '');
+/* ---------- save codes ----------
+   PP2 codes are short enough to write on paper: 63 bits of progress (stars per lesson,
+   badges, best streak, mark and capital counts) plus a 5-bit checksum, in Crockford base 32.
+   Older long PP1 codes still load. Loading always merges (keeps the best of both). */
+const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+function codeFields(){
+  return LESSONS.map(l => ['l:' + l.id, 2]).concat(BADGES.map(b => ['b:' + b.id, 1]), [['s', 4], ['m', 10], ['c', 10]]);
 }
-function loadCode(str){
-  str = str.trim();
-  if (!/^PP1-[A-Za-z0-9+/]+$/.test(str)) throw new Error('bad');
-  let b = str.slice(4); while (b.length % 4) b += '=';
-  const o = JSON.parse(atob(b));
-  if (!o || typeof o !== 'object') throw new Error('bad');
+const CODE_BITS = codeFields().reduce((n, f) => n + f[1], 0) + 5;
+const CODE_CHARS = Math.ceil(CODE_BITS / 5);
+function codeChecksum(v){
+  let c = 7n, i = 1n;
+  while (v > 0n) { c = (c + (v & 31n) * i) % 32n; v >>= 5n; i++; }
+  return c;
+}
+function makeCode(){
+  let v = 0n;
+  codeFields().forEach(([key, bits]) => {
+    const [kind, id] = key.split(':');
+    let val = 0;
+    if (kind === 'l') val = P.lessons[id] ? P.lessons[id].stars : 0;
+    else if (kind === 'b') val = P.badges[id] ? 1 : 0;
+    else val = Math.min(kind === 's' ? P.bestStreak || 0 : kind === 'm' ? P.marks || 0 : P.caps || 0, (1 << bits) - 1);
+    v = (v << BigInt(bits)) | BigInt(val);
+  });
+  v = (v << 5n) | codeChecksum(v);
+  let out = '';
+  for (let i = 0; i < CODE_CHARS; i++) { out = B32[Number(v & 31n)] + out; v >>= 5n; }
+  return 'PP2-' + out.match(/.{1,4}/g).join('-');
+}
+function applySave(o){
   LESSONS.forEach(l => {
     const v = o.l && o.l[l.id];
     if (v === 1 || v === 2 || v === 3) { const cur = P.lessons[l.id] ? P.lessons[l.id].stars : 0; P.lessons[l.id] = { stars: Math.max(cur, v) }; }
@@ -1356,6 +1409,96 @@ function loadCode(str){
   P.caps = Math.max(P.caps || 0, num(o.c, 99999));
   awardBadges(null); save();
 }
+function loadCode(str){
+  str = String(str || '').trim();
+  if (/^PP1-/i.test(str)) {                       // old long code
+    if (!/^PP1-[A-Za-z0-9+/]+$/.test(str)) throw new Error('bad');
+    let b = str.slice(4); while (b.length % 4) b += '=';
+    const o = JSON.parse(atob(b));
+    if (!o || typeof o !== 'object') throw new Error('bad');
+    applySave(o); return;
+  }
+  let t = str.toUpperCase().replace(/^\s*PP\s*2/, '').replace(/[^0-9A-Z]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1').replace(/U/g, 'V');
+  if (t.length !== CODE_CHARS) throw new Error('length');
+  let v = 0n;
+  for (const ch of t) { const k = B32.indexOf(ch); if (k < 0) throw new Error('bad'); v = (v << 5n) | BigInt(k); }
+  const chk = v & 31n; v >>= 5n;
+  if (codeChecksum(v) !== chk) throw new Error('checksum');
+  const o = { l:{}, b:[] };
+  codeFields().reverse().forEach(([key, bits]) => {
+    const val = Number(v & ((1n << BigInt(bits)) - 1n)); v >>= BigInt(bits);
+    const [kind, id] = key.split(':');
+    if (kind === 'l') o.l[id] = val; else if (kind === 'b') { if (val) o.b.push(id); } else o[kind] = val;
+  });
+  applySave(o);
+}
+function copyText(text, msgEl, okMsg, fallbackEl){
+  const fail = () => {
+    if (fallbackEl) { const r = document.createRange(); r.selectNodeContents(fallbackEl); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+    msgEl.textContent = 'The code is selected. Copy it with your device’s copy command, or write it down.';
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => { msgEl.textContent = okMsg; }, fail);
+  else fail();
+}
+function saveFileText(code){
+  const next = LESSONS.findIndex(l => !P.lessons[l.id]);
+  return 'PUNCTUATION PATROL SAVE CODE\r\n\r\n' + code + '\r\n\r\n' +
+    'Lessons complete: ' + doneCount() + ' of ' + LESSONS.length + '   Stars: ' + starTotal() + ' of ' + TOTAL_STARS + '\r\n' +
+    (next >= 0 ? 'Next up: Lesson ' + (next + 1) + ', ' + LESSONS[next].title + '\r\n' : 'All lessons complete!\r\n') +
+    'Saved: ' + new Date().toLocaleDateString() + '\r\n\r\n' +
+    'To pick up where you left off: open Punctuation Patrol, tap "Enter save code" on the home screen,\r\n' +
+    'then type the code above or choose "Open a save file" and pick this file.\r\n';
+}
+function downloadSave(msgEl){
+  const code = makeCode();
+  try {
+    const blob = new Blob([saveFileText(code)], { type: 'text/plain' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'punctuation-patrol-save.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    msgEl.textContent = '💾 Saved “punctuation-patrol-save.txt”. Keep it somewhere you can find it!';
+  } catch (e) { msgEl.textContent = 'This device couldn’t save a file. Copy the code or write it down instead.'; }
+}
+/* end-of-lesson save card */
+function showSaveCard(){
+  const code = makeCode();
+  const el = $('#saveCode');
+  el.textContent = code;
+  el.setAttribute('aria-label', 'Save code: ' + code.split('').map(c => c === '-' ? 'dash' : c).join(' '));
+  $('#saveMsg').textContent = '';
+}
+$('#saveCopy').addEventListener('click', () => copyText(makeCode(), $('#saveMsg'), '📋 Copied! Paste it somewhere safe, like a note or a message to a grown-up.', $('#saveCode')));
+$('#saveFile').addEventListener('click', () => downloadSave($('#saveMsg')));
+/* resume dialog */
+function doResume(text){
+  const msg = $('#resumeMsg');
+  try {
+    loadCode(text);
+    closeDlg($('#dlgResume')); renderHome(); show('scr-home');
+    const next = LESSONS.findIndex(l => !P.lessons[l.id]);
+    toast(next >= 0 ? '✅ Welcome back! Your next stop is Lesson ' + (next + 1) + ': ' + LESSONS[next].title + '.' : '✅ Welcome back, Chief! Every lesson is complete.');
+    tone(SND.good);
+  } catch (e) {
+    msg.textContent = e.message === 'checksum' ? 'Hmm, one of the letters looks off. Check the code carefully (0 and O, 1 and I count as the same).'
+      : e.message === 'length' ? 'That code is the wrong length. Save codes look like PP2-XXXX-XXXX-XXXX-XX.'
+      : 'Hmm, that doesn’t look like a save code. It should start with PP2.';
+  }
+}
+$('#resumeBtn').addEventListener('click', () => { $('#resumeIn').value = ''; $('#resumeMsg').textContent = ''; openDlg($('#dlgResume')); $('#resumeIn').focus(); });
+$('#resumeLoad').addEventListener('click', () => doResume($('#resumeIn').value));
+$('#resumeIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); doResume($('#resumeIn').value); } });
+$('#resumeFile').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    const m = String(r.result).match(/PP2-[0-9A-Za-z-]{14,24}|PP1-[A-Za-z0-9+/]+/);
+    if (m) doResume(m[0]); else $('#resumeMsg').textContent = 'I couldn’t find a save code in that file.';
+    e.target.value = '';
+  };
+  r.readAsText(f);
+});
 $('#settingsBtn').addEventListener('click', () => {
   $('#optSound').checked = !!P.settings.sound;
   $('#optAssist').checked = !!P.settings.assist;
@@ -1373,7 +1516,7 @@ $('#copyCode').addEventListener('click', () => {
 $('#loadCode').addEventListener('click', () => {
   const msg = $('#codeMsg');
   try { loadCode($('#codeIn').value); $('#codeOut').value = makeCode(); msg.textContent = '✅ Progress loaded and combined!'; renderHome(); }
-  catch (e) { msg.textContent = 'Hmm, that code doesn’t look right. Codes start with PP1-.'; }
+  catch (e) { msg.textContent = 'Hmm, that code doesn’t look right. Save codes start with PP2-.'; }
 });
 $('#resetAll').addEventListener('click', () => {
   if (!window.confirm('Erase all stars and badges on this device? This can’t be undone.')) return;

@@ -1,0 +1,2240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diagram Quest 3</title>
+<meta name="description" content="Spot parts of speech and learn to diagram English sentences, one lesson at a time.">
+<meta name="theme-color" content="#5b3fd6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Diagram Quest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b3fd6'/%3E%3Cpath d='M10 36h44M30 22v26M38 36l10 14' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>html{font-size:100%}
+html[data-size="l"]{font-size:115%}
+html[data-size="xl"]{font-size:135%}
+:root{
+  color-scheme:light;
+  --font: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --bg:#fbf6ec; --surface:#ffffff; --surface-2:#f4f0ff; --border:#d9d3e8;
+  --ink:#1d1b2f; --muted:#55516b;
+  --primary:#5b3fd6; --primary-deep:#3f2a9e; --primary-ink:#ffffff; --primary-text:#4b31c2; --primary-soft:#ebe5ff;
+  --accent:#ff9a52; --accent-ink:#1d1b2f;
+  --good:#1d7a3a; --good-soft:#dff5e5; --bad:#b3261e; --bad-soft:#fde5e2;
+  --line:#2d2a45; --slot:#706b88; --focus:#0a5bd3;
+  --c-noun:#d6e7ff; --c-verb:#ffd9d2; --c-adj:#d4f2d9; --c-adv:#ffe7c2; --c-prep:#eadcff; --c-conj:#e7e7ea;
+  --d-noun:#2f6fd6; --d-verb:#d0442c; --d-adj:#2d8a45; --d-adv:#c26a00; --d-prep:#7a48d6; --d-conj:#6b6b75;
+  --hdr:64px;
+}
+:root[data-theme="dark"]{color-scheme:dark;
+    --bg:#15131f; --surface:#211e2f; --surface-2:#2a2640; --border:#3d3856;
+    --ink:#f3f1fb; --muted:#bdb8d2;
+    --primary:#a995ff; --primary-deep:#7c66e0; --primary-ink:#15131f; --primary-text:#c4b8ff; --primary-soft:#352e5c;
+    --accent:#ffa566; --accent-ink:#15131f;
+    --good:#74dc97; --good-soft:#1d3a28; --bad:#ff8f85; --bad-soft:#4a2320;
+    --line:#e6e3f2; --slot:#a29dbb; --focus:#8ab4ff;
+    --c-noun:#1f3557; --c-verb:#4f2620; --c-adj:#1d3f26; --c-adv:#4a3415; --c-prep:#382a57; --c-conj:#34333b;
+    --d-noun:#8db8ff; --d-verb:#ff9a87; --d-adj:#7fd896; --d-adv:#ffc066; --d-prep:#c6a8ff; --d-conj:#c2c2cc;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:1.0625rem;line-height:1.55;min-height:100vh;overflow-wrap:break-word}
+h1,h2,h3{line-height:1.2;margin:0 0 .4em}
+h1{font-size:clamp(1.5rem,4vw,2.1rem)}
+p{margin:0 0 .8em}
+a{color:var(--primary-text)}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+button,input,textarea{font:inherit;color:inherit}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.skip{position:absolute;left:10px;top:-80px;z-index:100;background:var(--primary);color:var(--primary-ink);padding:10px 16px;border-radius:10px;font-weight:800}
+.skip:focus{top:10px}
+
+/* Header */
+.topbar{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:2px solid var(--border);padding-top:env(safe-area-inset-top)}
+.bar-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:8px max(12px,env(safe-area-inset-left))}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 8px 4px 4px;min-height:44px;font-weight:900;font-size:1.15rem;cursor:pointer;border-radius:12px;letter-spacing:-.01em}
+.brand svg{width:34px;height:34px;flex:none}
+.tools{margin-left:auto;display:flex;gap:6px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:4px;font-weight:800;padding:6px 10px;border-radius:999px;background:var(--surface-2);min-height:40px}
+.iconbtn{min-height:44px;min-width:44px;border:2px solid var(--border);background:var(--surface);border-radius:12px;padding:6px 12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:800}
+.iconbtn:hover{border-color:var(--primary)}
+.peekbtn{min-height:44px;border:2px solid var(--accent-ink);background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:6px 14px;cursor:pointer;font-weight:900;display:inline-flex;align-items:center;gap:6px;box-shadow:0 3px 0 var(--accent-ink)}
+.peekbtn[aria-expanded="true"]{transform:translateY(2px);box-shadow:0 1px 0 var(--accent-ink)}
+@media (max-width:620px){
+  .brand .name{font-size:1rem}
+  .iconbtn .lbl{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  .iconbtn{padding:6px}
+  .pill{padding:6px 8px}
+}
+@media (max-width:400px){ .brand .name{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)} }
+
+main{max-width:1000px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left)) 96px}
+@media (min-width:1100px){ body.peek-open main{margin-left:24px;margin-right:430px} }
+
+/* Buttons */
+.btn{min-height:48px;padding:10px 20px;border-radius:14px;border:2px solid var(--primary);background:var(--surface);color:var(--primary-text);font-weight:800;cursor:pointer;box-shadow:0 3px 0 var(--primary-deep);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--primary-deep)}
+.btn.primary{background:var(--primary);color:var(--primary-ink)}
+.btn.big{font-size:1.2rem;padding:14px 28px;min-height:56px}
+.btn.ghost{border-color:var(--border);box-shadow:none;color:var(--ink)}
+.btn.danger{border-color:var(--bad);color:var(--bad);box-shadow:0 3px 0 var(--bad)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;font-weight:800;color:var(--muted);margin:0 0 .2em}
+.card{background:var(--surface);border:2px solid var(--border);border-radius:20px;padding:18px}
+
+/* Mascot */
+.bot{width:72px;height:72px;flex:none}
+.botline{display:flex;align-items:flex-end;gap:12px;margin-top:18px}
+.bubble{position:relative;background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:10px 14px;margin:0 0 18px;font-weight:700}
+.bubble::before{content:"";position:absolute;left:-10px;bottom:14px;border:8px solid transparent;border-right-color:var(--border);border-left:0}
+.anim .bot{animation:bob 3s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-4px)}}
+
+/* Home */
+.hero{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin-bottom:20px}
+.hero .bot{width:96px;height:96px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px}
+.stat{background:var(--surface);border:2px solid var(--border);border-radius:14px;padding:8px 14px;font-weight:800}
+.progresswrap label{font-weight:800;display:block;margin-bottom:4px}
+progress{width:100%;height:18px;appearance:none;-webkit-appearance:none;border:2px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+progress::-webkit-progress-bar{background:var(--surface)}
+progress::-webkit-progress-value{background:var(--primary);border-radius:999px}
+progress::-moz-progress-bar{background:var(--primary)}
+.lessons{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.lesson-card{width:100%;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;background:var(--surface);border:2px solid var(--border);border-radius:20px;padding:14px 16px;cursor:pointer;min-height:96px;box-shadow:0 4px 0 var(--border)}
+.lesson-card:hover{border-color:var(--primary)}
+.lesson-card .em{font-size:2rem;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--surface-2);grid-row:span 2}
+.lesson-card .t{font-weight:900;font-size:1.08rem}
+.lesson-card .n{color:var(--muted);font-weight:800;font-size:.85rem;display:block}
+.lesson-card .d{display:block;color:var(--muted);font-size:.95rem}
+.lesson-card .h{display:block;font-size:.9rem;font-weight:800;color:var(--primary-text)}
+.lesson-card .status{grid-column:2;font-weight:800;font-size:.95rem}
+.lesson-card.is-done{border-color:var(--good);box-shadow:0 4px 0 var(--good)}
+.lesson-card.is-done .status{color:var(--good)}
+.lesson-card.is-next{border-color:var(--primary);box-shadow:0 4px 0 var(--primary-deep)}
+.lesson-card.is-next .status{color:var(--primary-text)}
+.lesson-card.is-locked{cursor:not-allowed;box-shadow:none;border-style:dashed;background:var(--bg)}
+.lesson-card.is-locked .em{filter:grayscale(1)}
+.starsTxt{letter-spacing:2px;color:#8a5c00}
+[data-theme="dark"] .starsTxt{color:#ffd166}
+
+/* Stage bar */
+.stages{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0 0 12px}
+.stage{padding:3px 12px;border-radius:999px;border:2px solid var(--border);background:var(--surface);font-weight:800;font-size:.9rem;color:var(--muted)}
+.stage.now{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-text)}
+.stage.done{border-color:var(--good);color:var(--good)}
+
+/* Learn */
+.learn-grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.learn-grid > *{min-width:0}
+.tip{border-left:6px solid var(--accent);background:var(--surface);border-radius:12px;padding:12px 16px;font-weight:700}
+.huntbox{border:2px dashed var(--primary);background:var(--primary-soft);border-radius:16px;padding:12px 16px;font-weight:700}
+.rolelist{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.rolelist li{background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:4px 10px;font-weight:700}
+.tag,.qtag{display:inline-block;border-radius:8px;padding:0 8px;margin-right:6px;font-size:.85rem;font-weight:800;color:var(--ink);border:2px solid}
+.qtag{font-size:inherit;margin:0;padding:0 10px;border-width:3px;border-radius:12px}
+.g-noun.tag,.g-noun.qtag{background:var(--c-noun);border-color:var(--d-noun)} .g-verb.tag,.g-verb.qtag{background:var(--c-verb);border-color:var(--d-verb)}
+.g-adj.tag,.g-adj.qtag{background:var(--c-adj);border-color:var(--d-adj)} .g-adv.tag,.g-adv.qtag{background:var(--c-adv);border-color:var(--d-adv)}
+.g-prep.tag,.g-prep.qtag{background:var(--c-prep);border-color:var(--d-prep)} .g-conj.tag,.g-conj.qtag{background:var(--c-conj);border-color:var(--d-conj)}
+
+/* Play */
+.play-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.play-top .titles{flex:1;min-width:200px}
+.dots{list-style:none;display:flex;gap:8px;padding:0;margin:0}
+.dots li{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);background:var(--surface)}
+.dots li.done{background:var(--good);border-color:var(--good)}
+.dots li.now{background:var(--primary);border-color:var(--primary);transform:scale(1.25)}
+.sentence-card{background:var(--surface);border:2px solid var(--border);border-radius:20px;padding:14px 18px;margin-bottom:10px}
+.sentence{font-size:clamp(1.3rem,4.4vw,1.9rem);font-weight:800;margin:0}
+.howto{color:var(--muted);font-weight:700;margin:6px 2px 10px}
+.diagram-wrap{background:var(--surface);border:2px solid var(--border);border-radius:20px;padding:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.scrollhint{font-size:.9rem;color:var(--muted);font-weight:700;margin:6px 4px 0}
+.bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:14px;border:2px dashed var(--slot);border-radius:20px;min-height:80px;background:var(--surface-2);margin-top:14px}
+.bank .empty{color:var(--muted);font-weight:800}
+.chip{min-height:48px;min-width:48px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:var(--surface);font-weight:800;font-size:1.15rem;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.chip[aria-pressed="true"]{background:var(--primary);color:var(--primary-ink);border-color:var(--primary-deep);transform:translateY(-4px);box-shadow:0 7px 0 var(--primary-deep)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.feedback{margin-top:14px;font-weight:800;text-align:center;min-height:1.5em;font-size:1.08rem}
+.feedback.good{color:var(--good)} .feedback.bad{color:var(--bad)}
+.feedback .tipline{display:block;color:var(--ink);font-weight:700;margin-top:6px}
+.next-row{display:flex;justify-content:center;margin-top:8px}
+
+/* Word Hunt quiz */
+.qprompt{font-size:clamp(1.3rem,4.4vw,1.8rem);font-weight:900;margin:0;line-height:1.35}
+.wordgrid,.findsentence{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:18px 12px;border:2px solid var(--border);border-radius:20px;background:var(--surface);margin:0}
+.findsentence{gap:10px 8px}
+.qword{min-height:52px;min-width:52px;padding:8px 18px;border-radius:14px;border:2px solid var(--line);background:var(--surface);font-weight:800;font-size:1.2rem;cursor:pointer;box-shadow:0 3px 0 var(--line);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.findsentence .qword{border:2px dashed var(--slot);box-shadow:none;padding:6px 12px;font-size:clamp(1.15rem,3.8vw,1.45rem)}
+.qword[aria-pressed="true"]{background:var(--primary);color:var(--primary-ink);border:2px solid var(--primary-deep);box-shadow:0 5px 0 var(--primary-deep);transform:translateY(-3px)}
+.qword.correct{background:var(--good-soft);border:2px solid var(--good);color:var(--ink);box-shadow:none;cursor:default;transform:none}
+.qword.wrong{background:var(--bad-soft);border:2px dashed var(--bad);color:var(--ink);box-shadow:none;cursor:default;transform:none}
+.qword.wrong > span:first-child{text-decoration:line-through;text-decoration-thickness:2px}
+.qword .mk{font-weight:900;text-decoration:none;display:inline-block}
+.qword.correct .mk{color:var(--good)} .qword.wrong .mk{color:var(--bad)}
+.qword .pos-note{font-size:.8rem;font-weight:700;color:var(--muted);text-decoration:none;display:inline-block}
+.bigword{text-align:center;font-size:clamp(2.2rem,9vw,3.4rem);font-weight:900;margin:4px 0 14px;padding:10px;border:2px solid var(--border);border-radius:20px;background:var(--surface)}
+.optgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.optgrid .qword{width:100%}
+.anim .qword.correct .mk{animation:pop .4s cubic-bezier(.2,1.6,.4,1) both}
+  .anim .qword.wrong{animation:shake .35s ease-in-out}
+  @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* Diagram SVG */
+.diagram{display:block;width:100%;height:auto;margin:0 auto;font-family:var(--font)}
+.diagram .dl{stroke:var(--line);stroke-width:2.6;stroke-linecap:round;fill:none}
+.diagram .dl.base{stroke-width:3.6}
+.diagram .dl.dash{stroke-dasharray:7 6;stroke-width:2.2}
+.slot rect.box{fill:var(--surface);stroke:var(--slot);stroke-width:2;stroke-dasharray:6 4}
+.slot .slot-label{font-size:13px;font-weight:700;fill:var(--muted);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.slot .slot-word{font-size:17px;font-weight:800;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.slot.filled .slot-label{display:none}
+.slot.filled rect.box{stroke-dasharray:none;stroke:var(--line);fill:var(--surface-2)}
+.slot[role="button"]{cursor:pointer}
+.slot:focus{outline:none}
+.slot:focus-visible rect.box{stroke:var(--focus);stroke-width:4;stroke-dasharray:none}
+.slot.ready:not(.filled) rect.box{stroke:var(--primary);stroke-width:3}
+.anim .slot.ready:not(.filled) rect.box{animation:march 1s linear infinite}
+  @keyframes march{to{stroke-dashoffset:-20}}
+.slot.picked rect.box{stroke:var(--primary);stroke-width:4;stroke-dasharray:none;fill:var(--primary-soft)}
+.slot .mark{display:none}
+.slot .mark circle{stroke-width:2}
+.slot .mark text{font-size:13px;font-weight:900;text-anchor:middle;dominant-baseline:central;fill:#fff}
+.slot.correct rect.box{fill:var(--good-soft);stroke:var(--good);stroke-width:2.6;stroke-dasharray:none}
+.slot.correct .mark{display:inline}
+.slot.correct .mark circle{fill:var(--good);stroke:var(--good)}
+.slot.wrong rect.box{fill:var(--bad-soft);stroke:var(--bad);stroke-width:3;stroke-dasharray:3 3}
+.slot.wrong .mark{display:inline}
+.slot.wrong .mark circle{fill:var(--bad);stroke:var(--bad)}
+[data-theme="dark"] .slot .mark text{fill:#15131f}
+.tinted .slot.g-noun rect.box{fill:var(--c-noun);stroke:var(--d-noun);stroke-dasharray:none}
+.tinted .slot.g-verb rect.box{fill:var(--c-verb);stroke:var(--d-verb);stroke-dasharray:none}
+.tinted .slot.g-adj rect.box{fill:var(--c-adj);stroke:var(--d-adj);stroke-dasharray:none}
+.tinted .slot.g-adv rect.box{fill:var(--c-adv);stroke:var(--d-adv);stroke-dasharray:none}
+.tinted .slot.g-prep rect.box{fill:var(--c-prep);stroke:var(--d-prep);stroke-dasharray:none}
+.tinted .slot.g-conj rect.box{fill:var(--c-conj);stroke:var(--d-conj);stroke-dasharray:none}
+.tinted .slot .mark{display:none}
+
+/* Done */
+.done-wrap{text-align:center}
+.trophy{font-size:4.5rem;line-height:1}
+.bigstars{font-size:3.2rem;letter-spacing:6px;color:#e0a100;margin:6px 0}
+.bigstars .off{color:var(--border)}
+.anim .bigstars span{display:inline-block;animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+  .anim .bigstars span:nth-child(2){animation-delay:.15s}
+  .anim .bigstars span:nth-child(3){animation-delay:.3s}
+  @keyframes pop{from{transform:scale(0)}}
+.newbadges{list-style:none;padding:0;margin:16px auto;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:700px}
+
+/* Badges */
+.badge-grid{list-style:none;padding:0;margin:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.badge{background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:14px 10px;text-align:center}
+.badge .be{font-size:2.4rem;display:block;line-height:1.2}
+.badge .bn{font-weight:900;display:block}
+.badge .bh{font-size:.88rem;color:var(--muted);display:block}
+.badge.earned{border-color:#e0a100;box-shadow:0 4px 0 #e0a100}
+.badge.locked .be{filter:grayscale(1);opacity:.45}
+.newbadges .badge{width:170px}
+
+/* Peek panel */
+.peek{position:fixed;z-index:35;right:0;top:var(--hdr);bottom:0;width:min(420px,100%);background:var(--surface);border-left:4px solid var(--accent);box-shadow:-10px 0 30px rgba(0,0,0,.18);display:flex;flex-direction:column}
+.peek-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:2px solid var(--border)}
+.peek-head h2{font-size:1.2rem;margin:0;flex:1}
+.peek-body{overflow-y:auto;padding:14px 16px 28px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.peek-body h3{font-size:1.05rem;margin:18px 0 8px}
+.pos{border:2px solid var(--border);border-left-width:8px;border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.pos b{font-size:1.05rem}
+.pos p{margin:.2em 0 0;font-size:.97rem}
+.pos .ex{color:var(--muted);font-weight:700}
+.pos.g-noun{border-left-color:var(--d-noun)} .pos.g-verb{border-left-color:var(--d-verb)} .pos.g-adj{border-left-color:var(--d-adj)}
+.pos.g-adv{border-left-color:var(--d-adv)} .pos.g-prep{border-left-color:var(--d-prep)} .pos.g-conj{border-left-color:var(--d-conj)}
+.legend{display:grid;gap:10px}
+.legend figure{margin:0;display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:center;border:2px solid var(--border);border-radius:14px;padding:8px}
+.legend svg{width:130px;height:auto}
+.legend figcaption{font-size:.95rem}
+.mini line,.mini path{stroke:var(--line);stroke-width:2.5;fill:none;stroke-linecap:round}
+.mini .dash{stroke-dasharray:4 4}
+.mini text{font-size:11px;font-weight:700;fill:var(--ink);font-family:var(--font)}
+.peek-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.peek-jump{padding:10px 14px 0}
+.peek-jump button{font-weight:800;font-size:.92rem;padding:6px 12px;border:2px solid var(--slot);border-radius:999px;background:var(--surface);color:var(--ink);min-height:44px;cursor:pointer}
+.peek-jump button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+.anim .peek{animation:slideIn .22s ease-out}
+  @keyframes slideIn{from{transform:translateX(30px);opacity:0}}
+@media (max-width:760px){
+  .peek{left:0;right:0;top:auto;width:auto;height:min(76vh,680px);border-left:0;border-top:4px solid var(--accent);border-radius:22px 22px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.2);padding-bottom:env(safe-area-inset-bottom)}
+  .anim .peek{animation-name:slideUp}
+  @keyframes slideUp{from{transform:translateY(40px);opacity:0}}
+}
+
+.anim .chip,.anim .qword{transition:transform .12s}
+
+/* Dialogs */
+dialog{border:0;border-radius:22px;padding:0;width:min(680px,calc(100% - 24px));max-height:calc(100% - 40px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,16,40,.55)}
+.dlg-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:2px solid var(--border);background:var(--surface);position:sticky;top:0;z-index:1}
+.dlg-head h2{margin:0;flex:1;font-size:1.3rem}
+.dlg-body{padding:16px}
+.setting{display:flex;gap:12px;align-items:flex-start;padding:12px;border:2px solid var(--border);border-radius:14px;background:var(--surface);margin-bottom:10px}
+.setting input[type=checkbox]{width:26px;height:26px;accent-color:var(--primary);flex:none;margin:2px 0 0}
+.setting label{font-weight:800}
+.setting .hint{display:block;font-weight:500;color:var(--muted);font-size:.93rem}
+.field{display:grid;gap:6px;margin-bottom:10px}
+.field label{font-weight:800}
+.field textarea,.field input{width:100%;border:2px solid var(--slot);border-radius:12px;padding:10px;background:var(--surface);min-height:48px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem}
+details.grownups{background:var(--surface);border:2px solid var(--border);border-radius:14px;padding:10px 14px;margin-top:10px}
+details.grownups summary{font-weight:800;cursor:pointer;min-height:44px;padding:8px 0}
+
+/* Toast + confetti */
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:800;z-index:60;max-width:calc(100% - 32px);text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.confetti i{position:absolute;top:-24px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.9rem;text-align:center}
+
+/* Version 3: learn cards, which-job rounds, resume codes, settings */
+.lcard{text-align:center;padding:22px 18px}
+.lcard h2{font-size:1.35rem}
+.lcard p{max-width:34em;margin-left:auto;margin-right:auto}
+.lcard .exline{font-size:1.35rem;font-weight:800;line-height:1.9;margin:14px 0 0}
+.mystery{display:inline-block;min-width:52px;border:2px dashed var(--slot);border-radius:8px;color:var(--muted)}
+.learn-nav{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.learn-nav .btn.primary{min-width:140px}
+.skiprow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.skiprow .btn{font-size:.95rem;min-height:44px;padding:6px 14px}
+#learnExample .diagram-wrap{margin:8px 0}
+#learnExample .exsent{font-size:1.25rem;font-weight:800;margin:0 auto 4px}
+#learnExample .rolelist{justify-content:center}
+.tip{margin:12px 0 0}
+.tellsentence{text-align:center;font-size:clamp(1.3rem,4.6vw,1.8rem);font-weight:800;margin:0 0 14px;padding:18px 12px;border:2px solid var(--border);border-radius:20px;background:var(--surface)}
+.tellsentence mark{background:var(--primary-soft);color:var(--ink);border-bottom:4px solid var(--primary);border-radius:6px 6px 0 0;padding:2px 6px}
+.resume{border:3px dashed var(--primary);background:var(--primary-soft);border-radius:18px;padding:12px 14px;margin:14px auto;max-width:460px;text-align:center}
+.resume h2,.resume h3{font-size:1.05rem;margin:0}
+.codebig{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:clamp(1.3rem,6.4vw,1.9rem);letter-spacing:.04em;margin:4px 0;user-select:all;-webkit-user-select:all}
+.resume p{margin:0 0 8px;font-weight:700}
+.resume .copymsg{margin:6px 0 0;min-height:0}
+.codeform{margin-top:14px}
+.codeform label{font-weight:800;display:block;margin-bottom:6px}
+.codeform .coderow{display:flex;gap:10px;flex-wrap:wrap}
+.codeform input{flex:1 1 170px;min-width:0;border:2px solid var(--slot);border-radius:12px;padding:10px 12px;background:var(--surface);min-height:48px;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700}
+.codeform p{margin:8px 0 0;font-weight:800}
+.setting select{min-height:44px;border:2px solid var(--slot);border-radius:12px;padding:6px 10px;background:var(--surface);color:var(--ink);font-weight:700;margin-left:auto}
+.setting.pickone{align-items:center}
+.setting:has(input:disabled) label{color:var(--muted)}
+.slot .hit{fill:transparent;stroke:none}
+.done-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:12px}
+@media (max-width:620px){
+  main{padding-top:12px}
+  .play-top{gap:8px;margin-bottom:8px;flex-wrap:nowrap}
+  .play-top .titles{min-width:0}
+  .play-top .titles h1{font-size:1.1rem !important}
+  .play-top .btn{min-height:44px;padding:6px 12px}
+  .play-top .eyebrow{font-size:.72rem;letter-spacing:.03em}
+  .dots{gap:5px} .dots li{width:11px;height:11px}
+  .stages{gap:4px;margin-bottom:8px}
+  .stage{font-size:.78rem;padding:2px 8px}
+  .sentence-card{padding:10px 14px}
+  .howto{margin:4px 2px 8px;font-size:.95rem}
+  .wordgrid,.findsentence{padding:12px 8px;gap:10px}
+  .findsentence{gap:8px 6px}
+  .findsentence .qword{padding:5px 9px;min-height:46px;min-width:46px}
+  .diagram-wrap{padding:8px 3px}
+  .bank{padding:10px;min-height:68px;margin-top:10px}
+  .actions .btn{padding:8px 14px}
+  .hero{gap:12px;margin-bottom:12px} .hero .bot{width:72px;height:72px} .hero p{margin:0}
+  .stats{gap:6px} .stat{padding:4px 10px;font-size:.92rem}
+  .trophy{display:none}
+  .bigstars{font-size:2.6rem;margin:0}
+  .lcard{padding:18px 14px}
+  html:not([data-size="m"]) .play-top{flex-wrap:wrap}
+  html:not([data-size="m"]) .play-top .titles{order:3;flex:1 0 100%}
+}
+@media (max-width:400px){ .bar-inner{gap:4px;padding-left:8px;padding-right:8px} .brand{padding:2px;min-width:44px;justify-content:center} .peekbtn{padding:6px 8px;font-size:1rem} .tools{gap:4px} }
+@media (max-width:400px){ html:not([data-size="m"]) .bar-inner{font-size:16px} html:not([data-size="m"]) .bar-inner button{font-size:16px} .pill{padding:6px} }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="topbar" id="topbar">
+  <div class="bar-inner">
+    <button class="brand" id="homeBtn" type="button" aria-label="Diagram Quest, go to lesson map">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#5b3fd6"/><path d="M10 36h44M30 22v26M38 36l10 14" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+      <span class="name">Diagram Quest</span>
+    </button>
+    <div class="tools">
+      <span class="pill" title="Stars earned"><span aria-hidden="true">⭐</span><span id="starCount">0</span><span class="sr-only"> stars earned</span></span>
+      <button class="iconbtn" id="badgesBtn" type="button"><span aria-hidden="true">🏅</span><span class="lbl">Badges</span></button>
+      <button class="iconbtn" id="settingsBtn" type="button"><span aria-hidden="true">⚙️</span><span class="lbl">Settings</span></button>
+      <button class="peekbtn" id="peekBtn" type="button" aria-expanded="false" aria-controls="peek"><span aria-hidden="true">👀</span><span id="peekLbl">Peek</span></button>
+    </div>
+  </div>
+</header>
+
+<aside id="peek" class="peek" hidden aria-labelledby="peekTitle">
+  <div class="peek-head">
+    <h2 id="peekTitle" tabindex="-1">👀 Quick Peek</h2>
+    <button class="iconbtn" id="peekClose" type="button" aria-label="Close peek">✕</button>
+  </div>
+  <div class="peek-jump" role="group" aria-label="Peek sections"><button type="button" data-pk="pk-now" aria-pressed="false">This lesson</button><button type="button" data-pk="pk-pos" aria-pressed="false">Word jobs</button><button type="button" data-pk="pk-lists" aria-pressed="false">Word lists</button><button type="button" data-pk="pk-lines" aria-pressed="false">Lines</button></div>
+  <div class="peek-body" id="peekBody" tabindex="0" role="region" aria-label="Peek notes">
+    <section id="pk-now"></section>
+    <section id="pk-pos" hidden>
+    <h3>Parts of speech</h3>
+    <div class="pos g-noun"><b>Noun</b><p>A person, place, thing, or idea.</p><p class="ex">dog · Maya · school · pizza · courage</p><p>Sits on a flat line (as a subject or an object).</p></div>
+    <div class="pos g-noun"><b>Pronoun</b><p>Takes a noun’s place.</p><p class="ex">I · we · she · me · them</p><p>Goes in the same spots nouns do.</p></div>
+    <div class="pos g-verb"><b>Verb</b><p><em>Action</em> verbs show doing (jump, eat). <em>Linking</em> verbs work like an equals sign (is, are, seems).</p><p class="ex">bark · chased · is · seemed</p><p>Sits on the baseline, right after the subject.</p></div>
+    <div class="pos g-adj"><b>Adjective</b><p>Describes a noun: which one, what kind, how many. <strong>Articles</strong> (a, an, the) and owner words (my, her, your) count too!</p><p class="ex">hungry · three · the · my</p><p>Hangs on a slanted line under its noun.</p></div>
+    <div class="pos g-adv"><b>Adverb</b><p>Describes a verb: how, when, or where.</p><p class="ex">slowly · yesterday · again · everywhere</p><p>Hangs on a slanted line under the verb.</p></div>
+    <div class="pos g-prep"><b>Preposition</b><p>Links a noun to the rest of the sentence. Its noun is the <em>object of the preposition</em>.</p><p class="ex">in · on · into · after · behind</p><p>Slanted line, then its object on a flat line.</p></div>
+    <div class="pos g-conj"><b>Conjunction</b><p>Joins words together.</p><p class="ex">and · but · or</p><p>Sits on a dashed line between the joined words.</p></div>
+
+    </section>
+    <section id="pk-lists" hidden>
+    <h3>Word lists to remember</h3>
+    <div class="pos g-prep"><b>Prepositions</b><p>Think “anywhere a squirrel can go”: <em>on, under, around, through</em> the tree!</p><p class="ex">about · above · across · after · against · along · among · around · at · before · behind · below · beneath · beside · between · by · despite · down · during · for · from · in · inside · into · near · of · off · on · onto · out · over · past · through · to · toward · under · until · up · upon · with · within · without</p></div>
+    <div class="pos g-verb"><b>Linking verbs</b><p class="ex">am · is · are · was · were · be · been · being · seem · become · appear</p><p>Sense verbs (look, feel, taste, smell, sound) are linking verbs when they work like “=”: <em>The soup smells good.</em></p></div>
+    <div class="pos g-conj"><b>Conjunctions: FANBOYS</b><p class="ex">for · and · nor · but · or · yet · so</p></div>
+    <div class="pos g-noun"><b>Pronouns</b><p class="ex">I · me · you · he · him · she · her · it · we · us · they · them</p><p>Also: everyone, someone, anything, and -self words like <em>myself</em>.</p></div>
+    <div class="pos g-adj"><b>Articles</b><p class="ex">a · an · the</p><p>Articles are always adjectives!</p></div>
+    <div class="pos g-adv"><b>Adverb clues</b><p class="ex">very · too · not · never · always · often · soon · now · here · there · yesterday · tomorrow</p><p>Plus lots of words that end in <em>-ly</em>: quickly, gently, loudly.</p></div>
+    <p class="howto">Heads up: some words can do more than one job. “Up” is a preposition in “ran <em>up</em> the hill” but an adverb in “stood <em>up</em>.” Always check how a word works in its sentence!</p>
+
+    </section>
+    <section id="pk-lines" hidden>
+    <h3>Sentence jobs &amp; their lines</h3>
+    <div class="legend">
+      <figure><svg class="mini" viewBox="0 0 140 64" aria-hidden="true"><line x1="8" y1="38" x2="132" y2="38"/><line x1="66" y1="16" x2="66" y2="58"/><text x="12" y="31">subject</text><text x="76" y="31">verb</text></svg>
+        <figcaption><b>Subject | Verb:</b> a line cuts all the way through the baseline.</figcaption></figure>
+      <figure><svg class="mini" viewBox="0 0 140 64" aria-hidden="true"><line x1="8" y1="38" x2="132" y2="38"/><line x1="50" y1="16" x2="50" y2="58"/><line x1="92" y1="18" x2="92" y2="38"/><text x="56" y="31">verb</text><text x="96" y="31">object</text></svg>
+        <figcaption><b>Direct object:</b> after a short line that stands <em>on</em> the baseline (doesn’t poke through).</figcaption></figure>
+      <figure><svg class="mini" viewBox="0 0 140 64" aria-hidden="true"><line x1="8" y1="38" x2="132" y2="38"/><line x1="50" y1="16" x2="50" y2="58"/><line x1="80" y1="18" x2="92" y2="38"/><text x="56" y="31">is</text><text x="97" y="31">hot</text></svg>
+        <figcaption><b>Predicate noun / adjective:</b> after a line that leans back toward the subject.</figcaption></figure>
+      <figure><svg class="mini" viewBox="0 0 140 70" aria-hidden="true"><line x1="10" y1="22" x2="130" y2="22"/><text x="50" y="15">dog</text><line x1="40" y1="22" x2="62" y2="62"/><text x="56" y="40" transform="rotate(60 56 40)">the</text></svg>
+        <figcaption><b>Adjective or adverb:</b> on a slanted line under the word it describes.</figcaption></figure>
+      <figure><svg class="mini" viewBox="0 0 140 76" aria-hidden="true"><line x1="6" y1="18" x2="80" y2="18"/><text x="18" y="12">jumped</text><line x1="30" y1="18" x2="54" y2="60"/><line x1="54" y1="60" x2="134" y2="60"/><text x="44" y="30" transform="rotate(60 44 30)">into</text><text x="82" y="53">pond</text></svg>
+        <figcaption><b>Prepositional phrase:</b> preposition on a slant, its object on a flat line.</figcaption></figure>
+      <figure><svg class="mini" viewBox="0 0 140 76" aria-hidden="true"><line x1="6" y1="14" x2="64" y2="14"/><line x1="6" y1="62" x2="64" y2="62"/><line x1="64" y1="14" x2="88" y2="38"/><line x1="64" y1="62" x2="88" y2="38"/><line x1="88" y1="38" x2="134" y2="38"/><line x1="10" y1="14" x2="10" y2="62" class="dash"/><text x="20" y="9">cats</text><text x="20" y="57">dogs</text><text x="16" y="42">and</text></svg>
+        <figcaption><b>Compound parts:</b> the line splits into a fork, joined by a dashed line with the conjunction.</figcaption></figure>
+    </div>
+    <h3>Detective questions</h3>
+    <ul>
+      <li>What’s the action? → <strong>verb</strong></li>
+      <li>Who or what does it? → <strong>subject</strong></li>
+      <li>Verb + what? → <strong>direct object</strong></li>
+      <li>To whom? For whom? → <strong>indirect object</strong></li>
+      <li>Which one? What kind? → <strong>adjective</strong></li>
+      <li>How? When? Where? → <strong>adverb</strong></li>
+    </ul>
+    </section>
+  </div>
+</aside>
+
+<main id="main" tabindex="-1">
+  <!-- HOME -->
+  <section id="scr-home" aria-labelledby="homeTitle">
+    <div class="hero">
+      <div class="botslot"></div>
+      <div>
+        <h1 id="homeTitle" tabindex="-1">Welcome, Sentence Detective!</h1>
+        <p id="homeMsg">I’m Gram, the grammar bot.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="progresswrap">
+        <label for="mainProgress" id="progLabel">Lessons complete: 0 of 9</label>
+        <progress id="mainProgress" max="9" value="0"></progress>
+      </div>
+      <div class="stats" id="homeStats"></div>
+      <div class="row"><button class="btn primary big" id="continueBtn" type="button">Start Lesson 1 →</button></div>
+      <form class="codeform" id="codeForm" novalidate>
+        <label for="codeIn">Have a resume code?</label>
+        <div class="coderow"><input id="codeIn" type="text" placeholder="DQ3-" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="codeMsg"><button class="btn" type="submit" id="loadCode">Load code</button></div>
+        <p id="codeMsg" role="status"></p>
+      </form>
+    </div>
+    <h2 style="margin-top:26px">Your lesson map</h2>
+    <p class="howto" style="margin-top:0">Learn, hunt for words, then diagram. Each lesson unlocks the next.</p>
+    <ol class="lessons" id="lessonList"></ol>
+  </section>
+
+  <!-- LEARN -->
+  <section id="scr-learn" hidden aria-labelledby="learnTitle">
+    <div class="play-top">
+      <button class="btn ghost" type="button" data-go="home">← Map</button>
+    </div>
+    <ol class="stages" id="learnStages" aria-label="Lesson steps"></ol>
+    <p class="eyebrow" id="learnEyebrow">Lesson 1</p>
+    <h1 id="learnTitle" tabindex="-1"></h1>
+    <div class="card lcard" id="learnCard">
+      <p class="eyebrow" id="learnCount"></p>
+      <h2 id="learnHead" tabindex="-1"></h2>
+      <p id="learnText"></p>
+      <p class="exline" id="learnEx"></p>
+      <div id="learnExample" hidden>
+        <p class="exsent" id="exSentence"></p>
+        <div class="diagram-wrap" id="exDiagram" tabindex="0" role="region" aria-label="Example diagram"></div>
+        <p class="scrollhint" id="exScrollHint" hidden>↔ Slide the diagram sideways to see all of it.</p>
+        <ul class="rolelist" id="exRoles" aria-label="Word jobs in the example"></ul>
+      </div>
+    </div>
+    <div class="learn-nav">
+      <button class="btn" id="learnBack" type="button">← Back</button>
+      <button class="btn primary" id="learnNext" type="button">Next →</button>
+      <button class="btn primary" id="startHuntBtn" type="button" hidden>Start the Word Hunt 🔎</button>
+    </div>
+    <div class="skiprow" id="skipRow" hidden>
+      <button class="btn ghost" id="skipLearnBtn" type="button">Skip to Word Hunt</button>
+      <button class="btn ghost" id="skipHuntBtn" type="button">Skip to diagrams</button>
+    </div>
+  </section>
+
+  <!-- WORD HUNT (quiz) -->
+  <section id="scr-quiz" hidden aria-labelledby="quizTitle">
+    <div class="play-top">
+      <button class="btn ghost" type="button" data-go="home">← Map</button>
+      <div class="titles"><p class="eyebrow" id="quizEyebrow">Lesson 1</p><h1 id="quizTitle" tabindex="-1" style="font-size:1.4rem;margin:0"></h1></div>
+      <div><span class="sr-only" id="qDotsLabel"></span><ol class="dots" id="qDots" aria-hidden="true"></ol></div>
+    </div>
+    <ol class="stages" id="quizStages" aria-label="Lesson steps"></ol>
+    <div class="sentence-card"><p class="eyebrow" id="qKind">Word Hunt</p><p class="qprompt" id="qPrompt"></p></div>
+    <p class="howto" id="qHow"></p>
+    <div id="qArea" role="group" aria-labelledby="qPrompt"></div>
+    <div class="actions" id="qActions">
+      <button class="btn" id="qHintBtn" type="button">💡 Hint</button>
+      <button class="btn primary" id="qCheckBtn" type="button">✔ Check</button>
+    </div>
+    <div class="feedback" id="qFeedback" role="status" aria-live="polite"></div>
+    <div class="next-row" id="qNextRow" hidden><button class="btn primary big" id="qNextBtn" type="button">Next round →</button></div>
+    <div class="botline"><div class="botslot"></div><p class="bubble" id="quizBubble"></p></div>
+  </section>
+
+  <!-- PLAY (diagram) -->
+  <section id="scr-play" hidden aria-labelledby="playTitle">
+    <div class="play-top">
+      <button class="btn ghost" type="button" data-go="home">← Map</button>
+      <div class="titles"><p class="eyebrow" id="playEyebrow">Lesson 1</p><h1 id="playTitle" tabindex="-1" style="font-size:1.4rem;margin:0"></h1></div>
+      <div><span class="sr-only" id="dotsLabel"></span><ol class="dots" id="dots" aria-hidden="true"></ol></div>
+    </div>
+    <ol class="stages" id="playStages" aria-label="Lesson steps"></ol>
+    <div class="sentence-card"><p class="eyebrow">Diagram this sentence</p><p class="sentence" id="sentence"></p></div>
+    <p class="howto" id="howto">Tap a word, then tap its spot. Tap a filled spot to undo.</p>
+    <div class="diagram-wrap" id="diagramWrap"></div>
+    <p class="scrollhint" id="scrollHint" hidden>↔ Slide the diagram sideways to see all of it.</p>
+    <h2 class="sr-only" id="bankTitle">Word bank</h2>
+    <div class="bank" id="bank" role="group" aria-labelledby="bankTitle"></div>
+    <div class="actions" id="actions">
+      <button class="btn" id="hintBtn" type="button">💡 Hint</button>
+      <button class="btn" id="resetBtn" type="button">↺ Clear</button>
+      <button class="btn primary" id="checkBtn" type="button">✔ Check</button>
+    </div>
+    <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+    <div class="next-row" id="nextRow" hidden><button class="btn primary big" id="nextBtn" type="button">Next puzzle →</button></div>
+    <div class="botline"><div class="botslot"></div><p class="bubble" id="playBubble"></p></div>
+  </section>
+
+  <!-- DONE -->
+  <section id="scr-done" hidden aria-labelledby="doneTitle">
+    <div class="done-wrap card">
+      <div class="trophy" aria-hidden="true">🏆</div>
+      <h1 id="doneTitle" tabindex="-1">Lesson complete!</h1>
+      <div class="bigstars" id="doneStars" aria-hidden="true"></div>
+      <p id="doneStarsText" class="sr-only"></p>
+      <p id="doneMsg" style="font-weight:700"></p>
+      <p id="doneStats" class="howto"></p>
+      <div class="resume" id="resumeBox">
+        <h2>🔖 Your resume code</h2>
+        <strong class="codebig" id="doneCode"></strong>
+        <p>Write this down to keep going on any device.</p>
+        <button class="btn" type="button" id="doneCopy">📋 Copy code</button>
+        <p class="copymsg" id="doneCopyMsg" role="status"></p>
+      </div>
+      <div class="done-actions">
+        <button class="btn primary big" id="doneNext" type="button">Next lesson →</button>
+        <button class="btn" id="doneReplay" type="button">🔄 Play again with new questions</button>
+        <button class="btn ghost" type="button" data-go="home">Lesson map</button>
+      </div>
+      <div id="doneBadges"></div>
+    </div>
+  </section>
+</main>
+<footer>No accounts. No tracking. Progress is saved only on this device.</footer>
+
+<dialog id="dlgBadges" aria-labelledby="badgesTitle">
+  <div class="dlg-head"><h2 id="badgesTitle">🏅 Your badges</h2><button class="iconbtn" type="button" data-close aria-label="Close badges">✕</button></div>
+  <div class="dlg-body"><p id="badgeSummary" style="font-weight:800"></p><ul class="badge-grid" id="badgeGrid"></ul></div>
+</dialog>
+
+<dialog id="dlgSettings" aria-labelledby="settingsTitle">
+  <div class="dlg-head"><h2 id="settingsTitle">⚙️ Settings</h2><button class="iconbtn" type="button" data-close aria-label="Close settings">✕</button></div>
+  <div class="dlg-body">
+    <div class="setting"><input type="checkbox" id="optSound"><label for="optSound">Sound effects<span class="hint">Little beeps and boops when you pick, place, and check words.</span></label></div>
+    <div class="setting"><input type="checkbox" id="optLabels"><label for="optLabels">Show spot labels<span class="hint">Empty diagram spots show their job (like “subject”). The Boss Level always hides them.</span></label></div>
+    <div class="setting"><input type="checkbox" id="optAnim"><label for="optAnim">Animations<span class="hint" id="animHint">Confetti, wiggles, and bounces.</span></label></div>
+    <div class="setting pickone"><label for="optTheme">Colors</label><select id="optTheme"><option value="auto">Match my device</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+    <div class="setting pickone"><label for="optSize">Text size</label><select id="optSize"><option value="m">Regular</option><option value="l">Large</option><option value="xl">Extra large</option></select></div>
+    <h3 style="margin-top:18px">Your resume code</h3>
+    <div class="resume">
+      <strong class="codebig" id="codeOut"></strong>
+      <p>Write this down. On any device, type it on the lesson map.</p>
+      <button class="btn" type="button" id="copyCode">📋 Copy code</button>
+      <p class="copymsg" id="copyMsg" role="status"></p>
+    </div>
+    <h3 style="margin-top:18px">Start fresh</h3>
+    <button class="btn danger" type="button" id="resetAll">Erase all progress on this device</button>
+    <details class="grownups">
+      <summary>For grown-ups</summary>
+      <p>Diagram Quest is one self-contained file. It makes no network requests, has no ads or accounts, and collects no personal data. Lesson stars, badges, words found, which questions have been seen, and settings are stored only in this browser’s local storage on this device.</p>
+      <p>Each lesson has short learning cards, a Word Hunt, and Reed–Kellogg diagram puzzles. Every replay picks the questions your child has seen least.</p>
+      <p>Stars count mistakes and hints across the whole lesson. Resume codes hold stars, badges, and a rounded count of words found, and nothing personal. Loading a code only adds progress. Codes from versions 1 and 2 (DQ1- and DQ2-) work too.</p>
+    </details>
+  </div>
+</dialog>
+
+<div id="srLive" class="sr-only" aria-live="polite"></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<noscript><p style="padding:20px;font-weight:700">Diagram Quest needs JavaScript turned on to run.</p></noscript>
+
+<script>
+(function(){
+'use strict';
+/* ---------- helpers ---------- */
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s).toLowerCase();
+const rd = n => Math.round(n * 10) / 10;
+const deviceCalm = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const reduceMotion = () => !P.settings.anim || deviceCalm();
+const reveal = el => el.scrollIntoView({ block:'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' });
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a){
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+const sample = (a, n) => shuffle(a.slice()).slice(0, n);
+
+/* ---------- word pools (each word has one everyday job among the choices offered) ---------- */
+const words = s => s.split(' ');
+const POS = {
+  noun: { name:'noun', plural:'nouns', g:'noun', why:'it names a person, place, thing, or idea',
+    pool:words('pizza teacher ocean castle banana kitten dragon idea friendship robot mountain giraffe courage library penguin volcano umbrella hamster kitchen kindness astronaut elephant dentist guitar spaghetti museum dinosaur Tokyo Canada lemonade tornado homework wisdom violin cousin grandpa jungle pajamas cactus burrito saxophone octopus happiness bravery skeleton hospital'),
+    tip:'Nouns name a person, place, thing, or idea. Even “courage” is a noun!' },
+  pron: { name:'pronoun', plural:'pronouns', g:'noun', why:'it takes a noun’s place',
+    pool:words('I me you he him she we us they them it myself himself herself yourself itself ourselves themselves everyone someone anyone everybody anybody everything something anything'),
+    tip:'Pronouns stand in for nouns: I, me, she, us, them, everyone.' },
+  verb: { name:'action verb', plural:'action verbs', g:'verb', why:'it shows an action',
+    pool:words('jumped giggled sneezed laughed climbed galloped tiptoed juggled chased kicked explored shouted yawned wandered snored hiccuped skipped hopped crawled sang ate threw swam wrote drew rode flew shook gave took chose drank blew ran'),
+    tip:'Action verbs show something you can do. Try saying “They ___.”' },
+  link: { name:'linking verb', plural:'linking verbs', g:'verb', why:'it works like an equals sign',
+    pool:words('am is are was were be been seem seems seemed become becomes became'),
+    tip:'Linking verbs work like an equals sign: is, are, was, seem, become.' },
+  adj:  { name:'adjective', plural:'adjectives', g:'adj', why:'it describes a noun',
+    pool:words('a an the tiny fuzzy enormous grumpy shiny silly delicious sleepy sparkly gigantic happy curious hungry spooky slippery famous nervous salty fluffy lazy crunchy bouncy dangerous colorful thirsty lumpy noisy bumpy cheerful polite invisible ridiculous adorable clumsy stinky hilarious rusty sneaky dusty mysterious'),
+    tip:'Adjectives tell which one, what kind, or how many. A, an, and the count too!' },
+  adv:  { name:'adverb', plural:'adverbs', g:'adv', why:'it tells how, when, or where',
+    pool:words('quickly slowly loudly quietly happily soon never always often gently carefully suddenly bravely politely nervously eagerly neatly sleepily clumsily angrily proudly softly secretly rapidly silently cheerfully patiently lazily recently sometimes rarely again safely easily calmly excitedly'),
+    tip:'Adverbs tell how, when, or where. Many end in -ly, but not all: never, soon, again.' },
+  prep: { name:'preposition', plural:'prepositions', g:'prep', why:'it links a noun to the sentence',
+    pool:words('into onto with of from at during among toward beside upon against despite'),
+    tip:'A preposition starts a phrase that ends in a noun: under the bed, with my dog.' },
+  conj: { name:'conjunction', plural:'conjunctions', g:'conj', why:'it joins words together',
+    pool:words('and or nor'),
+    tip:'Conjunctions are joiners. Remember FANBOYS: for, and, nor, but, or, yet, so.' }
+};
+
+/* ---------- sentence tools ---------- */
+/* Diagram shorthand: "subject | verb | > direct object" or "| = predicate word".
+   *word is the main word, (into the *pond) is a prepositional phrase, {*me} is an indirect object,
+   and +and+ joins two branches. Other words hang under the main word. */
+function parsePart(str, role){
+  const toks = str.replace(/([(){}])/g, ' $1 ').trim().split(/\s+/);
+  let k = 0;
+  function group(role, end){
+    const o = { w:null, r:role, mods:[] };
+    while (k < toks.length && toks[k] !== end) {
+      const t = toks[k++];
+      if (t === '(') { const p = toks[k++]; o.mods.push({ prep:{ w:p, r:'P' }, obj:group('OP', ')') }); }
+      else if (t === '{') o.mods.push({ prep:null, obj:group('IO', '}') });
+      else if (t[0] === '*') o.w = t.slice(1);
+      else o.mods.push({ w:t, r: role === 'V' ? 'ADV' : /^(a|an|the)$/i.test(t) ? 'ART' : 'ADJ' });
+    }
+    k++;
+    return o;
+  }
+  return group(role, null);
+}
+function parseSide(str, role){
+  const m = str.split(/\+(\w+)\+/);
+  return m.length === 3 ? { compound:[parsePart(m[0], role), parsePart(m[2], role)], conj:{ w:m[1], r:'C' } } : parsePart(str, role);
+}
+function D(s, code){
+  const p = code.split('|').map(x => x.trim());
+  const d = { s:parseSide(p[0], 'S'), v:parseSide(p[1], 'V') };
+  if (p[2]) {
+    const kind = p[2][0], rest = p[2].slice(1);
+    d.c = kind === '>' ? { t:'do', p:parsePart(rest, 'DO') } : { t:'pc', p:parsePart(rest, kind === '=' ? 'PN' : 'PA') };
+  }
+  return { id:qid('d', s), s, d };
+}
+/* A short id made from the text, so ids stay the same when the bank grows or is reordered. */
+function qid(kind, s){
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) >>> 0;
+  return kind + h.toString(36);
+}
+/* Find-it sentences: every word carries its job (n noun, p pronoun, v action verb, l linking verb,
+   a adjective, d adverb, r preposition, c conjunction). The answers come from those marks. */
+const TAG = { n:'noun', p:'pron', v:'verb', l:'link', a:'adj', d:'adv', r:'prep', c:'conj' };
+const F = (pos, s) => ({ id:qid('f', pos + s), pos, words:s.split(' ').map(t => { const m = t.match(/^(.+?):([npvladrc])(.*)$/); return { text:m[1] + m[3], pos:TAG[m[2]] }; }) });
+const finds = (pos, text) => text.trim().split('\n').map(s => F(pos, s.trim()));
+/* Which-job questions: [marked words], the two choices, the right choice, and why. */
+const T = (opts, a, s, why) => ({ id:qid('t', s), opts, a, s, why });
+const tells = (opts, rows) => rows.map(r => T(opts, r[0], r[1], r[2]));
+
+const ROLE = { S:'subject', V:'verb', DO:'direct object', IO:'indirect object', PN:'predicate noun', PA:'predicate adjective', ADJ:'adjective', ART:'article', ADV:'adverb', P:'preposition', OP:'object of the preposition', C:'conjunction' };
+const ROLE_SHORT = { S:'subject', V:'verb', DO:'direct obj.', IO:'indirect obj.', PN:'pred. noun', PA:'pred. adj.', ADJ:'adjective', ART:'article', ADV:'adverb', P:'preposition', OP:'obj. of prep.', C:'conjunction' };
+const GROUP = { S:'noun', DO:'noun', IO:'noun', PN:'noun', OP:'noun', V:'verb', ADJ:'adj', ART:'adj', PA:'adj', ADV:'adv', P:'prep', C:'conj' };
+
+const O_SV = ['subject','verb'], O_AN = ['adjective','noun'], O_DA = ['adverb','adjective'], O_SO = ['subject','direct object'],
+  O_LA = ['linking verb','action verb'], O_NV = ['describes a noun','describes the verb'], O_CC = ['compound subject','compound verb'], O_IO = ['indirect object','direct object'];
+const hl = (g, w) => '<span class="qtag g-' + g + '">' + w + '</span>';
+
+const ALL_POS = ['noun','pron','verb','link','adj','adv','prep','conj'];
+const LESSONS = [
+ { id:'l1', emoji:'🦴', title:'Subject & Verb', blurb:'The backbone of every sentence', badge:{emoji:'🦴', name:'Backbone Builder'}, key:['S'],
+   cards:[
+     { h:'Two parts every sentence needs', p:'The <strong>subject</strong> is who or what it’s about. The <strong>verb</strong> is what the subject does or is.', ex:hl('noun','Birds') + ' ' + hl('verb','sing') },
+     { h:'Nouns make great subjects', p:'A <strong>noun</strong> names a person, place, thing, or idea.', ex:hl('noun','teacher') + ' ' + hl('noun','Tokyo') + ' ' + hl('noun','pizza') + ' ' + hl('noun','courage') } ],
+   exNote:'Both sit on a flat <strong>baseline</strong>. A line cuts <em>all the way through</em> between them.',
+   tip:'Find the verb first. Then ask “Who or what ___?”',
+   example:D('Birds sing.', '*Birds | *sing'),
+   quiz:{ focus:['noun','verb'], review:['noun','verb'],
+     find:finds('noun', `
+       The:a penguin:n slipped:v on:r the:a ice:n.
+       Maya:n packed:v a:a banana:n for:r lunch:n.
+       The:a wizard:n dropped:v a:a spoon:n in:r the:a soup:n.
+       My:a sister:n found:v a:a frog:n in:r the:a bathtub:n.
+       A:a monkey:n threw:v a:a coconut:n at:r the:a pirate:n.
+       Grandpa:n wears:v a:a helmet:n in:r the:a kitchen:n.
+       The:a robot:n sang:v a:a song:n to:r the:a toaster:n.
+       The:a dragon:n ate:v a:a taco:n.`).concat(finds('verb', `
+       My:a brother:n sneezed:v and:c giggled:v.
+       Monkeys:n swing:v from:r tree:n to:r tree:n.
+       The:a chicken:n crossed:v the:a road:n and:c ordered:v a:a burrito:n.
+       The:a ghost:n tripped:v over:r a:a pumpkin:n.
+       Dad:n dropped:v the:a cake:n and:c screamed:v.
+       The:a puppy:n licked:v my:a nose:n and:c stole:v my:a sock:n.
+       Zebras:n gallop:v across:r the:a grass:n.
+       The:a goalie:n jumped:v and:c caught:v the:a ball:n.`)),
+     tell:tells(O_SV, [
+       [0,'[Frogs] croak.','Who or what croaks? Frogs!'],
+       [1,'Owls [hoot].','“Hoot” is what the owls do.'],
+       [0,'[Lightning] flashed.','What flashed? Lightning!'],
+       [1,'Zoe [tripped].','“Tripped” is what Zoe did.'],
+       [0,'[Grandma] skateboards.','Who skateboards? Grandma!'],
+       [1,'Balloons [popped].','“Popped” is what the balloons did.'],
+       [0,'[Spiders] dangle.','What dangles? Spiders!'],
+       [1,'Goats [scream].','“Scream” is what the goats do.'],
+       [0,'[Leo] burped.','Who burped? Leo!'],
+       [1,'Aliens [arrived].','“Arrived” is what the aliens did.'],
+       [0,'[Pickles] crunch.','What crunches? Pickles!'],
+       [1,'Statues [wobbled].','“Wobbled” is what the statues did.'],
+       [0,'[Dinosaurs] roared.','What roared? Dinosaurs!'],
+       [1,'Hippos [yawn].','“Yawn” is what the hippos do.'] ]) },
+   puzzles:[
+     D('Dogs bark.', '*Dogs | *bark'), D('Volcanoes erupt.', '*Volcanoes | *erupt'), D('Robots dance.', '*Robots | *dance'),
+     D('Babies giggle.', '*Babies | *giggle'), D('Wolves howl.', '*Wolves | *howl'), D('Ghosts float.', '*Ghosts | *float'),
+     D('Penguins waddle.', '*Penguins | *waddle'), D('Snakes slither.', '*Snakes | *slither'), D('Grandpa snores.', '*Grandpa | *snores'),
+     D('Zombies shuffle.', '*Zombies | *shuffle'), D('Kittens pounce.', '*Kittens | *pounce'), D('Stars twinkle.', '*Stars | *twinkle'),
+     D('Maya won.', '*Maya | *won'), D('Toilets flush.', '*Toilets | *flush'), D('Frogs leap.', '*Frogs | *leap') ] },
+
+ { id:'l2', emoji:'🎨', title:'Adjectives & Articles', blurb:'Words that describe nouns', badge:{emoji:'🎨', name:'Word Painter'}, key:['ADJ'],
+   cards:[
+     { h:'Adjectives paint nouns', p:'An <strong>adjective</strong> tells <em>which one</em>, <em>what kind</em>, or <em>how many</em>.', ex:hl('adj','three') + ' ' + hl('adj','fuzzy') + ' hamsters' },
+     { h:'Little words count too', p:'The <strong>articles</strong> a, an, and the are adjectives. So are owner words like my and your.', ex:hl('adj','the') + ' hamster &nbsp; ' + hl('adj','my') + ' hamster' } ],
+   exNote:'Adjectives hang on <strong>slanted lines</strong> under the noun they describe.',
+   tip:'Point at the noun and ask: Which one? What kind? How many?',
+   example:D('The tiny hamster squeaked.', 'The tiny *hamster | *squeaked'),
+   quiz:{ focus:['adj'], review:['noun','verb','adj'],
+     find:finds('adj', `
+       The:a fuzzy:a green:a caterpillar:n munched:v three:a leaves:n.
+       A:a grumpy:a troll:n guarded:v the:a old:a bridge:n.
+       My:a silly:a cousin:n wore:v purple:a socks:n.
+       An:a enormous:a burrito:n rolled:v down:r the:a street:n.
+       Two:a sleepy:a cats:n ignored:v my:a new:a toy:n.
+       The:a brave:a mouse:n chased:v a:a confused:a cat:n.
+       Our:a tiny:a car:n carried:v nine:a clowns:n.
+       The:a wet:a dog:n shook:v near:r my:a clean:a shirt:n.
+       A:a loud:a parrot:n repeated:v the:a secret:a password:n.
+       My:a lucky:a hat:n flew:v into:r a:a muddy:a puddle:n.
+       The:a shiny:a robot:n baked:v delicious:a cookies:n.
+       Seven:a hungry:a bears:n entered:v the:a quiet:a library:n.
+       A:a mysterious:a stranger:n opened:v the:a wooden:a box:n.
+       The:a nervous:a actor:n whispered:v an:a easy:a line:n.`),
+     tell:tells(O_AN, [
+       [1,'An [orange] rolled away.','Here “orange” names a thing: the fruit that rolled.'],
+       [0,'An [orange] sock vanished.','Here “orange” tells what kind of sock.'],
+       [0,'The [cold] soup spilled.','“Cold” tells what kind of soup.'],
+       [1,'I caught a [cold].','Here “cold” names a thing you can catch.'],
+       [1,'The [light] flickered.','Here “light” names the thing that flickered.'],
+       [0,'The [light] box floated.','Here “light” tells what kind of box.'],
+       [1,'The [giant] yawned.','Here “giant” names who yawned.'],
+       [0,'The [giant] sandwich fell.','Here “giant” tells what kind of sandwich.'],
+       [1,'My [secret] escaped.','Here “secret” names the thing that escaped.'],
+       [0,'My [secret] tunnel collapsed.','Here “secret” tells what kind of tunnel.'],
+       [0,'The [polite] robot waved.','“Polite” tells what kind of robot.'],
+       [1,'The polite [robot] waved.','“Robot” names the thing that waved.'],
+       [0,'[Five] ducks marched.','“Five” tells how many ducks.'],
+       [1,'Five [ducks] marched.','“Ducks” names the animals that marched.'] ]) },
+   puzzles:[
+     D('A grumpy cat hissed.', 'A grumpy *cat | *hissed'),
+     D('The enormous pizza vanished.', 'The enormous *pizza | *vanished'),
+     D('Three sleepy dragons yawned.', 'Three sleepy *dragons | *yawned'),
+     D('My little brother sneezed.', 'My little *brother | *sneezed'),
+     D('The rusty robot squeaked.', 'The rusty *robot | *squeaked'),
+     D('A mysterious door creaked.', 'A mysterious *door | *creaked'),
+     D('Two muddy puppies wrestled.', 'Two muddy *puppies | *wrestled'),
+     D('The ancient mummy groaned.', 'The ancient *mummy | *groaned'),
+     D('Your lucky sock disappeared.', 'Your lucky *sock | *disappeared'),
+     D('An angry goose honked.', 'An angry *goose | *honked'),
+     D('Five nervous clowns waited.', 'Five nervous *clowns | *waited'),
+     D('The stinky cheese melted.', 'The stinky *cheese | *melted'),
+     D('A wobbly tower collapsed.', 'A wobbly *tower | *collapsed'),
+     D('The haunted doll blinked.', 'The haunted *doll | *blinked'),
+     D('Seven hungry raccoons arrived.', 'Seven hungry *raccoons | *arrived') ] },
+
+ { id:'l3', emoji:'⚡', title:'Adverbs', blurb:'How, when, and where', badge:{emoji:'⚡', name:'Adverb Ace'}, key:['ADV'],
+   cards:[
+     { h:'Adverbs power up verbs', p:'An <strong>adverb</strong> tells <em>how</em>, <em>when</em>, or <em>where</em> something happens.', ex:'moved ' + hl('adv','slowly') + ' &nbsp; moved ' + hl('adv','again') },
+     { h:'Watch for -ly', p:'Lots of adverbs end in <strong>-ly</strong>. Some don’t: again, never, outside.', ex:hl('adv','loudly') + ' ' + hl('adv','never') + ' ' + hl('adv','outside') } ],
+   exNote:'Adverbs hang on <strong>slanted lines</strong> under the verb.',
+   tip:'Say the verb, then ask: how? when? where?',
+   example:D('The snail moved slowly.', 'The *snail | *moved slowly'),
+   quiz:{ focus:['adv'], review:['noun','verb','adj','adv'],
+     find:finds('adv', `
+       The:a baby:n suddenly:d laughed:v loudly:d.
+       We:p visited:v Grandma:n yesterday:d.
+       The:a fireworks:n exploded:v very:d brightly:d.
+       My:a dog:n always:d barks:v outside:d.
+       The:a snail:n never:d hurries:v.
+       The:a knight:n bravely:d tiptoed:v downstairs:d.
+       Grandpa:n often:d sings:v loudly:d.
+       The:a cat:n slowly:d crept:v forward:d.
+       Soon:d the:a volcano:n rumbled:v again:d.
+       The:a waiter:n carefully:d carried:v the:a soup:n upstairs:d.
+       The:a hamster:n escaped:v yesterday:d.
+       My:a sister:n rarely:d whispers:v.
+       The:a chef:n quickly:d flipped:v the:a pancake:n.
+       The:a parrot:n rudely:d interrupted:v the:a teacher:n twice:d.`),
+     tell:tells(O_DA, [
+       [1,'The [loud] drum boomed.','“Loud” tells what kind of drum.'],
+       [0,'The drum boomed [loudly].','“Loudly” tells how it boomed.'],
+       [1,'The [slow] turtle won.','“Slow” tells what kind of turtle.'],
+       [0,'The turtle walked [slowly].','“Slowly” tells how it walked.'],
+       [1,'A [quiet] mouse squeaked.','“Quiet” tells what kind of mouse.'],
+       [0,'The mouse squeaked [quietly].','“Quietly” tells how it squeaked.'],
+       [1,'The [fast] car zoomed.','Here “fast” tells what kind of car.'],
+       [0,'The car went [fast].','Here “fast” tells how it went.'],
+       [1,'The [early] bus left.','Here “early” tells which bus.'],
+       [0,'The bus left [early].','Here “early” tells when it left.'],
+       [1,'My [friendly] neighbor waved.','Sneaky! It ends in -ly, but it tells what kind of neighbor.'],
+       [1,'The [lonely] ghost sighed.','Sneaky! It ends in -ly, but it tells what kind of ghost.'],
+       [0,'The ghost sighed [sadly].','“Sadly” tells how it sighed.'],
+       [0,'The clown slipped [again].','No -ly here, but “again” tells about when it slipped.'] ]) },
+   puzzles:[
+     D('The baby giggled happily.', 'The *baby | *giggled happily'),
+     D('The rocket launched yesterday.', 'The *rocket | *launched yesterday'),
+     D('The silly clown tripped again.', 'The silly *clown | *tripped again'),
+     D('The old elevator moved slowly.', 'The old *elevator | *moved slowly'),
+     D('My hamster snores loudly.', 'My *hamster | *snores loudly'),
+     D('Grandma dances everywhere.', '*Grandma | *dances everywhere'),
+     D('A tiny ghost whispered softly.', 'A tiny *ghost | *whispered softly'),
+     D('The goalie often slips.', 'The *goalie | *slips often'),
+     D('Our team won yesterday.', 'Our *team | *won yesterday'),
+     D('The clumsy waiter stumbled backward.', 'The clumsy *waiter | *stumbled backward'),
+     D('Six ducks waddled away.', 'Six *ducks | *waddled away'),
+     D('The giant spider crept silently.', 'The giant *spider | *crept silently'),
+     D('Two squirrels argued noisily.', 'Two *squirrels | *argued noisily'),
+     D('The magician bowed politely.', 'The *magician | *bowed politely'),
+     D('My sister never whispers.', 'My *sister | *whispers never') ] },
+
+ { id:'l4', emoji:'🎯', title:'Direct Objects', blurb:'Who or what gets the action', badge:{emoji:'🎯', name:'Action Catcher'}, key:['DO'],
+   cards:[
+     { h:'Who catches the action?', p:'A <strong>direct object</strong> gets the action of the verb. It’s a noun or a pronoun.', ex:'Maya kicked the ' + hl('noun','ball') },
+     { h:'Ask “what?”', p:'Say the verb, then ask “what?” or “whom?” Only <strong>action verbs</strong> can have a direct object.', ex:hl('verb','kicked') + ' what? ' + hl('noun','ball') } ],
+   exNote:'It sits after the verb, behind a short line that stands <em>on</em> the baseline but doesn’t poke through.',
+   tip:'Say the verb and ask “what?” or “whom?”',
+   example:D('Maya kicked the ball.', '*Maya | *kicked | > the *ball'),
+   quiz:{ focus:['verb','noun'], review:['noun','verb','adj','adv'],
+     find:finds('noun', `
+       The:a chef:n tossed:v a:a pancake:n onto:r the:a ceiling:n.
+       Wizards:n carry:v wands:n and:c books:n.
+       A:a seagull:n stole:v the:a sandwich:n from:r my:a uncle:n.
+       The:a queen:n hid:v the:a treasure:n under:r a:a blanket:n.
+       The:a dentist:n polished:v the:a teeth:n of:r a:a crocodile:n.
+       Ninjas:n deliver:v pizza:n to:r the:a castle:n.
+       The:a goat:n chewed:v my:a homework:n and:c a:a shoe:n.
+       The:a scientist:n spilled:v slime:n on:r the:a carpet:n.`).concat(finds('verb', `
+       Zoe:n grabbed:v her:a backpack:n and:c raced:v to:r the:a bus:n.
+       The:a goalie:n caught:v the:a ball:n and:c threw:v it:p back:d.
+       The:a pirate:n opened:v the:a chest:n and:c found:v a:a sandwich:n.
+       A:a squirrel:n stole:v my:a granola:n and:c buried:v it:p.
+       The:a magician:n waved:v a:a wand:n and:c vanished:v.
+       Leo:n kicked:v the:a ball:n and:c broke:v a:a window:n.
+       The:a alien:n hugged:v my:a grandma:n.
+       The:a twins:n built:v a:a robot:n and:c painted:v it:p.`)),
+     tell:tells(O_SO, [
+       [1,'Maya ate the [taco].','Ate what? The taco!'],
+       [0,'The [taco] fell.','What fell? The taco! So it’s the subject.'],
+       [0,'[Goats] chew socks.','Who or what chews? Goats!'],
+       [1,'Goats chew [socks].','Chew what? Socks!'],
+       [0,'The [shark] chased the boat.','What did the chasing? The shark!'],
+       [1,'The shark chased the [boat].','Chased what? The boat!'],
+       [0,'The [ball] broke the window.','What did the breaking? The ball!'],
+       [1,'Leo kicked the [ball].','Kicked what? The ball!'],
+       [0,'A [bird] stole my hat.','What did the stealing? A bird!'],
+       [1,'We fed the [bird].','Fed what? The bird!'],
+       [0,'My [sister] drew a dragon.','Who drew? My sister!'],
+       [1,'The dragon hugged my [sister].','Hugged whom? My sister!'],
+       [0,'[Zoe] won the trophy.','Who won? Zoe!'],
+       [1,'The robot lost a [wheel].','Lost what? A wheel!'] ]) },
+   puzzles:[
+     D('The goat ate my homework.', 'The *goat | *ate | > my *homework'),
+     D('Wizards brew potions.', '*Wizards | *brew | > *potions'),
+     D('The hungry shark chased a tiny fish.', 'The hungry *shark | *chased | > a tiny *fish'),
+     D('My dog buried the remote.', 'My *dog | *buried | > the *remote'),
+     D('A monkey stole the red hat.', 'A *monkey | *stole | > the red *hat'),
+     D('The chef burned the toast.', 'The *chef | *burned | > the *toast'),
+     D('Pirates hide treasure.', '*Pirates | *hide | > *treasure'),
+     D('Zoe juggled seven lemons.', '*Zoe | *juggled | > seven *lemons'),
+     D('The robot washed our dishes.', 'The *robot | *washed | > our *dishes'),
+     D('The toddler quickly painted the wall.', 'The *toddler | *painted quickly | > the *wall'),
+     D('A seagull grabbed my sandwich.', 'A *seagull | *grabbed | > my *sandwich'),
+     D('The scientist built a giant robot.', 'The *scientist | *built | > a giant *robot'),
+     D('My cousin collects weird socks.', 'My *cousin | *collects | > weird *socks'),
+     D('The detective found two clues.', 'The *detective | *found | > two *clues'),
+     D('My aunt secretly trained a raccoon.', 'My *aunt | *trained secretly | > a *raccoon') ] },
+
+ { id:'l5', emoji:'🔗', title:'Linking Verbs', blurb:'Predicate nouns & adjectives', badge:{emoji:'🔗', name:'Link Master'}, key:['PN','PA'],
+   cards:[
+     { h:'Verbs that work like =', p:'A <strong>linking verb</strong> doesn’t show action. It links the subject to a word about it.', ex:'The soup ' + hl('verb','is') + ' hot.' },
+     { h:'What comes after the link', p:'A <strong>predicate noun</strong> renames the subject. A <strong>predicate adjective</strong> describes it.', ex:'My cat is a ' + hl('noun','genius') + '.<br>My cat is ' + hl('adj','clever') + '.' } ],
+   exNote:'The word after the link sits behind a line that <strong>leans back</strong> toward the subject, like it’s pointing at it.',
+   tip:'If you can swap the verb for “=”, it’s linking: soup = hot.',
+   example:D('The soup is hot.', 'The *soup | *is | ~ *hot'),
+   quiz:{ focus:['link'], review:['noun','verb','link','adj','adv'],
+     find:finds('link', `
+       The:a pizza:n smells:l delicious:a.
+       My:a little:a sister:n is:l a:a superhero:n.
+       The:a sky:n became:l dark:a and:c stormy:a.
+       Those:a cookies:n were:l crunchy:a.
+       The:a attic:n seemed:l spooky:a.
+       I:p am:l the:a captain:n.
+       The:a soup:n tasted:l salty:a, but:c Dad:n ate:v it:p.
+       The:a old:a violin:n sounds:l terrible:a.
+       My:a uncle:n was:l a:a clown:n.
+       The:a pillow:n feels:l soft:a.
+       The:a robots:n are:l friendly:a, and:c they:p dance:v well:d.
+       The:a princess:n became:l a:a firefighter:n.
+       The:a mummy:n looked:l tired:a.
+       The:a jokes:n were:l silly:a, but:c everyone:p laughed:v.`),
+     tell:tells(O_LA, [
+       [0,'The soup [smells] good.','Soup = good. The soup isn’t sniffing anything!'],
+       [1,'Dad [smells] the milk.','Dad is doing something: sniffing the milk.'],
+       [0,'The cake [tasted] sweet.','Cake = sweet. The verb works like an equals sign.'],
+       [1,'Zoe [tasted] the cake.','Zoe did something: she took a bite.'],
+       [0,'The ghost [looked] lonely.','Ghost = lonely. It tells how the ghost seemed.'],
+       [1,'The ghost [looked] at me.','The ghost used its eyes. That’s an action.'],
+       [0,'The trumpet [sounded] awful.','Trumpet = awful. It works like an equals sign.'],
+       [1,'The guard [sounded] the alarm.','The guard did something: set off the alarm.'],
+       [0,'My socks [felt] damp.','Socks = damp. The socks didn’t touch anything!'],
+       [1,'The doctor [felt] my forehead.','The doctor did something: touched a forehead.'],
+       [0,'The frog [is] green.','Frog = green. “Is” links them.'],
+       [1,'The frog [ate] a fly.','Eating is something the frog did.'],
+       [0,'My uncle [became] a chef.','Uncle = chef. “Became” links them.'],
+       [1,'My uncle [baked] a pie.','Baking is something he did.'] ]) },
+   puzzles:[
+     D('My cat is a genius.', 'My *cat | *is | = a *genius'),
+     D('The lemons tasted sour.', 'The *lemons | *tasted | ~ *sour'),
+     D('Octopuses are clever.', '*Octopuses | *are | ~ *clever'),
+     D('The basement smells weird.', 'The *basement | *smells | ~ *weird'),
+     D('The dragon seemed lonely.', 'The *dragon | *seemed | ~ *lonely'),
+     D('My uncle became a pirate.', 'My *uncle | *became | = a *pirate'),
+     D('Those pancakes were delicious.', 'Those *pancakes | *were | ~ *delicious'),
+     D('The old house looked empty.', 'The old *house | *looked | ~ *empty'),
+     D('Penguins are birds.', '*Penguins | *are | = *birds'),
+     D('The giant pickle was a costume.', 'The giant *pickle | *was | = a *costume'),
+     D('Your joke was hilarious.', 'Your *joke | *was | ~ *hilarious'),
+     D('The new goalie is fearless.', 'The new *goalie | *is | ~ *fearless'),
+     D('The mummy felt sleepy.', 'The *mummy | *felt | ~ *sleepy'),
+     D('The quiet kid became a famous singer.', 'The quiet *kid | *became | = a famous *singer'),
+     D('The music sounds spooky.', 'The *music | *sounds | ~ *spooky') ] },
+
+ { id:'l6', emoji:'🧭', title:'Prepositional Phrases', blurb:'In, on, under, into…', badge:{emoji:'🧭', name:'Phrase Explorer'}, key:['P'],
+   cards:[
+     { h:'Phrases that point', p:'A <strong>prepositional phrase</strong> starts with a <strong>preposition</strong> and ends with a noun or pronoun: its <strong>object</strong>.', ex:hl('prep','into') + ' the ' + hl('noun','pond') },
+     { h:'What does it describe?', p:'The whole phrase works as a team. It can describe a noun (which one?) or a verb (where? when?).', ex:'the frog <u>with spots</u><br>jumped <u>into the pond</u>' } ],
+   exNote:'It hangs under the word it describes: preposition on the slant, object on the flat line.',
+   tip:'Which one? Hang it under the noun. Where or when? Hang it under the verb.',
+   example:D('The frog jumped into the pond.', 'The *frog | *jumped (into the *pond)'),
+   quiz:{ focus:['prep'], review:['noun','verb','link','adj','adv','prep'],
+     find:finds('prep', `
+       The:a cat:n hid:v under:r the:a bed:n during:r the:a storm:n.
+       We:p walked:v through:r the:a forest:n with:r our:a flashlights:n.
+       A:a spider:n dangled:v from:r the:a ceiling:n above:r my:a pillow:n.
+       The:a ball:n rolled:v across:r the:a street:n into:r the:a garden:n.
+       The:a owl:n sat:v on:r a:a branch:n near:r the:a window:n.
+       A:a turtle:n swam:v around:r the:a rock:n toward:r the:a beach:n.
+       The:a thief:n jumped:v over:r the:a fence:n behind:r the:a bakery:n.
+       My:a sock:n disappeared:v inside:r the:a dryer:n.
+       The:a parade:n marched:v past:r our:a house:n at:r noon:n.
+       A:a letter:n from:r the:a king:n arrived:v before:r breakfast:n.
+       The:a pilot:n of:r the:a spaceship:n waved:v at:r us:p.
+       The:a hamster:n ran:v between:r my:a feet:n and:c under:r the:a couch:n.
+       The:a mouse:n slept:v beneath:r a:a pile:n of:r leaves:n.
+       A:a frog:n in:r a:a tuxedo:n walked:v into:r the:a party:n.`),
+     tell:tells(O_NV, [
+       [0,'The cat [on the roof] meowed.','Which cat? The one on the roof.'],
+       [1,'The cat jumped [onto the roof].','Jumped where? Onto the roof.'],
+       [0,'The boy [with the drum] waved.','Which boy? The one with the drum.'],
+       [1,'The boy waved [with both hands].','Waved how? With both hands.'],
+       [0,'A fish [in the tank] blinked.','Which fish? One in the tank.'],
+       [1,'The fish swam [in circles].','Swam how? In circles.'],
+       [0,'The bug [under the rug] squeaked.','Which bug? The one under the rug.'],
+       [1,'The bug crawled [under the rug].','Crawled where? Under the rug.'],
+       [0,'A letter [from the queen] arrived.','What kind of letter? One from the queen.'],
+       [1,'A coconut fell [from the tree].','Fell from where? From the tree.'],
+       [0,'The door [of the castle] creaked.','Which door? The castle’s door.'],
+       [1,'The bus stopped [near the zoo].','Stopped where? Near the zoo.'],
+       [1,'[At midnight], the owl hooted.','Hooted when? At midnight.'],
+       [0,'The man [near the bus] sneezed.','Which man? The one near the bus.'] ]) },
+   puzzles:[
+     D('The cookies on the table disappeared.', 'The *cookies (on the *table) | *disappeared'),
+     D('A squirrel ran up the tree.', 'A *squirrel | *ran (up the *tree)'),
+     D('After lunch, we played soccer.', '*we | *played (After *lunch) | > *soccer'),
+     D('A frog with purple spots croaked.', 'A *frog (with purple *spots) | *croaked'),
+     D('The monster under my bed snores.', 'The *monster (under my *bed) | *snores'),
+     D('The bus raced through the puddle.', 'The *bus | *raced (through the *puddle)'),
+     D('The raccoon climbed into our tent.', 'The *raccoon | *climbed (into our *tent)'),
+     D('The girl with the trumpet sneezed.', 'The *girl (with the *trumpet) | *sneezed'),
+     D('The penguin slid across the ice.', 'The *penguin | *slid (across the *ice)'),
+     D('The skateboard rolled down the hill.', 'The *skateboard | *rolled (down the *hill)'),
+     D('At midnight, the statue blinked.', 'the *statue | *blinked (At *midnight)'),
+     D('During the storm, my dog hid.', 'my *dog | *hid (During the *storm)'),
+     D('The spider in the shower waved.', 'The *spider (in the *shower) | *waved'),
+     D('A banana fell from the sky.', 'A *banana | *fell (from the *sky)'),
+     D('The ghost lives in the attic.', 'The *ghost | *lives (in the *attic)') ] },
+
+ { id:'l7', emoji:'👯', title:'Compound Parts', blurb:'Joining words with and, or, but', badge:{emoji:'👯', name:'Double Trouble'}, key:['C'],
+   cards:[
+     { h:'Joining words', p:'A <strong>conjunction</strong> joins words together. The big three are <em>and</em>, <em>or</em>, and <em>but</em>.', ex:'cats ' + hl('conj','and') + ' dogs' },
+     { h:'Double the fun', p:'Two subjects, one action? <strong>Compound subject.</strong><br>One subject, two actions? <strong>Compound verb.</strong>', ex:hl('noun','Cats') + ' and ' + hl('noun','dogs') + ' play.<br>The cat ' + hl('verb','hissed') + ' and ' + hl('verb','ran') + '.' } ],
+   exNote:'The line splits into a <strong>fork</strong>. The conjunction sits on the dashed line.',
+   tip:'Find “and,” “or,” or “but.” What is it joining: two subjects or two verbs?',
+   example:D('Cats and dogs play.', '*Cats +and+ *dogs | *play'),
+   quiz:{ focus:['conj'], review:['noun','verb','link','adj','adv','prep','conj'],
+     find:finds('conj', `
+       I:p ate:v pizza:n and:c tacos:n, but:c I:p skipped:v dessert:n.
+       Grandpa:n drinks:v juice:n or:c milk:n.
+       Leo:n and:c Ana:n built:v a:a fort:n.
+       The:a movie:n was:l long:a but:c funny:a.
+       The:a dog:n barked:v and:c howled:v, but:c nobody:p woke:v.
+       The:a cake:n looked:l ugly:a but:c tasted:l amazing:a.
+       Bats:n and:c owls:n hunt:v at:r night:n.
+       The:a ninja:n was:l small:a but:c strong:a.
+       The:a wind:n howled:v, and:c the:a door:n creaked:v.
+       Pick:v a:a card:n or:c a:a coin:n.
+       The:a knight:n and:c the:a dragon:n sang:v, but:c the:a king:n left:v.
+       We:p saw:v lions:n, tigers:n, and:c bears:n.
+       The:a goose:n honked:v and:c chased:v my:a uncle:n.
+       The:a soup:n was:l hot:a, so:c I:p waited:v.
+       The:a cave:n was:l dark:a, yet:c we:p entered:v.`),
+     tell:tells(O_CC, [
+       [0,'[Cats and dogs] play.','Two subjects, cats and dogs, share one verb.'],
+       [1,'The cat [jumped and hissed].','One cat did two things.'],
+       [0,'[Leo and Ana] argued.','Two people, Leo and Ana, share one verb.'],
+       [1,'Leo [argued and lost].','One person did two things.'],
+       [0,'[Rain or snow] fell.','Rain and snow are two subjects for “fell.”'],
+       [1,'The bird [flew and sang].','One bird did two things.'],
+       [0,'[Grandpa and Grandma] surfed.','Two people share one verb.'],
+       [1,'The robot [spun and fell].','One robot did two things.'],
+       [0,'[Spoons and forks] vanished.','Two things share one verb.'],
+       [1,'The dog [ran but tripped].','One dog did two things. “But” joins them.'],
+       [0,'[Ninjas and pirates] arrived.','Two groups share one verb.'],
+       [1,'The queen [bowed and left].','One queen did two things.'],
+       [0,'[Bats and owls] fly.','Two kinds of animals share one verb.'],
+       [1,'The baby [cried and slept].','One baby did two things.'] ]) },
+   puzzles:[
+     D('Ketchup and mustard spilled.', '*Ketchup +and+ *mustard | *spilled'),
+     D('The puppy jumped and barked.', 'The *puppy | *jumped +and+ *barked'),
+     D('Thunder and lightning scared the chickens.', '*Thunder +and+ *lightning | *scared | > the *chickens'),
+     D('Leo and Ana argued.', '*Leo +and+ *Ana | *argued'),
+     D('The baby laughed and clapped.', 'The *baby | *laughed +and+ *clapped'),
+     D('Frogs and toads hopped away.', '*Frogs +and+ *toads | *hopped away'),
+     D('Pirates sing and dance.', '*Pirates | *sing +and+ *dance'),
+     D('The robot beeped and exploded.', 'The *robot | *beeped +and+ *exploded'),
+     D('Dad or Grandpa snored.', '*Dad +or+ *Grandpa | *snored'),
+     D('The clown slipped but recovered.', 'The *clown | *slipped +but+ *recovered'),
+     D('Penguins swim or waddle.', '*Penguins | *swim +or+ *waddle'),
+     D('A knight and a dragon danced.', 'A *knight +and+ a *dragon | *danced'),
+     D('Peanuts and popcorn covered the floor.', '*Peanuts +and+ *popcorn | *covered | > the *floor'),
+     D('Owls and bats fly at night.', '*Owls +and+ *bats | *fly (at *night)'),
+     D('Our team tried but lost.', 'Our *team | *tried +but+ *lost') ] },
+
+ { id:'l8', emoji:'🎁', title:'Indirect Objects', blurb:'To whom? For whom?', badge:{emoji:'🎁', name:'Gift Giver'}, key:['IO'],
+   cards:[
+     { h:'Who gets the gift?', p:'An <strong>indirect object</strong> tells <em>to whom</em> or <em>for whom</em>. It comes before the direct object.', ex:'Grandma gave ' + hl('noun','me') + ' a cookie.' },
+     { h:'Pronouns pop up here', p:'A <strong>pronoun</strong> takes a noun’s place. Indirect objects are often pronouns.', ex:hl('noun','me') + ' ' + hl('noun','us') + ' ' + hl('noun','him') + ' ' + hl('noun','them') } ],
+   exNote:'It goes under the verb, on a flat line below an <strong>empty</strong> slant. Think of an invisible “to.”',
+   tip:'Find the direct object first. Then ask: to whom? for whom?',
+   example:D('Grandma gave me a cookie.', '*Grandma | *gave {*me} | > a *cookie'),
+   quiz:{ focus:['pron'], review:ALL_POS,
+     find:finds('pron', `
+       She:p gave:v me:p a:a high:a five:n.
+       We:p told:v them:p a:a spooky:a story:n.
+       Grandpa:n baked:v us:p a:a pie:n, and:c it:p was:l amazing:a.
+       They:p showed:v him:p the:a secret:a map:n.
+       I:p sent:v her:p a:a postcard:n.
+       He:p lent:v my:a sister:n a:a helmet:n.
+       You:p baked:v me:p a:a cookie:n.
+       The:a ghost:n gave:v us:p a:a wink:n, and:c we:p screamed:v.
+       She:p fed:v it:p a:a carrot:n.
+       The:a coach:n told:v him:p and:c me:p a:a secret:n.
+       They:p bought:v you:p a:a ticket:n.
+       I:p found:v a:a frog:n, and:c it:p licked:v me:p.
+       The:a wizard:n handed:v her:p a:a wand:n, but:c she:p broke:v it:p.
+       He:p threw:v them:p the:a ball:n.`),
+     tell:tells(O_IO, [
+       [0,'Mom gave [me] a cookie.','Gave a cookie to whom? To me!'],
+       [1,'Mom gave me a [cookie].','Gave what? A cookie!'],
+       [0,'Dad read [us] a story.','Read a story to whom? To us!'],
+       [1,'Dad read us a [story].','Read what? A story!'],
+       [0,'I sent [Grandpa] a card.','Sent a card to whom? To Grandpa!'],
+       [1,'I sent Grandpa a [card].','Sent what? A card!'],
+       [0,'The wizard handed the [frog] a crown.','Handed a crown to whom? To the frog!'],
+       [1,'The wizard handed the prince a [frog].','Handed what? A frog!'],
+       [0,'Zoe told [him] a secret.','Told a secret to whom? To him!'],
+       [1,'Zoe told him a [secret].','Told what? A secret!'],
+       [0,'We threw the [dog] a ball.','Threw a ball to whom? To the dog!'],
+       [1,'We bought Ana a [dog].','Bought what? A dog!'],
+       [0,'The king gave his [horse] an apple.','Gave an apple to whom? To his horse!'],
+       [1,'The king gave me a [horse].','Gave what? A horse!'] ]) },
+   puzzles:[
+     D('The coach threw Sam the ball.', 'The *coach | *threw {*Sam} | > the *ball'),
+     D('Dad bought the dog a sweater.', '*Dad | *bought {the *dog} | > a *sweater'),
+     D('I told my friends a joke.', '*I | *told {my *friends} | > a *joke'),
+     D('The pirate gave us a map.', 'The *pirate | *gave {*us} | > a *map'),
+     D('Maya sent Grandma a postcard.', '*Maya | *sent {*Grandma} | > a *postcard'),
+     D('The wizard taught me a spell.', 'The *wizard | *taught {*me} | > a *spell'),
+     D('The waiter brought him the wrong soup.', 'The *waiter | *brought {*him} | > the wrong *soup'),
+     D('My aunt knitted the cat a hat.', 'My *aunt | *knitted {the *cat} | > a *hat'),
+     D('The teacher read us a spooky story.', 'The *teacher | *read {*us} | > a spooky *story'),
+     D('Grandpa cooked them tacos.', '*Grandpa | *cooked {*them} | > *tacos'),
+     D('The monkey handed her a banana.', 'The *monkey | *handed {*her} | > a *banana'),
+     D('Zoe saved me a seat.', '*Zoe | *saved {*me} | > a *seat'),
+     D('We fed the goat a carrot.', '*We | *fed {the *goat} | > a *carrot'),
+     D('The king offered the hero a reward.', 'The *king | *offered {the *hero} | > a *reward'),
+     D('The queen lent me her crown.', 'The *queen | *lent {*me} | > her *crown') ] },
+
+ { id:'l9', emoji:'👑', title:'Boss Level', blurb:'Mix it all together!', badge:{emoji:'👑', name:'Boss Beater'}, hideLabels:true, key:['IO','C','P','PN','PA','DO','ADV'],
+   cards:[
+     { h:'Everything at once', p:'The Boss Word Hunt can ask about <em>any</em> part of speech. The diagrams use every skill you know.', ex:'<span aria-hidden="true">👑🔎✏️</span>' },
+     { h:'The twist', p:'The spot labels are <strong>hidden</strong>. Read the shape of the lines instead. Stuck? Tap <strong>Peek</strong>.', ex:'<span class="mystery">?</span> <span class="mystery">?</span> <span class="mystery">?</span>' } ],
+   exNote:'Here’s a big one with its answers showing. See how each line shape has its own job?',
+   tip:'Work in order: verb, subject, objects, then describing words.',
+   example:D('The brave knight gave the dragon a cupcake.', 'The brave *knight | *gave {the *dragon} | > a *cupcake'),
+   quiz:{ boss:true, focus:ALL_POS, review:ALL_POS,
+     find:[].concat(finds('adv', `
+       The:a dragon:n quietly:d tiptoed:v past:r the:a knight:n.
+       The:a mummy:n always:d dances:v clumsily:d.
+       Suddenly:d, the:a lights:n flickered:v twice:d.`), finds('prep', `
+       A:a squirrel:n hid:v acorns:n inside:r the:a mailbox:n.
+       The:a cat:n slept:v on:r my:a keyboard:n for:r hours:n.
+       The:a rocket:n zoomed:v over:r the:a city:n and:c into:r space:n.`), finds('adj', `
+       The:a gigantic:a robot:n ate:v a:a rusty:a bicycle:n.
+       My:a old:a scooter:n lost:v two:a rusty:a wheels:n.
+       A:a curious:a penguin:n entered:v the:a crowded:a elevator:n.`), finds('conj', `
+       The:a alien:n waved:v and:c smiled:v.
+       The:a pie:n was:l hot:a, but:c we:p ate:v it:p and:c smiled:v.`), finds('pron', `
+       He:p lent:v her:p an:a umbrella:n.
+       They:p gave:v us:p a:a map:n, but:c we:p lost:v it:p.`), finds('link', `
+       The:a haunted:a house:n looked:l spooky:a.
+       The:a detective:n was:l brave:a, and:c the:a clue:n seemed:l important:a.`), finds('noun', `
+       The:a astronaut:n floated:v past:r the:a moon:n.
+       The:a librarian:n found:v a:a dinosaur:n behind:r the:a shelf:n.
+       Penguins:n hid:v the:a pajamas:n in:r a:a volcano:n.`), finds('verb', `
+       The:a clown:n slipped:v, spun:v, and:c bowed:v.
+       The:a pirate:n lost:v his:a map:n and:c cried:v.`)),
+     tell:[].concat(
+       tells(O_DA, [[1,'The [sneaky] fox grinned.','“Sneaky” tells what kind of fox.'], [0,'The fox grinned [sneakily].','“Sneakily” tells how it grinned.']]),
+       tells(O_IO, [[0,'The wizard gave [Maya] a toad.','Gave a toad to whom? To Maya!'], [1,'The wizard gave Maya a [toad].','Gave what? A toad!'], [0,'The king baked his [cat] a cake.','Baked a cake for whom? For his cat!'], [1,'The king showed us his [cat].','Showed what? His cat!']]),
+       tells(O_LA, [[0,'The stew [tasted] strange.','Stew = strange. It works like an equals sign.'], [1,'The troll [tasted] the stew.','The troll did something: took a sip.'], [0,'The troll [looked] angry.','Troll = angry. It tells how the troll seemed.'], [1,'The troll [looked] under the bridge.','The troll used its eyes. That’s an action.']]),
+       tells(O_NV, [[0,'The bats [in the cave] squeaked.','Which bats? The ones in the cave.'], [1,'The bats flew [into the cave].','Flew where? Into the cave.']]),
+       tells(O_CC, [[0,'[Trolls and elves] arrived.','Two subjects share one verb.'], [1,'The ninja [kicked and shouted].','One ninja did two things.']]),
+       tells(O_SO, [[0,'The [goat] ate a shoe.','What did the eating? The goat!'], [1,'The goat ate a [shoe].','Ate what? A shoe!']]),
+       tells(O_AN, [[1,'The [giant] snored.','Here “giant” names who snored.'], [0,'A [giant] waffle landed.','Here “giant” tells what kind of waffle.']])) },
+   puzzles:[
+     D('The old pirate seemed grumpy today.', 'The old *pirate | *seemed today | ~ *grumpy'),
+     D('A purple alien landed quietly behind the school.', 'A purple *alien | *landed quietly (behind the *school)'),
+     D('The sneaky raccoon stole my sandwich.', 'The sneaky *raccoon | *stole | > my *sandwich'),
+     D('Leo and Ana secretly built a fort.', '*Leo +and+ *Ana | *built secretly | > a *fort'),
+     D('The clown with the red nose tripped again.', 'The *clown (with the red *nose) | *tripped again'),
+     D('After dinner, my uncle told us a scary story.', 'my *uncle | *told (After *dinner) {*us} | > a scary *story'),
+     D('The moldy sandwich in my locker smells awful.', 'The moldy *sandwich (in my *locker) | *smells | ~ *awful'),
+     D('Two ninjas and a robot stole the giant cookie.', 'Two *ninjas +and+ a *robot | *stole | > the giant *cookie'),
+     D('The nervous wizard sneezed and disappeared.', 'The nervous *wizard | *sneezed +and+ *disappeared'),
+     D('Grandma gave the lonely robot a hug.', '*Grandma | *gave {the lonely *robot} | > a *hug'),
+     D('At noon, the tiny dragon ate our pizza.', 'the tiny *dragon | *ate (At *noon) | > our *pizza'),
+     D('My sister and her hamster won a trophy.', 'My *sister +and+ her *hamster | *won | > a *trophy'),
+     D('The brave astronaut became a famous chef.', 'The brave *astronaut | *became | = a famous *chef'),
+     D('The baby in the stroller threw me a cracker.', 'The *baby (in the *stroller) | *threw {*me} | > a *cracker'),
+     D('Suddenly, the quiet librarian sang loudly.', 'the quiet *librarian | *sang Suddenly loudly'),
+     D('An old ghost lives happily in our attic.', 'An old *ghost | *lives happily (in our *attic)'),
+     D('The principal quickly handed Maya the microphone.', 'The *principal | *handed quickly {*Maya} | > the *microphone'),
+     D('Cats and raccoons fought noisily behind the garage.', '*Cats +and+ *raccoons | *fought noisily (behind the *garage)'),
+     D('The chef in the tall hat burned the soup.', 'The *chef (in the tall *hat) | *burned | > the *soup'),
+     D('During lunch, a seagull stole my fries.', 'a *seagull | *stole (During *lunch) | > my *fries') ] }
+];
+
+const CONTRAST = { noun:'pron', pron:'noun', verb:'link', link:'verb', adj:'adv', adv:'adj', prep:'conj', conj:'prep' };
+const aOrAn = w => /^[aeiou]/i.test(w) ? 'an' : 'a';
+const clean = t => t.replace(/[.,!?]+$/, '');
+const quote = (t, end) => '“' + clean(t) + (end || '') + '”';
+
+/* Short resume codes. Fields: [[value, bits], ...] in a fixed order. No personal data.
+   Alphabet leaves out I, L, O and U. Typing O, I, L or U is read as 0, 1, 1 or V. */
+const RC_ABC = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+function rcCheck(prefix, body){
+  let h = 7;
+  for (const c of prefix + body) h = (h * 37 + c.charCodeAt(0)) % 1021;
+  return RC_ABC[h >> 5] + RC_ABC[h & 31];
+}
+function rcEncode(prefix, fields){
+  let bits = '';
+  for (const [v, n] of fields) bits += Math.max(0, Math.min(2 ** n - 1, v | 0)).toString(2).padStart(n, '0');
+  while (bits.length % 5) bits += '0';
+  let body = '';
+  for (let i = 0; i < bits.length; i += 5) body += RC_ABC[parseInt(bits.slice(i, i + 5), 2)];
+  return prefix + '-' + (body + rcCheck(prefix, body)).replace(/(.{4})(?=.)/g, '$1-');
+}
+/* Returns the values in order, or null when the code is mistyped or for another game. */
+function rcDecode(prefix, sizes, text){
+  const s = String(text || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
+  if (!s.startsWith(prefix)) return null;
+  const t = s.slice(prefix.length).replace(/O/g, '0').replace(/[IL]/g, '1').replace(/U/g, 'V');
+  const total = sizes.reduce((a, b) => a + b, 0), len = Math.ceil(total / 5);
+  if (t.length !== len + 2) return null;
+  const body = t.slice(0, len);
+  if (rcCheck(prefix, body) !== t.slice(len)) return null;
+  let bits = '';
+  for (const c of body) bits += RC_ABC.indexOf(c).toString(2).padStart(5, '0');
+  let p = 0;
+  return sizes.map(n => { const v = parseInt(bits.slice(p, p + n), 2); p += n; return v; });
+}
+
+const TOTAL_STARS = LESSONS.length * 3;
+const focusText = l => l.quiz.boss ? 'all parts of speech' : l.quiz.focus.map(k => POS[k].plural).join(' & ');
+
+/* ---------- storage (no personal data) ---------- */
+const KEY = 'diagram-quest-v3', OLD_KEYS = ['diagram-quest-v2', 'diagram-quest-v1'];
+let storageOK = true;
+let P = { v:3, lessons:{}, badges:{}, bestStreak:0, streak:0, wordsFound:0, plays:0, seen:{}, settings:{ sound:true, labels:true, anim:true, theme:'auto', size:'m' } };
+const num = (v, max) => typeof v === 'number' && v > 0 ? Math.min(Math.floor(v), max) : 0;
+/* Adds progress to what is here. It only ever raises stars and counts. */
+function mergeProgress(o){
+  if (!o || typeof o !== 'object') return;
+  const ls = o.lessons || {}, bs = o.badges || {};
+  LESSONS.forEach(l => {
+    const v = num(ls[l.id] && ls[l.id].stars, 3);
+    if (v) P.lessons[l.id] = { stars: Math.max(v, P.lessons[l.id] ? P.lessons[l.id].stars : 0) };
+  });
+  BADGES.forEach(b => { if (bs[b.id]) P.badges[b.id] = 1; });
+  P.bestStreak = Math.max(P.bestStreak, num(o.bestStreak, 999));
+  P.wordsFound = Math.max(P.wordsFound, num(o.wordsFound, 99999));
+}
+function load(){
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) {
+      let o = null; try { o = JSON.parse(raw); } catch (e) {}
+      if (o && typeof o === 'object') {
+        mergeProgress(o);
+        P.streak = num(o.streak, 999); P.plays = num(o.plays, 1e9);
+        if (o.seen && typeof o.seen === 'object') P.seen = o.seen;
+        Object.assign(P.settings, o.settings || {});
+        return;
+      }
+    }
+    /* First visit to version 3: bring in progress saved by versions 1 and 2. Their data is only read. */
+    OLD_KEYS.forEach(k => {
+      try {
+        const o = JSON.parse(localStorage.getItem(k) || 'null');
+        mergeProgress(o);
+        if (o && o.settings) ['sound', 'labels'].forEach(x => { if (o.settings[x] === false) P.settings[x] = false; });
+      } catch (e) {}
+    });
+    awardBadges(null);
+    localStorage.setItem(KEY, JSON.stringify(P));
+  } catch (e) { storageOK = false; }
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { storageOK = false; } }
+
+/* ---------- least-seen first ---------- */
+/* P.seen[id] = [times seen, number of the play when it was last seen]. The play just before this one always goes last. */
+function fresh(list, n, idOf){
+  const at = x => P.seen[idOf ? idOf(x) : x.id] || [0, 0];
+  const justSeen = x => at(x)[1] && at(x)[1] === P.plays - 1 ? 1 : 0;
+  return shuffle(list.slice()).sort((a, b) => justSeen(a) - justSeen(b) || at(a)[0] - at(b)[0] || at(a)[1] - at(b)[1]).slice(0, n);
+}
+function markSeen(ids){
+  ids.forEach(id => { const c = P.seen[id] ? P.seen[id][0] : 0; P.seen[id] = [c + 1, P.plays]; });
+  save();
+}
+
+/* ---------- look and feel settings ---------- */
+const darkQuery = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+function applySettings(){
+  const st = P.settings, el = document.documentElement;
+  const dark = st.theme === 'dark' || (st.theme !== 'light' && !!(darkQuery && darkQuery.matches));
+  el.setAttribute('data-theme', dark ? 'dark' : 'light');
+  el.setAttribute('data-size', st.size);
+  el.classList.toggle('anim', !reduceMotion());
+  $('meta[name="theme-color"]').content = dark ? '#211e2f' : '#5b3fd6';
+}
+if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener('change', applySettings);
+const doneCount = () => LESSONS.filter(l => P.lessons[l.id]).length;
+const starTotal = () => LESSONS.reduce((n, l) => n + (P.lessons[l.id] ? P.lessons[l.id].stars : 0), 0);
+const unlocked = i => i === 0 || !!P.lessons[LESSONS[i - 1].id];
+
+/* ---------- badges ---------- */
+const BADGES = LESSONS.map((l, i) => ({ id:'lesson-' + l.id, emoji:l.badge.emoji, name:l.badge.name, how:'Finish Lesson ' + (i + 1) + ': ' + l.title, test:() => !!P.lessons[l.id] }))
+ .concat([
+  { id:'hunter', emoji:'🔎', name:'Sharp Eyes', how:'Finish a Word Hunt with no mistakes or hints', test:c => !!c && c.huntClean },
+  { id:'words50', emoji:'📚', name:'Word Collector', how:'Spot 50 words in Word Hunts', test:() => P.wordsFound >= 50 },
+  { id:'words150', emoji:'🧠', name:'Word Wizard', how:'Spot 150 words in Word Hunts', test:() => P.wordsFound >= 150 },
+  { id:'perfect', emoji:'🌟', name:'Perfect Score', how:'Earn 3 stars on any lesson', test:() => LESSONS.some(l => P.lessons[l.id] && P.lessons[l.id].stars === 3) },
+  { id:'hintfree', emoji:'🦸', name:'Hint-Free Hero', how:'Finish a whole lesson without using a hint', test:c => !!c && c.hints === 0 && !c.skipped },
+  { id:'fire', emoji:'🔥', name:'On Fire', how:'Solve 5 diagram puzzles in a row on the first check', test:() => P.bestStreak >= 5 },
+  { id:'halfway', emoji:'⛰️', name:'Halfway Hero', how:'Finish 5 lessons', test:() => doneCount() >= 5 },
+  { id:'stars15', emoji:'✨', name:'Star Collector', how:'Collect 15 stars', test:() => starTotal() >= 15 },
+  { id:'comeback', emoji:'🔁', name:'Comeback Kid', how:'Replay a lesson and beat your old star score', test:c => !!c && c.improved },
+  { id:'master', emoji:'🏆', name:'Diagram Master', how:'Finish all ' + LESSONS.length + ' lessons', test:() => doneCount() === LESSONS.length },
+  { id:'superstar', emoji:'💫', name:'Superstar', how:'Earn all ' + TOTAL_STARS + ' stars', test:() => starTotal() === TOTAL_STARS }
+ ]);
+function awardBadges(ctx){
+  const fresh = [];
+  BADGES.forEach(b => { if (!P.badges[b.id] && b.test(ctx)) { P.badges[b.id] = 1; fresh.push(b); } });
+  return fresh;
+}
+function badgeHTML(b, earned){
+  return '<li class="badge ' + (earned ? 'earned' : 'locked') + '"><span class="be" aria-hidden="true">' + b.emoji + '</span><span class="bn">' + esc(b.name) + '</span><span class="bh">' + (earned ? 'Earned! ' : 'Not yet. ') + esc(b.how) + '</span></li>';
+}
+
+/* ---------- sound ---------- */
+let actx = null;
+function tone(seq){
+  if (!P.settings.sound) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    const t0 = actx.currentTime;
+    seq.forEach(([f, t, d]) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t0 + t);
+      g.gain.exponentialRampToValueAtTime(0.14, t0 + t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + t + d);
+      o.connect(g); g.connect(actx.destination);
+      o.start(t0 + t); o.stop(t0 + t + d + 0.05);
+    });
+  } catch (e) {}
+}
+const SND = { tick:[[700,0,.07]], back:[[420,0,.07]], good:[[523,0,.12],[659,.1,.12],[784,.2,.22]], bad:[[260,0,.16],[196,.13,.22]], fanfare:[[523,0,.14],[659,.14,.14],[784,.28,.14],[1047,.42,.4]] };
+
+/* ---------- small UI bits ---------- */
+function botSVG(){
+  return '<svg class="bot" viewBox="0 0 80 80" aria-hidden="true"><line x1="40" y1="5" x2="40" y2="17" stroke="var(--line)" stroke-width="3"/><circle cx="40" cy="6" r="5" fill="var(--accent)"/><rect x="12" y="16" width="56" height="42" rx="14" fill="#5b3fd6"/><rect x="20" y="25" width="40" height="22" rx="9" fill="#fff"/><circle cx="31" cy="35" r="4.5" fill="#1d1b2f"/><circle cx="49" cy="35" r="4.5" fill="#1d1b2f"/><path d="M33 42 q7 5 14 0" stroke="#1d1b2f" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="24" y="60" width="32" height="15" rx="6" fill="#5b3fd6" opacity=".85"/><circle cx="40" cy="67" r="3.5" fill="var(--accent)"/><path d="M12 40 q-8 4 -6 12 M68 40 q8 4 6 12" stroke="#5b3fd6" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
+}
+$$('.botslot').forEach(el => { el.outerHTML = botSVG(); });
+
+let toastTimer;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 3200);
+}
+function announce(msg){ const l = $('#srLive'); l.textContent = ''; setTimeout(() => { l.textContent = msg; }, 40); }
+function confetti(){
+  if (reduceMotion()) return;
+  const box = document.createElement('div'); box.className = 'confetti'; box.setAttribute('aria-hidden', 'true');
+  const colors = ['#5b3fd6', '#ff9a52', '#2f9e5b', '#ffd166', '#e5484d', '#3e8ef7'];
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('i');
+    s.style.left = (Math.random() * 100) + '%';
+    s.style.background = colors[i % colors.length];
+    s.style.animationDuration = (2.2 + Math.random() * 1.8) + 's';
+    s.style.animationDelay = (Math.random() * 0.7) + 's';
+    box.appendChild(s);
+  }
+  document.body.appendChild(box);
+  setTimeout(() => box.remove(), 5000);
+}
+function stagesHTML(n){
+  return ['Learn', '🔎 Word Hunt', '✏️ Diagram'].map((t, i) =>
+    '<li class="stage ' + (i < n ? 'done' : i === n ? 'now' : '') + '"' + (i === n ? ' aria-current="step"' : '') + '>' + (i < n ? '✓ ' : '') + (i + 1) + '. ' + t + (i < n ? '<span class="sr-only"> (done)</span>' : '') + '</li>').join('');
+}
+
+/* ---------- diagram engine (Reed–Kellogg) ---------- */
+const SH = 32, SIN = Math.sin(Math.PI / 3), COS = 0.5, SPACING = 50;
+let mctx = null;
+function textW(t, size, weight){
+  if (!mctx) mctx = document.createElement('canvas').getContext('2d');
+  mctx.font = (weight || 800) + ' ' + (size || 17) + 'px ' + getComputedStyle(document.body).fontFamily;
+  return mctx.measureText(t).width;
+}
+function slotW(word, role){ return Math.ceil(Math.max(textW(word) + 30, textW(ROLE_SHORT[role], 13, 700) + 18, 58)); }
+const modKind = m => m.prep === undefined ? 0 : (m.prep === null ? 1 : 2);
+
+function laySingle(m){
+  const sw = slotW(m.w, m.r), Ln = sw + 30;
+  return { single:true, ext: Ln * COS + SH * SIN + 8, depth: Ln * SIN + 8,
+    draw(ctx, ax, y, parentRole, host){
+      ctx.line(ax, y, ax + Ln * COS, y + Ln * SIN);
+      ctx.slot(m.w, m.r, parentRole, 'translate(' + rd(ax) + ',' + rd(y) + ') rotate(60)', 24, -SH - 3, sw, host);
+    } };
+}
+function layPrep(m){
+  const isIO = m.prep === null;
+  const psw = isIO ? 0 : slotW(m.prep.w, 'P');
+  const Ln = isIO ? 62 : psw + 30;
+  const ob = layPart(m.obj, 42);
+  return { single:false, ext: Ln * COS + ob.w + 4, depth: Ln * SIN + ob.depth + 8,
+    draw(ctx, ax, y, parentRole, host){
+      ctx.line(ax, y, ax + Ln * COS, y + Ln * SIN);
+      if (!isIO) host = ctx.slot(m.prep.w, 'P', parentRole, 'translate(' + rd(ax) + ',' + rd(y) + ') rotate(60)', 24, -SH - 3, psw, host);
+      ob.draw(ctx, ax + Ln * COS, y + Ln * SIN, true, isIO ? 'V' : 'P', host);
+    } };
+}
+function layPart(part, leftPad){
+  leftPad = leftPad || 14;
+  const sw = slotW(part.w, part.r);
+  const mods = (part.mods || []).slice().sort((a, b) => modKind(a) - modKind(b));
+  const ml = mods.map(m => modKind(m) === 0 ? laySingle(m) : layPrep(m));
+  const pos = []; let cur = 18, end = 0;
+  ml.forEach((L, i) => {
+    if (i > 0) cur += ml[i - 1].single ? SPACING : ml[i - 1].ext + 18;
+    pos.push(cur); end = cur + L.ext;
+  });
+  const o = { depth: ml.reduce((d, L) => Math.max(d, L.depth), 0) };
+  o.modEnd = end;
+  o.w = Math.max(sw + leftPad * 2, ml.length ? end + 8 : 0, 88);
+  o.draw = (ctx, x, y, drawLine, parentRole, host) => {
+    if (drawLine) ctx.line(x, y, x + o.w, y);
+    const me = ctx.slot(part.w, part.r, parentRole, 'translate(' + rd(x + o.w / 2 - sw / 2) + ',' + rd(y - SH - 5) + ')', 0, 0, sw, host);
+    ml.forEach((L, i) => L.draw(ctx, x + pos[i], y, part.r, me));
+  };
+  return o;
+}
+
+function renderDiagram(cl, interactive, labels){
+  const out = [], slots = [], forks = [];
+  const ctx = {
+    line(x1, y1, x2, y2, cls){ out.push('<line class="dl ' + (cls || '') + '" x1="' + rd(x1) + '" y1="' + rd(y1) + '" x2="' + rd(x2) + '" y2="' + rd(y2) + '"/>'); },
+    slot(word, role, parent, tf, x, y, w, host){
+      const i = slots.length;
+      slots.push({ i, expect: word, role, parent, w, host });
+      out.push('<g transform="' + tf + '"><g class="slot g-' + GROUP[role] + '" data-i="' + i + '">' +
+        (interactive ? '<rect class="hit" x="' + rd(x - 3) + '" y="' + rd(y - 7) + '" width="' + (w + 6) + '" height="46"/>' : '') +
+        '<rect class="box" x="' + rd(x) + '" y="' + rd(y) + '" width="' + w + '" height="' + SH + '" rx="8"/>' +
+        '<text class="slot-label" data-role="' + role + '" x="' + rd(x + w / 2) + '" y="' + rd(y + SH / 2) + '">' + esc(labels ? ROLE_SHORT[role] : '?') + '</text>' +
+        '<text class="slot-word" x="' + rd(x + w / 2) + '" y="' + rd(y + SH / 2 + 1) + '"></text>' +
+        '<g class="mark" transform="translate(' + rd(x + w - 2) + ',' + rd(y + 2) + ')"><circle r="10"/><text y="1">✓</text></g>' +
+        '</g></g>');
+      return i;
+    }
+  };
+  const cs = !!cl.s.compound, cv = !!cl.v.compound;
+  /* Describing words under a top branch push the fork wider apart and the conjunction to the side. */
+  const forkOf = side => { const a = layPart(side.compound[0]), b = layPart(side.compound[1]), cw = slotW(side.conj.w, 'C');
+    const bw = Math.max(a.w, b.w, cw + 60, a.modEnd ? a.modEnd + cw + 30 : 0); a.w = bw; b.w = bw; return { a, b, cw, bw }; };
+  const fs = cs && forkOf(cl.s), fv = cv && forkOf(cl.v);
+  const DY = Math.max(64, fs ? (fs.a.depth + 52) / 2 : 0, fv ? (fv.a.depth + 52) / 2 : 0);
+  const B = (cs || cv) ? DY + 54 : 58;
+  let x = 10, baseStart = 10, baseEnd = 0, maxD = 0;
+
+  if (cs) {
+    const { a, b, cw, bw } = fs, side = a.modEnd > 0;
+    ctx.line(x, B - DY, x + bw, B - DY); ctx.line(x, B + DY, x + bw, B + DY);
+    const f0 = slots.length; a.draw(ctx, x, B - DY, false, 'top'); const f1 = slots.length; b.draw(ctx, x, B + DY, false, 'bottom'); forks.push([f0, f1, slots.length]);
+    ctx.line(x + bw, B - DY, x + bw + 46, B); ctx.line(x + bw, B + DY, x + bw + 46, B);
+    const dx = side ? x + bw - 10 : x + 10; ctx.line(dx, B - DY, dx, B + DY, 'dash');
+    ctx.slot(cl.s.conj.w, 'C', 'S', 'translate(' + (side ? dx - 10 - cw : dx + 10) + ',' + (B - SH / 2) + ')', 0, 0, cw);
+    baseStart = x + bw + 46; x = baseStart + 26;
+    maxD = Math.max(DY + b.depth + 14, a.depth - DY);
+  } else {
+    const s = layPart(cl.s); s.draw(ctx, x, B, false, null); x += s.w; maxD = s.depth;
+  }
+  ctx.line(x, B - 38, x, B + 38);
+
+  if (cv) {
+    const { a, b, cw, bw } = fv;
+    const jx = x + 18; baseEnd = jx;
+    ctx.line(jx, B, jx + 46, B - DY); ctx.line(jx, B, jx + 46, B + DY);
+    const bx = jx + 46;
+    ctx.line(bx, B - DY, bx + bw, B - DY); ctx.line(bx, B + DY, bx + bw, B + DY);
+    const f0 = slots.length; a.draw(ctx, bx, B - DY, false, 'top'); const f1 = slots.length; b.draw(ctx, bx, B + DY, false, 'bottom'); forks.push([f0, f1, slots.length]);
+    ctx.line(bx + bw - 10, B - DY, bx + bw - 10, B + DY, 'dash');
+    ctx.slot(cl.v.conj.w, 'C', 'V', 'translate(' + (bx + bw - 20 - cw) + ',' + (B - SH / 2) + ')', 0, 0, cw);
+    x = bx + bw + 18; maxD = Math.max(maxD, DY + b.depth + 14);
+  } else {
+    const v = layPart(cl.v); v.draw(ctx, x, B, false, null); x += v.w; maxD = Math.max(maxD, v.depth);
+  }
+  if (cl.c) {
+    if (cl.c.t === 'do') ctx.line(x, B - 38, x, B); else { x += 12; ctx.line(x - 20, B - 38, x, B); }
+    const p = layPart(cl.c.p); p.draw(ctx, x, B, false, null); x += p.w; maxD = Math.max(maxD, p.depth);
+  }
+  if (!cv) baseEnd = x;
+  ctx.line(baseStart, B, baseEnd, B, 'base');
+  const Wd = Math.ceil(x + 10), H = Math.ceil(B + Math.max(maxD, (cs || cv) ? DY + 22 : 46) + 16);
+  return { slots, forks, W: Wd, H, body: out.join('') };
+}
+
+function whereText(s){
+  const branch = s.parent === 'top' ? 'on the top branch of the fork' : s.parent === 'bottom' ? 'on the bottom branch of the fork' : null;
+  switch (s.role) {
+    case 'S': return branch || 'on the baseline, before the line that cuts through';
+    case 'V': return branch || 'on the baseline, after the line that cuts through';
+    case 'DO': return 'on the baseline, after the short line that stands up';
+    case 'PN': case 'PA': return 'on the baseline, after the line that leans back toward the subject';
+    case 'C': return 'on the dashed line between the branches';
+    case 'IO': return 'on a flat line under the verb';
+    case 'OP': return 'on a flat line after the preposition';
+    default: return 'on a slanted line under the ' + (ROLE[s.parent] || 'word above');
+  }
+}
+function svgMarkup(d, cls, aria, role){
+  return '<svg class="diagram ' + cls + '" viewBox="0 0 ' + d.W + ' ' + d.H + '" width="' + d.W + '" height="' + d.H + '" role="' + role + '" aria-label="' + esc(aria) + '" style="min-width:' + Math.round(d.W * 0.85) + 'px;max-width:' + Math.round(d.W * 1.05) + 'px">' + d.body + '</svg>';
+}
+
+/* ---------- screens ---------- */
+function show(id){
+  $$('main > section').forEach(s => { s.hidden = s.id !== id; });
+  window.scrollTo(0, 0);
+  const h = $('#' + id + ' h1'); if (h) h.focus({ preventScroll: true });
+}
+document.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]');
+  if (go) { renderHome(); show('scr-home'); }
+});
+
+function updateHeader(){ $('#starCount').textContent = starTotal(); }
+
+function renderHome(){
+  updateHeader();
+  const dc = doneCount(), st = starTotal(), bc = Object.keys(P.badges).length;
+  $('#progLabel').textContent = 'Lessons complete: ' + dc + ' of ' + LESSONS.length;
+  const pr = $('#mainProgress'); pr.max = LESSONS.length; pr.value = dc;
+  $('#homeStats').innerHTML = '<span class="stat"><span aria-hidden="true">⭐</span> ' + st + ' of ' + TOTAL_STARS + ' stars</span><span class="stat"><span aria-hidden="true">🏅</span> ' + bc + ' of ' + BADGES.length + ' badges</span><span class="stat"><span aria-hidden="true">🔎</span> ' + P.wordsFound + ' words spotted</span>';
+  const nextIdx = LESSONS.findIndex(l => !P.lessons[l.id]);
+  const cb = $('#continueBtn');
+  if (nextIdx === -1) { cb.textContent = '🏆 All done! Replay the Boss Level'; cb.dataset.l = LESSONS.length - 1; }
+  else { cb.textContent = (dc ? 'Continue: Lesson ' : 'Start Lesson ') + (nextIdx + 1) + ' →'; cb.dataset.l = nextIdx; }
+  $('#homeMsg').textContent = dc === 0 ? 'I’m Gram, the grammar bot. Let’s hunt for words and crack sentences open!'
+    : nextIdx === -1 ? 'You finished every lesson. You’re an official Diagram Master! Replay any lesson for new questions.'
+    : pick(['Welcome back, detective! Ready for the next case?', 'Your word-spotting skills are growing. Let’s keep going!', 'Gram is ready when you are. Next lesson awaits!']);
+  if (!storageOK) $('#homeMsg').textContent += ' (Heads up: this browser isn’t letting me save progress, so it will reset when you close the page.)';
+  $('#lessonList').innerHTML = LESSONS.map((l, i) => {
+    const rec = P.lessons[l.id], open = unlocked(i);
+    const state = rec ? 'is-done' : (open ? (i === nextIdx ? 'is-next' : '') : 'is-locked');
+    let status;
+    if (rec) status = '<span class="starsTxt" aria-hidden="true">' + '★'.repeat(rec.stars) + '☆'.repeat(3 - rec.stars) + '</span> Done<span class="sr-only">, ' + rec.stars + ' of 3 stars</span>';
+    else if (open) status = i === nextIdx ? '▶ Ready to play' : '▶ Unlocked';
+    else status = '🔒 Locked. Finish Lesson ' + i + ' first';
+    return '<li><button type="button" class="lesson-card ' + state + '" data-l="' + i + '"' + (open ? '' : ' aria-disabled="true"') + '>' +
+      '<span class="em" aria-hidden="true">' + l.emoji + '</span>' +
+      '<span><span class="n">Lesson ' + (i + 1) + '</span><span class="t">' + esc(l.title) + '</span><span class="d">' + esc(l.blurb) + '</span><span class="h">🔎 Hunt: ' + esc(focusText(l)) + '</span></span>' +
+      '<span class="status">' + status + '</span></button></li>';
+  }).join('');
+}
+$('#lessonList').addEventListener('click', e => {
+  const b = e.target.closest('.lesson-card'); if (!b) return;
+  openLesson(+b.dataset.l);
+});
+$('#continueBtn').addEventListener('click', e => openLesson(+e.currentTarget.dataset.l));
+$('#homeBtn').addEventListener('click', () => { renderHome(); show('scr-home'); });
+
+function openLesson(i){
+  if (!unlocked(i)) { toast('🔒 Finish Lesson ' + i + ' to unlock this one!'); return; }
+  renderLearn(i); show('scr-learn');
+}
+
+let learnIdx = 0, learnStep = 0;
+function renderLearn(i){
+  learnIdx = i; learnStep = 0;
+  const l = LESSONS[i];
+  $('#learnStages').innerHTML = stagesHTML(0);
+  $('#learnEyebrow').textContent = 'Lesson ' + (i + 1) + ' of ' + LESSONS.length;
+  $('#learnTitle').textContent = l.emoji + ' ' + l.title;
+  $('#skipRow').hidden = !P.lessons[l.id];
+  renderCard();
+}
+function renderCard(){
+  const l = LESSONS[learnIdx], last = learnStep === l.cards.length, c = l.cards[learnStep];
+  $('#learnCount').textContent = 'Card ' + (learnStep + 1) + ' of ' + (l.cards.length + 1);
+  $('#learnHead').textContent = last ? 'See it on a diagram' : c.h;
+  $('#learnText').innerHTML = last ? l.exNote : c.p;
+  $('#learnEx').hidden = last; $('#learnEx').innerHTML = last ? '' : c.ex;
+  $('#learnExample').hidden = !last;
+  $('#learnBack').hidden = learnStep === 0;
+  $('#learnNext').hidden = last; $('#startHuntBtn').hidden = !last;
+  if (!last) return;
+  $('#exSentence').textContent = l.example.s;
+  const d = renderDiagram(l.example.d, false, true);
+  const aria = 'Example diagram of “' + l.example.s + '” ' + d.slots.map(s => ROLE[s.role] + ' “' + s.expect + '” ' + whereText(s)).join('; ') + '.';
+  $('#exDiagram').innerHTML = svgMarkup(d, 'tinted', aria, 'img');
+  $$('#exDiagram .slot').forEach(g => {
+    const s = d.slots[+g.dataset.i]; g.classList.add('filled');
+    g.querySelector('.slot-word').textContent = s.expect;
+  });
+  const main = l.quiz.boss ? [] : d.slots.filter(s => ['S', 'V'].concat(l.key).indexOf(s.role) >= 0);
+  $('#exRoles').innerHTML = main.map(s => '<li><span class="tag g-' + GROUP[s.role] + '">' + esc(ROLE[s.role]) + '</span>' + esc(s.expect) + '</li>').join('');
+  $('#exRoles').hidden = !main.length;
+  updateScrollHint();
+}
+function goCard(n){ learnStep = n; renderCard(); window.scrollTo(0, 0); $('#learnHead').focus({ preventScroll: true }); }
+$('#learnNext').addEventListener('click', () => goCard(learnStep + 1));
+$('#learnBack').addEventListener('click', () => goCard(learnStep - 1));
+$('#startHuntBtn').addEventListener('click', () => startLesson(learnIdx, false));
+$('#skipLearnBtn').addEventListener('click', () => startLesson(learnIdx, false));
+$('#skipHuntBtn').addEventListener('click', () => startLesson(learnIdx, true));
+
+/* ---------- lesson run ---------- */
+let run = null;      // lesson run
+let G = null;        // current diagram puzzle state
+let Q = null;        // current word hunt state
+function startLesson(i, skipHunt){
+  P.plays++;
+  const l = LESSONS[i];
+  run = { li: i, pi: 0, mistakes: 0, hints: 0, qMistakes: 0, qHints: 0, skipped: !!skipHunt, puzzles: fresh(l.puzzles, l.quiz.boss ? 4 : 3) };
+  if (skipHunt) { startDiagrams(); return; }
+  Q = { rounds: buildQuiz(i), ri: 0 };
+  loadRound(); show('scr-quiz');
+}
+function startDiagrams(){ run.pi = 0; loadPuzzle(); show('scr-play'); }
+
+/* ---------- Word Hunt (quiz) ---------- */
+const wordId = (pos, w) => 'w' + pos + ':' + w;
+const freshWords = (pos, n, used) => {
+  const got = fresh(POS[pos].pool.filter(w => used.indexOf(wordId(pos, w)) < 0), n, w => wordId(pos, w));
+  got.forEach(w => used.push(wordId(pos, w)));
+  return got;
+};
+/* Pronouns and linking verbs aren't used as decoys until their lessons have been taught. */
+const taught = (k, li) => k === 'link' ? li >= 4 : k === 'pron' ? li >= 7 : true;
+function makePick(pos, li, used){
+  const n = POS[pos].pool.length >= 24 && Math.random() < 0.5 ? 4 : 3;
+  const ws = freshWords(pos, n, used);
+  const t = ws.map(w => ({ text:w, target:true, pos }));
+  const ks = shuffle(Object.keys(POS).filter(k => k !== pos && k !== CONTRAST[pos] && taught(k, li)));
+  if (taught(CONTRAST[pos], li)) ks.unshift(CONTRAST[pos], CONTRAST[pos]);
+  const decoys = [];
+  for (let i = 0; decoys.length < 9 - n; i++) {
+    const k = ks[i % ks.length], w = pick(POS[k].pool.filter(x => !decoys.some(d => d.text === x)));
+    if (w) decoys.push({ text:w, target:false, pos:k });
+  }
+  return { type:'pick', pos, ids: ws.map(w => wordId(pos, w)), items: shuffle(t.concat(decoys)) };
+}
+function makeFind(f){
+  return { type:'find', pos:f.pos, ids:[f.id], items: f.words.map(w => ({ text:w.text, pos:w.pos, target:w.pos === f.pos })) };
+}
+function makeWhich(list, used, not){
+  const pos = pick(list.filter(k => k !== not));
+  const word = freshWords(pos, 1, used)[0];
+  let others = list.filter(k => k !== pos);
+  if (CONTRAST[pos] && others.indexOf(CONTRAST[pos]) >= 0) others = [CONTRAST[pos]].concat(shuffle(others.filter(k => k !== CONTRAST[pos])));
+  else others = shuffle(others);
+  const opts = shuffle([pos].concat(others.slice(0, Math.min(3, others.length))));
+  return { type:'which', pos, word, ids:[wordId(pos, word)], items: opts.map(k => ({ text:POS[k].name, key:k, target:k === pos })) };
+}
+const TELL_TIPS = new Map([
+  [O_SV, 'Doing it? That’s the subject. The action itself? That’s the verb.'],
+  [O_AN, 'Does it name a thing, or tell what kind of thing?'],
+  [O_DA, 'Does it describe a noun, or tell how, when, or where something happens?'],
+  [O_SO, 'Who does the action? That’s the subject. Who or what gets it? That’s the direct object.'],
+  [O_LA, 'Try swapping the verb for “=”. If it still makes sense, it’s linking.'],
+  [O_NV, 'Does it answer “which one?” or “where, when, or how did it happen?”'],
+  [O_CC, 'Are two people or things joined, or two actions?'],
+  [O_IO, 'What is being given or told? That’s the direct object. Who gets it? Indirect object.'] ]);
+const makeTell = t => ({ type:'tell', q:t, ids:[t.id], items: t.opts.map((o, k) => ({ text:o, target:k === t.a })) });
+function buildQuiz(li){
+  const q = LESSONS[li].quiz, used = [];
+  const find = pos => fresh(q.find.filter(f => !pos || f.pos === pos), 1)[0];
+  if (q.boss) {
+    const f1 = find(), f2 = fresh(q.find.filter(f => f.pos !== f1.pos), 1)[0], ts = fresh(q.tell, 2).map(makeTell);
+    const w1 = makeWhich(q.review, used);
+    return [w1, makeFind(f1), ts[0], makePick(pick(q.review.filter(k => k !== 'conj')), li, used), makeFind(f2), ts[1], makeWhich(q.review, used, w1.pos)];
+  }
+  const a = q.focus[0], b = q.focus[1];
+  if (b) { const ts = fresh(q.tell, 1).map(makeTell); return [makePick(a, li, used), makeFind(find(a)), ts[0], makePick(b, li, used), makeFind(find(b)), makeWhich(q.review, used)]; }
+  const fs = fresh(q.find, 2).map(makeFind), ts = fresh(q.tell, 2).map(makeTell);
+  if (a === 'conj') return [fs[0], ts[0], fs[1], ts[1], makeWhich(q.review, used)];
+  return [makePick(a, li, used), fs[0], ts[0], fs[1], ts[1], makeWhich(q.review, used)];
+}
+const targetsLeft = r => r.items.filter(it => it.target && it.state !== 'correct').length;
+
+function loadRound(){
+  const l = LESSONS[run.li], r = Q.rounds[Q.ri], info = POS[r.pos];
+  Q.solved = false; r.hinted = false; r.items.forEach(it => { it.state = null; });
+  markSeen(r.ids);
+  $('#quizStages').innerHTML = stagesHTML(1);
+  $('#quizEyebrow').textContent = 'Lesson ' + (run.li + 1) + ': ' + l.title;
+  $('#quizTitle').textContent = 'Word Hunt: round ' + (Q.ri + 1) + ' of ' + Q.rounds.length;
+  $('#qDots').innerHTML = Q.rounds.map((_, k) => '<li class="' + (k < Q.ri ? 'done' : k === Q.ri ? 'now' : '') + '"></li>').join('');
+  $('#qDotsLabel').textContent = Q.ri + ' of ' + Q.rounds.length + ' rounds done.';
+  const n = r.items.filter(it => it.target).length;
+  const tag = word => '<span class="qtag g-' + info.g + '">' + esc(word) + '</span>';
+  let kind, prompt, how;
+  if (r.type === 'pick') {
+    kind = '🔎 Word Sort';
+    prompt = 'Tap all ' + n + ' ' + tag(info.plural) + '.';
+    how = 'Tap to choose. Tap again to undo.';
+  } else if (r.type === 'find') {
+    kind = '🕵️ Sentence Search';
+    prompt = n > 1 ? 'Find the ' + n + ' ' + tag(info.plural) + ' in this sentence.' : 'Find the ' + tag(info.name) + ' in this sentence.';
+    how = 'Tap the word' + (n > 1 ? 's' : '') + ', then press ✔ Check.';
+    if (r.pos === 'pron' && r.items.some(it => /^(my|your|his|her|our|their)$/i.test(it.text) && it.pos === 'adj')) how += ' Skip owner words like “my.”';
+  } else if (r.type === 'tell') {
+    kind = '🧐 Which Job?';
+    prompt = r.q.opts === O_NV ? 'What does the marked phrase do?' : r.q.opts === O_CC ? 'What do the marked words make?' : 'What job does the marked word do?';
+    how = 'Tap the right answer.';
+  } else {
+    kind = '🤔 Name That Word';
+    prompt = 'What part of speech is this word?';
+    how = 'Tap the right answer.';
+  }
+  if (r.pos === 'adj' && r.type !== 'which') how += ' A, an, the, and owner words like “my” count!';
+  $('#qKind').textContent = kind;
+  $('#qPrompt').innerHTML = prompt;
+  $('#qHow').textContent = how;
+  $('#qCheckBtn').hidden = r.type === 'which' || r.type === 'tell';
+  $('#qFeedback').innerHTML = ''; $('#qFeedback').className = 'feedback';
+  $('#qNextRow').hidden = true; $('#qActions').hidden = false;
+  $('#quizBubble').textContent = Q.ri === 0
+    ? pick(['Time to hunt! Words hide in plain sight.', 'Get your magnifying glass ready! 🔎', 'Let’s see how sharp your word-eyes are!'])
+    : pick(['Next round!', 'You’re on the trail. Keep going!', 'Look closely. Some words are sneaky!', 'Tip: Peek has word lists if you need them.']);
+  renderRound();
+}
+function itemLabel(it, r){
+  const info = POS[r.pos];
+  if (r.type === 'which' || r.type === 'tell') {
+    if (it.state === 'correct') return it.text + ', correct';
+    if (it.state === 'wrong') return it.text + ', not this one';
+    return it.text;
+  }
+  if (it.state === 'correct') return it.text + ', correct, ' + aOrAn(info.name) + ' ' + info.name;
+  if (it.state === 'wrong') return it.text + ', not ' + aOrAn(info.name) + ' ' + info.name + (it.pos ? '. It’s ' + aOrAn(POS[it.pos].name) + ' ' + POS[it.pos].name : '');
+  return it.text;
+}
+function itemHTML(it, k, r){
+  const locked = it.state === 'correct' || it.state === 'wrong';
+  const mk = it.state === 'correct' ? '<span class="mk" aria-hidden="true">✓</span>' : it.state === 'wrong' ? '<span class="mk" aria-hidden="true">✗</span>' : '';
+  const note = it.state === 'wrong' && it.pos ? '<span class="pos-note" aria-hidden="true">(' + esc(POS[it.pos].name) + ')</span>' : '';
+  const pressed = r.type === 'which' || r.type === 'tell' ? '' : ' aria-pressed="' + (it.state === 'sel' || it.state === 'correct') + '"';
+  return '<button type="button" class="qword ' + (it.state || '') + '" data-k="' + k + '"' + pressed + (locked ? ' aria-disabled="true"' : '') +
+    ' aria-label="' + esc(itemLabel(it, r)) + '"><span>' + esc(it.text) + '</span>' + mk + note + '</button>';
+}
+function renderRound(){
+  const r = Q.rounds[Q.ri], area = $('#qArea');
+  const html = r.items.map((it, k) => itemHTML(it, k, r)).join(' ');
+  if (r.type === 'pick') area.innerHTML = '<div class="wordgrid">' + html + '</div>';
+  else if (r.type === 'find') area.innerHTML = '<p class="findsentence">' + html + '</p>';
+  else if (r.type === 'tell') area.innerHTML = '<p class="tellsentence" id="tellS">' + esc(r.q.s).replace('[', '<mark>').replace(']', '</mark>') + '<span class="sr-only"> Marked: ' + esc(r.q.s.match(/\[(.+?)\]/)[1]) + '.</span></p><div class="optgrid">' + html + '</div>';
+  else area.innerHTML = '<p class="bigword"><span class="sr-only">The word is </span>“' + esc(r.word) + '”</p><div class="optgrid">' + html + '</div>';
+  $('#qHintBtn').disabled = Q.solved || (r.type === 'tell' && r.hinted) || (r.type === 'which' && !r.items.some(it => !it.target && it.state !== 'wrong'));
+  $('#qCheckBtn').disabled = Q.solved;
+}
+$('#qArea').addEventListener('click', e => {
+  const b = e.target.closest('.qword'); if (!b || Q.solved) return;
+  const r = Q.rounds[Q.ri], k = +b.dataset.k, it = r.items[k];
+  if (it.state === 'correct' || it.state === 'wrong') return;
+  if (r.type === 'tell') {
+    if (!it.target) { it.state = 'wrong'; run.qMistakes++; tone(SND.bad); }
+    r.items.forEach(x => { if (x.target) x.state = 'correct'; });
+    roundSolved(!it.target);
+    return;
+  }
+  if (r.type === 'which') {
+    const fb = $('#qFeedback');
+    if (it.target) { it.state = 'correct'; P.wordsFound++; renderRound(); roundSolved(); }
+    else {
+      it.state = 'wrong'; run.qMistakes++; tone(SND.bad); renderRound();
+      fb.className = 'feedback bad';
+      fb.textContent = '✗ “' + r.word + '” isn’t ' + aOrAn(it.text) + ' ' + it.text + '. ' + (aOrAn(it.text) === 'an' ? 'An ' : 'A ') + it.text + POS[it.key].why.slice(2) + '. Try again!';
+      reveal(fb);
+      $('#quizBubble').textContent = pick(['Hmm, think about the job this word usually does.', 'Try putting it in a sentence in your head.', 'Peek’s word lists might help!']);
+      const nb = $('#qArea .qword:not(.wrong)'); if (nb) nb.focus({ preventScroll: true });
+    }
+    return;
+  }
+  it.state = it.state === 'sel' ? null : 'sel';
+  tone(it.state ? SND.tick : SND.back);
+  renderRound();
+  const nb = $('#qArea .qword[data-k="' + k + '"]'); if (nb) nb.focus({ preventScroll: true });
+});
+function qCheck(){
+  if (Q.solved) return;
+  const r = Q.rounds[Q.ri], info = POS[r.pos], fb = $('#qFeedback');
+  const sel = r.items.filter(it => it.state === 'sel');
+  if (!sel.length) { fb.className = 'feedback'; fb.textContent = 'Tap the ' + info.plural + ' first, then press Check.'; return; }
+  const wrongs = [];
+  let found = 0;
+  sel.forEach(it => {
+    if (it.target) { it.state = 'correct'; found++; }
+    else { it.state = 'wrong'; wrongs.push(it); }
+  });
+  P.wordsFound += found; save();
+  const left = targetsLeft(r);
+  renderRound();
+  if (wrongs.length) {
+    run.qMistakes++;
+    tone(SND.bad);
+    const w = wrongs[0];
+    let msg = '✗ ' + quote(w.text) + ' isn’t ' + aOrAn(info.name) + ' ' + info.name;
+    msg += '. It’s ' + aOrAn(POS[w.pos].name) + ' ' + POS[w.pos].name + ': ' + POS[w.pos].why + '.';
+    if (wrongs.length > 1) msg += ' (' + (wrongs.length - 1) + ' more crossed out.)';
+    if (left) msg += ' ' + left + ' more to find.';
+    fb.className = 'feedback bad'; fb.textContent = msg; reveal(fb);
+    $('#quizBubble').textContent = pick(['Close! The crossed-out words are doing a different job.', 'Mistakes are clues. Keep hunting!', 'Not quite. Ask yourself what job each word does.']);
+  }
+  if (!left) { roundSolved(wrongs.length > 0); return; }
+  if (!wrongs.length) {
+    tone(SND.tick);
+    fb.className = 'feedback'; fb.textContent = '✓ Good eye! ' + left + ' more ' + (left > 1 ? info.plural : info.name) + ' to find.';
+  }
+}
+function roundSolved(hadWrong){
+  Q.solved = true;
+  const r = Q.rounds[Q.ri], info = POS[r.pos], fb = $('#qFeedback');
+  if (!hadWrong) tone(SND.good);
+  const words = r.items.filter(it => it.target).map(it => quote(it.text));
+  const list = words.length > 1 ? words.slice(0, -1).join(', ') + ' and ' + words[words.length - 1] : words[0];
+  let head, tip;
+  if (r.type === 'tell') {
+    const ans = r.q.opts[r.q.a];
+    head = (hadWrong ? 'Not quite. ' : '✓ Yes! ') + (r.q.opts === O_NV ? 'It ' + ans + '.' : 'It’s ' + aOrAn(ans) + ' ' + ans + '.');
+    tip = r.q.why;
+  } else {
+    head = r.type === 'which'
+      ? '✓ Yes! “' + r.word + '” is ' + aOrAn(info.name) + ' ' + info.name + '.'
+      : '✓ ' + pick(['Got them all!', 'Nice hunting!', 'Sharp eyes!', 'Word detective!']) + ' ' + list + (words.length > 1 ? ' are ' + info.plural : ' is ' + aOrAn(info.name) + ' ' + info.name) + '.';
+    tip = info.tip;
+  }
+  fb.className = 'feedback ' + (r.type === 'tell' && hadWrong ? 'bad' : 'good');
+  fb.innerHTML = esc(head) + '<span class="tipline">💡 ' + esc(tip) + '</span>';
+  $('#quizBubble').textContent = hadWrong ? pick(['Now you know! That one was sneaky.', 'Mistakes are clues. On we go!', 'Good try. The next one is yours!']) : pick(['Beep boop! Excellent spotting.', 'Your word radar is working!', 'Gram is impressed!']);
+  const last = Q.ri === Q.rounds.length - 1;
+  $('#qNextBtn').textContent = last ? 'On to diagramming! ✏️' : 'Next round →';
+  $('#qActions').hidden = true; $('#qNextRow').hidden = false;
+  $('#qDots').children[Q.ri].className = 'done';
+  $('#qDotsLabel').textContent = (Q.ri + 1) + ' of ' + Q.rounds.length + ' rounds done.';
+  renderRound();
+  $('#qNextBtn').focus({ preventScroll: true });
+  reveal($('#qNextRow'));
+}
+function qHint(){
+  if (Q.solved) return;
+  const r = Q.rounds[Q.ri], info = POS[r.pos], fb = $('#qFeedback');
+  run.qHints++;
+  if (r.type === 'tell') { r.hinted = true; renderRound(); fb.className = 'feedback'; fb.textContent = '💡 ' + TELL_TIPS.get(r.q.opts); reveal(fb); return; }
+  if (r.type === 'which') {
+    const wrong = r.items.filter(it => !it.target && it.state !== 'wrong');
+    if (wrong.length) { pick(wrong).state = 'wrong'; renderRound(); fb.className = 'feedback'; fb.textContent = '💡 I crossed out one wrong answer.'; }
+    return;
+  }
+  const t = r.items.find(it => it.target && it.state !== 'correct');
+  if (!t) return;
+  t.state = 'correct';
+  renderRound();
+  fb.className = 'feedback';
+  fb.textContent = '💡 ' + quote(t.text) + ' is ' + aOrAn(info.name) + ' ' + info.name + '. ' + info.tip;
+  if (!targetsLeft(r) && !r.items.some(it => it.state === 'sel' && !it.target)) {
+    r.items.forEach(it => { if (it.state === 'sel') it.state = 'correct'; });
+    roundSolved(true);
+  }
+}
+$('#qCheckBtn').addEventListener('click', qCheck);
+$('#qHintBtn').addEventListener('click', qHint);
+$('#qNextBtn').addEventListener('click', () => {
+  if (Q.ri < Q.rounds.length - 1) { Q.ri++; loadRound(); window.scrollTo(0, 0); $('#quizTitle').focus({ preventScroll: true }); }
+  else { save(); startDiagrams(); }
+});
+
+/* ---------- Diagram puzzles ---------- */
+function labelsOn(){ return P.settings.labels && !LESSONS[run.li].hideLabels; }
+
+function loadPuzzle(){
+  const l = LESSONS[run.li], pz = run.puzzles[run.pi];
+  markSeen([pz.id]);
+  $('#playStages').innerHTML = stagesHTML(2);
+  $('#playEyebrow').textContent = 'Lesson ' + (run.li + 1) + ': ' + l.title;
+  $('#playTitle').textContent = 'Diagram puzzle ' + (run.pi + 1) + ' of ' + run.puzzles.length;
+  $('#dots').innerHTML = run.puzzles.map((_, k) => '<li class="' + (k < run.pi ? 'done' : k === run.pi ? 'now' : '') + '"></li>').join('');
+  $('#dotsLabel').textContent = run.pi + ' of ' + run.puzzles.length + ' puzzles solved.';
+  $('#sentence').textContent = pz.s;
+  const d = renderDiagram(pz.d, true, labelsOn());
+  const chips = d.slots.map((s, k) => ({ id: k, text: s.expect, at: null }));
+  let order = shuffle(chips.map(c => c.id));
+  for (let t = 0; t < 6 && order.length > 2 && order.every((v, k) => v === k); t++) order = shuffle(order);
+  G = { d, slots: d.slots.map(s => Object.assign(s, { chip: null, state: null, locked: false })), chips, order, selChip: null, selSlot: null, clean: true, solved: false };
+  const wrap = $('#diagramWrap');
+  wrap.scrollLeft = 0;
+  wrap.innerHTML = svgMarkup(d, '', 'Diagram for “' + pz.s + '”. ' + d.slots.length + ' spots to fill.', 'group');
+  $$('.slot', wrap).forEach(g => {
+    const s = G.slots[+g.dataset.i]; s.el = g;
+    g.setAttribute('role', 'button'); g.setAttribute('tabindex', '0');
+    g.addEventListener('click', () => onSlot(s.i));
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSlot(s.i); } });
+  });
+  $('#feedback').textContent = ''; $('#feedback').className = 'feedback';
+  $('#nextRow').hidden = true; $('#actions').hidden = false;
+  $('#playBubble').textContent = run.pi === 0 ? pick(['Now let’s diagram! Start with the verb.', 'Words spotted, now let’s place them!', 'Remember: Peek is there if you need it.']) : pick(['Next sentence! Look for the verb first.', 'Ooh, this one’s fun.', 'Detective mode: ON.']);
+  refresh();
+  requestAnimationFrame(updateScrollHint);
+}
+function updateScrollHint(){
+  [['#diagramWrap', '#scrollHint'], ['#exDiagram', '#exScrollHint']].forEach(([a, b]) => { const w = $(a); $(b).hidden = !(w.scrollWidth > w.clientWidth + 4); });
+}
+window.addEventListener('resize', () => { updateScrollHint(); setHdr(); });
+
+/* Which word belongs in each spot? Returns, for each spot, the index of the spot whose word it should hold.
+   Interchangeable places are allowed: two adjectives under one noun, or the two sides of a fork. */
+function targets(loose){
+  const S = G.slots, kind = s => s.role === 'ART' && (loose || !labelsOn()) ? 'ADJ' : s.role;
+  const text = s => s.chip == null ? null : norm(G.chips[s.chip].text);
+  let variants = [S.map(s => s.i)];
+  G.d.forks.forEach(([a, b, c]) => {
+    if (b - a !== c - b) return;
+    for (let k = 0; k < b - a; k++) if (kind(S[a + k]) !== kind(S[b + k])) return;
+    variants = variants.concat(variants.map(v => v.map((x, i) => i >= a && i < b ? v[i + b - a] : i >= b && i < c ? v[i - b + a] : x)));
+  });
+  let best = null, bestScore = -1;
+  variants.forEach(v => {
+    const src = v.slice(), groups = {};
+    S.forEach(s => { if (s.role === 'ADJ' || s.role === 'ART' || s.role === 'ADV') { const g = kind(s) + s.host; (groups[g] = groups[g] || []).push(s); } });
+    Object.keys(groups).forEach(g => {
+      const list = groups[g], left = list.map(s => v[s.i]), open = [];
+      list.slice().sort((a, b) => (b.locked ? 1 : 0) - (a.locked ? 1 : 0)).forEach(s => {
+        const k = left.findIndex(x => norm(S[x].expect) === text(s));
+        if (k >= 0) src[s.i] = left.splice(k, 1)[0]; else open.push(s);
+      });
+      open.sort((a, b) => a.i - b.i).forEach(s => { src[s.i] = left.shift(); });
+    });
+    const ok = s => text(s) === norm(S[src[s.i]].expect);
+    if (S.some(s => s.locked && !ok(s))) return;
+    const score = S.filter(ok).length;
+    if (score > bestScore) { bestScore = score; best = src; }
+  });
+  return best || (loose ? S.map(s => s.i) : targets(true));
+}
+/* A kind, one-line reason for where a word goes. */
+function explain(i){
+  const S = G.slots, s = S[i], w = quote(s.expect), host = s.host != null ? S[s.host] : null, v = S.find(x => x.role === 'V');
+  const link = S.find(x => x.role === 'PN' || x.role === 'PA');
+  switch (s.role) {
+    case 'S': return w + ' is who or what the sentence is about: the subject.';
+    case 'V': return link ? w + ' links the subject to ' + quote(link.expect) + ', so it’s the verb.' : w + ' is what the subject does, so it’s the verb.';
+    case 'DO': return w + ' answers “' + v.expect + ' what?” It’s the direct object.';
+    case 'IO': return w + ' tells to whom or for whom. It’s the indirect object.';
+    case 'PN': return w + ' renames the subject, so it comes after the leaning line.';
+    case 'PA': return w + ' describes the subject, so it comes after the leaning line.';
+    case 'ADJ': case 'ART': return w + ' describes ' + quote(host.expect, ',') + ' so it hangs under it.';
+    case 'ADV': return w + ' tells more about ' + quote(host.expect, ',') + ' so it hangs under it.';
+    case 'P': { const o = S.find(x => x.role === 'OP' && x.host === i); return w + ' starts the phrase that ends in ' + quote(o.expect, '.') + ' The phrase tells about ' + quote(host.expect, '.'); }
+    case 'OP': return w + ' is the object of ' + quote(host.expect, ',') + ' so it goes on the flat line after it.';
+    default: return w + ' joins the two ' + (s.parent === 'S' ? 'subjects.' : 'verbs.');
+  }
+}
+
+function slotAria(s){
+  const word = s.chip != null ? G.chips[s.chip].text : null;
+  let t = (labelsOn() || G.solved ? ROLE[s.role] + ' spot, ' : 'Mystery spot, ') + whereText(s) + '. ' + (word ? 'Holds “' + word + '”' : 'Empty');
+  if (s.state === 'correct') t += ', correct';
+  if (s.state === 'wrong') t += ', not right yet';
+  return t + '.';
+}
+function refresh(){
+  G.slots.forEach(s => {
+    const g = s.el, word = s.chip != null ? G.chips[s.chip].text : '';
+    g.classList.toggle('filled', !!word);
+    g.classList.toggle('correct', s.state === 'correct');
+    g.classList.toggle('wrong', s.state === 'wrong');
+    g.classList.toggle('ready', G.selChip != null && !s.locked);
+    g.classList.toggle('picked', G.selSlot === s.i);
+    const t = g.querySelector('.slot-word'); t.textContent = word;
+    if (word && textW(word) > s.w - 12) { t.setAttribute('textLength', s.w - 12); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
+    else t.removeAttribute('textLength');
+    g.querySelector('.mark text').textContent = s.state === 'wrong' ? '✗' : '✓';
+    g.setAttribute('aria-label', slotAria(s));
+    if (s.locked) g.setAttribute('aria-disabled', 'true'); else g.removeAttribute('aria-disabled');
+  });
+  const bank = $('#bank');
+  const free = G.order.filter(id => G.chips[id].at === null);
+  bank.innerHTML = free.length ? free.map(id => '<button type="button" class="chip" data-c="' + id + '" aria-pressed="' + (G.selChip === id) + '">' + esc(G.chips[id].text) + '</button>').join('')
+    : '<span class="empty">' + (G.solved ? '🎉 Solved!' : 'All words placed! Press ✔ Check.') + '</span>';
+  $('#hintBtn').disabled = G.solved; $('#resetBtn').disabled = G.solved; $('#checkBtn').disabled = G.solved;
+}
+$('#bank').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b || G.solved) return;
+  const id = +b.dataset.c;
+  if (G.selSlot != null) { const si = G.selSlot; place(id, si); G.slots[si].el.focus({ preventScroll: true }); return; }
+  G.selChip = G.selChip === id ? null : id;
+  refresh();
+  const nb = $('#bank .chip[data-c="' + id + '"]'); if (nb) nb.focus({ preventScroll: true });
+  if (G.selChip != null) { tone(SND.tick); announce('Picked up “' + G.chips[id].text + '”. Now choose its spot in the diagram.'); }
+  else announce('Put “' + G.chips[id].text + '” back down.');
+});
+function onSlot(i){
+  if (G.solved) return;
+  const s = G.slots[i];
+  if (s.locked) { announce('That spot is already correct.'); return; }
+  if (G.selChip != null) { place(G.selChip, i); return; }
+  if (s.chip != null) {
+    const txt = G.chips[s.chip].text;
+    G.chips[s.chip].at = null; s.chip = null; s.state = null; G.selSlot = null;
+    tone(SND.back); refresh(); announce('Sent “' + txt + '” back to the word bank.');
+    return;
+  }
+  G.selSlot = G.selSlot === i ? null : i; refresh();
+  if (G.selSlot != null) announce('Spot chosen. Now pick a word from the word bank.');
+}
+function place(chipId, slotIdx){
+  const s = G.slots[slotIdx], c = G.chips[chipId];
+  if (s.locked) return;
+  if (c.at != null && c.at !== slotIdx) { const old = G.slots[c.at]; old.chip = null; old.state = null; }
+  if (s.chip != null && s.chip !== chipId) G.chips[s.chip].at = null;
+  s.chip = chipId; c.at = slotIdx; s.state = null;
+  G.selChip = null; G.selSlot = null;
+  tone(SND.tick); refresh();
+  announce('Placed “' + c.text + '”' + (labelsOn() ? ' in the ' + ROLE[s.role] + ' spot.' : '.'));
+}
+function check(){
+  if (G.solved) return;
+  const empty = G.slots.filter(s => s.chip == null).length;
+  const fb = $('#feedback');
+  if (empty) { fb.className = 'feedback'; fb.textContent = 'Fill every spot first. ' + empty + ' to go!'; return; }
+  let wrong = 0, oops = null;
+  const src = targets();
+  G.slots.forEach(s => {
+    if (s.locked) return;
+    if (norm(G.chips[s.chip].text) === norm(G.slots[src[s.i]].expect)) { s.state = 'correct'; s.locked = true; }
+    else { s.state = 'wrong'; wrong++; if (oops == null || G.slots[oops].role === 'ART') oops = s.chip; }
+  });
+  G.selChip = null; G.selSlot = null;
+  if (wrong) {
+    run.mistakes++; G.clean = false;
+    tone(SND.bad); refresh();
+    fb.className = 'feedback bad';
+    fb.innerHTML = esc('✗ ' + wrong + (wrong > 1 ? ' spots need' : ' spot needs') + ' another look. Tap a red ✗ to send its word back.') + '<span class="tipline">💡 ' + esc(explain(oops)) + '</span>';
+    reveal(fb);
+    $('#playBubble').textContent = pick(['So close! Ask the detective questions in Peek.', 'Mistakes help your brain grow. Try again!', 'Hmm, check which word does the action.', 'Not quite. You’ve got the green ones right though!']);
+  } else solved();
+}
+function solved(){
+  G.solved = true;
+  if (G.clean) { P.streak = (P.streak || 0) + 1; P.bestStreak = Math.max(P.bestStreak || 0, P.streak); }
+  else P.streak = 0;
+  save();
+  $('#diagramWrap svg').classList.add('tinted');
+  refresh();
+  tone(SND.good);
+  const fb = $('#feedback'); fb.className = 'feedback good';
+  const keySlot = LESSONS[run.li].key.map(k => G.slots.find(s => s.role === k)).find(Boolean) || G.slots[0];
+  fb.innerHTML = esc('✓ ' + pick(['Nailed it!', 'Perfect diagram!', 'Awesome work!', 'Sentence cracked!', 'Brilliant!']) + (G.clean ? ' First try!' : '') + (P.streak >= 3 ? ' 🔥 ' + P.streak + ' in a row!' : '')) + '<span class="tipline">💡 ' + esc(explain(keySlot.i)) + '</span>';
+  $('#playBubble').textContent = pick(['Look, the colors show each word’s part of speech!', 'Beep boop! That’s grammar greatness.', 'You’re thinking like a real sentence detective.']);
+  const last = run.pi === run.puzzles.length - 1;
+  $('#nextBtn').textContent = last ? 'Finish lesson 🏁' : 'Next puzzle →';
+  $('#actions').hidden = true; $('#nextRow').hidden = false;
+  $('#dots').children[run.pi].className = 'done';
+  $('#dotsLabel').textContent = (run.pi + 1) + ' of ' + run.puzzles.length + ' puzzles solved.';
+  $('#nextBtn').focus({ preventScroll: true });
+  reveal($('#nextRow'));
+}
+function hint(){
+  if (G.solved) return;
+  const src = targets(), want = s => norm(G.slots[src[s.i]].expect), has = s => norm(G.chips[s.chip].text);
+  const target = G.slots.find(s => !s.locked && s.chip == null) || G.slots.find(s => !s.locked && has(s) !== want(s));
+  if (!target) { $('#feedback').className = 'feedback'; $('#feedback').textContent = 'Everything looks filled in. Press ✔ Check!'; return; }
+  const word = want(target);
+  let c = G.order.find(id => G.chips[id].at === null && norm(G.chips[id].text) === word);
+  if (c == null) c = G.chips.findIndex(ch => ch.at != null && !G.slots[ch.at].locked && norm(ch.text) === word && want(G.slots[ch.at]) !== word);
+  if (c == null || c < 0) return;
+  place(c, target.i);
+  target.state = 'correct'; target.locked = true;
+  run.hints++; G.clean = false;
+  refresh();
+  const fb = $('#feedback'); fb.className = 'feedback';
+  fb.textContent = '💡 I placed one. ' + explain(src[target.i]);
+}
+function resetPuzzle(){
+  if (G.solved) return;
+  G.slots.forEach(s => { if (!s.locked && s.chip != null) { G.chips[s.chip].at = null; s.chip = null; s.state = null; } });
+  G.selChip = null; G.selSlot = null; refresh();
+  $('#feedback').className = 'feedback'; $('#feedback').textContent = 'Words are back in the bank.';
+}
+$('#checkBtn').addEventListener('click', check);
+$('#hintBtn').addEventListener('click', hint);
+$('#resetBtn').addEventListener('click', resetPuzzle);
+$('#nextBtn').addEventListener('click', () => {
+  if (run.pi < run.puzzles.length - 1) { run.pi++; loadPuzzle(); $('#playTitle').focus({ preventScroll: true }); window.scrollTo(0, 0); }
+  else finishLesson();
+});
+
+function finishLesson(){
+  const l = LESSONS[run.li];
+  const pen = run.mistakes + run.hints + run.qMistakes + run.qHints;
+  const stars = pen === 0 ? 3 : pen <= 4 ? 2 : 1;
+  const prev = P.lessons[l.id];
+  const improved = !!prev && stars > prev.stars;
+  P.lessons[l.id] = { stars: Math.max(stars, prev ? prev.stars : 0) };
+  const fresh = awardBadges({ hints: run.hints + run.qHints, improved, skipped: run.skipped, huntClean: !run.skipped && run.qMistakes === 0 && run.qHints === 0 });
+  save(); updateHeader();
+  $('#doneTitle').textContent = l.emoji + ' Lesson ' + (run.li + 1) + ' complete!';
+  $('#doneStars').innerHTML = [0, 1, 2].map(k => '<span class="' + (k < stars ? '' : 'off') + '">★</span>').join('');
+  $('#doneStarsText').textContent = 'You earned ' + stars + ' of 3 stars.';
+  $('#doneMsg').textContent = stars === 3 ? 'Flawless! Not a single slip. ' + pick(['Gram is doing a happy robot dance!', 'Legendary!'])
+    : stars === 2 ? 'Great job! Play with no mistakes or hints to earn all 3 stars.'
+    : 'You finished it, and that’s what counts! Play again to earn more stars.';
+  $('#doneStats').textContent = (run.skipped ? 'Word Hunt: skipped' : '🔎 Word Hunt: ' + run.qMistakes + ' mistake' + (run.qMistakes === 1 ? '' : 's') + ', ' + run.qHints + ' hint' + (run.qHints === 1 ? '' : 's')) +
+    ' · ✏️ Diagrams: ' + run.mistakes + ' mistake' + (run.mistakes === 1 ? '' : 's') + ', ' + run.hints + ' hint' + (run.hints === 1 ? '' : 's') + (improved ? ' · New best score!' : '');
+  $('#doneBadges').innerHTML = fresh.length ? '<h2 style="font-size:1.2rem;margin-top:12px">New badge' + (fresh.length > 1 ? 's' : '') + ' unlocked!</h2><ul class="newbadges">' + fresh.map(b => badgeHTML(b, true)).join('') + '</ul>' : '';
+  $('#doneNext').hidden = run.li >= LESSONS.length - 1;
+  $('#doneReplay').classList.toggle('primary', run.li >= LESSONS.length - 1);
+  $('#doneCode').textContent = makeCode(); $('#doneCopyMsg').textContent = '';
+  show('scr-done');
+  tone(SND.fanfare); confetti();
+}
+$('#doneNext').addEventListener('click', () => { renderLearn(run.li + 1); show('scr-learn'); });
+$('#doneReplay').addEventListener('click', () => startLesson(run.li, false));
+
+/* ---------- peek panel ---------- */
+const peek = $('#peek'), peekBtn = $('#peekBtn');
+let peekTab = 'pk-now';
+function peekLesson(){
+  if (!$('#scr-learn').hidden) return learnIdx;
+  if (run && $('#scr-home').hidden) return run.li;
+  const n = LESSONS.findIndex(l => !P.lessons[l.id]); return n < 0 ? LESSONS.length - 1 : n;
+}
+function showPeek(id){
+  peekTab = id;
+  const l = LESSONS[peekLesson()];
+  $('#pk-now').innerHTML = '<h3>' + l.emoji + ' ' + esc(l.title) + '</h3>' + l.cards.map(c => '<div class="pos"><b>' + esc(c.h) + '</b><p>' + c.p + '</p></div>').join('') +
+    '<div class="pos"><b>On a diagram</b><p>' + l.exNote + '</p></div><p class="tip">💡 ' + esc(l.tip) + '</p>';
+  $$('#peekBody > section').forEach(x => { x.hidden = x.id !== id; });
+  $$('.peek-jump button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pk === id)));
+  $('#peekBody').scrollTop = 0;
+}
+function setPeek(open){
+  if (open) showPeek(peekTab);
+  peek.hidden = !open;
+  peekBtn.setAttribute('aria-expanded', String(open));
+  $('#peekLbl').textContent = open ? 'Hide' : 'Peek';
+  document.body.classList.toggle('peek-open', open);
+  if (open) $('#peekTitle').focus({ preventScroll: true });
+  else if (peek.contains(document.activeElement) || document.activeElement === document.body) peekBtn.focus({ preventScroll: true });
+  setTimeout(updateScrollHint, 50);
+}
+peekBtn.addEventListener('click', () => setPeek(peek.hidden));
+$('#peekClose').addEventListener('click', () => setPeek(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !peek.hidden && !document.querySelector('dialog[open]')) setPeek(false); });
+$('.peek-jump').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showPeek(b.dataset.pk); });
+
+/* ---------- dialogs ---------- */
+function openDlg(d){ if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', ''); }
+function closeDlg(d){ if (typeof d.close === 'function') d.close(); else d.removeAttribute('open'); }
+$$('dialog').forEach(d => {
+  d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) closeDlg(d); });
+});
+$('#badgesBtn').addEventListener('click', () => {
+  const n = Object.keys(P.badges).length;
+  $('#badgeSummary').textContent = 'You’ve earned ' + n + ' of ' + BADGES.length + ' badges. Words spotted so far: ' + P.wordsFound + '.' + (n === BADGES.length ? ' You collected them all! 🎉' : '');
+  $('#badgeGrid').innerHTML = BADGES.map(b => badgeHTML(b, !!P.badges[b.id])).join('');
+  openDlg($('#dlgBadges'));
+});
+/* Badges that can't be worked out from stars alone. The rest are awarded again when a code loads. */
+const CODE_BADGES = ['hunter', 'words50', 'words150', 'hintfree', 'fire', 'comeback'];
+const CODE_SIZES = LESSONS.map(() => 2).concat(CODE_BADGES.map(() => 1), [6]);
+function makeCode(){
+  const vals = LESSONS.map(l => P.lessons[l.id] ? P.lessons[l.id].stars : 0).concat(CODE_BADGES.map(b => P.badges[b] ? 1 : 0), [Math.floor(P.wordsFound / 10)]);
+  return rcEncode('DQ3', vals.map((v, i) => [v, CODE_SIZES[i]]));
+}
+/* Reads a DQ3 code, or a longer DQ1/DQ2 code from an earlier version. Returns progress to merge, or null. */
+function readCode(str){
+  const old = str.replace(/\s+/g, '').match(/^DQ[12]-([A-Za-z0-9+/]+)=*$/i);
+  const o = { lessons:{}, badges:{} };
+  if (old) {
+    try {
+      let b = old[1]; while (b.length % 4) b += '=';
+      const c = JSON.parse(atob(b));
+      if (!c || typeof c !== 'object' || !c.l) return null;
+      LESSONS.forEach(l => { o.lessons[l.id] = { stars: c.l[l.id] }; });
+      (Array.isArray(c.b) ? c.b : []).forEach(id => { o.badges[id] = 1; });
+      o.bestStreak = c.s; o.wordsFound = c.w;
+      return o;
+    } catch (e) { return null; }
+  }
+  const v = rcDecode('DQ3', CODE_SIZES, str);
+  if (!v) return null;
+  LESSONS.forEach((l, i) => { o.lessons[l.id] = { stars: v[i] }; });
+  CODE_BADGES.forEach((b, i) => { o.badges[b] = v[LESSONS.length + i]; });
+  o.wordsFound = v[v.length - 1] * 10;
+  return o;
+}
+function copyText(text, msg, el){
+  const pickIt = () => { const r = document.createRange(); r.selectNodeContents(el); const g = getSelection(); g.removeAllRanges(); g.addRange(r); };
+  const ok = () => { msg.textContent = '✓ Copied!'; };
+  const byHand = () => { pickIt(); let done = false; try { done = document.execCommand('copy'); } catch (e) {} if (done) ok(); else msg.textContent = 'Couldn’t copy. Please write it down.'; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, byHand); else byHand();
+}
+$('#doneCopy').addEventListener('click', () => copyText($('#doneCode').textContent, $('#doneCopyMsg'), $('#doneCode')));
+$('#copyCode').addEventListener('click', () => copyText($('#codeOut').textContent, $('#copyMsg'), $('#codeOut')));
+$('#codeForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const inp = $('#codeIn'), msg = $('#codeMsg'), str = inp.value.trim();
+  if (!str) { msg.textContent = 'Type your code first. It starts with DQ3-.'; inp.focus(); return; }
+  const o = readCode(str);
+  inp.setAttribute('aria-invalid', String(!o));
+  if (!o) { msg.textContent = 'Hmm, that code doesn’t look right. Check each letter and number, then try again.'; inp.focus(); return; }
+  mergeProgress(o); awardBadges(null); save(); renderHome();
+  inp.value = ''; msg.textContent = '✓ Progress loaded and combined!'; tone(SND.good);
+});
+$('#settingsBtn').addEventListener('click', () => {
+  const st = P.settings;
+  $('#optSound').checked = !!st.sound; $('#optLabels').checked = !!st.labels;
+  $('#optAnim').checked = !reduceMotion(); $('#optAnim').disabled = deviceCalm();
+  $('#animHint').textContent = deviceCalm() ? 'Off, because your device asks for less motion.' : 'Confetti, wiggles, and bounces.';
+  $('#optTheme').value = st.theme; $('#optSize').value = st.size;
+  $('#codeOut').textContent = makeCode(); $('#copyMsg').textContent = '';
+  openDlg($('#dlgSettings'));
+});
+$('#optAnim').addEventListener('change', e => { P.settings.anim = e.target.checked; save(); applySettings(); });
+$('#optTheme').addEventListener('change', e => { P.settings.theme = e.target.value; save(); applySettings(); });
+$('#optSize').addEventListener('change', e => { P.settings.size = e.target.value; save(); applySettings(); setHdr(); updateScrollHint(); });
+$('#optSound').addEventListener('change', e => { P.settings.sound = e.target.checked; save(); if (e.target.checked) tone(SND.tick); });
+$('#optLabels').addEventListener('change', e => {
+  P.settings.labels = e.target.checked; save();
+  if (run && G) { $$('#diagramWrap .slot-label').forEach(t => { t.textContent = labelsOn() ? ROLE_SHORT[t.dataset.role] : '?'; }); refresh(); }
+});
+$('#resetAll').addEventListener('click', () => {
+  if (!window.confirm('Erase all stars and badges on this device? This can’t be undone.')) return;
+  P.lessons = {}; P.badges = {}; P.bestStreak = 0; P.streak = 0; P.wordsFound = 0; P.seen = {}; save();
+  closeDlg($('#dlgSettings')); renderHome(); show('scr-home'); toast('Progress erased. Fresh start!');
+});
+
+/* ---------- init ---------- */
+function setHdr(){ document.documentElement.style.setProperty('--hdr', $('#topbar').offsetHeight + 'px'); }
+load(); applySettings(); setHdr(); renderHome();
+})();
+</script>
+</body>
+</html>
