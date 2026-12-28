@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  privacy:
+    name: Privacy check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Look for cookies, analytics and outside embeds
+        run: |
+          cookies='document\.cookie|cookieStore|set-cookie'
+          analytics='google[-_ ]?analytics|googletagmanager|gtag\(|cloudflareinsights|plausible\.io|posthog|mixpanel|hotjar|matomo|clarity\.ms|sendBeacon'
+          embeds='<iframe|createElement\(.iframe|<script[^>]+src=.?(https?:)?//|url\(.?https?://|@import'
+
+          status=0
+          git grep -nIiEo ".{0,40}($cookies|$analytics|$embeds).{0,40}" -- ':!.github' || status=$?
+
+          case $status in
+            0) echo "::error::Privacy check failed. See the matches above."; exit 1 ;;
+            1) echo "No cookies, analytics or outside embeds found." ;;
+            *) echo "::error::The search itself failed."; exit 1 ;;
+          esac
