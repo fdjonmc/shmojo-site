@@ -139,11 +139,6 @@ dl.facts dd{ margin:0; }
 .res .ext{ margin-left:auto; flex:none; font-size:.82rem; font-weight:700; color:var(--muted); }
 
 /* video */
-.video{ max-width:720px; border-radius:14px; overflow:hidden; border:1px solid var(--border); background:#000; aspect-ratio:16/9; position:relative; }
-.video iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
-.vbtn{ position:absolute; inset:0; width:100%; height:100%; border:0; padding:0; background:#111 center/cover no-repeat; display:grid; place-items:center; }
-.vbtn .play{ display:flex; align-items:center; gap:10px; background:rgba(0,0,0,.78); color:#fff; padding:12px 20px; border-radius:99px; font-weight:800; font-size:1.05rem; }
-.vbtn .tri{ width:0; height:0; border-left:16px solid #fff; border-top:10px solid transparent; border-bottom:10px solid transparent; }
 .vmeta{ margin-top:8px; font-size:.92rem; }
 
 /* checklists */
@@ -247,28 +242,24 @@ footer.foot{ max-width:980px; margin:0 auto; padding:0 16px 32px; font-size:.88r
   <noscript><div class="card"><h1>Court Legends needs JavaScript</h1><p>Please open this file in a web browser such as Safari, Chrome, Edge or Firefox with JavaScript turned on.</p></div></noscript>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<footer class="foot"><p>Court Legends saves progress only in this browser on this device. It collects no names, accounts or personal data. Photos come from Wikimedia Commons and videos from YouTube, so you need an internet connection to see them.</p></footer>
+<footer class="foot"><p>Court Legends saves progress only in this browser on this device. It collects no names, accounts or personal data. Videos and research links open other websites in a new tab.</p></footer>
 
 <script>
 "use strict";
 /* ------------------------------------------------------------------ *
  *  CONTENT                                                            *
  * ------------------------------------------------------------------ */
-const WM = "https://upload.wikimedia.org/wikipedia/commons/thumb/";
-function wmPhoto(hash, file, kiddleHash){
+/* Photos are stored in this repo, so playing never contacts another site. */
+function localPhoto(name, file){
   const enc = encodeURIComponent(file).replace(/'/g,"%27").replace(/\(/g,"%28").replace(/\)/g,"%29");
-  return {
-    src: `${WM}${hash}/${enc}/500px-${enc}`,
-    fallback: `https://kids.kiddle.co/images/thumb/${kiddleHash||hash}/${enc}/300px-${enc}`,
-    page: `https://commons.wikimedia.org/wiki/File:${enc}`
-  };
+  return { src: `photos/${name}.jpg`, page: `https://commons.wikimedia.org/wiki/File:${enc}` };
 }
 
 const PLAYERS = [
 {
   id:"miller", name:"Cheryl Miller", short:"Cheryl", color:"#7c3aed", initials:"CM",
   tag:"The pioneer", badge:"Pioneer Pro", badgeIcon:"CM",
-  photo: Object.assign(wmPhoto("5/5f","Cheryl_Miller_in_Final_Four_game_against_Tennessee.jpg"), {alt:"Cheryl Miller dribbling a basketball in a USC uniform during a 1986 college game.", caption:"Cheryl Miller playing for USC in 1986."}),
+  photo: Object.assign(localPhoto("cheryl-miller","Cheryl_Miller_in_Final_Four_game_against_Tennessee.jpg"), {alt:"Cheryl Miller dribbling a basketball in a USC uniform during a 1986 college game.", caption:"Cheryl Miller playing for USC in 1986."}),
   facts:[["Born","January 3, 1964, in Riverside, California"],["Position","Forward"],["Height","6 feet 2 inches"],["College","University of Southern California (USC)"],["Number","31"],["Famous for","Scoring 105 points in one high school game"]],
   story:[
     "Cheryl Miller grew up in a family of athletes in southern California. She played backyard basketball against her little brother Reggie, who later became an NBA star. In high school she was so good that she once scored <strong>105 points in a single game</strong>.",
@@ -293,7 +284,7 @@ const PLAYERS = [
 {
   id:"bird", name:"Sue Bird", short:"Sue", color:"#047857", initials:"SB",
   tag:"The record-breaking point guard", badge:"Floor General", badgeIcon:"SB", birthday:[10,16],
-  photo: Object.assign(wmPhoto("b/b8","Bird-20180912_(cropped).jpg"), {alt:"Sue Bird in her Seattle Storm uniform during a 2018 game.", caption:"Sue Bird playing for the Seattle Storm in 2018."}),
+  photo: Object.assign(localPhoto("sue-bird","Bird-20180912_(cropped).jpg"), {alt:"Sue Bird in her Seattle Storm uniform during a 2018 game.", caption:"Sue Bird playing for the Seattle Storm in 2018."}),
   facts:[["Born","October 16, 1980, in Syosset, New York"],["Position","Point guard"],["College","University of Connecticut (UConn)"],["WNBA team","Seattle Storm (2002 to 2022)"],["Number","10"],["Famous for","Most assists in WNBA history"]],
   story:[
     "Sue Bird grew up on Long Island, New York, and loved all kinds of sports. Besides basketball she played soccer and tennis and ran track. In high school she moved to a famous basketball school in Queens to play against tougher competition.",
@@ -319,7 +310,7 @@ const PLAYERS = [
 {
   id:"wilson", name:"A'ja Wilson", short:"A'ja", color:"#b91c1c", initials:"AW",
   tag:"Today's superstar", badge:"MVP Hunter", badgeIcon:"AW",
-  photo: Object.assign(wmPhoto("0/04","A'ja_Wilson_(53756794398)_(cropped).jpg"), {alt:"A'ja Wilson in her Las Vegas Aces uniform in 2024.", caption:"A'ja Wilson with the Las Vegas Aces in 2024."}),
+  photo: Object.assign(localPhoto("aja-wilson","A'ja_Wilson_(53756794398)_(cropped).jpg"), {alt:"A'ja Wilson in her Las Vegas Aces uniform in 2024.", caption:"A'ja Wilson with the Las Vegas Aces in 2024."}),
   facts:[["Born","August 8, 1996, in Hopkins, South Carolina"],["Say it","AY-zhuh"],["Position","Center and forward"],["Height","6 feet 4 inches"],["College","University of South Carolina"],["WNBA team","Las Vegas Aces (2018 to today)"],["Number","22"]],
   story:[
     "A'ja Wilson grew up in South Carolina. Her dad played pro basketball in Europe, and she was named after his favorite song, \"Aja.\" Growing up she found out she has <strong>dyslexia</strong>, which makes reading harder. With help from her family she kept working, and today her foundation helps kids with dyslexia and speaks up against bullying.",
@@ -441,15 +432,14 @@ function setView(html, title, nav, focusSel){
   wirePhotos();
 }
 function wirePhotos(){
-  $$("img[data-fallback]").forEach(img=>{
+  $$("img[data-initials]").forEach(img=>{
     img.onerror = ()=>{
-      if(img.dataset.fallback && img.src!==img.dataset.fallback){ img.src = img.dataset.fallback; img.dataset.fallback=""; }
-      else { const ph=document.createElement("span"); ph.className="ph"; ph.setAttribute("aria-hidden","true"); ph.textContent=img.dataset.initials||""; img.replaceWith(ph); }
+      const ph=document.createElement("span"); ph.className="ph"; ph.setAttribute("aria-hidden","true"); ph.textContent=img.dataset.initials||""; img.replaceWith(ph);
     };
   });
 }
 function photoImg(p, cls){
-  return `<img ${cls?`class="${cls}"`:""} src="${esc(p.photo.src)}" data-fallback="${esc(p.photo.fallback)}" data-initials="${esc(p.initials)}" alt="${esc(p.photo.alt)}" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin">`;
+  return `<img ${cls?`class="${cls}"`:""} src="${esc(p.photo.src)}" data-initials="${esc(p.initials)}" alt="${esc(p.photo.alt)}" loading="lazy" decoding="async">`;
 }
 
 /* badge award check + toast */
@@ -592,7 +582,6 @@ function renderCamp(){
  *  MISSION: PLAYER                                                    *
  * ------------------------------------------------------------------ */
 const YT = id => `https://www.youtube.com/watch?v=${id}`;
-const isWeb = /^https?:$/.test(location.protocol);
 
 function reqs(p){
   const ms = state.m[p.id]||{};
@@ -668,12 +657,8 @@ function renderPlayer(p){
 
       <section aria-labelledby="h-video">
         <h2 id="h-video">Watch</h2>
-        <div class="video" id="video">
-          <button type="button" class="vbtn" id="vplay" style="background-image:url('https://i.ytimg.com/vi/${v.id}/hqdefault.jpg')" aria-label="Play video: ${esc(v.title)}${isWeb?"":" (opens YouTube in a new tab)"}">
-            <span class="play"><span class="tri" aria-hidden="true"></span>${state.vid[p.id]?"Watch again":"Play video"}</span>
-          </button>
-        </div>
-        <p class="vmeta"><strong>${esc(v.title)}</strong> · ${esc(v.channel)} on YouTube · <a href="${YT(v.id)}" target="_blank" rel="noopener noreferrer" data-vid="1">Open on YouTube<span class="sr-only"> (opens in a new tab)</span></a></p>
+        <a class="btn" id="vplay" href="${YT(v.id)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> ${state.vid[p.id]?"Watch again":"Watch"} on YouTube<span class="sr-only"> (opens in a new tab)</span></a>
+        <p class="vmeta"><strong>${esc(v.title)}</strong> · ${esc(v.channel)}</p>
       </section>
 
       <section aria-labelledby="h-hunt">
@@ -712,21 +697,8 @@ function renderPlayer(p){
   });
   // video
   const markVid = ()=>{ if(!state.vid[p.id]){ state.vid[p.id]=true; afterProgress(p); } };
-  $("#vplay").onclick = ()=>{
-    markVid();
-    if(isWeb){
-      const f = document.createElement("iframe");
-      f.src = `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
-      f.title = `${v.title} (YouTube video)`;
-      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-      f.referrerPolicy = "strict-origin-when-cross-origin";
-      f.allowFullscreen = true;
-      $("#video").innerHTML = ""; $("#video").appendChild(f); f.focus();
-    } else {
-      window.open(YT(v.id), "_blank", "noopener");
-    }
-  };
-  $("a[data-vid]").addEventListener("click", markVid);
+  $("#vplay").addEventListener("click", markVid);
+  $("#vplay").addEventListener("auxclick", e=>{ if(e.button===1) markVid(); });
   // hunt
   $$("input[data-hunt]").forEach(cb=>cb.onchange = ()=>{ state.hunt[cb.dataset.hunt]=cb.checked; commit(); });
   // quiz
@@ -908,7 +880,7 @@ function renderSettings(){
     <section class="card">
       <h2>Privacy</h2>
       <p>Court Legends collects no personal information. There are no accounts, names, ads or tracking, and the app never sends your progress anywhere. Progress is stored only in this browser on this device${storageOK?"":" <strong>(this browser isn't allowing saving right now, so progress will be lost when the page closes)</strong>"}.</p>
-      <p class="muted small">Player photos load from Wikimedia Commons, and videos load from YouTube only when you tap Play. The research websites open in their own tabs.</p>
+      <p class="muted small">Playing loads nothing from other websites. Videos and research links open YouTube and other sites in a new tab, and those sites have their own privacy rules.</p>
       <h2 style="margin-top:20px">Start over</h2>
       <p>This erases all missions, checkmarks and badges on this device.</p>
       <button type="button" class="btn" id="reset">Reset all progress</button>
