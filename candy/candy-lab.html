@@ -1,0 +1,1409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} [hidden]{display:none!important} img{max-width:100%}</style>
+<title>Candy Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Candy Lab: run a candy shop, cook lollipops, marshmallows, gummies and caramels on a virtual stove.">
+<style>
+/* Layout: a candy shop game. Storefront is the home screen; each order runs through kitchen stations in one card. Signature: the sugar-stage thermometer. */
+:root{
+  --bg:#f8f3f4; --surface:#ffffff; --surface-2:#f0e6e9; --text:#1f1a1d; --muted:#574e53;
+  --border:#d8c9ce; --accent:#b4235a; --accent-text:#ffffff; --focus:#1f4fd1;
+  --ok:#17692f; --ok-bg:#e5f3e9; --bad:#a8231b; --bad-bg:#fbe9e7; --warn-bg:#fff1d6; --warn:#8a5200;
+  --wall:#fbe3c7; --wall-2:#f3cfa6; --glass:#d9eef3; --door:#7a4a2e;
+  --pot:#3b3438; --pot-rim:#5a5157; --syrup:#f1e7cc;
+  --s-thread:#f3e7c4; --s-soft:#efd796; --s-firm:#e9c56e; --s-hard:#e2b04f; --s-scrack:#d8933a; --s-hcrack:#c47423; --s-caramel:#8a4512;
+  --shadow:0 1px 2px rgba(60,10,30,.06),0 6px 18px rgba(60,10,30,.07);
+  --radius:16px;
+  --font:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --display:ui-rounded,"SF Pro Rounded","Nunito",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#18141a; --surface:#221d24; --surface-2:#2e2730; --text:#f1ecef; --muted:#c3b8bf;
+    --border:#4a3f48; --accent:#ff8fb8; --accent-text:#2a0614; --focus:#9db8ff;
+    --ok:#86dba1; --ok-bg:#1a3123; --bad:#ffa59b; --bad-bg:#3a1f1c; --warn-bg:#3a2a14; --warn:#ffcf7a;
+    --wall:#4a3428; --wall-2:#3a281f; --glass:#22343b; --door:#2c1a10;
+    --pot:#0f0c10; --pot-rim:#4f4550; --syrup:#e9dcb8;
+    --shadow:0 1px 2px rgba(0,0,0,.4); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#18141a; --surface:#221d24; --surface-2:#2e2730; --text:#f1ecef; --muted:#c3b8bf;
+  --border:#4a3f48; --accent:#ff8fb8; --accent-text:#2a0614; --focus:#9db8ff;
+  --ok:#86dba1; --ok-bg:#1a3123; --bad:#ffa59b; --bad-bg:#3a1f1c; --warn-bg:#3a2a14; --warn:#ffcf7a;
+  --wall:#4a3428; --wall-2:#3a281f; --glass:#22343b; --door:#2c1a10;
+  --pot:#0f0c10; --pot-rim:#4f4550; --syrup:#e9dcb8;
+  --shadow:0 1px 2px rgba(0,0,0,.4); color-scheme:dark;
+}
+:root[data-size="large"]{ font-size:118.75%; }
+
+*{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; }
+body{ margin:0; background:var(--bg); color:var(--text); font-family:var(--font); font-size:1.0625rem; line-height:1.55; }
+body::before{ content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg); }
+.gutter{ padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); }
+button,input,select,textarea{ font:inherit; color:inherit; }
+button{ touch-action:manipulation; cursor:pointer; }
+:focus-visible{ outline:3px solid var(--focus); outline-offset:3px; border-radius:6px; }
+.sr-only{ position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+h1,h2,h3{ text-wrap:balance; font-family:var(--display); font-weight:600; }
+
+header.top{ position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--bg); border-bottom:1px solid var(--border); }
+.bar{ max-width:980px; margin:0 auto; padding-block:6px; display:flex; align-items:center; gap:8px 12px; flex-wrap:wrap; }
+.brand{ display:flex; align-items:center; gap:10px; border:0; background:none; padding:0; color:var(--text); font-family:var(--display); font-weight:700; font-size:1.2rem; min-height:44px; }
+.brand svg{ width:32px; height:32px; flex:none; }
+.coinchip{ display:inline-flex; align-items:center; gap:6px; font-weight:800; font-variant-numeric:tabular-nums; background:var(--warn-bg); color:var(--warn); padding:4px 12px; border-radius:99px; }
+nav.main{ margin-left:auto; display:flex; gap:2px; flex-wrap:wrap; }
+nav.main button{ display:inline-flex; align-items:center; min-height:44px; padding:0 11px; border-radius:10px; border:0; background:none; color:var(--text); font-weight:600; }
+nav.main button[aria-current="page"]{ background:var(--surface-2); box-shadow:inset 0 -3px 0 var(--accent); }
+nav.main button:hover{ background:var(--surface-2); }
+
+main{ max-width:980px; margin:0 auto; padding-block:18px 64px; }
+main:focus{ outline:none; }
+h1{ font-size:clamp(1.55rem,4.5vw,2.1rem); line-height:1.15; margin:.15em 0 .35em; }
+h2{ font-size:clamp(1.2rem,3.4vw,1.45rem); line-height:1.25; margin:.2em 0 .5em; }
+h3{ font-size:1.08rem; margin:.2em 0 .3em; }
+h1:focus,h2:focus{ outline:none; }
+p{ margin:.5em 0 .8em; }
+.muted{ color:var(--muted); }
+.small{ font-size:.92rem; }
+.card{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:clamp(14px,3.2vw,26px); }
+.stack{ display:grid; gap:16px; }
+
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 20px; border-radius:12px; border:2px solid var(--border); background:var(--surface); font-weight:700; color:var(--text); text-align:center; }
+.btn:hover{ background:var(--surface-2); }
+.btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--accent-text); }
+.btn.primary:hover{ filter:brightness(1.08); }
+.btn.big{ min-height:56px; font-size:1.1rem; padding:12px 24px; }
+.btn.small{ min-height:44px; padding:6px 14px; font-size:.95rem; }
+.btn[disabled]{ opacity:.45; cursor:default; }
+.btn.flash{ border-color:var(--warn); box-shadow:0 0 0 4px var(--warn-bg); }
+.actions{ display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; align-items:center; }
+.actions .spacer{ flex:1; }
+
+/* ---------- storefront ---------- */
+.store{ position:relative; border-radius:20px; overflow:hidden; background:var(--wall); border:1px solid var(--border); box-shadow:var(--shadow); }
+.awning{ position:relative; height:48px; background:repeating-linear-gradient(90deg,var(--aw1) 0 40px,var(--aw2) 40px 80px); }
+.awning::after{ content:""; position:absolute; left:0; right:0; bottom:-14px; height:14px; background:radial-gradient(circle at 20px 0,var(--aw1) 13px,transparent 14px) 0 0/80px 14px repeat-x, radial-gradient(circle at 60px 0,var(--aw2) 13px,transparent 14px) 0 0/80px 14px repeat-x; }
+.lights{ position:absolute; left:0; right:0; top:52px; height:16px; background:radial-gradient(circle,#ffd65a 4px,transparent 5px) 0 0/28px 16px repeat-x; z-index:1; }
+.facade{ padding:30px clamp(14px,4vw,30px) 0; display:grid; gap:16px; }
+.signboard{ justify-self:center; background:var(--door); color:#fff6e0; font-family:var(--display); font-weight:700; font-size:clamp(1.25rem,4.6vw,1.9rem); padding:8px 22px; border-radius:12px; border:4px solid #e9c46a; text-align:center; text-wrap:balance; max-width:100%; }
+.front{ display:grid; grid-template-columns:1fr auto; gap:14px; align-items:end; }
+.window{ position:relative; min-height:150px; background:var(--glass); border:8px solid var(--wall-2); border-bottom-width:12px; border-radius:10px 10px 0 0; display:flex; align-items:flex-end; justify-content:center; gap:6px 10px; flex-wrap:wrap; padding:14px 10px 6px; font-size:clamp(1.6rem,6vw,2.3rem); }
+.window .shelf{ position:absolute; left:0; right:0; bottom:0; height:8px; background:var(--wall-2); }
+.window .cat{ position:absolute; right:8px; bottom:6px; font-size:1.6rem; }
+.window .neon{ position:absolute; top:8px; left:10px; font-family:var(--display); font-weight:700; font-size:1rem; color:#ff4f9a; text-shadow:0 0 6px #ff4f9a; border:2px solid #ff4f9a; border-radius:8px; padding:0 8px; box-shadow:0 0 8px #ff4f9a; }
+.door{ width:clamp(70px,16vw,96px); height:170px; background:var(--door); border-radius:10px 10px 0 0; position:relative; }
+.door::before{ content:""; position:absolute; inset:14px 12px 70px; background:var(--glass); border-radius:6px; }
+.door::after{ content:""; position:absolute; right:10px; top:96px; width:9px; height:9px; border-radius:50%; background:#e9c46a; }
+.door .opensign{ position:absolute; top:34px; left:50%; transform:translateX(-50%); background:#fff; color:#b4235a; font-weight:800; font-size:.68rem; padding:1px 6px; border-radius:4px; z-index:1; letter-spacing:.06em; }
+.bigpop{ position:absolute; left:-8px; top:70px; width:56px; }
+.street{ height:16px; background:var(--wall-2); }
+.storebar{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:16px 0 10px; }
+.chip{ display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:99px; background:var(--surface); border:1px solid var(--border); font-weight:700; font-variant-numeric:tabular-nums; }
+.homegrid{ display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); margin-top:14px; }
+.tile{ display:flex; gap:12px; align-items:center; text-align:left; width:100%; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; color:var(--text); }
+.tile:hover{ border-color:var(--accent); }
+.tile .ti{ font-size:1.7rem; flex:none; }
+.tile b{ display:block; font-family:var(--display); font-weight:600; font-size:1.05rem; }
+.tile span.d{ font-size:.9rem; color:var(--muted); }
+
+/* ---------- gran + customer ---------- */
+.gran{ display:flex; gap:10px; align-items:flex-start; margin:12px 0; }
+.gran .av{ flex:none; width:44px; height:44px; border-radius:50%; background:var(--warn-bg); display:grid; place-items:center; font-size:1.5rem; }
+.gran .say{ background:var(--surface-2); border-radius:4px 14px 14px 14px; padding:9px 14px; min-height:44px; max-width:62ch; }
+.gran .say b{ display:block; font-size:.78rem; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); }
+.gran.alert .say{ background:var(--warn-bg); }
+.gran.good .say{ background:var(--ok-bg); }
+.gran.oops .say{ background:var(--bad-bg); }
+.customer{ display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+.customer .face{ font-size:4rem; line-height:1; }
+.bubble{ position:relative; background:var(--surface-2); border-radius:18px; padding:14px 18px; font-size:1.15rem; flex:1 1 240px; min-width:0; }
+.ticket{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:var(--warn-bg); border:2px dashed var(--warn); border-radius:12px; padding:8px 12px; font-weight:600; }
+.ticket .f{ font-size:1.6rem; }
+.chips{ display:flex; gap:6px; flex-wrap:wrap; margin:10px 0 4px; }
+.chips span{ font-size:.8rem; font-weight:700; padding:3px 10px; border-radius:99px; border:1.5px solid var(--border); color:var(--muted); }
+.chips span.on{ border-color:var(--accent); color:var(--accent); }
+.chips span.done{ border-color:var(--ok); color:var(--ok); }
+
+/* ---------- safety ---------- */
+.hazards{ display:grid; gap:10px; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); margin-top:12px; }
+.hz{ min-height:110px; border:2px solid var(--border); border-radius:14px; background:var(--surface); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:10px; text-align:center; font-weight:600; font-size:.95rem; }
+.hz .e{ font-size:2.2rem; line-height:1.1; }
+.hz:hover{ border-color:var(--accent); }
+.hz.found{ border-color:var(--bad); background:var(--bad-bg); }
+.hz.found .e::after{ content:" ⚠️"; font-size:1.2rem; }
+.hz.fine{ border-color:var(--ok); background:var(--ok-bg); }
+
+/* ---------- pantry ---------- */
+.pantry{ display:grid; gap:16px; grid-template-columns:1fr; margin-top:10px; }
+@media (min-width:760px){ .pantry{ grid-template-columns:260px 1fr; align-items:start; } }
+.pantry > *{ min-width:0; }
+.rcard{ border:1px solid var(--border); border-radius:12px; padding:12px 14px; background:var(--surface); }
+.rcard .rt{ font-size:.78rem; text-transform:uppercase; letter-spacing:.07em; font-weight:800; color:var(--muted); margin:0 0 6px; }
+.rcard ul{ list-style:none; padding:0; margin:0; display:grid; gap:4px; }
+.rcard li{ display:flex; gap:8px; align-items:baseline; }
+.rcard li .ck{ flex:none; width:20px; height:20px; border-radius:50%; border:2px solid var(--border); display:grid; place-items:center; font-size:.7rem; font-weight:900; align-self:center; }
+.rcard li.got .ck{ background:var(--ok); border-color:var(--ok); color:var(--surface); }
+.rcard li .amt{ font-family:var(--mono); font-weight:700; font-size:.88rem; white-space:nowrap; }
+.shelf{ display:grid; gap:8px; grid-template-columns:repeat(auto-fill,minmax(112px,1fr)); }
+.jar{ min-height:96px; border:2px solid var(--border); border-radius:14px; background:var(--surface); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:8px; font-weight:700; font-size:.88rem; text-align:center; line-height:1.25; }
+.jar .e{ font-size:1.9rem; }
+.jar:hover{ border-color:var(--accent); }
+.jar.got{ border-color:var(--ok); background:var(--ok-bg); }
+.jar.nope{ border-style:dashed; border-color:var(--bad); background:var(--bad-bg); }
+.measure{ border:2px solid var(--accent); border-radius:16px; padding:14px; display:grid; gap:14px; grid-template-columns:auto 1fr; align-items:center; background:var(--surface); }
+.mcup{ position:relative; width:76px; height:170px; border:4px solid var(--muted); border-top:0; border-radius:0 0 14px 14px; background:var(--surface-2); overflow:hidden; }
+.mcup .liq{ position:absolute; left:0; right:0; bottom:0; height:0; background:var(--liq,#e8d9b0); transition:height .25s; }
+.mcup .mk{ position:absolute; left:0; width:16px; border-top:2px solid var(--muted); font-size:.62rem; }
+.mcup .mk span{ position:absolute; left:20px; top:-.75em; color:var(--muted); font-weight:700; white-space:nowrap; }
+.mcup .goal{ position:absolute; left:0; right:0; border-top:3px dashed var(--accent); }
+.scoops{ display:flex; flex-wrap:wrap; gap:8px; }
+.scoops button{ min-height:48px; min-width:64px; padding:6px 12px; border:2px solid var(--border); border-radius:12px; background:var(--surface-2); font-weight:800; font-family:var(--mono); }
+.amount{ font-family:var(--mono); font-size:1.5rem; font-weight:800; font-variant-numeric:tabular-nums; }
+
+/* ---------- stove ---------- */
+.track{ position:relative; height:30px; border-radius:99px; background:var(--surface-2); overflow:hidden; border:1px solid var(--border); }
+.band{ position:absolute; top:0; bottom:0; }
+.b-thread{ background:var(--s-thread); } .b-soft{ background:var(--s-soft); } .b-firm{ background:var(--s-firm); } .b-hard{ background:var(--s-hard); }
+.b-scrack{ background:var(--s-scrack); } .b-hcrack{ background:var(--s-hcrack); } .b-caramel{ background:var(--s-caramel); }
+.b-boil{ background:repeating-linear-gradient(45deg,var(--bad-bg) 0 6px,transparent 6px 12px); border-left:2px solid var(--bad); }
+.b-goal{ background:var(--ok-bg); }
+.target{ position:absolute; top:0; bottom:0; border:3px solid var(--text); border-radius:6px; }
+.needle{ position:absolute; top:-2px; bottom:-2px; width:4px; margin-left:-2px; background:var(--accent); border-radius:2px; box-shadow:0 0 0 2px var(--surface); }
+.scale{ position:relative; height:1.4em; font-size:.78rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+.scale span{ position:absolute; transform:translateX(-50%); white-space:nowrap; }
+.scale span:first-child{ transform:none; }
+.scale span:last-child{ transform:translateX(-100%); }
+.legend{ display:flex; flex-wrap:wrap; gap:6px 14px; font-size:.82rem; color:var(--muted); margin-top:6px; }
+.legend i{ display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-1px; margin-right:5px; border:1px solid var(--border); }
+.stove{ display:grid; gap:16px; grid-template-columns:1fr; align-items:center; margin-top:8px; }
+@media (min-width:640px){ .stove{ grid-template-columns:190px 1fr; } }
+.stove > *{ min-width:0; }
+.pot{ position:relative; width:170px; max-width:100%; aspect-ratio:1.25; margin:0 auto; }
+.pot .pbody{ position:absolute; inset:18% 6% 0; background:var(--pot); border-radius:6px 6px 26px 26px; overflow:hidden; border-top:6px solid var(--pot-rim); }
+.pot .handle{ position:absolute; top:30%; height:10%; width:16%; background:var(--pot-rim); border-radius:6px; }
+.pot .handle.l{ left:-6%; } .pot .handle.r{ right:-6%; }
+.pot .fill{ position:absolute; left:0; right:0; bottom:0; height:62%; background:var(--fillc,var(--syrup)); transition:background-color .6s, height .3s; }
+.pot .bub{ position:absolute; bottom:8%; width:10px; height:10px; border-radius:50%; border:2px solid rgba(255,255,255,.75); opacity:0; }
+.pot.boil .bub{ opacity:1; }
+.pot .clip{ position:absolute; right:22%; top:2%; width:8px; height:78%; background:#cfd5dc; border-radius:4px; box-shadow:0 0 0 2px var(--pot-rim); }
+.pot .xtal{ position:absolute; left:8%; top:22%; font-size:1.2rem; opacity:0; transition:opacity .2s; }
+.pot.xtals .xtal{ opacity:1; }
+.flame{ display:flex; justify-content:center; gap:6px; height:14px; margin-top:4px; }
+.flame i{ width:14px; height:14px; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%; background:var(--border); }
+.on .flame i{ background:#f08a24; box-shadow:0 0 8px #f6b04a; }
+.readout{ font-family:var(--mono); font-size:clamp(2.1rem,8vw,3rem); font-weight:800; line-height:1; font-variant-numeric:tabular-nums; }
+.stage{ font-size:1.12rem; font-weight:800; margin:6px 0 10px; font-family:var(--display); }
+.goaltxt{ font-size:.95rem; color:var(--muted); font-weight:600; margin:.2em 0 .6em; }
+.tools{ display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+.dissolve{ display:inline-flex; gap:4px; vertical-align:middle; margin-left:6px; }
+.dissolve i{ width:12px; height:12px; border-radius:50%; border:2px solid var(--muted); }
+.dissolve i.on{ background:var(--ok); border-color:var(--ok); }
+.meter{ height:16px; border-radius:99px; background:var(--surface-2); overflow:hidden; border:1px solid var(--border); margin-top:8px; }
+.meter > i{ display:block; height:100%; width:0; background:var(--ok); }
+.bowl{ position:relative; width:170px; max-width:100%; aspect-ratio:1.4; margin:0 auto; }
+.bowl .bwl{ position:absolute; inset:auto 0 0; height:70%; border:5px solid var(--pot-rim); border-top:0; border-radius:0 0 90px 90px; overflow:hidden; background:var(--surface-2); }
+.bowl .fluff{ position:absolute; left:0; right:0; bottom:0; height:20%; background:var(--syrup); transition:height .25s, background-color .4s; }
+.bowl .fluff.white{ background:#fbf8f2; }
+.bowl .line{ position:absolute; left:-4px; right:-4px; border-top:2px dashed var(--muted); font-size:.7rem; color:var(--muted); }
+.bowl .line span{ position:absolute; right:100%; top:-.8em; padding-right:6px; }
+
+/* ---------- choose / tap / wait ---------- */
+.group{ margin-top:14px; }
+.group h3{ font-size:1rem; margin:0 0 6px; }
+.opts{ display:flex; flex-wrap:wrap; gap:8px; }
+.opts button{ min-height:48px; padding:6px 14px; border:2px solid var(--border); border-radius:12px; background:var(--surface); font-weight:700; display:inline-flex; gap:8px; align-items:center; }
+.opts button[aria-pressed="true"]{ border-color:var(--accent); background:var(--surface-2); box-shadow:inset 0 0 0 2px var(--accent); }
+.sw{ width:20px; height:20px; border-radius:50%; border:2px solid rgba(0,0,0,.15); display:inline-block; }
+.cells{ display:grid; gap:8px; grid-template-columns:repeat(auto-fill,minmax(72px,1fr)); margin-top:12px; max-width:560px; }
+.cell{ aspect-ratio:1; border:2px solid var(--border); border-radius:14px; background:var(--surface-2); display:grid; place-items:center; padding:6px; }
+.cell svg{ width:100%; height:100%; }
+.cell.done{ background:var(--ok-bg); border-color:var(--ok); }
+.cell[aria-disabled="true"]{ cursor:default; }
+.waitbar{ height:22px; border-radius:99px; background:var(--surface-2); overflow:hidden; border:1px solid var(--border); margin:10px 0; }
+.waitbar i{ display:block; height:100%; width:0; background:var(--accent); }
+
+/* ---------- result ---------- */
+.result{ text-align:center; }
+.candyrow{ display:flex; justify-content:center; flex-wrap:wrap; gap:6px; margin:12px auto; max-width:520px; }
+.candyrow svg{ width:64px; height:64px; }
+.stars{ color:#a86a00; letter-spacing:4px; }
+:root[data-theme="dark"] .stars{ color:#ffcc4d; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .stars{ color:#ffcc4d; } }
+.stars .off{ color:var(--border); }
+.stars.big{ font-size:2.6rem; }
+.score{ list-style:none; padding:0; margin:10px auto; display:grid; gap:4px; max-width:420px; text-align:left; }
+.score li{ display:flex; gap:10px; align-items:center; }
+.score .mk{ flex:none; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; font-weight:900; font-size:.8rem; background:var(--surface-2); color:var(--muted); }
+.score li.yes .mk{ background:var(--ok); color:var(--surface); }
+.coins{ font-family:var(--display); font-weight:700; font-size:1.6rem; color:var(--warn); }
+.gotlist{ list-style:none; padding:0; margin:14px auto 0; max-width:520px; display:grid; gap:8px; }
+.gotlist li{ background:var(--surface-2); border-radius:12px; padding:8px 12px; text-align:left; font-weight:600; }
+
+/* ---------- book & badges & decor ---------- */
+.cards{ list-style:none; padding:0; margin:0; display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); }
+.scard{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; border-top:6px solid var(--lc,var(--accent)); }
+.scard h3{ margin:0 0 4px; }
+.scard p{ margin:.3em 0; font-size:.95rem; }
+.scard.locked{ border-top-color:var(--border); background:var(--surface-2); color:var(--muted); }
+.scard .no{ font-size:.75rem; font-weight:800; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); }
+.badges{ list-style:none; padding:0; margin:0; display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); }
+.badge{ display:flex; gap:12px; align-items:center; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:12px 14px; text-align:left; }
+.bic{ flex:none; width:54px; height:54px; border-radius:50%; display:grid; place-items:center; font-weight:900; font-size:1.3rem; color:#fff; background:var(--lc); box-shadow:inset 0 0 0 4px rgba(255,255,255,.35), 0 0 0 3px var(--lc); }
+.badge.no .bic{ background:var(--surface-2); color:var(--muted); box-shadow:inset 0 0 0 2px var(--border); filter:grayscale(1); }
+.badge h3{ margin:0; font-size:1rem; }
+.badge p{ margin:2px 0 0; font-size:.88rem; color:var(--muted); }
+.badge .state{ font-size:.78rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em; }
+.badge.yes .state{ color:var(--ok); }
+.badge.no .state{ color:var(--muted); }
+.decor{ list-style:none; padding:0; margin:0; display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); }
+.decor li{ display:flex; gap:12px; align-items:center; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:12px 14px; }
+.decor .e{ font-size:2rem; flex:none; width:44px; text-align:center; }
+.decor b{ display:block; }
+.decor .d{ font-size:.88rem; color:var(--muted); }
+.decor .act{ margin-left:auto; flex:none; }
+.recipes{ display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); }
+.tablewrap{ overflow-x:auto; margin:10px 0; }
+table.stages{ border-collapse:collapse; width:100%; min-width:520px; font-size:.95rem; }
+table.stages th, table.stages td{ text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+table.stages th{ font-size:.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+table.stages td:nth-child(2){ white-space:nowrap; font-variant-numeric:tabular-nums; font-weight:700; }
+table.stages i{ display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px; border:1px solid var(--border); }
+
+.pill{ display:inline-block; padding:2px 10px; border-radius:99px; font-size:.82rem; border:1.5px solid currentColor; }
+/* settings */
+fieldset{ border:1px solid var(--border); border-radius:12px; padding:12px 16px 14px; margin:0 0 16px; }
+legend{ font-weight:800; padding:0 6px; }
+.radio{ display:flex; flex-wrap:wrap; gap:8px; }
+.radio label{ display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:4px 14px 4px 10px; border:2px solid var(--border); border-radius:10px; cursor:pointer; background:var(--surface); }
+.radio input{ width:22px; height:22px; accent-color:var(--accent); margin:0; }
+.radio label:has(input:checked){ border-color:var(--accent); }
+input[type=text], textarea{ width:100%; padding:10px 12px; border:2px solid var(--border); border-radius:10px; background:var(--surface); }
+textarea{ min-height:90px; font-family:var(--mono); font-size:.9rem; word-break:break-all; }
+label.block{ display:block; font-weight:700; margin:12px 0 6px; }
+footer.foot{ max-width:980px; margin:0 auto; padding-block:0 32px; font-size:.88rem; color:var(--muted); }
+
+/* toast */
+.toast{ position:fixed; left:50%; transform:translateX(-50%); bottom:calc(16px + env(safe-area-inset-bottom,0px)); z-index:20; width:min(440px, calc(100% - 32px)); display:grid; gap:8px; pointer-events:none; }
+.toast div{ background:var(--text); color:var(--bg); border-radius:14px; padding:10px 16px; font-weight:700; box-shadow:0 10px 30px rgba(0,0,0,.25); }
+
+@media (prefers-reduced-motion: no-preference){
+  .btn,.jar,.hz,.cell,.tile{ transition:transform .12s ease, background-color .12s ease, border-color .12s ease; }
+  .pop{ animation:pop .45s ease-out both; }
+  @keyframes pop{ 0%{ transform:scale(.6); opacity:0 } 70%{ transform:scale(1.08); opacity:1 } 100%{ transform:scale(1) } }
+  .pot.boil .bub{ animation:rise 1.1s ease-in infinite; }
+  .pot.boil .bub:nth-child(2n){ animation-duration:.8s; }
+  @keyframes rise{ 0%{ transform:translateY(0) scale(.6); opacity:0 } 30%{ opacity:1 } 100%{ transform:translateY(-55px) scale(1.1); opacity:0 } }
+  .customer .face{ animation:walkin .6s ease-out both; }
+  @keyframes walkin{ from{ transform:translateX(-40px); opacity:0 } to{ transform:none; opacity:1 } }
+  .lights{ animation:twinkle 1.6s steps(2) infinite; }
+  @keyframes twinkle{ 50%{ opacity:.55 } }
+  .toast div{ animation:pop .35s ease-out both; }
+}
+@media (max-width:520px){
+  nav.main button{ padding:0 7px; font-size:.92rem; }
+  .front{ grid-template-columns:1fr; }
+  .door{ display:none; }
+  .measure{ grid-template-columns:1fr; justify-items:start; }
+}
+@media (forced-colors: active){
+  .needle{ background:Highlight; }
+  .jar.got,.cell.done,.hz.fine{ border:3px solid Highlight; }
+  .jar.nope,.hz.found{ border:3px dashed GrayText; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar gutter">
+    <button type="button" class="brand" data-go="home" aria-label="Candy Lab shop">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="15.5" y="18" width="3" height="15" rx="1.5" fill="#d9c6a5"/><circle cx="17" cy="14" r="12" fill="#b4235a"/><path d="M17 14m-2 0a2 2 0 1 1 4 0a4 4 0 1 1-8 0a6 6 0 1 1 12 0a8 8 0 1 1-16 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Candy Lab</span>
+    </button>
+    <span class="coinchip" id="coinchip" aria-label="Coins"></span>
+    <nav class="main" aria-label="Main">
+      <button type="button" data-go="home" data-nav="home">Shop</button>
+      <button type="button" data-go="book" data-nav="book">Book</button>
+      <button type="button" data-go="badges" data-nav="badges">Badges</button>
+      <button type="button" data-go="settings" data-nav="settings">Settings</button>
+    </nav>
+  </div>
+</header>
+<main id="main" class="gutter" tabindex="-1"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<footer class="foot gutter"><p>Candy Lab is a pretend kitchen: no stove, no sugar, no mess. In a real kitchen, hot sugar is always a grown-up job. Progress is saved only in this browser on this device, and no personal data is collected.</p></footer>
+
+<script>
+"use strict";
+/* ================================================================== *
+ *  UNITS & STAGES                                                      *
+ * ================================================================== */
+let unit = "F";
+const toC = f => Math.round((f-32)*5/9);
+const T = f => unit==="F" ? `${Math.round(f)}°F` : `${toC(f)}°C`;
+const TR = (a,b) => unit==="F" ? `${a}–${b}°F` : `${toC(a)}–${toC(b)}°C`;
+const temps = s => String(s).replace(/\{\{(\d+)(?:-(\d+))?\}\}/g,(_,a,b)=> b ? TR(+a,+b) : T(+a));
+
+const STAGES = [
+  {n:"Thread", cls:"b-thread", lo:223, hi:235, water:"thin threads, no ball", use:"Syrups and glazes"},
+  {n:"Soft ball", cls:"b-soft", lo:235, hi:245, water:"a soft, squishy ball that flattens", use:"Fudge and marshmallows"},
+  {n:"Firm ball", cls:"b-firm", lo:245, hi:250, water:"a firm ball that keeps its shape", use:"Chewy caramels"},
+  {n:"Hard ball", cls:"b-hard", lo:250, hi:265, water:"a hard ball you can just dent", use:"Nougat and saltwater taffy"},
+  {n:"Soft crack", cls:"b-scrack", lo:270, hi:290, water:"threads that bend, then break", use:"Butterscotch"},
+  {n:"Hard crack", cls:"b-hcrack", lo:300, hi:310, water:"glassy threads that snap", use:"Lollipops and brittle"},
+  {n:"Caramel", cls:"b-caramel", lo:320, hi:350, water:"too hot to test: it turns golden brown", use:"Caramel sauce"}
+];
+function stageAt(f){
+  if(f<212) return "Warming up";
+  if(f<223) return "Boiling syrup";
+  if(f>350) return "Burnt!";
+  for(const s of STAGES){ if(f>=s.lo && f<=s.hi) return s.n; if(f<s.lo) return "Almost "+s.n.toLowerCase(); }
+  return "Burnt!";
+}
+const stageObj = f => STAGES.find(s=>f>=s.lo && f<=s.hi);
+const syrupColor = f => f<300 ? "var(--syrup)" : f<318 ? "#e9c46a" : f<338 ? "#c27a2c" : "#5e2c0c";
+function strip(lo=212, hi=350){
+  const pct = f => (f-lo)/(hi-lo)*100;
+  return `<div role="img" aria-label="Sugar stages from ${T(223)} to ${T(350)}"><div class="track" style="height:22px">${STAGES.map(s=>`<i class="band ${s.cls}" style="left:${pct(s.lo)}%;width:${pct(s.hi)-pct(s.lo)}%"></i>`).join("")}</div>
+    <div class="scale" aria-hidden="true">${[212,250,300,350].map(f=>`<span style="left:${pct(f)}%">${T(f)}</span>`).join("")}</div>
+    <div class="legend" aria-hidden="true">${STAGES.map(s=>`<span><i class="${s.cls}"></i>${s.n}</span>`).join("")}</div></div>`;
+}
+function stageTable(){
+  return `<div class="tablewrap"><table class="stages"><thead><tr><th scope="col">Stage</th><th scope="col">Temperature</th><th scope="col">In cold water it makes…</th><th scope="col">Used for</th></tr></thead><tbody>${
+    STAGES.map(s=>`<tr><td><i class="${s.cls}"></i>${s.n}</td><td>${TR(s.lo,s.hi)}</td><td>${s.water}</td><td>${s.use}</td></tr>`).join("")}</tbody></table></div>`;
+}
+
+/* ================================================================== *
+ *  CUPS (measured in twelfths of a cup)                                *
+ * ================================================================== */
+const FR = {3:"¼",4:"⅓",6:"½",8:"⅔",9:"¾"};
+function cups(tw){
+  if(tw<=0) return "0 cups";
+  const w = Math.floor(tw/12), r = tw%12;
+  let s = w ? String(w) : "";
+  if(r) s += (w?" ":"") + (FR[r] || `${r}/12`);
+  return s + (tw>12 ? " cups" : " cup");
+}
+
+/* ================================================================== *
+ *  PANTRY & RECIPES                                                    *
+ * ================================================================== */
+const PANTRY = {
+  sugar:{n:"Sugar", e:"🍬", kind:"cup", liq:"#f4f1ea"},
+  corn:{n:"Corn syrup", e:"🍯", kind:"cup", liq:"#f2e3a6"},
+  water:{n:"Water", e:"💧", kind:"cup", liq:"#bfe3f2"},
+  cream:{n:"Heavy cream", e:"🥛", kind:"cup", liq:"#fbf6e9"},
+  apple:{n:"Apple juice", e:"🍎", kind:"cup", juice:"apple", liq:"#e9c46a"},
+  grape:{n:"Grape juice", e:"🍇", kind:"cup", juice:"grape", liq:"#7b3b8f"},
+  pineFresh:{n:"Fresh pineapple juice", e:"🍍", kind:"cup", juice:"pineapple", fresh:true, liq:"#f6dc5a"},
+  pineCan:{n:"Canned pineapple juice", e:"🥫", kind:"cup", juice:"pineapple", liq:"#f6dc5a"},
+  gelatin:{n:"Gelatin packets", e:"📦", kind:"count", u:"packet"},
+  jello:{n:"Flavored gelatin mix", e:"🍮", kind:"once"},
+  butter:{n:"Butter", e:"🧈", kind:"count", u:"tbsp"},
+  salt:{n:"Salt", e:"🧂", kind:"once"},
+  vanilla:{n:"Vanilla", e:"🌸", kind:"once"},
+  flour:{n:"Flour", e:"🌾", wrong:"Flour makes things doughy and cloudy. Candy is pure sugar magic, no flour!"},
+  soda:{n:"Baking soda", e:"🧪", wrong:"Baking soda makes hot sugar foam up like a volcano. That's for honeycomb candy, not this!"},
+  pickle:{n:"Pickle juice", e:"🥒", wrong:"Pickle candy? Maybe for a prank, but not for a customer!"}
+};
+const WRONG = {
+  gelatin:"Gelatin is for chewy, bouncy candy. This one doesn't need it.",
+  jello:"That mix is for gummies.",
+  cream:"Cream is for caramels. It would make this candy cloudy.",
+  butter:"Butter is for caramels. Not this recipe.",
+  salt:"Not in this recipe. We'll save the salt.",
+  vanilla:"Not in this recipe. This candy gets its flavor another way.",
+  water:"This recipe doesn't use plain water.",
+  juice:"Juice is for gummies.",
+  corn:"Not in this recipe."
+};
+const FLAVORS = {
+  cherry:{n:"Cherry", c:"red"}, lemon:{n:"Lemon", c:"yellow"}, blue:{n:"Blue raspberry", c:"blue"}, grape:{n:"Grape", c:"purple"}, lime:{n:"Lime", c:"green"}
+};
+const COLORS = {red:{n:"Red", hex:"#e23b4e"}, yellow:{n:"Yellow", hex:"#f2c230"}, blue:{n:"Blue", hex:"#2f7de1"}, purple:{n:"Purple", hex:"#8a4fd8"}, green:{n:"Green", hex:"#3dbb5c"}};
+const GUMMY = {apple:{n:"apple", hex:"#7cc84a"}, grape:{n:"grape", hex:"#8a4fd8"}, pineapple:{n:"pineapple", hex:"#f2c230"}};
+
+const RECIPES = {
+  lollipop:{id:"lollipop", name:"Lollipops", emoji:"🍭", unlock:0, price:10, color:"#be185d",
+    stage:{lo:300, hi:310, perfect:305, burn:345,
+      under:"They'd be bendy and stick to your teeth. Too much water stayed in.",
+      over:"The sugar went past hard crack and turned brown and bitter."},
+    need:[{id:"sugar",amt:24},{id:"corn",amt:8},{id:"water",amt:9}],
+    phases:["pantry","stove","flavor","pour","wrap"],
+    blurb:"Hard crack candy, clear as glass."},
+  marsh:{id:"marsh", name:"Marshmallows", emoji:"☁️", unlock:2, price:14, color:"#0f766e",
+    stage:{lo:235, hi:245, perfect:240, burn:275,
+      under:"Too much water stayed in. The marshmallows would never firm up.",
+      over:"Too much water boiled off. They'd be dense and chewy, not fluffy."},
+    need:[{id:"gelatin",amt:3},{id:"water",amt:12},{id:"sugar",amt:18},{id:"corn",amt:12},{id:"salt",amt:1},{id:"vanilla",amt:1}],
+    phases:["pantry","stove","whip","pan","cutter","cut"],
+    blurb:"Soft ball syrup whipped full of air."},
+  gummy:{id:"gummy", name:"Gummies", emoji:"🐻", unlock:4, price:14, color:"#15803d",
+    need:[{id:"juice",amt:6},{id:"jello",amt:1},{id:"gelatin",amt:2}],
+    phases:["pantry","melt","shape","molds","chill","coat"],
+    blurb:"Juice and gelatin, melted gently."},
+  caramel:{id:"caramel", name:"Caramels", emoji:"🟫", unlock:6, price:18, color:"#92400e",
+    stage:{lo:245, hi:250, perfect:248, burn:280,
+      under:"Too soft. These caramels would ooze right out of their wrappers.",
+      over:"Too hard. These caramels would pull at your teeth."},
+    need:[{id:"sugar",amt:12},{id:"corn",amt:6},{id:"cream",amt:12},{id:"butter",amt:4},{id:"salt",amt:1},{id:"vanilla",amt:1}],
+    phases:["pantry","stove","pour","salt","cut"],
+    blurb:"Firm ball: chewy and buttery."}
+};
+const RORDER = ["lollipop","marsh","gummy","caramel"];
+const needLabel = (r, nd) => {
+  if(nd.id==="juice") return {name:"Fruit juice", amt:cups(nd.amt)};
+  const p = PANTRY[nd.id];
+  if(p.kind==="cup") return {name:p.n, amt:cups(nd.amt)};
+  if(p.kind==="count") return {name:p.n.replace(" packets",""), amt:`${nd.amt} ${p.u}${nd.amt>1&&p.u!=="tbsp"?"s":""}`};
+  return {name:p.n, amt: nd.id==="salt"?"a pinch":nd.id==="vanilla"?"a splash":"1 box"};
+};
+
+/* ================================================================== *
+ *  SCIENCE CARDS                                                       *
+ * ================================================================== */
+const CARDS = [
+  {id:"boil", n:"Hotter than boiling", hint:"Do a kitchen safety check.", body:()=>`<p>Water can't get hotter than {{212}}. Candy syrup can climb past {{300}}, and it's sticky, so it clings to skin. That's why a grown-up runs the stove.</p>`},
+  {id:"firstaid", n:"Burn first aid", hint:"Do a second safety check.", body:()=>`<p>If hot syrup touches skin, hold it under cool running water for several minutes and tell a grown-up right away. Never butter, never ice.</p>`},
+  {id:"fractions", n:"Kitchen fractions", hint:"Measure an amount that isn't a whole cup.", body:()=>`<p>No ⅔ cup scoop? Two ⅓ cups make ⅔. A ½ and a ¼ make ¾. Candy makers do fraction math all the time.</p>`},
+  {id:"cornsyrup", n:"Corn syrup's secret job", hint:"Add corn syrup to a batch.", body:()=>`<p>Corn syrup is a different kind of sugar. It gets in the way, so regular sugar can't line up into crystals. That keeps candy smooth and clear.</p>`},
+  {id:"water", n:"Where the water goes", hint:"Bring a syrup to a boil.", body:()=>`<p>When syrup boils, water escapes as steam and the sugar stays behind. The less water is left, the hotter the syrup gets. A candy thermometer is really measuring how much water is left.</p>`},
+  {id:"stages", n:"The sugar stages", hint:"Cook any syrup to the right stage.", body:()=>`<p>Candy makers name each temperature range. Each one makes a different candy.</p>${strip()}`},
+  {id:"coldwater", n:"The cold-water test", hint:"Cook lollipop syrup to hard crack.", body:()=>`<p>Before thermometers, candy makers dropped syrup into cold water. A squishy blob meant soft ball. Glassy threads that snap meant hard crack. That's where the stage names come from.</p>`},
+  {id:"crystals", n:"Crystals or glass", hint:"Spot crystals on the pot wall.", body:()=>`<p>Sugar loves to stack into crystals. Lollipops have none, so they're clear like glass. Stirring after it boils, or one stray crystal on the pot wall, can make a whole batch grainy. A wet brush washes them down.</p>`},
+  {id:"undercooked", n:"Too soft", hint:"Only shows up when a batch goes wrong.", body:()=>`<p>Take the pot off the heat too early and too much water stays in. Lollipops bend, caramels ooze and marshmallows never firm up.</p>`},
+  {id:"burnt", n:"Burnt sugar", hint:"Only shows up when a batch goes wrong.", body:()=>`<p>Past about {{350}}, sugar turns dark brown and bitter. Just a few seconds can make the difference, so keep your eyes on the thermometer.</p>`},
+  {id:"sticky", n:"Sticky weather", hint:"Wrap a batch of lollipops.", body:()=>`<p>Sugar pulls water out of the air. On a humid day, unwrapped hard candy turns sticky. Wrappers keep the air out.</p>`},
+  {id:"gelatin", n:"Gelatin's net", hint:"Whip a perfect marshmallow.", body:()=>`<p>Gelatin is a protein with long, stringy strands. As it cools, the strands tangle into a net that traps air bubbles. That's why a marshmallow is so light.</p>`},
+  {id:"bloom", n:"Blooming", hint:"Melt gummy gelatin without boiling it.", body:()=>`<p>Gelatin sprinkled over cold juice soaks it up and swells. That's called blooming, and it stops rubbery lumps when you heat it.</p>`},
+  {id:"noboil", n:"Never boil gelatin", hint:"Only shows up when a batch goes wrong.", body:()=>`<p>Boiling chops gelatin's long strands into short pieces. Short strands make a weak net, so the gummies come out soft and droopy.</p>`},
+  {id:"pineapple", n:"The pineapple problem", hint:"Make pineapple gummies.", body:()=>`<p>Fresh pineapple, kiwi, papaya and fig have enzymes that chop up gelatin, so gummies never set. Canned juice was heated when it was packed, which switches the enzymes off.</p>`},
+  {id:"altitude", n:"Mountain candy", hint:"Keep the shop open until day 3.", body:()=>`<p>High up in the mountains, water boils at a lower temperature. Candy makers there take ${unit==="F"?"about 1°F off each stage for every 500 feet":"about 1°C off each stage for every 275 meters"} of height.</p>`}
+];
+
+/* ================================================================== *
+ *  SAFETY CHECK, CUSTOMERS, DECOR                                      *
+ * ================================================================== */
+const HAZARDS = [
+  {e:"🍳", t:"Pot handle sticking out over the edge", why:"Someone could bump it and spill hot syrup. Handles point to the back."},
+  {e:"🐈", t:"Cat sitting on the counter", why:"Pets stay out of the kitchen while sugar cooks."},
+  {e:"💇", t:"Long hair hanging loose", why:"Tie it back, away from the stove."},
+  {e:"🧻", t:"Paper towels next to the burner", why:"Paper can catch fire. Keep it away from the stove."},
+  {e:"🌡️", t:"Thermometer touching the pot bottom", why:"It would read too hot. The tip goes in the syrup, off the bottom."},
+  {e:"🧸", t:"Toy on the floor by the stove", why:"Someone carrying something hot could trip."},
+  {e:"🥄", t:"Spoon for tasting the hot syrup", why:"Never taste hot candy. Wait until it's cool and hard."}
+];
+const SAFE = [
+  {e:"🧤", t:"Oven mitts ready on the hook", why:"That's good: the grown-up will need them."},
+  {e:"👩‍🍳", t:"Grown-up at the stove", why:"That's exactly right. The grown-up runs the stove."},
+  {e:"🚰", t:"Cool water at the sink", why:"That's good: cool running water is first aid for a burn."},
+  {e:"🍲", t:"Pot handle turned to the back", why:"That's the safe way."},
+  {e:"🎀", t:"Hair tied back", why:"Nice and safe."},
+  {e:"🖌️", t:"Pastry brush in a cup of water", why:"That's good: it's for washing crystals off the pot."}
+];
+const PEOPLE = [
+  {n:"Milo", f:"🧒"},{n:"Ava", f:"👧"},{n:"Grandpa Lou", f:"👴"},{n:"Priya", f:"👩🏽"},{n:"Coach Rivera", f:"🧔🏻"},
+  {n:"Zara", f:"👧🏿"},{n:"Theo", f:"👦🏼"},{n:"Ms. Lin", f:"👩🏻‍🦱"},{n:"Mr. Okafor", f:"👨🏾"},{n:"Juniper", f:"🧑🏼‍🦰"},{n:"Nana Rose", f:"👵🏽"},{n:"Leo", f:"👦🏻"}
+];
+const DECOR = [
+  {id:"aw-mint", n:"Mint awning", e:"🟩", price:15, d:"Green and white stripes.", awning:["#2bb38a","#f0fff9"]},
+  {id:"aw-lemon", n:"Lemon awning", e:"🟨", price:15, d:"Sunny yellow stripes.", awning:["#e6b420","#fffbe8"]},
+  {id:"aw-grape", n:"Grape awning", e:"🟪", price:20, d:"Purple stripes.", awning:["#7b4bd1","#f4efff"]},
+  {id:"jars", n:"Candy jar window", e:"🫙", price:25, d:"Fills your window with jars."},
+  {id:"neon", n:"Neon OPEN sign", e:"💡", price:30, d:"Glows in the window."},
+  {id:"lights", n:"Twinkle lights", e:"✨", price:35, d:"A string of lights under the awning."},
+  {id:"cat", n:"Shop cat", e:"🐈", price:40, d:"Naps in the window. Never on the counter!"},
+  {id:"bigpop", n:"Giant lollipop sign", e:"🍭", price:50, d:"Everyone will know what you sell."}
+];
+const AWN_DEFAULT = ["#e8467c","#fff3f7"];
+
+/* ================================================================== *
+ *  STATE                                                               *
+ * ================================================================== */
+const KEY = "candylab.v2";
+let storageOK = true;
+const defaultUnit = /^en-US$/i.test(navigator.language||"en-US") ? "F" : "C";
+function blank(){ return {v:2, coins:0, total:0, served:0, day:1, today:0, safetyDone:0, best:{}, tried:{}, cards:{}, flags:{}, owned:{}, awning:"", shopName:"Sugar Spoon Candy Shop", settings:{theme:"system", size:"normal", unit:defaultUnit}}; }
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return blank();
+    const s = JSON.parse(raw), b = blank();
+    for(const k of Object.keys(b)){ if(k==="settings") Object.assign(b.settings, s.settings||{}); else if(s[k]!==undefined && typeof s[k]===typeof b[k]) b[k]=s[k]; }
+    return b;
+  }catch(e){ storageOK = false; return blank(); }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); storageOK = true; }catch(e){ storageOK = false; } updateCoins(); }
+let state = load();
+
+const BADGES = [
+  {id:"first", n:"First Sale", e:"🪙", c:"#8a5a00", d:"Serve your first customer.", test:s=>s.served>=1},
+  {id:"safety", n:"Safety Chief", e:"🦺", c:"#0369a1", d:"Spot every hazard without a single wrong tap.", test:s=>!!s.flags.safety},
+  {id:"bull", n:"Bullseye", e:"🎯", c:"#b4235a", d:"Stop the thermometer right on the perfect temperature.", test:s=>!!s.flags.bull},
+  {id:"clear", n:"Crystal Clear", e:"💎", c:"#2563eb", d:"Make lollipops with zero sugar crystals.", test:s=>!!s.flags.clear},
+  {id:"fluff", n:"Fluff Master", e:"☁️", c:"#0f766e", d:"Earn 3 stars on marshmallows.", test:s=>s.best.marsh===3},
+  {id:"steady", n:"Steady Hand", e:"🖐️", c:"#15803d", d:"Melt gummy gelatin first try, never boiling.", test:s=>!!s.flags.steady},
+  {id:"rich", n:"Big Earner", e:"💰", c:"#8a5a00", d:"Earn 150 coins in total.", test:s=>s.total>=150},
+  {id:"cards", n:"Science Collector", e:"📚", c:"#6d28d9", d:"Collect every science card.", test:s=>CARDS.every(c=>s.cards[c.id])},
+  {id:"head", n:"Head Candy Maker", e:"👑", c:"#92400e", d:"Earn 3 stars on all four candies.", test:s=>RORDER.every(r=>s.best[r]===3)}
+];
+const earned = s => new Set(BADGES.filter(b=>b.test(s)).map(b=>b.id));
+
+/* ================================================================== *
+ *  HELPERS                                                             *
+ * ================================================================== */
+const $ = (sel,root=document) => root.querySelector(sel);
+const $$ = (sel,root=document) => Array.from(root.querySelectorAll(sel));
+const esc = s => String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pick = a => a[Math.floor(Math.random()*a.length)];
+function shuffle(a){ const b=a.slice(); for(let i=b.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; } return b; }
+function starsHTML(n, big){ let s=""; for(let i=1;i<=3;i++) s += i<=n ? "★" : '<span class="off">★</span>'; return `<span class="stars${big?" big":""}" role="img" aria-label="${n} of 3 stars">${s}</span>`; }
+function updateCoins(){ const c=$("#coinchip"); if(c){ c.textContent = `🪙 ${state.coins}`; c.setAttribute("aria-label", `${state.coins} coins`); } }
+let toastQ = 0;
+function toast(text){
+  const t = $("#toast"), d = document.createElement("div");
+  d.textContent = text; t.appendChild(d);
+  setTimeout(()=>d.remove(), 3800 + (toastQ++%3)*300);
+}
+function unlockCard(id){
+  if(state.cards[id]) return;
+  state.cards[id] = true; save();
+  const c = CARDS.find(x=>x.id===id);
+  if(K) K.newCards.push(id);
+  toast(`📚 New science card: ${c.n}`);
+}
+function gran(msg, mood){ return `<div class="gran ${mood||""}" id="granbox"><span class="av" aria-hidden="true">👵</span><div class="say" id="gransay" role="status" aria-live="polite"><b>Gran</b>${msg}</div></div>`; }
+function say(msg, mood){
+  const box = $("#granbox"), s = $("#gransay"); if(!box) return;
+  box.className = "gran " + (mood||"");
+  s.innerHTML = `<b>Gran</b>${msg}`;
+}
+function applySettings(){
+  const r = document.documentElement, st = state.settings;
+  if(st.theme==="light"||st.theme==="dark") r.dataset.theme = st.theme; else delete r.dataset.theme;
+  if(st.size==="large") r.dataset.size="large"; else delete r.dataset.size;
+  unit = st.unit==="C" ? "C" : "F";
+}
+
+const main = $("#main");
+let cleanup = null, curView = "home";
+function setView(html, title, nav, focusSel){
+  if(cleanup){ try{ cleanup(); }catch(e){} cleanup = null; }
+  main.innerHTML = html;
+  document.title = (title ? title+" · " : "") + "Candy Lab";
+  $$("nav.main button").forEach(a=>{ if(a.dataset.nav===nav) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  window.scrollTo(0,0);
+  const f = $(focusSel||"h1", main);
+  if(f){ f.setAttribute("tabindex","-1"); try{ f.focus({preventScroll:true}); }catch(e){} }
+}
+function go(view){
+  curView = view;
+  if(view==="order") startOrder();
+  else if(view==="book") renderBook();
+  else if(view==="badges") renderBadges();
+  else if(view==="settings") renderSettings();
+  else if(view==="decor") renderDecor();
+  else { curView="home"; renderHome(); }
+}
+document.addEventListener("click", e=>{
+  const g = e.target.closest("[data-go]");
+  if(g){ e.preventDefault(); go(g.dataset.go); }
+});
+
+/* ================================================================== *
+ *  CANDY PICTURES                                                      *
+ * ================================================================== */
+function heart(cx,cy,s,fill,stroke){ return `<path d="M${cx} ${cy+s*.9} C ${cx-s*1.4} ${cy}, ${cx-s*.9} ${cy-s*1.1}, ${cx} ${cy-s*.35} C ${cx+s*.9} ${cy-s*1.1}, ${cx+s*1.4} ${cy}, ${cx} ${cy+s*.9}Z" fill="${fill}" stroke="${stroke||"none"}" stroke-width="2"/>`; }
+function candySVG(kind, o={}){
+  const v = `<svg viewBox="0 0 64 64" aria-hidden="true">`;
+  if(kind==="lolly"){
+    const col = o.color||"#e23b4e";
+    let s = `${v}<rect x="30" y="34" width="4" height="28" rx="2" fill="#e8dcc4" stroke="#b9a988"/><circle cx="32" cy="24" r="17" fill="${col}"/><path d="M32 24m-3 0a3 3 0 1 1 6 0a6 6 0 1 1-12 0a9 9 0 1 1 18 0a12 12 0 1 1-24 0" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="2.4" stroke-linecap="round"/>`;
+    if(o.wrapped) s += `<path d="M13 22 Q32 2 51 22 L51 30 Q32 48 13 30Z" fill="rgba(220,235,255,.45)" stroke="rgba(120,140,170,.7)" stroke-width="1.5"/><path d="M26 42 L32 40 L38 42 L32 46Z" fill="#b4235a"/>`;
+    if(o.sticky) s += `<circle cx="22" cy="18" r="3" fill="rgba(255,255,255,.5)"/>`;
+    return s+"</svg>";
+  }
+  if(kind==="marsh"){
+    const shape = o.shape==="hearts" ? heart(32,32,20,"#fdfaf4","#d8cfc0") : `<rect x="12" y="14" width="40" height="38" rx="8" fill="#fdfaf4" stroke="#d8cfc0" stroke-width="2"/>`;
+    return `${v}${shape}<circle cx="24" cy="28" r="1.4" fill="#e6dfd2"/><circle cx="38" cy="36" r="1.4" fill="#e6dfd2"/><circle cx="30" cy="40" r="1.2" fill="#e6dfd2"/></svg>`;
+  }
+  if(kind==="slab"){ return `${v}<rect x="4" y="4" width="56" height="56" rx="6" fill="${o.fill||"#fdfaf4"}" stroke="#d8cfc0" stroke-width="2"/></svg>`; }
+  if(kind==="gummy"){
+    const col = o.color||"#7cc84a";
+    const sug = o.sour ? `<g fill="#fff" opacity=".85"><circle cx="22" cy="20" r="1.3"/><circle cx="40" cy="26" r="1.3"/><circle cx="30" cy="44" r="1.3"/><circle cx="36" cy="52" r="1.2"/><circle cx="26" cy="34" r="1.2"/></g>` : "";
+    if(o.shape==="worms") return `${v}<path d="M10 46 C 18 30, 26 54, 34 38 S 50 26, 54 18" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round"/><path d="M10 46 C 18 30, 26 54, 34 38" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="4" stroke-linecap="round"/>${sug}</svg>`;
+    return `${v}<g fill="${col}"><circle cx="22" cy="12" r="6"/><circle cx="42" cy="12" r="6"/><circle cx="32" cy="20" r="11"/><ellipse cx="32" cy="42" rx="14" ry="16"/><circle cx="18" cy="36" r="5"/><circle cx="46" cy="36" r="5"/><circle cx="22" cy="56" r="6"/><circle cx="42" cy="56" r="6"/></g><ellipse cx="27" cy="38" rx="4" ry="7" fill="rgba(255,255,255,.3)"/>${sug}</svg>`;
+  }
+  if(kind==="mold"){ return `${v}<rect x="6" y="6" width="52" height="52" rx="12" fill="none" stroke="#b9a988" stroke-width="3" stroke-dasharray="5 4"/></svg>`; }
+  if(kind==="caramel"){
+    const salt = o.salt ? `<g fill="#fff"><rect x="24" y="22" width="3" height="3" transform="rotate(20 25 23)"/><rect x="36" y="28" width="3" height="3" transform="rotate(-15 37 29)"/><rect x="30" y="38" width="3" height="3"/></g>` : "";
+    if(o.wrapped) return `${v}<path d="M4 24 L14 32 L4 40Z M60 24 L50 32 L60 40Z" fill="#f4efe2" stroke="#c9bfa8"/><rect x="14" y="18" width="36" height="28" rx="4" fill="#f4efe2" stroke="#c9bfa8" stroke-width="2"/><rect x="20" y="22" width="24" height="20" rx="3" fill="#b0652a" opacity=".55"/></svg>`;
+    return `${v}<rect x="14" y="16" width="36" height="32" rx="5" fill="#b0652a"/><rect x="18" y="19" width="12" height="5" rx="2" fill="rgba(255,255,255,.25)"/>${salt}</svg>`;
+  }
+  return "";
+}
+
+/* ================================================================== *
+ *  HOME: STOREFRONT                                                    *
+ * ================================================================== */
+function storefront(){
+  const aw = state.awning ? (DECOR.find(d=>d.id===state.awning)||{}).awning || AWN_DEFAULT : AWN_DEFAULT;
+  const own = id => !!state.owned[id];
+  const unlocked = RORDER.filter(r=>state.served>=RECIPES[r].unlock);
+  const items = [];
+  unlocked.forEach(r=>items.push(RECIPES[r].emoji));
+  if(own("jars")) items.push("🫙","🍬","🫙");
+  if(!items.length) items.push("🍭");
+  return `<section class="store" style="--aw1:${aw[0]};--aw2:${aw[1]}" aria-label="Your candy shop">
+    <div class="awning"></div>
+    ${own("lights")?'<div class="lights" aria-hidden="true"></div>':""}
+    <div class="facade">
+      <div class="signboard">${esc(state.shopName)}</div>
+      <div class="front">
+        <div class="window" aria-hidden="true">${own("neon")?'<span class="neon">OPEN</span>':""}${items.map(e=>`<span>${e}</span>`).join("")}${own("cat")?'<span class="cat">🐈</span>':""}<span class="shelf"></span></div>
+        <div class="door" aria-hidden="true"><span class="opensign">OPEN</span>${own("bigpop")?`<span class="bigpop" style="left:auto;right:calc(100% + 4px);top:-70px;width:58px">${candySVG("lolly",{color:"#e8467c"})}</span>`:""}</div>
+      </div>
+    </div>
+    <div class="street"></div>
+  </section>`;
+}
+function nextUnlock(){
+  return RORDER.map(r=>RECIPES[r]).find(r=>state.served<r.unlock);
+}
+function renderHome(){
+  const nu = nextUnlock();
+  const cardsGot = CARDS.filter(c=>state.cards[c.id]).length;
+  const first = state.served===0;
+  setView(`
+    <h1 class="sr-only">${esc(state.shopName)}</h1>
+    ${storefront()}
+    <div class="storebar">
+      <span class="chip">📅 Day ${state.day}</span>
+      <span class="chip">🧾 ${state.served} served</span>
+      <span class="chip">🪙 ${state.coins} coins</span>
+      ${nu ? `<span class="chip">🔓 ${nu.name} in ${nu.unlock-state.served} more order${nu.unlock-state.served>1?"s":""}</span>` : ""}
+    </div>
+    ${gran(first ? "Welcome to your very own candy shop, sweetheart! Customers will come in with orders. You measure, cook and finish the candy, and I'll handle the hot pouring. Ready to flip the sign to OPEN?"
+                 : pick(["The bell's ringing. Somebody wants candy!","I've got the kettle on. Let's see who walks in next.","Every batch teaches you something new. Ready for another?"]))}
+    <div class="actions" style="margin-top:4px"><button type="button" class="btn primary big" data-go="order">🔔 Open for the next customer</button></div>
+    <div class="homegrid">
+      <button type="button" class="tile" data-go="decor"><span class="ti" aria-hidden="true">🎨</span><span><b>Decorate the shop</b><span class="d">Spend coins on awnings, lights and a shop cat.</span></span></button>
+      <button type="button" class="tile" data-go="book"><span class="ti" aria-hidden="true">📚</span><span><b>Recipe book</b><span class="d">${cardsGot} of ${CARDS.length} science cards collected.</span></span></button>
+      <button type="button" class="tile" data-go="badges"><span class="ti" aria-hidden="true">🏅</span><span><b>Badges</b><span class="d">${earned(state).size} of ${BADGES.length} earned.</span></span></button>
+    </div>`, "", "home");
+}
+
+/* ================================================================== *
+ *  ORDERS                                                              *
+ * ================================================================== */
+let K = null, lastPerson = "";
+function makeOrder(){
+  const unlocked = RORDER.filter(r=>state.served>=RECIPES[r].unlock);
+  const fresh = unlocked.find(r=>!state.tried[r]);
+  const rid = fresh || (Math.random()<.4 ? unlocked[unlocked.length-1] : pick(unlocked));
+  let p; do{ p = pick(PEOPLE); }while(p.n===lastPerson); lastPerson = p.n;
+  const o = {recipe:rid, person:p, wants:{}, isNew:!!fresh && state.served>0};
+  if(rid==="lollipop"){
+    const f = pick(Object.keys(FLAVORS)); let c = FLAVORS[f].c;
+    const twist = Math.random()<.3; if(twist) c = pick(Object.keys(COLORS).filter(x=>x!==c));
+    o.count = 4 + Math.floor(Math.random()*3);
+    o.wants = {flavor:f, color:c};
+    o.text = twist ? `Hi! Can I get ${o.count} ${FLAVORS[f].n.toLowerCase()} lollipops… but make them ${COLORS[c].n.toLowerCase()}? It'll trick my brother!`
+                   : `Hello! I'd love ${o.count} ${FLAVORS[f].n.toLowerCase()} lollipops, ${COLORS[c].n.toLowerCase()} please.`;
+    o.short = `${o.count} ${FLAVORS[f].n} lollipops · ${COLORS[c].n}`;
+  } else if(rid==="marsh"){
+    const s = pick(["squares","hearts"]); o.wants = {shape:s};
+    o.text = s==="hearts" ? "I need heart-shaped marshmallows for my mom's hot chocolate. She'll love them!" : "A tray of fluffy square marshmallows, please. We're going camping!";
+    o.short = `Marshmallows · ${s}`;
+  } else if(rid==="gummy"){
+    const f = Math.random()<.4 ? "pineapple" : pick(["apple","grape"]);
+    const sh = pick(["bears","worms"]), sour = Math.random()<.5;
+    o.wants = {shape:sh, coat:sour?"sour":"plain"}; o.flavor = f;
+    o.text = `Could I get ${f} gummy ${sh}${sour?", the super sour kind":""}? Please and thank you!`;
+    o.short = `${f[0].toUpperCase()+f.slice(1)} gummy ${sh} · ${sour?"sour":"plain"}`;
+  } else {
+    const salt = Math.random()<.5; o.wants = {salt:salt?"yes":"no"};
+    o.text = salt ? "I'll take a box of caramels with a sprinkle of sea salt on top. My favorite!" : "One box of plain chewy caramels, please. No salt!";
+    o.short = `Caramels · ${salt?"sea salt":"plain"}`;
+  }
+  return o;
+}
+const PHASE_NAMES = {safety:"Safety check", pantry:"Measure", stove:"Cook", whip:"Whip", melt:"Melt", flavor:"Flavor", pour:"Pour & cool", wrap:"Wrap", pan:"Pan", cutter:"Cutter", cut:"Cut", shape:"Molds", molds:"Fill", chill:"Chill", coat:"Coat", salt:"Topping"};
+
+function startOrder(){
+  const order = makeOrder();
+  const r = RECIPES[order.recipe];
+  const phases = [];
+  if(state.today===0) phases.push("safety");
+  phases.push(...r.phases);
+  K = {order, r, phases, pi:-1, slips:0, ruins:0, tech:0, crystals:0, pick:{}, pantry:{}, fresh:false, newCards:[], before:earned(state)};
+  state.tried[r.id] = true; save();
+  const newMsg = order.isNew ? gran(`Ooh, a new recipe: <strong>${r.name}</strong>! ${r.blurb} I'll walk you through it.`, "good") : gran("Read the order carefully. Customers notice the details!");
+  setView(`<article class="card" style="--lc:${r.color}">
+    <p class="muted small" style="margin:0">🔔 Ding-a-ling! Day ${state.day}, customer ${state.today+1}</p>
+    <h1>${esc(order.person.n)} walks in</h1>
+    <div class="customer"><span class="face" aria-hidden="true">${order.person.f}</span><p class="bubble">${esc(order.text)}</p></div>
+    ${newMsg}
+    <div class="actions"><button type="button" class="btn" data-go="home">← Back to the shop</button><span class="spacer"></span><button type="button" class="btn primary big" id="go">Coming right up! →</button></div>
+  </article>`, "New order", "home");
+  $("#go").onclick = nextPhase;
+}
+function nextPhase(){
+  K.pi++;
+  if(K.pi>=K.phases.length){ finishOrder(); return; }
+  const ph = K.phases[K.pi];
+  ({safety:renderSafety, pantry:renderPantry, stove:renderStove, whip:renderWhip, melt:renderMelt, pour:renderPour, chill:renderChill, pan:renderPan,
+    flavor:()=>renderChoose("flavor"), cutter:()=>renderChoose("cutter"), shape:()=>renderChoose("shape"), coat:()=>renderChoose("coat"), salt:()=>renderChoose("salt"),
+    wrap:()=>renderTap("wrap"), cut:()=>renderTap("cut"), molds:()=>renderTap("molds")})[ph]();
+}
+function goPhase(name){ K.pi = K.phases.indexOf(name)-1; nextPhase(); }
+function kitchen(inner, focus){
+  const r = K.r, o = K.order;
+  const chips = K.phases.map((p,i)=>`<span class="${i<K.pi?"done":i===K.pi?"on":""}">${i<K.pi?"✓ ":""}${PHASE_NAMES[p]}</span>`).join("");
+  setView(`<article class="card" style="--lc:${r.color}">
+    <div class="ticket"><span class="f" aria-hidden="true">${o.person.f}</span><span><span class="sr-only">Order for </span>${esc(o.person.n)}: ${esc(o.short)}</span></div>
+    <div class="chips" aria-label="Kitchen steps">${chips}</div>
+    ${inner}
+  </article>`, r.name, "home", focus||"h1");
+}
+const nextBtn = (label, hidden) => `<div class="actions" id="nextwrap" ${hidden?"hidden":""}><span class="spacer"></span><button type="button" class="btn primary big" id="next">${label||"Next →"}</button></div>`;
+function showNext(){ const w=$("#nextwrap"); if(w){ w.hidden=false; const b=$("#next"); b.onclick = nextPhase; setTimeout(()=>b.focus(),80); } }
+
+/* ---------------- safety check ---------------- */
+function renderSafety(){
+  const hz = shuffle(HAZARDS).slice(0,4).map(h=>({...h, bad:true}));
+  const sf = shuffle(SAFE).slice(0,4).map(h=>({...h, bad:false}));
+  const tiles = shuffle(hz.concat(sf));
+  let found = 0, miss = 0;
+  kitchen(`<h1>Morning safety check</h1>
+    ${gran("Before we light the stove, let's check the kitchen. Hot sugar is <strong>far hotter than boiling water</strong>, so we keep things safe. Tap the <strong>4 things that aren't safe</strong>.")}
+    <p class="goaltxt">Hazards found: <strong id="hzc">0</strong> of 4</p>
+    <div class="hazards">${tiles.map((t,i)=>`<button type="button" class="hz" data-i="${i}"><span class="e" aria-hidden="true">${t.e}</span><span>${esc(t.t)}</span></button>`).join("")}</div>
+    ${nextBtn("Light the stove →", true)}`);
+  $$(".hz").forEach(b=>b.onclick = ()=>{
+    const t = tiles[+b.dataset.i];
+    if(b.classList.contains("found")||b.classList.contains("fine")) return;
+    if(t.bad){ found++; b.classList.add("found"); b.setAttribute("aria-label", t.t+" (hazard found)"); $("#hzc").textContent = found; say(`Good eye! ${esc(t.why)}`, "good"); }
+    else { miss++; b.classList.add("fine"); b.setAttribute("aria-label", t.t+" (safe)"); say(`${esc(t.why)}`, ""); }
+    if(found===4){
+      $$(".hz").forEach(x=>x.setAttribute("aria-disabled","true"));
+      if(miss===0){ state.flags.safety = true; save(); }
+      state.safetyDone++; save();
+      unlockCard("boil"); if(state.safetyDone>=2) unlockCard("firstaid");
+      say(miss===0 ? "Every hazard spotted, not one mistake. You're my Safety Chief! Now, the kitchen is ready." : "All four found. The kitchen's safe now. Let's cook!", "good");
+      showNext();
+    }
+  });
+}
+
+/* ---------------- pantry & measuring ---------------- */
+function needFor(itemId){
+  const r = K.r, p = PANTRY[itemId];
+  if(p.juice) return r.need.find(n=>n.id==="juice");
+  return r.need.find(n=>n.id===itemId);
+}
+function needKey(itemId){ return PANTRY[itemId].juice ? "juice" : itemId; }
+function renderPantry(){
+  const r = K.r;
+  const shelfIds = Object.keys(PANTRY).filter(id=>{
+    const p = PANTRY[id];
+    if(p.juice) return r.id==="gummy" || id==="apple";
+    return true;
+  });
+  const order = r.id==="gummy" ? shuffle(shelfIds) : shuffle(shelfIds);
+  const card = () => `<div class="rcard"><p class="rt">Recipe card · ${r.name}</p><ul>${r.need.map(nd=>{ const L = needLabel(r,nd); const got = !!K.pantry[nd.id];
+      return `<li class="${got?"got":""}"><span class="ck" aria-hidden="true">${got?"✓":""}</span><span><span class="amt">${L.amt}</span> ${esc(L.name)}${nd.id==="juice"?` <span class="muted">(${esc(K.order.flavor)})</span>`:""}${got?'<span class="sr-only"> (added)</span>':""}</span></li>`; }).join("")}</ul></div>`;
+  kitchen(`<h1>Gather and measure</h1>
+    ${gran(K.order.isNew || !state.best[r.id] ? "Check the recipe card, then tap what you need from the shelves. Some things need measuring with the scoops. And watch out, there are a few silly things on these shelves!" : "You know the drill. Gather everything on the card.")}
+    <div class="pantry">
+      <div id="rcard">${card()}</div>
+      <div><div id="measure" hidden></div><div class="shelf" id="shelf">${order.map(id=>{ const p=PANTRY[id]; return `<button type="button" class="jar" data-id="${id}"><span class="e" aria-hidden="true">${p.e}</span>${esc(p.n)}</button>`; }).join("")}</div></div>
+    </div>
+    ${nextBtn("Into the kitchen →", true)}`);
+  const wrongSeen = {};
+  const refresh = () => {
+    $("#rcard").innerHTML = card();
+    $$(".jar").forEach(b=>{ const k = needKey(b.dataset.id); const nd = needFor(b.dataset.id); b.classList.toggle("got", !!(nd && K.pantry[k] && (k!=="juice" || K.pantry.juiceItem===b.dataset.id))); });
+    if(r.need.every(nd=>K.pantry[nd.id])){
+      $("#shelf").querySelectorAll(".jar").forEach(b=>b.setAttribute("aria-disabled","true"));
+      say(K.slips ? "Everything's here now. On to the cooking!" : "Perfect gathering, not a single mix-up. On to the cooking!", "good");
+      showNext();
+    }
+  };
+  $$(".jar").forEach(b=>b.onclick = ()=>{
+    if(b.getAttribute("aria-disabled")==="true") return;
+    const id = b.dataset.id, p = PANTRY[id], nd = needFor(id), key = needKey(id);
+    if(!nd){
+      if(!wrongSeen[id]){ wrongSeen[id]=true; K.slips++; }
+      b.classList.add("nope");
+      say(esc(p.wrong || (p.juice ? WRONG.juice : WRONG[id] || "That's not in this recipe.")), "oops");
+      return;
+    }
+    if(K.pantry[key]){ say("Already in! Check the card for what's left."); return; }
+    if(p.juice && p.juice!==K.order.flavor){
+      if(!wrongSeen[id]){ wrongSeen[id]=true; K.slips++; }
+      b.classList.add("nope"); say(`${esc(K.order.person.n)} asked for <strong>${esc(K.order.flavor)}</strong> gummies. Find that juice!`, "oops"); return;
+    }
+    if(p.kind==="once"){ K.pantry[key] = true; say(`${esc(p.n)} is in.`); refresh(); return; }
+    openMeasure(id, nd, key, refresh);
+  });
+}
+function openMeasure(id, nd, key, done){
+  const p = PANTRY[id], box = $("#measure"), shelf = $("#shelf");
+  let amt = 0;
+  const isCup = p.kind==="cup";
+  const scoops = isCup ? [[12,"1 cup"],[6,"½ cup"],[4,"⅓ cup"],[3,"¼ cup"]] : [[1,`+1 ${p.u}`]];
+  const fmtA = a => isCup ? cups(a) : `${a} ${p.u}${a!==1&&p.u!=="tbsp"?"s":""}`;
+  const cap = isCup ? 24 : Math.max(4, nd.amt+2);
+  const marks = isCup ? [[6,"½"],[12,"1"],[18,"1½"],[24,"2"]] : Array.from({length:cap},(_,i)=>[i+1,String(i+1)]);
+  shelf.hidden = true; box.hidden = false;
+  box.innerHTML = `<div class="measure">
+    <div class="mcup" style="--liq:${p.liq||"#e8d9b0"}" aria-hidden="true"><div class="liq" id="liq"></div>${marks.map(([v,l])=>`<i class="mk" style="bottom:${v/cap*100}%"><span>${l}</span></i>`).join("")}<i class="goal" style="bottom:${nd.amt/cap*100}%"></i></div>
+    <div style="min-width:0">
+      <h2 style="margin:0 0 4px">${p.e} ${esc(p.n)}</h2>
+      <p class="goaltxt" style="margin:0 0 6px">The recipe says <strong>${fmtA(nd.amt)}</strong>.${isCup?" Use the scoops to make that amount.":""}</p>
+      <p style="margin:0 0 8px">In the cup: <span class="amount" id="amt">${fmtA(0)}</span></p>
+      <div class="scoops">${scoops.map(([v,l])=>`<button type="button" data-v="${v}">${l}</button>`).join("")}</div>
+      <div class="actions" style="margin-top:12px"><button type="button" class="btn small" id="dump">Dump it out</button><button type="button" class="btn small" id="cancel">Put it back</button><button type="button" class="btn primary small" id="pour">Pour it in</button></div>
+    </div></div>`;
+  const draw = () => { $("#amt").textContent = fmtA(amt); $("#liq").style.height = Math.min(100, amt/cap*100)+"%"; };
+  const used = new Set();
+  $$("[data-v]", box).forEach(b=>b.onclick = ()=>{ amt += +b.dataset.v; used.add(b.dataset.v); draw(); if(amt>nd.amt) say(`Whoa, that's more than ${fmtA(nd.amt)}. Dump it out and try again.`, "oops"); });
+  $("#dump").onclick = ()=>{ amt = 0; used.clear(); draw(); say("Back to empty. Try again."); };
+  const close = () => { box.hidden = true; box.innerHTML = ""; shelf.hidden = false; const j = $(`.jar[data-id="${id}"]`); if(j) j.focus(); };
+  $("#cancel").onclick = close;
+  $("#pour").onclick = ()=>{
+    if(amt!==nd.amt){
+      if(amt>0) K.slips++;
+      say(amt===0 ? "The cup's empty! Use the scoops first." : `Hmm, the recipe says <strong>${fmtA(nd.amt)}</strong>, but you have ${fmtA(amt)}. Candy is picky about amounts!`, "oops");
+      return;
+    }
+    K.pantry[key] = true; if(p.juice){ K.pantry.juiceItem = id; K.fresh = !!p.fresh; }
+    if(id==="corn") unlockCard("cornsyrup");
+    if(isCup && nd.amt%12!==0) unlockCard("fractions");
+    say(isCup && nd.amt%12!==0 && used.size>1 ? `${fmtA(nd.amt)}, measured with fraction scoops. Clever!` : `${fmtA(nd.amt)} of ${esc(p.n.toLowerCase())}, just right.`, "good");
+    close(); done();
+  };
+  draw();
+  $("[data-v]", box).focus();
+}
+
+/* ---------------- stove ---------------- */
+function renderStove(){
+  const st = K.r.stage, min = 60, max = st.burn+10;
+  const pct = f => Math.max(0,Math.min(100,(f-min)/(max-min)*100));
+  const bands = STAGES.filter(s=>s.lo<max).map(s=>`<i class="band ${s.cls}" style="left:${pct(s.lo)}%;width:${pct(Math.min(s.hi,max))-pct(s.lo)}%"></i>`).join("");
+  const target = stageObj(st.lo).n;
+  const firstTime = !state.best[K.r.id] && !K.ruins;
+  kitchen(`<h1>Cook to ${target.toLowerCase()}</h1>
+    <p class="goaltxt">Target: <strong>${TR(st.lo,st.hi)}</strong>. Take the pot off the heat inside the box on the thermometer.</p>
+    ${gran(firstTime ? "Here's how candy makers do it: <strong>stir until the sugar dissolves</strong>, then <strong>hands off the spoon</strong> once it boils. If crystals show up on the pot wall, brush them down quick!" : "Stir to dissolve, hands off once it boils, brush any crystals. You've got this.")}
+    <div class="stove" id="stove">
+      <div><div class="pot" id="pot"><span class="handle l"></span><span class="handle r"></span><div class="pbody"><div class="fill" id="fill">${[10,24,38,52,66,80].map(l=>`<span class="bub" style="left:${l}%"></span>`).join("")}</div><span class="xtal" aria-hidden="true">✨</span></div><span class="clip"></span></div><div class="flame" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+      <div>
+        <div class="readout" id="rd" aria-hidden="true">${T(68)}</div>
+        <p class="stage" id="stg">Warming up</p>
+        <div class="track" aria-hidden="true">${bands}<i class="target" style="left:${pct(st.lo)}%;width:${pct(st.hi)-pct(st.lo)}%"></i><i class="needle" id="ndl" style="left:${pct(68)}%"></i></div>
+        <div class="scale" aria-hidden="true"><span style="left:0">${T(min)}</span><span style="left:${pct(212)}%">${T(212)}</span><span style="left:100%">${T(max)}</span></div>
+        <p class="small" style="margin:8px 0 0;font-weight:700">Sugar dissolved <span class="dissolve" id="dis" aria-hidden="true">${"<i></i>".repeat(4)}</span><span class="sr-only" id="dissr">0 of 4</span></p>
+        <p class="sr-only" id="live" aria-live="polite"></p>
+        <div class="tools">
+          <button type="button" class="btn" id="stir">🥄 Stir</button>
+          <button type="button" class="btn" id="brush">🖌️ Brush the sides</button>
+          <button type="button" class="btn primary big" id="heat">🔥 Turn on the burner</button>
+        </div>
+      </div>
+    </div>
+    ${nextBtn("Next →", true)}`);
+  let t = 68, running = false, raf = 0, last = 0, lastStage = "", done = false;
+  let dissolved = 0, boiled = false, evT = 222 + Math.random()*Math.max(4, st.lo-232), evOn = false, evDone = false, evAt = 0, stirWarned = false;
+  K.crystals = 0;
+  const rate = f => f<205 ? 34 : f<228 ? 5 : 6;
+  const pot = $("#pot"), btn = $("#heat"), stove = $("#stove");
+  function drawDis(){ $$("#dis i").forEach((d,i)=>d.classList.toggle("on", i<dissolved)); $("#dissr").textContent = `${dissolved} of 4`; }
+  function draw(){
+    $("#rd").textContent = T(t); $("#ndl").style.left = pct(t)+"%";
+    const sg = stageAt(t); if(sg!==lastStage){ lastStage = sg; $("#stg").textContent = sg; if(running) $("#live").textContent = `${sg}, ${T(t)}`; }
+    pot.classList.toggle("boil", running && t>=212);
+    $("#fill").style.setProperty("--fillc", syrupColor(t));
+    $("#fill").style.height = (62 - Math.max(0,t-212)*0.06)+"%";
+  }
+  function loop(now){
+    const dt = Math.min(.1,(now-last)/1000); last = now;
+    t += rate(t)*dt;
+    if(!boiled && t>=212){
+      boiled = true; unlockCard("water");
+      if(dissolved<4){ K.crystals++; say("It's boiling, but some sugar never dissolved. Those grains can grow into crystals. Next time, stir a bit more before it boils.", "oops"); }
+      else say("It's boiling! Water is steaming away, so the temperature climbs. <strong>Hands off the spoon now.</strong>", "alert");
+    }
+    if(!evDone && t>=evT){ evDone = true; evOn = true; evAt = now; pot.classList.add("xtals"); $("#brush").classList.add("flash"); say("✨ Sugar crystals on the pot wall! <strong>Brush them down, quick!</strong>", "alert"); $("#live").textContent = "Crystals on the pot wall. Brush them down."; unlockCard("crystals"); }
+    if(evOn && now-evAt>3500){ evOn = false; K.crystals++; pot.classList.remove("xtals"); $("#brush").classList.remove("flash"); say("Too late, the crystals fell in. This batch may turn out a little grainy.", "oops"); }
+    if(t>=max){ t = max; draw(); stop(); return; }
+    draw(); raf = requestAnimationFrame(loop);
+  }
+  $("#stir").onclick = ()=>{
+    if(done) return;
+    if(t<212){
+      if(dissolved<4){ dissolved++; drawDis(); say(dissolved<4 ? `Stir, stir… the sugar is dissolving (${dissolved} of 4).` : "All dissolved! Once it boils, no more stirring.", dissolved<4?"":"good"); }
+      else say("It's dissolved already. Save your arm!");
+    } else {
+      K.crystals++; $("#stir").classList.add("flash"); setTimeout(()=>$("#stir")&&$("#stir").classList.remove("flash"),500);
+      say(stirWarned ? "Hands off! Every stir now can start crystals." : "Oops! Stirring boiling syrup knocks sugar into crystals. <strong>Hands off the spoon!</strong>", "oops"); stirWarned = true;
+    }
+  };
+  $("#brush").onclick = ()=>{
+    if(done) return;
+    if(evOn){ evOn = false; pot.classList.remove("xtals"); $("#brush").classList.remove("flash"); say("Swish! Crystals washed back into the syrup. Nice reflexes!", "good"); }
+    else say("The sides look clean right now. Keep an eye out!");
+  };
+  function stop(){
+    cancelAnimationFrame(raf); running = false; stove.classList.remove("on"); pot.classList.remove("boil","xtals"); evOn = false; $("#brush").classList.remove("flash");
+    const f = Math.round(t), so = stageObj(f);
+    if(f>=st.lo && f<=st.hi){
+      done = true; btn.hidden = true; $("#stir").disabled = true; $("#brush").disabled = true;
+      if(Math.abs(t-st.perfect)<=1){ K.bull = true; state.flags.bull = true; save(); }
+      unlockCard("stages"); if(K.r.id==="lollipop") unlockCard("coldwater");
+      say(`${T(f)}, ${so.n.toLowerCase()}! ${K.bull?"<strong>Bullseye, right on "+T(st.perfect)+"!</strong> ":""}A drop in cold water would make ${so.water}. Off the heat it goes.`, "good");
+      showNext();
+    } else {
+      K.ruins++;
+      const low = f<st.lo; unlockCard(low ? "undercooked" : "burnt");
+      btn.textContent = "🔁 Start a fresh batch"; btn.classList.add("primary");
+      say(`${T(f)}: ${esc(stageAt(f).toLowerCase())}. ${esc(low?st.under:st.over)} Let's start a fresh batch. ${low?"Wait a little longer this time.":"Pull it off a little sooner this time."}`, "oops");
+    }
+  }
+  function start(){
+    if(K.ruins && t!==68){ t = 68; dissolved = 0; boiled = false; evDone = false; K.crystals = 0; stirWarned = false; evT = 222 + Math.random()*Math.max(4, st.lo-232); drawDis(); }
+    running = true; lastStage = ""; stove.classList.add("on");
+    btn.textContent = "✋ Off the heat!"; btn.classList.remove("primary");
+    last = performance.now(); raf = requestAnimationFrame(loop);
+  }
+  btn.onclick = ()=>{ if(done) return; if(running) stop(); else start(); };
+  draw(); drawDis();
+  cleanup = ()=>cancelAnimationFrame(raf);
+}
+
+/* ---------------- whip ---------------- */
+function renderWhip(){
+  const lo = 10, hi = 13, over = 16;
+  const vol = m => 1 + 2.05*(1-Math.exp(-m/4.2));
+  const texture = m => m<3 ? "Thin, clear and soupy" : m<6 ? "Foamy and off-white" : m<lo ? "Thick and white, but still runny" : m<=hi ? "Thick, glossy, falls in a slow ribbon" : "Very stiff and starting to set";
+  const H = v => Math.min(96, v/3.2*100);
+  kitchen(`<h1>Whip it up</h1>
+    ${gran("I poured the hot syrup into the gelatin. Now run the mixer and watch it grow! Stop when it's <strong>thick, glossy and about three times bigger</strong>. Real recipes take 10 to 12 minutes. Here, a second is about a minute.")}
+    <div class="stove" id="stove">
+      <div class="bowl" aria-hidden="true"><div class="bwl"><div class="fluff" id="fl"></div><span class="line" style="bottom:${H(1)}%"><span>1×</span></span><span class="line" style="bottom:${H(2)}%"><span>2×</span></span><span class="line" style="bottom:${H(3)}%"><span>3×</span></span></div></div>
+      <div>
+        <div class="readout" id="rd" aria-hidden="true">0:00</div>
+        <p class="muted small" style="margin:2px 0 0">minutes whipped</p>
+        <p class="stage" id="stg">Thin, clear and soupy</p>
+        <p style="margin:0;font-weight:700">Size: <span id="sz">1.0</span>× as big</p>
+        <p class="sr-only" id="live" aria-live="polite"></p>
+        <div class="tools"><button type="button" class="btn primary big" id="mix">🌀 Start the mixer</button></div>
+      </div>
+    </div>
+    ${nextBtn("Next →", true)}`);
+  let m = 0, running = false, raf = 0, last = 0, lastT = "", done = false;
+  const btn = $("#mix");
+  function draw(){
+    const mm = Math.floor(m), ss = Math.floor((m-mm)*60);
+    $("#rd").textContent = `${mm}:${String(ss).padStart(2,"0")}`;
+    const v = vol(m); $("#sz").textContent = v.toFixed(1);
+    const fl = $("#fl"); fl.style.height = H(v)+"%"; fl.classList.toggle("white", m>=3);
+    const tx = texture(m); if(tx!==lastT){ lastT = tx; $("#stg").textContent = tx; if(running) $("#live").textContent = tx; }
+  }
+  function loop(now){ const dt = Math.min(.1,(now-last)/1000); last = now; m += dt*1.25; if(m>=over){ m = over; draw(); stop(); return; } draw(); raf = requestAnimationFrame(loop); }
+  function stop(){
+    cancelAnimationFrame(raf); running = false;
+    if(m>=lo && m<=hi){ done = true; btn.hidden = true; unlockCard("gelatin"); say(`${Math.floor(m)} minutes: perfect fluff! The gelatin net is holding millions of tiny air bubbles.`, "good"); showNext(); }
+    else { K.tech++; btn.textContent = "🔁 Try again"; btn.classList.add("primary");
+      say(m<lo ? `Only ${Math.floor(m)} minutes. Still runny! These would be flat. Let's rewarm it and whip longer.` : `${Math.floor(m)} minutes: too long! It set into a stiff lump in the bowl. Let's try that again.`, "oops"); }
+  }
+  draw();
+  btn.onclick = ()=>{ if(done) return; if(running){ stop(); return; } m = 0; lastT = ""; running = true; btn.textContent = "✋ Stop the mixer"; btn.classList.remove("primary"); last = performance.now(); raf = requestAnimationFrame(loop); };
+  cleanup = ()=>cancelAnimationFrame(raf);
+}
+
+/* ---------------- melt (gummy) ---------------- */
+function renderMelt(){
+  const lo = 120, hi = 160, boil = 212, need = 6, min = 60, max = 230;
+  const pct = f => Math.max(0,Math.min(100,(f-min)/(max-min)*100));
+  const col = GUMMY[K.order.flavor].hex;
+  kitchen(`<h1>Melt it gently</h1>
+    ${gran("The gelatin has bloomed in the juice. Now warm it in the <strong>green zone</strong> until it's all melted. Tap the burner on and off to keep it there. <strong>Never let it boil!</strong>")}
+    <div class="stove" id="stove">
+      <div><div class="pot" id="pot"><span class="handle l"></span><span class="handle r"></span><div class="pbody"><div class="fill" id="fill" style="--fillc:${col}">${[14,30,46,62,78].map(l=>`<span class="bub" style="left:${l}%"></span>`).join("")}</div></div><span class="clip"></span></div><div class="flame" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+      <div>
+        <div class="readout" id="rd" aria-hidden="true">${T(68)}</div>
+        <p class="stage" id="stg">Cold and lumpy</p>
+        <div class="track" aria-hidden="true"><i class="band b-goal" style="left:${pct(lo)}%;width:${pct(hi)-pct(lo)}%"></i><i class="band b-boil" style="left:${pct(boil)}%;right:0"></i><i class="target" style="left:${pct(lo)}%;width:${pct(hi)-pct(lo)}%"></i><i class="needle" id="ndl" style="left:${pct(68)}%"></i></div>
+        <div class="scale" aria-hidden="true"><span style="left:0">${T(min)}</span><span style="left:${pct(boil)}%">Boils</span><span style="left:100%">${T(max)}</span></div>
+        <p style="margin:10px 0 0;font-weight:700">Melted: <span id="pctm">0</span>%</p>
+        <div class="meter" role="progressbar" aria-label="Gelatin melted" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter"><i id="mfill"></i></div>
+        <p class="sr-only" id="live" aria-live="polite"></p>
+        <div class="tools"><button type="button" class="btn primary big" id="heat" aria-pressed="false">🔥 Burner on</button></div>
+      </div>
+    </div>
+    ${nextBtn("Next →", true)}`);
+  let t = 68, on = false, melt = 0, raf = 0, last = 0, lastLabel = "", done = false, started = false;
+  const stove = $("#stove"), pot = $("#pot"), btn = $("#heat");
+  const label = () => t>=boil ? "Boiling!" : t>hi ? "Too hot, cool it down" : t>=lo ? "Melting nicely" : t>90 ? "Getting warm" : "Cold and lumpy";
+  function draw(){
+    $("#rd").textContent = T(t); $("#ndl").style.left = pct(t)+"%";
+    const p = Math.min(100, Math.round(melt/need*100));
+    $("#pctm").textContent = p; $("#mfill").style.width = p+"%"; $("#meter").setAttribute("aria-valuenow", p);
+    const l = label(); if(l!==lastLabel){ lastLabel = l; $("#stg").textContent = l; $("#live").textContent = `${l}, ${T(t)}`; }
+    pot.classList.toggle("boil", t>=180);
+  }
+  function setOn(v){ on = v; stove.classList.toggle("on", on); btn.setAttribute("aria-pressed", on); btn.textContent = on ? "🧊 Burner off" : "🔥 Burner on"; }
+  function loop(now){
+    const dt = Math.min(.1,(now-last)/1000); last = now;
+    t += (on ? 12 : -7)*dt; t = Math.max(68, t);
+    if(t>=lo && t<=hi) melt += dt;
+    if(t>=boil){ t = boil; draw(); fail(); return; }
+    if(melt>=need){ draw(); win(); return; }
+    draw(); raf = requestAnimationFrame(loop);
+  }
+  function fail(){ cancelAnimationFrame(raf); setOn(false); started = false; K.ruins++; unlockCard("noboil"); btn.textContent = "🔁 Start a fresh batch";
+    say("Oh no, it boiled! Boiling snaps the gelatin's long strands, so these gummies would be droopy. Fresh batch! Turn the burner off as soon as you reach the green.", "oops"); }
+  function win(){ cancelAnimationFrame(raf); setOn(false); done = true; btn.hidden = true;
+    if(!K.ruins){ state.flags.steady = true; save(); }
+    unlockCard("bloom"); say("Fully melted and never boiled. Smooth as glass!", "good"); showNext(); }
+  draw();
+  btn.onclick = ()=>{ if(done) return; if(!started){ t = 68; melt = 0; lastLabel = ""; started = true; last = performance.now(); raf = requestAnimationFrame(loop); setOn(true); return; } setOn(!on); };
+  cleanup = ()=>cancelAnimationFrame(raf);
+}
+
+/* ---------------- pan (marshmallow) ---------------- */
+function renderPan(){
+  let dusted = false;
+  kitchen(`<h1>Into the pan</h1>
+    ${gran("Fresh marshmallow is the stickiest stuff on Earth. Get the pan ready, then pour the fluff in.")}
+    <div class="tools"><button type="button" class="btn big" id="dust">🌨️ Dust the pan with powdered sugar and cornstarch</button><button type="button" class="btn big" id="pourm">🥣 Pour in the fluff</button></div>
+    ${nextBtn("Next →", true)}`);
+  $("#dust").onclick = ()=>{ dusted = true; $("#dust").disabled = true; say("A nice snowy layer. Now it won't stick!", "good"); };
+  $("#pourm").onclick = ()=>{
+    if(!dusted){ K.tech++; say("Uh-oh, it's glued to the bare pan! We'll scrape it out. Dust the pan first.", "oops"); return; }
+    $("#pourm").disabled = true; say("Spread out smooth. I'll let it set for 4 hours… or, in game time, right now!", "good"); showNext();
+  };
+}
+
+/* ---------------- pour & cool / chill ---------------- */
+function runWait(segments, done){
+  let i = 0, start = performance.now(), raf = 0;
+  const bar = $("#wbar"), lab = $("#wlab");
+  lab.textContent = segments[0].label;
+  function loop(now){
+    const s = segments[i], p = Math.min(1,(now-start)/(s.secs*1000));
+    bar.style.width = ((i+p)/segments.length*100)+"%";
+    if(p>=1){ i++; if(i>=segments.length){ done(); return; } start = now; lab.textContent = segments[i].label; }
+    raf = requestAnimationFrame(loop);
+  }
+  raf = requestAnimationFrame(loop);
+  cleanup = ()=>cancelAnimationFrame(raf);
+}
+function renderPour(){
+  const lolly = K.r.id==="lollipop";
+  kitchen(`<h1>${lolly?"Pour and cool":"Pour the caramel"}</h1>
+    ${gran(lolly ? "Pouring hot syrup is <strong>always the grown-up's job</strong>. I'll pour, you pop the sticks in. Then nobody touches them until they're cool and hard." : "I'll pour the hot caramel into a buttered pan. No touching until it's completely cool!")}
+    <p class="stage" id="wlab"></p>
+    <div class="waitbar" aria-hidden="true"><i id="wbar"></i></div>
+    ${nextBtn("Next →", true)}`);
+  runWait(lolly ? [{label:"Gran pours the syrup into the molds…", secs:2.2},{label:"Adding the sticks…", secs:1},{label:"Cooling until hard (about 20 minutes)…", secs:2.4}]
+                : [{label:"Gran pours the caramel into the pan…", secs:2.2},{label:"Cooling until firm (a few hours)…", secs:2.6}], ()=>{
+    $("#wlab").textContent = lolly ? "Cool, hard and shiny!" : "Cool and firm!";
+    say("Done! Now the fun part.", "good"); showNext();
+  });
+}
+function renderChill(){
+  kitchen(`<h1>Chill</h1>
+    ${gran("Into the fridge they go. About an hour, but we'll fast-forward.")}
+    <p class="stage" id="wlab"></p>
+    <div class="waitbar" aria-hidden="true"><i id="wbar"></i></div>
+    <div class="cells" id="ch" aria-hidden="true">${Array.from({length:6},()=>`<div class="cell">${candySVG("gummy",{shape:K.pick.shape,color:GUMMY[K.order.flavor].hex})}</div>`).join("")}</div>
+    <div class="actions" id="redo" hidden><span class="spacer"></span><button type="button" class="btn primary big" id="again">🔁 Back to the pantry</button></div>
+    ${nextBtn("Next →", true)}`);
+  runWait([{label:"Chilling in the fridge…", secs:3}], ()=>{
+    if(K.fresh){
+      K.ruins++; unlockCard("pineapple");
+      $("#wlab").textContent = "They're still liquid!";
+      $("#ch").style.opacity = ".45";
+      say("Still runny?! It's the <strong>fresh pineapple</strong>. It has an enzyme that chops up gelatin, so they'll never set. <strong>Canned</strong> juice was heated, which switches the enzyme off. Let's make a new batch.", "oops");
+      $("#redo").hidden = false; $("#again").focus();
+      $("#again").onclick = ()=>{ K.pantry = {}; K.fresh = false; K.pick = {}; goPhase("pantry"); };
+    } else {
+      if(K.order.flavor==="pineapple") unlockCard("pineapple");
+      $("#wlab").textContent = "Firm and bouncy!"; say("They set perfectly. Wiggle wiggle!", "good"); showNext();
+    }
+  });
+}
+
+/* ---------------- choose ---------------- */
+function chooseCfg(kind){
+  const o = K.order;
+  if(kind==="flavor") return {h:"Flavor and color", g:"Wait for the bubbles to settle before adding flavor. Hot syrup gives off a big puff of steam! Then pick the flavor and color from the order.", wait:3, waitText:"Bubbles settling…",
+    groups:[{key:"flavor", label:"Flavor", opts:Object.entries(FLAVORS).map(([v,f])=>({v,l:f.n}))},{key:"color", label:"Color", opts:Object.entries(COLORS).map(([v,c])=>({v,l:c.n,sw:c.hex}))}]};
+  if(kind==="cutter") return {h:"Pick a cutter", g:"It's set! Which cutter did the customer want?", groups:[{key:"shape", label:"Cutter", opts:[{v:"squares",l:"⬜ Square knife"},{v:"hearts",l:"❤️ Heart cutter"}]}]};
+  if(kind==="shape") return {h:"Pick the molds", g:"Which molds should we fill?", groups:[{key:"shape", label:"Mold", opts:[{v:"bears",l:"🐻 Bears"},{v:"worms",l:"🪱 Worms"}]}]};
+  if(kind==="coat") return {h:"Coating", g:"Last step! Plain, or rolled in sour sugar? Sour sugar is sugar mixed with citric acid. It goes on <strong>after</strong> the gummies dry a bit, or it melts into goo.", groups:[{key:"coat", label:"Coating", opts:[{v:"plain",l:"Plain"},{v:"sour",l:"⚡ Sour sugar"}]}]};
+  return {h:"Topping", g:"Sea salt on top, or plain?", groups:[{key:"salt", label:"Topping", opts:[{v:"yes",l:"🧂 Sea salt flakes"},{v:"no",l:"Plain"}]}]};
+}
+function renderChoose(kind){
+  const c = chooseCfg(kind);
+  kitchen(`<h1>${c.h}</h1>
+    ${gran(c.g)}
+    ${c.wait ? `<p class="stage" id="wlab">${c.waitText}</p><div class="waitbar" aria-hidden="true"><i id="wbar"></i></div>` : ""}
+    <div id="groups">${c.groups.map(g=>`<div class="group" role="group" aria-labelledby="g-${g.key}"><h3 id="g-${g.key}">${g.label}</h3><div class="opts">${g.opts.map(o=>`<button type="button" data-k="${g.key}" data-v="${o.v}" aria-pressed="false" ${c.wait?"disabled":""}>${o.sw?`<span class="sw" style="background:${o.sw}"></span>`:""}${o.l}</button>`).join("")}</div></div>`).join("")}</div>
+    <div class="actions"><span class="spacer"></span><button type="button" class="btn primary big" id="next" disabled>Next →</button></div>`);
+  const ready = () => { $("#next").disabled = !c.groups.every(g=>K.pick[g.key]); };
+  $$("[data-k]").forEach(b=>b.onclick = ()=>{ if(b.disabled) return; K.pick[b.dataset.k] = b.dataset.v; $$(`[data-k="${b.dataset.k}"]`).forEach(x=>x.setAttribute("aria-pressed", x===b)); ready(); });
+  $("#next").onclick = nextPhase;
+  if(c.wait) runWait([{label:c.waitText, secs:c.wait}], ()=>{ $("#wlab").textContent = "Bubbles have settled. Safe to add flavor!"; $$("[data-k]").forEach(b=>b.disabled = false); $("[data-k]").focus(); });
+}
+
+/* ---------------- tap tasks ---------------- */
+function renderTap(kind){
+  const o = K.order, p = K.pick;
+  let cfg;
+  if(kind==="wrap") cfg = {h:"Wrap them up", g:"Wrap every lollipop. Sugar pulls water from the air, so unwrapped candy gets sticky on humid days.", n:o.count,
+    a:()=>candySVG("lolly",{color:COLORS[p.color].hex}), b:()=>candySVG("lolly",{color:COLORS[p.color].hex, wrapped:true}), lbl:"lollipop", done:"All wrapped and shiny!", card:"sticky"};
+  else if(kind==="molds") cfg = {h:"Fill the molds", g:"I'll hold the warm pot. You squeeze the dropper into each mold.", n:12,
+    a:()=>candySVG("mold"), b:()=>candySVG("gummy",{shape:p.shape, color:GUMMY[o.flavor].hex}), lbl:"mold", done:"Every mold is full!"};
+  else if(K.r.id==="marsh") cfg = {h:"Cut the marshmallows", g:`Cut the slab into ${p.shape==="hearts"?"hearts":"squares"}. A dusted knife keeps it from sticking.`, n:9,
+    a:()=>candySVG("slab"), b:()=>candySVG("marsh",{shape:p.shape}), lbl:"piece", done:"A whole tray of fluff!"};
+  else cfg = {h:"Cut and wrap", g:"Cut the caramel and twist each piece into wax paper.", n:8,
+    a:()=>candySVG("caramel",{salt:p.salt==="yes"}), b:()=>candySVG("caramel",{wrapped:true}), lbl:"caramel", done:"Every caramel is wrapped!"};
+  let left = cfg.n;
+  kitchen(`<h1>${cfg.h}</h1>
+    ${gran(cfg.g)}
+    <p class="goaltxt">Tap each one: <strong id="left">${left}</strong> to go</p>
+    <div class="cells">${Array.from({length:cfg.n},(_,i)=>`<button type="button" class="cell" data-i="${i}" aria-label="${cfg.lbl} ${i+1}">${cfg.a()}</button>`).join("")}</div>
+    ${nextBtn("Serve the customer →", true)}`);
+  $$(".cell").forEach(b=>b.onclick = ()=>{
+    if(b.classList.contains("done")) return;
+    b.classList.add("done"); b.innerHTML = cfg.b(); b.setAttribute("aria-disabled","true"); b.setAttribute("aria-label", `${cfg.lbl} ${+b.dataset.i+1}, done`);
+    left--; $("#left").textContent = left;
+    if(left===0){ if(cfg.card) unlockCard(cfg.card); say(cfg.done, "good"); showNext(); }
+    else { const nb = $(".cell:not(.done)"); if(nb && document.activeElement===b) nb.focus(); }
+  });
+}
+
+/* ================================================================== *
+ *  RESULT                                                              *
+ * ================================================================== */
+function finishOrder(){
+  const r = K.r, o = K.order, p = K.pick;
+  const mismatches = [];
+  Object.entries(o.wants).forEach(([k,v])=>{ if(p[k]!==v) mismatches.push(k); });
+  const hasStove = !!r.stage;
+  const checks = [
+    {t:"Measured everything right", ok:K.slips===0},
+    {t: hasStove ? "Hit the target temperature first try" : "Cooked it right first try", ok:K.ruins===0},
+    {t: hasStove ? "No sugar crystals" + (r.id==="marsh"?" and perfect fluff":"") : "Smooth technique", ok:K.crystals===0 && K.tech===0},
+    {t:"Matched the order exactly", ok:mismatches.length===0}
+  ];
+  const pts = checks.filter(c=>c.ok).length;
+  const stars = pts===4 ? 3 : pts===3 ? 2 : 1;
+  const coins = Math.round(r.price*(0.4+0.3*(stars-1))) + (stars===3 ? 4 : 0) + (K.bull ? 2 : 0);
+  if(r.id==="lollipop" && K.crystals===0) state.flags.clear = true;
+  state.coins += coins; state.total += coins; state.served++;
+  state.best[r.id] = Math.max(stars, state.best[r.id]||0);
+  state.today++;
+  if(state.today>=3){ state.day++; state.today = 0; }
+  if(state.day>=3) unlockCard("altitude");
+  save();
+  const freshBadges = [...earned(state)].filter(b=>!K.before.has(b)).map(id=>BADGES.find(b=>b.id===id));
+  const justUnlocked = RORDER.map(id=>RECIPES[id]).find(x=>x.unlock===state.served);
+  // candy picture
+  let pics = "";
+  if(r.id==="lollipop") pics = Array.from({length:o.count},()=>candySVG("lolly",{color:COLORS[p.color].hex, wrapped:true})).join("");
+  else if(r.id==="marsh") pics = Array.from({length:6},()=>candySVG("marsh",{shape:p.shape})).join("");
+  else if(r.id==="gummy") pics = Array.from({length:6},()=>candySVG("gummy",{shape:p.shape, color:GUMMY[o.flavor].hex, sour:p.coat==="sour"})).join("");
+  else pics = Array.from({length:3},()=>candySVG("caramel",{salt:p.salt==="yes"})).join("") + Array.from({length:3},()=>candySVG("caramel",{wrapped:true})).join("");
+  const lines = {3:["These are perfect! I'm telling all my friends about this shop.","Wow. Best candy in town, no question!","Exactly what I wanted. You're a real candy maker!"],
+                 2:["Yum! These are really good. Thank you!","Oh, these look great. I'll be back!"],
+                 1:["Hmm, not quite what I pictured, but thanks for trying!","They're… interesting! Thank you, I think."]};
+  const mmText = mismatches.map(k=>{
+    if(k==="color") return `I asked for ${COLORS[o.wants.color].n.toLowerCase()}, though.`;
+    if(k==="flavor") return `I asked for ${FLAVORS[o.wants.flavor].n.toLowerCase()}, though.`;
+    if(k==="shape") return `I wanted ${o.wants.shape}, though.`;
+    if(k==="coat") return o.wants.coat==="sour" ? "I wanted the sour kind, though!" : "I didn't want them sour, though!";
+    if(k==="salt") return o.wants.salt==="yes" ? "Where's my sea salt?" : "I said no salt, though!";
+    return "";
+  }).join(" ");
+  const got = [];
+  K.newCards.forEach(id=>got.push(`📚 Science card: ${CARDS.find(c=>c.id===id).n}`));
+  freshBadges.forEach(b=>got.push(`${b.e} Badge: ${b.n}`));
+  if(justUnlocked) got.push(`🔓 New recipe unlocked: ${justUnlocked.name}!`);
+  setView(`<article class="card result" style="--lc:${r.color}">
+    <p class="muted small" style="margin:0">Order served · Day ${state.today===0?state.day-1:state.day}</p>
+    <h1>${esc(o.person.n)} ${stars===3?"loves it!":stars===2?"is happy!":"takes the candy"}</h1>
+    <div class="candyrow pop" aria-hidden="true">${pics}</div>
+    <div class="customer" style="justify-content:center"><span class="face" aria-hidden="true">${o.person.f}</span><p class="bubble" style="flex:0 1 420px;text-align:left">${esc(pick(lines[stars]))} ${esc(mmText)}</p></div>
+    <div style="margin-top:8px">${starsHTML(stars,true)}</div>
+    <ul class="score">${checks.map(c=>`<li class="${c.ok?"yes":""}"><span class="mk" aria-hidden="true">${c.ok?"✓":"·"}</span>${c.t}<span class="sr-only">${c.ok?" (yes)":" (not this time)"}</span></li>`).join("")}</ul>
+    <p class="coins">+${coins} 🪙</p>
+    ${K.bull ? `<p class="small muted" style="margin-top:-.6em">Includes a 2-coin bullseye bonus.</p>` : ""}
+    ${got.length ? `<ul class="gotlist">${got.map(g=>`<li>${esc(g)}</li>`).join("")}</ul>` : ""}
+    <div class="actions" style="justify-content:center">
+      <button type="button" class="btn primary big" data-go="order">🔔 Next customer</button>
+      <button type="button" class="btn" data-go="home">Back to the shop</button>
+    </div>
+  </article>`, "Order served", "home");
+  K = null;
+}
+
+/* ================================================================== *
+ *  RECIPE BOOK                                                         *
+ * ================================================================== */
+function renderBook(){
+  const recs = RORDER.map(id=>RECIPES[id]).map(r=>{
+    const open = state.served>=r.unlock;
+    if(!open) return `<div class="scard locked"><span class="no">Locked</span><h3>${r.emoji} ${r.name}</h3><p>Unlocks after ${r.unlock} orders.</p></div>`;
+    return `<div class="scard" style="--lc:${r.color}"><h3>${r.emoji} ${r.name}</h3><p class="muted">${esc(r.blurb)}</p><ul style="padding-left:1.1em;margin:.4em 0">${r.need.map(nd=>{ const L=needLabel(r,nd); return `<li><strong>${L.amt}</strong> ${esc(L.name)}</li>`; }).join("")}</ul>
+      <p class="small">${r.stage ? `Cook to <strong>${stageObj(r.stage.lo).n.toLowerCase()}</strong>, ${TR(r.stage.lo,r.stage.hi)}.` : `Melt gently, ${TR(120,160)}. Never boil.`}${state.best[r.id]?` Best: ${starsHTML(state.best[r.id])}`:""}</p></div>`;
+  }).join("");
+  const cards = CARDS.map((c,i)=> state.cards[c.id]
+    ? `<li class="scard"><span class="no">Card ${i+1}</span><h3>${esc(c.n)}</h3>${temps(c.body())}</li>`
+    : `<li class="scard locked"><span class="no">Card ${i+1} · not found yet</span><h3>???</h3><p>Hint: ${esc(c.hint)}</p></li>`).join("");
+  const n = CARDS.filter(c=>state.cards[c.id]).length;
+  setView(`<h1>Recipe book</h1>
+    <h2>Recipes</h2>
+    <div class="recipes">${recs}</div>
+    <h2 style="margin-top:26px">The sugar stages</h2>
+    ${stageTable()}
+    <h2 style="margin-top:26px">Science cards <span class="muted" style="font-size:.9rem">${n} of ${CARDS.length}</span></h2>
+    <p class="muted">You collect these while you cook. A few only turn up when a batch goes wrong, so mistakes count too!</p>
+    <ul class="cards">${cards}</ul>`, "Recipe book", "book");
+}
+
+/* ================================================================== *
+ *  BADGES                                                              *
+ * ================================================================== */
+function renderBadges(){
+  const got = earned(state);
+  setView(`<h1>Badges</h1><p>You have <strong>${got.size}</strong> of ${BADGES.length} badges.</p>
+    <ul class="badges">${BADGES.map(b=>{ const y = got.has(b.id); return `<li class="badge ${y?"yes":"no"}" style="--lc:${b.c}"><span class="bic" aria-hidden="true">${b.e}</span><span><span class="state">${y?"Earned":"Not yet"}</span><h3>${esc(b.n)}</h3><p>${esc(b.d)}</p></span></li>`; }).join("")}</ul>`, "Badges", "badges");
+}
+
+/* ================================================================== *
+ *  DECORATE                                                            *
+ * ================================================================== */
+function renderDecor(msg){
+  setView(`<h1>Decorate the shop</h1>
+    ${storefront()}
+    <p style="margin-top:14px">You have <strong>🪙 ${state.coins}</strong> coins.</p>
+    <div id="dmsg" role="status" aria-live="polite">${msg||""}</div>
+    <ul class="decor">${DECOR.map(d=>{
+      const own = !!state.owned[d.id], isAw = !!d.awning, active = isAw && state.awning===d.id;
+      let act;
+      if(!own) act = `<button type="button" class="btn small ${state.coins>=d.price?"primary":""}" data-buy="${d.id}" ${state.coins<d.price?"disabled":""}>🪙 ${d.price}</button>`;
+      else if(isAw) act = active ? `<button type="button" class="btn small" data-aw="">Take down</button>` : `<button type="button" class="btn small" data-aw="${d.id}">Put up</button>`;
+      else act = `<span class="pill" style="color:var(--ok);font-weight:800">✓ Owned</span>`;
+      return `<li><span class="e" aria-hidden="true">${d.e}</span><span><b>${esc(d.n)}</b><span class="d">${esc(d.d)}</span></span><span class="act">${act}</span></li>`; }).join("")}</ul>
+    <section class="card" style="margin-top:20px">
+      <h2>Shop name</h2>
+      <label class="block" for="sname">Name your shop</label>
+      <input type="text" id="sname" maxlength="28" value="${esc(state.shopName)}" autocomplete="off">
+      <div class="actions" style="margin-top:10px"><button type="button" class="btn primary small" id="saven">Paint the sign</button></div>
+    </section>
+    <div class="actions"><button type="button" class="btn" data-go="home">← Back to the shop</button></div>`, "Decorate", "home");
+  $$("[data-buy]").forEach(b=>b.onclick = ()=>{
+    const d = DECOR.find(x=>x.id===b.dataset.buy);
+    if(state.coins<d.price) return;
+    state.coins -= d.price; state.owned[d.id] = true; if(d.awning) state.awning = d.id; save();
+    renderDecor(`<p class="gran good" style="margin:0"><span class="say" style="width:100%"><b>Gran</b>Ooh, the ${esc(d.n.toLowerCase())} looks wonderful!</span></p>`);
+  });
+  $$("[data-aw]").forEach(b=>b.onclick = ()=>{ state.awning = b.dataset.aw; save(); renderDecor(); });
+  $("#saven").onclick = ()=>{ const v = $("#sname").value.trim().slice(0,28); state.shopName = v || "Sugar Spoon Candy Shop"; save(); renderDecor(`<p class="small" style="font-weight:700">New sign painted!</p>`); };
+}
+
+/* ================================================================== *
+ *  SETTINGS                                                            *
+ * ================================================================== */
+function progressCode(){
+  const {settings, ...rest} = state;
+  return "CANDY2-" + btoa(unescape(encodeURIComponent(JSON.stringify(rest))));
+}
+function readCode(code){
+  code = (code||"").trim();
+  if(!code.startsWith("CANDY2-")) throw new Error("bad");
+  const d = JSON.parse(decodeURIComponent(escape(atob(code.slice(7)))));
+  if(!d || typeof d!=="object") throw new Error("bad");
+  return d;
+}
+function renderSettings(){
+  const st = state.settings;
+  const radio = (name,val,label) => `<label><input type="radio" id="${name}-${val}" name="${name}" value="${val}" ${st[name]===val?"checked":""}> ${label}</label>`;
+  setView(`<h1>Settings</h1>
+    <div class="stack">
+    <section class="card">
+      <h2>Display</h2>
+      <fieldset><legend>Temperature</legend><div class="radio">${radio("unit","F","Fahrenheit (°F)")}${radio("unit","C","Celsius (°C)")}</div></fieldset>
+      <fieldset><legend>Colour theme</legend><div class="radio">${radio("theme","system","Match device")}${radio("theme","light","Light")}${radio("theme","dark","Dark")}</div></fieldset>
+      <fieldset style="margin-bottom:0"><legend>Text size</legend><div class="radio">${radio("size","normal","Normal")}${radio("size","large","Larger")}</div></fieldset>
+    </section>
+    <section class="card" aria-labelledby="move-h">
+      <h2 id="move-h">Move the shop to another device</h2>
+      <p>The shop is saved only in this browser. To keep playing on another device, copy this code and paste it into Settings there.</p>
+      <label class="block" for="mycode">Your shop code</label>
+      <textarea id="mycode" readonly>${esc(progressCode())}</textarea>
+      <div class="actions" style="margin-top:10px"><button type="button" class="btn small" id="copy">Copy code</button></div>
+      <label class="block" for="incode">Paste a code from another device</label>
+      <textarea id="incode" spellcheck="false" autocomplete="off"></textarea>
+      <div class="actions" style="margin-top:10px"><button type="button" class="btn small primary" id="load">Load shop</button></div>
+      <p class="muted small">Loading keeps whichever shop has more orders served, plus every card, badge and decoration from both.</p>
+      <div id="codemsg" role="status" aria-live="polite"></div>
+    </section>
+    <section class="card">
+      <h2>Privacy</h2>
+      <p>Candy Lab collects no personal information. There are no accounts, ads or tracking, and nothing is sent anywhere${storageOK?"":" <strong>(this browser isn't allowing saving right now, so the shop will reset when the page closes)</strong>"}.</p>
+      <h2 style="margin-top:20px">Start over</h2>
+      <p>This closes the shop and erases coins, cards, badges and decorations on this device.</p>
+      <div class="actions" style="margin-top:8px" id="resetwrap"><button type="button" class="btn" id="reset">Reset the shop</button></div>
+    </section>
+    </div>`, "Settings", "settings");
+  $$('input[type=radio]').forEach(r=>r.onchange = ()=>{ state.settings[r.name]=r.value; save(); applySettings(); });
+  const msg = t => { const m=$("#codemsg"); m.innerHTML=""; setTimeout(()=>m.innerHTML=t,60); };
+  $("#copy").onclick = ()=>{
+    const ta = $("#mycode"), fb = ()=>{ ta.focus(); ta.select(); msg("<p>The code is selected. Copy it with your device's Copy command.</p>"); };
+    try{ navigator.clipboard.writeText(ta.value).then(()=>msg("<p><strong>Copied.</strong></p>"), fb); }catch(e){ fb(); }
+  };
+  $("#load").onclick = ()=>{
+    try{
+      const d = readCode($("#incode").value), b = blank();
+      if((+d.served||0) > state.served){
+        ["coins","total","served","day","today","safetyDone"].forEach(k=>{ if(typeof d[k]==="number") state[k]=Math.max(0,Math.floor(d[k])); });
+        if(typeof d.shopName==="string") state.shopName = d.shopName.slice(0,28);
+        if(typeof d.awning==="string") state.awning = d.awning;
+      }
+      ["cards","flags","owned","tried"].forEach(k=>{ if(d[k] && typeof d[k]==="object") Object.keys(d[k]).forEach(x=>{ if(d[k][x]===true) state[k][x]=true; }); });
+      if(d.best && typeof d.best==="object") RORDER.forEach(r=>{ const v = Math.min(3,Math.max(0,+d.best[r]||0)); if(v) state.best[r] = Math.max(v, state.best[r]||0); });
+      save(); $("#mycode").value = progressCode();
+      msg(`<p><strong>Shop loaded.</strong> ${state.served} orders served, ${CARDS.filter(c=>state.cards[c.id]).length} cards collected.</p>`);
+    }catch(e){ msg("<p><strong>That code didn't work.</strong> Check that you copied the whole thing, starting with CANDY2-.</p>"); }
+  };
+  $("#reset").onclick = ()=>{
+    $("#resetwrap").innerHTML = `<p style="margin:0;font-weight:700;flex-basis:100%">Close the shop and erase everything on this device? This can't be undone.</p><button type="button" class="btn" id="rno">Keep my shop</button><button type="button" class="btn primary" id="ryes">Yes, erase it</button>`;
+    $("#rno").focus(); $("#rno").onclick = ()=>renderSettings();
+    $("#ryes").onclick = ()=>{ const keep = state.settings; state = blank(); state.settings = keep; save(); go("home"); };
+  };
+}
+
+/* ================================================================== *
+ *  BOOT                                                                *
+ * ================================================================== */
+applySettings(); updateCoins();
+function boot(data){ const v = data && data.view; go(["book","badges","settings","decor"].includes(v) ? v : "home"); }
+try{ window.claude?.hot?.snapshot?.(()=>({view: curView==="order" ? "home" : curView})); }catch(e){}
+const hot = window.claude && window.claude.hot;
+if(hot && hot.ready) hot.ready(boot); else boot((hot && hot.data) || {});
+</script>
+</body>
+</html>

@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Word Jobs: nine short lessons on the English parts of speech.">
+<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15171b" media="(prefers-color-scheme: dark)">
+<title>Word Jobs</title>
+<style>
+:root{
+  --bg:#f6f4ef; --surface:#ffffff; --surface-2:#eeebe3; --text:#1b1d22; --muted:#4b5059;
+  --border:#cfcabf; --accent:#1f4fd1; --accent-text:#ffffff; --focus:#1f4fd1;
+  --ok:#17692f; --ok-bg:#e5f3e9; --bad:#a8231b; --bad-bg:#fbe9e7;
+  --shadow:0 1px 2px rgba(0,0,0,.06),0 6px 18px rgba(0,0,0,.06);
+  --radius:16px; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171b; --surface:#1f2228; --surface-2:#2a2e36; --text:#eef0f3; --muted:#b9bfc9;
+    --border:#434955; --accent:#9db8ff; --accent-text:#0d1220; --focus:#9db8ff;
+    --ok:#86dba1; --ok-bg:#1a3123; --bad:#ffa59b; --bad-bg:#3a1f1c;
+    --shadow:0 1px 2px rgba(0,0,0,.4); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171b; --surface:#1f2228; --surface-2:#2a2e36; --text:#eef0f3; --muted:#b9bfc9;
+  --border:#434955; --accent:#9db8ff; --accent-text:#0d1220; --focus:#9db8ff;
+  --ok:#86dba1; --ok-bg:#1a3123; --bad:#ffa59b; --bad-bg:#3a1f1c;
+  --shadow:0 1px 2px rgba(0,0,0,.4); color-scheme:dark;
+}
+:root[data-size="large"]{ font-size:118.75%; }
+
+*{ box-sizing:border-box; }
+[hidden]{ display:none !important; }
+html{ -webkit-text-size-adjust:100%; }
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  font-size:1.0625rem; line-height:1.55;
+}
+a{ color:var(--accent); }
+button,input,select,textarea{ font:inherit; color:inherit; }
+button{ touch-action:manipulation; cursor:pointer; }
+:focus-visible{ outline:3px solid var(--focus); outline-offset:3px; border-radius:6px; }
+.sr-only{ position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.skip{ position:absolute; left:16px; top:-60px; background:var(--accent); color:var(--accent-text); padding:10px 16px; border-radius:10px; z-index:10; text-decoration:none; font-weight:700; }
+.skip:focus{ top:10px; }
+
+/* header */
+header.top{ position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--border); }
+.bar{ max-width:960px; margin:0 auto; padding:8px 16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.brand{ display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font-weight:800; font-size:1.15rem; min-height:44px; }
+.logo{ width:34px; height:34px; border-radius:10px; background:var(--accent); color:var(--accent-text); display:grid; place-items:center; font-weight:900; font-size:.95rem; }
+nav.main{ margin-left:auto; display:flex; gap:4px; }
+nav.main a{ display:inline-flex; align-items:center; min-height:44px; padding:0 12px; border-radius:10px; text-decoration:none; color:var(--text); font-weight:600; }
+nav.main a[aria-current="page"]{ background:var(--surface-2); box-shadow:inset 0 -3px 0 var(--accent); }
+nav.main a:hover{ background:var(--surface-2); }
+
+main{ max-width:960px; margin:0 auto; padding:20px 16px 64px; }
+main:focus{ outline:none; }
+h1{ font-size:clamp(1.6rem,4.5vw,2.2rem); line-height:1.2; margin:.2em 0 .4em; }
+h2{ font-size:clamp(1.25rem,3.4vw,1.5rem); line-height:1.3; margin:.2em 0 .5em; }
+h1:focus,h2:focus{ outline:none; }
+p{ margin:.5em 0 .8em; }
+.muted{ color:var(--muted); }
+.card{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:clamp(16px,3.5vw,28px); }
+
+/* buttons */
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 20px; border-radius:12px; border:2px solid var(--border); background:var(--surface); font-weight:700; text-decoration:none; color:var(--text); }
+.btn:hover{ background:var(--surface-2); }
+.btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--accent-text); }
+.btn.primary:hover{ filter:brightness(1.08); }
+.btn.small{ min-height:44px; padding:6px 14px; font-size:.95rem; }
+.actions{ display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; align-items:center; }
+.actions .spacer{ flex:1; }
+
+/* home */
+.hero{ display:grid; gap:16px; grid-template-columns:1fr; margin-bottom:24px; }
+@media (min-width:720px){ .hero{ grid-template-columns:1.4fr 1fr; align-items:stretch; } }
+.stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center; }
+.stat b{ display:block; font-size:1.6rem; line-height:1.1; }
+.stat span{ font-size:.85rem; color:var(--muted); }
+progress{ width:100%; height:14px; appearance:none; -webkit-appearance:none; border:none; border-radius:99px; background:var(--surface-2); overflow:hidden; }
+progress::-webkit-progress-bar{ background:var(--surface-2); border-radius:99px; }
+progress::-webkit-progress-value{ background:var(--accent); border-radius:99px; }
+progress::-moz-progress-bar{ background:var(--accent); border-radius:99px; }
+.grid{ list-style:none; padding:0; margin:0; display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); }
+.lesson{ display:flex; gap:14px; align-items:flex-start; height:100%; text-decoration:none; color:var(--text); background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow); border-left:6px solid var(--lc); min-height:44px; }
+a.lesson:hover{ transform:translateY(-1px); }
+.lesson.locked{ opacity:.75; border-left-color:var(--border); box-shadow:none; }
+.lesson h3{ margin:0; font-size:1.1rem; }
+.lesson p{ margin:2px 0 6px; font-size:.95rem; color:var(--muted); }
+.num{ flex:none; width:44px; height:44px; border-radius:12px; display:grid; place-items:center; font-weight:800; background:var(--lc); color:#fff; }
+.locked .num{ background:var(--surface-2); color:var(--muted); }
+.status{ font-size:.9rem; font-weight:700; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.pill{ display:inline-block; padding:2px 10px; border-radius:99px; font-size:.82rem; font-weight:700; border:1.5px solid currentColor; }
+.pill.done{ color:var(--ok); }
+.pill.next{ color:var(--accent); }
+.pill.lock{ color:var(--muted); }
+.stars{ color:#b07800; letter-spacing:1px; font-size:1.05rem; }
+:root[data-theme="dark"] .stars{ color:#ffcc4d; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .stars{ color:#ffcc4d; } }
+.stars .off{ color:var(--border); }
+.stars.big{ font-size:2.6rem; letter-spacing:6px; }
+
+/* lesson */
+.crumb{ font-size:.92rem; color:var(--muted); font-weight:600; margin:0 0 4px; }
+.lesson-wrap{ border-top:6px solid var(--lc); }
+.dots{ display:flex; gap:6px; margin:4px 0 12px; }
+.dots i{ width:28px; height:6px; border-radius:99px; background:var(--surface-2); }
+.dots i.on{ background:var(--lc); }
+em.hl{ font-style:normal; font-weight:700; background:var(--lc); color:#fff; padding:1px 7px; border-radius:7px; white-space:nowrap; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+.cols{ list-style:none; padding:0; margin:12px 0; display:grid; gap:10px; grid-template-columns:1fr; }
+@media (min-width:560px){ .cols{ grid-template-columns:1fr 1fr; } }
+.cols li{ background:var(--surface-2); border-radius:12px; padding:10px 14px; line-height:2; }
+.lab{ display:block; font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; font-weight:800; color:var(--muted); line-height:1.4; }
+.ex{ background:var(--surface-2); border-radius:12px; padding:10px 14px; margin:10px 0; line-height:2.1; }
+.tip{ border:2px dashed var(--lc); border-radius:12px; padding:10px 14px; margin:14px 0 4px; }
+.tip strong:first-child{ color:var(--text); }
+.builds{ font-size:.92rem; color:var(--muted); }
+table.recap{ width:100%; border-collapse:collapse; margin:8px 0; font-size:.98rem; }
+table.recap th, table.recap td{ text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+table.recap th{ font-size:.85rem; color:var(--muted); }
+.speak{ margin-left:auto; }
+.qhead{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:6px; }
+.qcount{ font-weight:700; color:var(--muted); font-size:.95rem; }
+
+/* tap words */
+.sentence{ font-size:clamp(1.15rem,3.6vw,1.4rem); line-height:2.3; margin:14px 0 4px; display:flex; flex-wrap:wrap; column-gap:.35em; row-gap:6px; align-items:center; }
+.tok{ white-space:nowrap; }
+.chip{ min-height:44px; min-width:44px; padding:2px 12px; border:2px solid var(--border); border-radius:10px; background:var(--surface); font-size:inherit; line-height:1.4; }
+.chip:hover{ border-color:var(--lc); }
+.chip[aria-pressed="true"]{ background:var(--lc); border-color:var(--lc); color:#fff; font-weight:700; }
+.chip[aria-pressed="true"]::before{ content:"✓ "; }
+.chip.wrong{ border-style:dashed; border-color:var(--bad); background:var(--bad-bg); color:var(--text); }
+.chip.wrong::before{ content:"✗ "; color:var(--bad); }
+.chip.found{ background:var(--lc); border-color:var(--lc); color:#fff; font-weight:700; }
+.chip.found::before{ content:"✓ "; }
+.chip[aria-disabled="true"]{ cursor:default; }
+
+/* choices */
+.options{ display:grid; gap:10px; margin-top:14px; grid-template-columns:1fr; }
+@media (min-width:600px){ .options.two{ grid-template-columns:1fr 1fr; } }
+.opt{ text-align:left; min-height:52px; padding:10px 16px; border:2px solid var(--border); border-radius:12px; background:var(--surface); font-size:1.08rem; display:flex; gap:10px; align-items:center; }
+.opt:hover{ border-color:var(--lc); }
+.opt .mk{ flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:.85rem; background:var(--surface-2); color:var(--muted); }
+.opt.wrong{ border-style:dashed; border-color:var(--bad); background:var(--bad-bg); }
+.opt.wrong .mk{ background:var(--bad); color:var(--surface); }
+.opt.right{ border-color:var(--ok); background:var(--ok-bg); font-weight:700; }
+.opt.right .mk{ background:var(--ok); color:var(--surface); }
+.opt[aria-disabled="true"]{ cursor:default; }
+
+.feedback{ margin-top:16px; border-radius:12px; padding:0 16px; }
+.feedback:empty{ display:none; }
+.feedback.ok{ background:var(--ok-bg); border:2px solid var(--ok); padding:12px 16px; }
+.feedback.bad{ background:var(--bad-bg); border:2px solid var(--bad); padding:12px 16px; }
+.feedback.info{ background:var(--surface-2); border:2px solid var(--border); padding:12px 16px; }
+.feedback p{ margin:.2em 0; }
+.feedback .v{ font-weight:800; }
+.feedback.ok .v{ color:var(--ok); }
+.feedback.bad .v{ color:var(--bad); }
+
+/* results & badges */
+.result{ text-align:center; }
+.result .stars{ display:block; margin:8px 0; }
+.badges{ list-style:none; padding:0; margin:0; display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); }
+.badge{ display:flex; gap:12px; align-items:center; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:12px 14px; text-align:left; }
+.bic{ flex:none; width:56px; height:56px; border-radius:50%; display:grid; place-items:center; font-weight:900; font-size:1.25rem; color:#fff; background:var(--lc); box-shadow:inset 0 0 0 4px rgba(255,255,255,.35), 0 0 0 3px var(--lc); }
+.badge.no .bic{ background:var(--surface-2); color:var(--muted); box-shadow:inset 0 0 0 2px var(--border); }
+.badge h3{ margin:0; font-size:1rem; }
+.badge p{ margin:2px 0 0; font-size:.88rem; color:var(--muted); }
+.badge .state{ font-size:.8rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em; }
+.badge.yes .state{ color:var(--ok); }
+.badge.no .state{ color:var(--muted); }
+.newbadges{ margin:18px auto 0; max-width:520px; }
+.newbadges .badge{ border-width:2px; }
+
+/* settings */
+fieldset{ border:1px solid var(--border); border-radius:12px; padding:12px 16px 14px; margin:0 0 16px; }
+legend{ font-weight:800; padding:0 6px; }
+.radio{ display:flex; flex-wrap:wrap; gap:8px; }
+.radio label, .check{ display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:4px 14px 4px 10px; border:2px solid var(--border); border-radius:10px; cursor:pointer; background:var(--surface); }
+.radio input, .check input{ width:22px; height:22px; accent-color:var(--accent); margin:0; }
+.radio label:has(input:checked){ border-color:var(--accent); }
+textarea{ width:100%; min-height:90px; padding:10px 12px; border:2px solid var(--border); border-radius:10px; background:var(--surface); font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.9rem; word-break:break-all; }
+label.block{ display:block; font-weight:700; margin:12px 0 6px; }
+.stack > * + *{ margin-top:16px; }
+footer.foot{ max-width:960px; margin:0 auto; padding:0 16px 32px; font-size:.88rem; color:var(--muted); }
+
+@media (prefers-reduced-motion: no-preference){
+  a.lesson,.btn,.opt,.chip{ transition:transform .12s ease, background-color .12s ease, border-color .12s ease; }
+  .pop{ animation:pop .45s ease-out both; }
+  @keyframes pop{ 0%{ transform:scale(.6); opacity:0 } 70%{ transform:scale(1.08); opacity:1 } 100%{ transform:scale(1) } }
+}
+@media (max-width:480px){
+  nav.main a{ padding:0 9px; font-size:.95rem; }
+  .brand span.full{ display:none; }
+}
+@media (forced-colors: active){
+  .chip[aria-pressed="true"], .chip.found{ border:3px solid Highlight; }
+  .opt.wrong, .chip.wrong{ border:3px dashed GrayText; }
+  em.hl{ border:1px solid CanvasText; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#/"><span class="logo" aria-hidden="true">Wj</span><span>Word Jobs</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="#/" data-nav="home">Lessons</a>
+      <a href="#/badges" data-nav="badges">Badges</a>
+      <a href="#/settings" data-nav="settings">Settings</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <noscript><div class="card"><h1>Word Jobs needs JavaScript</h1><p>Please open this file in a web browser such as Safari, Chrome, Edge or Firefox with JavaScript turned on.</p></div></noscript>
+</main>
+<footer class="foot"><p>Word Jobs works offline. Progress is saved only in this browser on this device. No names, accounts or data are collected or sent anywhere.</p></footer>
+
+<script>
+"use strict";
+/* ------------------------------------------------------------------ *
+ *  CONTENT                                                            *
+ * ------------------------------------------------------------------ */
+const w = t => `<em class="hl">${t}</em>`;
+
+const LESSONS = [
+{
+  id:"nouns", title:"Nouns", tag:"Words that name", letter:"N", color:"#1d4ed8",
+  badge:"Noun Spotter", part:"noun", builds:null,
+  test:'Try putting "a," "an," or "the" in front of the word. If it makes sense, it is probably a noun.',
+  learn:[
+    {h:"Nouns name things", body:`<p>A <strong>noun</strong> is a word that names a <strong>person</strong>, <strong>place</strong>, <strong>thing</strong>, or <strong>idea</strong>.</p>
+      <ul class="cols">
+        <li><span class="lab">Person</span>${w("teacher")} ${w("Maya")}</li>
+        <li><span class="lab">Place</span>${w("library")} ${w("Canada")}</li>
+        <li><span class="lab">Thing</span>${w("bicycle")} ${w("sandwich")}</li>
+        <li><span class="lab">Idea</span>${w("courage")} ${w("friendship")}</li>
+      </ul>
+      <p>Ideas are the sneaky ones. You can't touch courage, but it is still a noun.</p>`},
+    {h:"Common and proper nouns", body:`<p>A <strong>common noun</strong> is a general name. A <strong>proper noun</strong> is the special name of one particular person, place, or thing, and it always starts with a capital letter.</p>
+      <ul class="cols">
+        <li><span class="lab">Common</span>${w("city")} ${w("dog")} ${w("ocean")}</li>
+        <li><span class="lab">Proper</span>${w("Toronto")} ${w("Biscuit")} ${w("Pacific")}</li>
+      </ul>`},
+    {h:"One or more than one", body:`<p>Most nouns can be <strong>singular</strong> (one) or <strong>plural</strong> (more than one). Usually you just add <strong>-s</strong> or <strong>-es</strong>.</p>
+      <div class="ex">one ${w("cat")} → two ${w("cats")} &nbsp;·&nbsp; one ${w("box")} → two ${w("boxes")}</div>
+      <p>Some nouns break the rules and you just have to know them:</p>
+      <div class="ex">${w("child")} → ${w("children")} &nbsp;·&nbsp; ${w("mouse")} → ${w("mice")} &nbsp;·&nbsp; ${w("tooth")} → ${w("teeth")}</div>`},
+    {h:"The noun test", body:`<p>Not sure if a word is a noun? Try these two checks:</p>
+      <div class="tip"><strong>1. The "the" test.</strong> Can you put <em>a</em>, <em>an</em>, or <em>the</em> in front of it? <br>"the ${w("island")}" ✓ &nbsp; "the quickly" ✗</div>
+      <div class="tip"><strong>2. The plural test.</strong> Can you make it mean more than one? <br>"${w("islands")}" ✓ &nbsp; "quicklys" ✗</div>
+      <p>Now let's practise spotting nouns.</p>`}
+  ],
+  quiz:[
+    {t:"tap", prompt:"Tap all 3 nouns.", s:"The *dog* chased a *ball* across the *yard*.", hint:"Look for words that name a thing or an animal or a place. Try the \"the\" test.", explain:"Dog, ball, and yard all name things, so they are nouns."},
+    {t:"choice", prompt:"Which word is a noun?", options:["quickly","jump","island","green"], a:2, hint:'Put "the" in front of each word. Which one makes sense?', explain:'"The island" makes sense, and you can have two islands. It names a place.'},
+    {t:"choice", prompt:"**Friendship** is a noun. What does it name?", options:["A person","A place","A thing you can touch","An idea"], a:3, hint:"Can you hold friendship in your hand?", explain:"Friendship is an idea. You can't touch it, but it is still a noun."},
+    {t:"choice", prompt:"Which one is a proper noun?", options:["river","Amazon","forest","country"], a:1, hint:"Proper nouns are special names and start with a capital letter.", explain:'"Amazon" is the name of one particular river, so it is a proper noun.'},
+    {t:"tap", prompt:"Tap all 3 nouns.", s:"*Maya* visited *Paris* with her *grandmother*.", hint:"There is a person's name, a place's name, and one more person.", explain:"Maya and Paris are proper nouns. Grandmother is a common noun for a person."},
+    {t:"choice", prompt:"What is the plural of **mouse**?", options:["mouses","mice","meese","mouse's"], a:1, hint:"This one breaks the add -s rule.", explain:"One mouse, two mice. It is an irregular plural."},
+    {t:"tap", prompt:"Tap all 3 nouns. One of them is an idea!", s:"My *brother* found the *courage* to sing at the *concert*.", hint:"Look for a person, an idea, and an event.", explain:"Brother (a person), courage (an idea), and concert (a thing or event) are all nouns."}
+  ]
+},
+{
+  id:"pronouns", title:"Pronouns", tag:"Words that stand in for nouns", letter:"P", color:"#6d28d9",
+  badge:"Pronoun Pro", part:"pronoun", builds:"Nouns",
+  test:"A pronoun replaces a noun. Ask: which noun is this word standing in for?",
+  learn:[
+    {h:"Pronouns replace nouns", body:`<p>A <strong>pronoun</strong> takes the place of a noun, so we don't have to keep repeating it.</p>
+      <div class="ex">Sam lost Sam's hat, so Sam looked for Sam's hat.</div>
+      <div class="ex">Sam lost his hat, so ${w("he")} looked for ${w("it")}.</div>
+      <p>Much better! The pronouns <em>he</em> and <em>it</em> stand in for the nouns <em>Sam</em> and <em>hat</em>.</p>`},
+    {h:"Doing or receiving", body:`<p><strong>Subject pronouns</strong> do the action. <strong>Object pronouns</strong> receive the action.</p>
+      <ul class="cols">
+        <li><span class="lab">Subject (doer)</span>${w("I")} ${w("you")} ${w("he")} ${w("she")} ${w("it")} ${w("we")} ${w("they")}</li>
+        <li><span class="lab">Object (receiver)</span>${w("me")} ${w("you")} ${w("him")} ${w("her")} ${w("it")} ${w("us")} ${w("them")}</li>
+      </ul>
+      <div class="ex">${w("She")} called ${w("him")}. &nbsp;·&nbsp; ${w("They")} thanked ${w("us")}.</div>`},
+    {h:"Pronouns that own things", body:`<p><strong>Possessive pronouns</strong> show who something belongs to. They stand alone, with no noun after them.</p>
+      <div class="ex">That bike is ${w("mine")}. &nbsp;·&nbsp; Is this pencil ${w("yours")}? &nbsp;·&nbsp; The win was ${w("theirs")}.</div>
+      <p>Others: <em>his, hers, ours</em>. Notice: possessive pronouns never use an apostrophe. It's <em>yours</em>, not <em>your's</em>.</p>`},
+    {h:"Who is \"they\"?", body:`<p>The noun that a pronoun replaces is called its <strong>antecedent</strong> (an-tuh-SEE-dent). A good writer makes it clear.</p>
+      <div class="ex">The kids grabbed coats because ${w("they")} were cold.</div>
+      <p>Here, <em>they</em> means <em>the kids</em>.</p>
+      <div class="tip"><strong>Tricky pairs tip.</strong> In "He and I played," cover up the other person: "He played" and "I played" both sound right. "Him played" does not!</div>`}
+  ],
+  quiz:[
+    {t:"tap", prompt:"Tap all 3 pronouns.", s:"*She* gave *him* the map before *they* left.", hint:"Look for short words that stand in for people.", explain:"She, him, and they all replace people's names."},
+    {t:"choice", prompt:'"Lena and I went home. ___ were tired." Which pronoun fits?', options:["We","Us","Them","Him"], a:0, hint:"Lena and I are doing something (being tired), so use a subject pronoun.", explain:'"We" is a subject pronoun that replaces "Lena and I."'},
+    {t:"choice", prompt:'The book belongs to me. "The book is ___."', options:["me","mine","I","mine's"], a:1, hint:"You need a possessive pronoun that stands alone.", explain:'"Mine" is a possessive pronoun. It shows the book belongs to me.'},
+    {t:"choice", prompt:'"Jordan fed the cat because **it** was hungry." What does **it** stand for?', options:["Jordan","the cat","the food","nothing"], a:1, hint:"Who was hungry?", explain:'"It" replaces "the cat." The cat is the antecedent.'},
+    {t:"choice", prompt:"Which sentence is correct?", options:["Him and me played chess.","He and I played chess.","He and me played chess.","Him and I played chess."], a:1, hint:'Cover up the other person: would you say "me played" or "I played"?', explain:'"He played" and "I played" both work, so "He and I played chess" is correct.'},
+    {t:"tap", prompt:"Tap all 3 pronouns.", s:"*I* lent *you* a pencil, so please give *it* back.", hint:"Who lent? To whom? What should come back?", explain:"I, you, and it are all pronouns. It stands for the pencil."}
+  ]
+},
+{
+  id:"verbs", title:"Verbs", tag:"Action and being words", letter:"V", color:"#b45309",
+  badge:"Verb Voyager", part:"verb", builds:"Nouns and pronouns",
+  test:'Try changing the word to the past, or putting "will" in front of it. If you can, it is probably a verb.',
+  learn:[
+    {h:"Verbs show action", body:`<p>A <strong>verb</strong> tells what a noun or pronoun <strong>does</strong>. Every complete sentence needs one.</p>
+      <div class="ex">The dog ${w("runs")}. &nbsp;·&nbsp; We ${w("built")} a fort. &nbsp;·&nbsp; Ana ${w("laughed")}.</div>
+      <p>Actions you can't see still count: ${w("think")}, ${w("wonder")}, ${w("remember")}, ${w("dream")}.</p>`},
+    {h:"Linking verbs", body:`<p>Some verbs don't show action. A <strong>linking verb</strong> links the subject to a word that describes or renames it.</p>
+      <div class="ex">The soup ${w("is")} hot. &nbsp;·&nbsp; You ${w("seem")} tired. &nbsp;·&nbsp; She ${w("became")} captain.</div>
+      <p>Common linking verbs: <em>am, is, are, was, were, be, seem, become, feel, look, smell, taste</em>.</p>
+      <div class="tip"><strong>Linking test.</strong> If you can swap the verb for "is" or "are" and the sentence still makes sense, it's linking. "The soup <u>tastes</u> hot" → "The soup <u>is</u> hot." ✓</div>`},
+    {h:"Helping verbs", body:`<p>A <strong>helping verb</strong> teams up with the main verb to make a verb phrase.</p>
+      <div class="ex">She ${w("is")} ${w("running")}. &nbsp;·&nbsp; We ${w("will")} ${w("win")}. &nbsp;·&nbsp; They ${w("have")} ${w("finished")}.</div>
+      <p>Common helpers: <em>is, are, was, has, have, had, do, did, will, can, could, should, might</em>.</p>`},
+    {h:"Verbs show time", body:`<p>Verbs change form to show <strong>when</strong> something happens. This is called <strong>tense</strong>.</p>
+      <ul class="cols">
+        <li><span class="lab">Past</span>I ${w("walked")}. I ${w("swam")}.</li>
+        <li><span class="lab">Present</span>I ${w("walk")}. I ${w("swim")}.</li>
+        <li><span class="lab">Future</span>I ${w("will walk")}. I ${w("will swim")}.</li>
+      </ul>
+      <p>Some verbs have irregular past forms, like <em>swim → swam</em> and <em>go → went</em>.</p>`}
+  ],
+  quiz:[
+    {t:"tap", prompt:"Tap the 2 verbs.", s:"The puppy *jumped* and *barked* at the mail carrier.", hint:"What did the puppy do? It did two things.", explain:"Jumped and barked are action verbs. They tell what the puppy did."},
+    {t:"choice", prompt:"Which word is a verb?", options:["happy","explore","mountain","under"], a:1, hint:'Put "will" in front of each word. Which one makes sense?', explain:'"Will explore" makes sense. Explore is an action.'},
+    {t:"choice", prompt:'In "The cookies **smell** delicious," what kind of verb is **smell**?', options:["Action verb","Linking verb","Helping verb"], a:1, hint:'Try swapping it with "are."', explain:'"The cookies are delicious" still works, so smell is a linking verb here. The cookies aren\'t doing any smelling!'},
+    {t:"tap", prompt:"Tap the helping verb AND the main verb (2 words).", s:"We *will* *visit* the museum tomorrow.", hint:"One word helps show future time. The other is the action.", explain:'"Will" is the helping verb and "visit" is the main verb. Together they make the verb phrase "will visit."'},
+    {t:"choice", prompt:"What is the past tense of **swim**?", options:["swimmed","swam","swims","swimming"], a:1, hint:"It's an irregular verb. Yesterday I…", explain:"Yesterday I swam. Swim is irregular, so it doesn't take -ed."},
+    {t:"choice", prompt:"Which sentence is in the future tense?", options:["I baked bread.","I bake bread.","I will bake bread.","I was baking bread."], a:2, hint:"Look for the helping verb that points to later.", explain:'"Will bake" shows something that hasn\'t happened yet.'},
+    {t:"tap", prompt:"Tap the 2 verbs. They are actions you can't see!", s:"Leo *thinks* about space and *dreams* of rockets.", hint:"What does Leo do in his head?", explain:"Thinks and dreams are action verbs, even though you can't see the action."}
+  ]
+},
+{
+  id:"adjectives", title:"Adjectives", tag:"Words that describe nouns", letter:"Aj", color:"#0f766e",
+  badge:"Adjective Artist", part:"adjective", builds:"Nouns and linking verbs",
+  test:'Try "the ___ thing." If the word fits in the blank and describes, it is probably an adjective.',
+  learn:[
+    {h:"Adjectives describe nouns", body:`<p>An <strong>adjective</strong> describes a noun or pronoun. It answers one of these questions:</p>
+      <ul class="cols">
+        <li><span class="lab">What kind?</span>a ${w("shiny")} car</li>
+        <li><span class="lab">Which one?</span>${w("that")} book</li>
+        <li><span class="lab">How many?</span>${w("three")} apples</li>
+        <li><span class="lab">How much?</span>${w("some")} juice</li>
+      </ul>`},
+    {h:"Where adjectives sit", body:`<p>Adjectives usually come <strong>before</strong> the noun they describe.</p>
+      <div class="ex">the ${w("tall")} tree &nbsp;·&nbsp; a ${w("noisy")} classroom</div>
+      <p>But they can also come <strong>after a linking verb</strong>, which you learned about in the Verbs lesson.</p>
+      <div class="ex">The tree is ${w("tall")}. &nbsp;·&nbsp; The classroom seems ${w("noisy")}.</div>`},
+    {h:"Comparing with adjectives", body:`<p>Adjectives can compare things.</p>
+      <ul class="cols">
+        <li><span class="lab">Short words</span>${w("tall")} → ${w("taller")} → ${w("tallest")}</li>
+        <li><span class="lab">Long words</span>${w("exciting")} → ${w("more exciting")} → ${w("most exciting")}</li>
+        <li><span class="lab">Rule breakers</span>${w("good")} → ${w("better")} → ${w("best")}</li>
+        <li><span class="lab">Rule breakers</span>${w("bad")} → ${w("worse")} → ${w("worst")}</li>
+      </ul>`},
+    {h:"A, an, the", body:`<p>The tiny words <strong>a</strong>, <strong>an</strong>, and <strong>the</strong> are called <strong>articles</strong>. They are a special kind of adjective because they point to a noun.</p>
+      <p>In this lesson's practice, we'll skip the articles and focus on describing words.</p>
+      <div class="tip"><strong>Adjective test.</strong> Does it fit in "the ___ thing" and describe it? "the ${w("purple")} thing" ✓ &nbsp; "the slowly thing" ✗</div>`}
+  ],
+  quiz:[
+    {t:"tap", prompt:"Tap the 2 adjectives.", s:"*Hungry* bears love *sweet* berries.", hint:"Which words tell what kind of bears and what kind of berries?", explain:"Hungry describes bears and sweet describes berries."},
+    {t:"choice", prompt:"Which word is an adjective?", options:["slowly","purple","sing","beneath"], a:1, hint:'Try "the ___ thing."', explain:'"The purple thing" works. Purple describes what kind.'},
+    {t:"choice", prompt:'"That movie was ___ than the book."', options:["exciting","more exciting","most exciting","excitinger"], a:1, hint:"You are comparing two things, and exciting is a long word.", explain:'For two things and a long adjective, use "more": more exciting.'},
+    {t:"choice", prompt:'In "The water felt **cold**," which word does **cold** describe?', options:["felt","water","The","nothing"], a:1, hint:"Felt is a linking verb here. What is cold?", explain:"Cold comes after the linking verb felt and describes the water."},
+    {t:"choice", prompt:'Which adjective answers "how many?"', options:["several","bright","wooden","loud"], a:0, hint:"Which word could tell you a number of something?", explain:'"Several cookies" tells how many.'},
+    {t:"tap", prompt:"Tap the 3 adjectives.", s:"*Old* dogs are often *gentle* and *patient*.", hint:"One describes the dogs before the noun. Two come after the linking verb are.", explain:'Old, gentle, and patient all describe dogs. "Often" tells when, so it is not an adjective. You\'ll meet words like that next lesson!'}
+  ]
+},
+{
+  id:"adverbs", title:"Adverbs", tag:"Words that describe verbs", letter:"Av", color:"#9d174d",
+  badge:"Adverb Ace", part:"adverb", builds:"Verbs and adjectives",
+  test:"Adverbs answer how, when, where, how often, or how much. Find the verb first, then ask those questions.",
+  learn:[
+    {h:"Adverbs describe verbs", body:`<p>An <strong>adverb</strong> usually describes a verb. It answers one of these questions:</p>
+      <ul class="cols">
+        <li><span class="lab">How?</span>She whispered ${w("quietly")}.</li>
+        <li><span class="lab">When?</span>We left ${w("yesterday")}.</li>
+        <li><span class="lab">Where?</span>Let's play ${w("outside")}.</li>
+        <li><span class="lab">How often?</span>He ${w("always")} smiles.</li>
+      </ul>`},
+    {h:"The -ly clue (and its traps)", body:`<p>Many adverbs are made by adding <strong>-ly</strong> to an adjective: quick → ${w("quickly")}, soft → ${w("softly")}.</p>
+      <p><strong>Trap 1:</strong> Lots of adverbs have no -ly: ${w("fast")} ${w("soon")} ${w("here")} ${w("never")} ${w("very")}.</p>
+      <p><strong>Trap 2:</strong> Some -ly words are actually adjectives: a <em>friendly</em> dog, a <em>lovely</em> day. They describe nouns!</p>`},
+    {h:"Adverbs describe describers", body:`<p>Adverbs can also describe <strong>adjectives</strong> and <strong>other adverbs</strong>. They often tell "how much."</p>
+      <div class="ex">The tower is ${w("very")} tall. &nbsp;(describes the adjective <em>tall</em>)</div>
+      <div class="ex">She ran ${w("really")} quickly. &nbsp;(describes the adverb <em>quickly</em>)</div>`},
+    {h:"Adjective or adverb?", body:`<p>Ask what the word is describing.</p>
+      <ul class="cols">
+        <li><span class="lab">Describes a noun → adjective</span>She is a <em>quick</em> runner.</li>
+        <li><span class="lab">Describes a verb → adverb</span>She runs ${w("quickly")}.</li>
+      </ul>
+      <div class="tip"><strong>Good or well?</strong> <em>Good</em> is an adjective (a good song). <em>Well</em> is the adverb (she sings ${w("well")}).</div>`}
+  ],
+  quiz:[
+    {t:"tap", prompt:"Tap the 2 adverbs.", s:"The cat crept *silently* and *carefully* toward the bowl.", hint:"How did the cat creep?", explain:"Silently and carefully tell how the cat crept."},
+    {t:"choice", prompt:"Which word is an adverb?", options:["careful","carefully","care","caring"], a:1, hint:"Which one could describe how someone does something?", explain:'"She worked carefully." Carefully tells how.'},
+    {t:"choice", prompt:'In "We left **early**," what question does **early** answer?', options:["How?","When?","Where?","How often?"], a:1, hint:"Think about time.", explain:"Early tells when we left."},
+    {t:"choice", prompt:"Which -ly word is an adjective, not an adverb?", options:["friendly","quickly","softly","loudly"], a:0, hint:'Which one fits in "a ___ dog"?', explain:'"A friendly dog": friendly describes a noun, so it is an adjective.'},
+    {t:"choice", prompt:'"This puzzle is ___ hard." Which word fits as an adverb?', options:["very","happy","puzzle","them"], a:0, hint:"You need a word that tells how hard.", explain:'"Very" is an adverb describing the adjective "hard."'},
+    {t:"tap", prompt:"Tap all 3 adverbs.", s:"*Yesterday* the team played *really* *well*.", hint:"One tells when. One tells how they played. One tells how much.", explain:"Yesterday (when), well (how they played), and really (how well) are all adverbs."},
+    {t:"choice", prompt:'"She sings ___." Which word is correct?', options:["beautiful","beautifully"], a:1, hint:"You're describing the verb sings.", explain:'Use the adverb "beautifully" to describe how she sings.'}
+  ]
+},
+{
+  id:"prepositions", title:"Prepositions", tag:"Words that show position", letter:"Pr", color:"#3f6212",
+  badge:"Preposition Pathfinder", part:"preposition", builds:"Nouns and pronouns",
+  test:'Try "The squirrel ran ___ the tree." Words that fit (up, around, behind) are often prepositions.',
+  learn:[
+    {h:"Prepositions show relationships", body:`<p>A <strong>preposition</strong> shows how a noun or pronoun is connected to another word. It often tells <strong>where</strong> or <strong>when</strong>.</p>
+      <div class="ex">The cat is ${w("under")} the table. &nbsp;·&nbsp; We'll eat ${w("after")} practice. &nbsp;·&nbsp; A gift ${w("from")} Grandma.</div>`},
+    {h:"Prepositional phrases", body:`<p>A preposition always comes with a noun or pronoun, called its <strong>object</strong>. Together they make a <strong>prepositional phrase</strong>.</p>
+      <div class="ex">${w("under")} the old <strong>bridge</strong> &nbsp;·&nbsp; ${w("after")} <strong>lunch</strong> &nbsp;·&nbsp; ${w("with")} <strong>us</strong></div>
+      <p>The bold word is the object of the preposition.</p>`},
+    {h:"Common prepositions", body:`<div class="ex" style="line-height:1.9">about · above · across · after · against · along · among · around · at · before · behind · below · beside · between · by · down · during · for · from · in · inside · into · near · of · off · on · over · through · to · toward · under · until · up · with · without</div>
+      <div class="tip"><strong>Squirrel test.</strong> "The squirrel ran ___ the tree." Up, around, behind, toward, past… they all fit!</div>`},
+    {h:"Pronouns after prepositions", body:`<p>Remember subject and object pronouns? After a preposition, always use an <strong>object pronoun</strong>.</p>
+      <div class="ex">Sit ${w("with")} me. &nbsp;·&nbsp; This is ${w("for")} them. &nbsp;·&nbsp; Just ${w("between")} you and me.</div>
+      <p>"Between you and I" is a very common mistake. Now you know better!</p>`}
+  ],
+  quiz:[
+    {t:"tap", prompt:"Tap the 2 prepositions.", s:"The keys were *under* the cushion *on* the couch.", hint:"Where were the keys? Where was the cushion?", explain:"Under and on show where things are."},
+    {t:"choice", prompt:"Which word is a preposition?", options:["between","quickly","bright","laugh"], a:0, hint:'Try the squirrel test: "The squirrel ran ___ the trees."', explain:'"Between the trees." Between shows position.'},
+    {t:"choice", prompt:'Which is the prepositional phrase in "We swam after lunch"?', options:["We swam","swam after","after lunch","We"], a:2, hint:"Find the preposition, then its object.", explain:'"After" is the preposition and "lunch" is its object.'},
+    {t:"choice", prompt:'"This secret is between you and ___."', options:["I","me"], a:1, hint:"After a preposition, use an object pronoun.", explain:'"Between" is a preposition, so it takes the object pronoun "me."'},
+    {t:"tap", prompt:"Tap the 2 prepositions.", s:"*During* the storm, the dog hid *behind* the sofa.", hint:"One tells when, one tells where.", explain:"During (when) and behind (where) are prepositions."},
+    {t:"choice", prompt:'In "The bird flew over the **fence**," what is the object of the preposition?', options:["bird","flew","over","fence"], a:3, hint:"Over what?", explain:'"Fence" is the noun that comes after the preposition "over."'}
+  ]
+},
+{
+  id:"conjunctions", title:"Conjunctions", tag:"Words that join", letter:"C", color:"#0e7490",
+  badge:"Conjunction Connector", part:"conjunction", builds:"Prepositions",
+  test:"Conjunctions join things. Look for the word that links two words or two ideas together.",
+  learn:[
+    {h:"Conjunctions join", body:`<p>A <strong>conjunction</strong> joins words, groups of words, or whole sentences.</p>
+      <div class="ex">peanut butter ${w("and")} jelly &nbsp;·&nbsp; tired ${w("but")} happy &nbsp;·&nbsp; now ${w("or")} never</div>`},
+    {h:"FANBOYS", body:`<p>The seven <strong>coordinating conjunctions</strong> spell FANBOYS:</p>
+      <div class="ex">${w("for")} ${w("and")} ${w("nor")} ${w("but")} ${w("or")} ${w("yet")} ${w("so")}</div>
+      <p>When one joins two complete sentences, put a comma before it.</p>
+      <div class="ex">I was hungry, ${w("so")} I made a snack.</div>`},
+    {h:"Joining a main idea and a helper idea", body:`<p><strong>Subordinating conjunctions</strong> start an idea that depends on the main idea. It can't stand alone.</p>
+      <div class="ex">We stayed inside ${w("because")} it was raining.</div>
+      <div class="ex">${w("Although")} it was late, we kept reading.</div>
+      <p>Others: <em>if, when, unless, since, while, after, before, until</em>.</p>`},
+    {h:"Preposition or conjunction?", body:`<p>Some words, like <em>after</em>, <em>before</em>, and <em>since</em>, can do both jobs. Look at what comes next.</p>
+      <ul class="cols">
+        <li><span class="lab">Just a noun → preposition</span>We left after <strong>lunch</strong>.</li>
+        <li><span class="lab">Subject + verb → conjunction</span>We left ${w("after")} <strong>we ate</strong> lunch.</li>
+      </ul>`}
+  ],
+  quiz:[
+    {t:"tap", prompt:"Tap the 2 conjunctions.", s:"Mia *and* Zeke raced, *but* Zeke tripped.", hint:"One joins two names. One joins two ideas.", explain:'"And" joins Mia and Zeke. "But" joins two complete ideas.'},
+    {t:"choice", prompt:"Which is a FANBOYS conjunction?", options:["because","yet","although","if"], a:1, hint:"F-A-N-B-O-Y-S", explain:'"Yet" is the Y in FANBOYS.'},
+    {t:"choice", prompt:'"I studied hard, ___ I passed the test."', options:["so","but","or","nor"], a:0, hint:"The second idea is a result of the first.", explain:'"So" shows a result: studying led to passing.'},
+    {t:"choice", prompt:'"We\'ll go to the park ___ it rains."', options:["unless","and","or","so"], a:0, hint:"You'll go, except if something happens.", explain:'"Unless" means "except if." It starts a helper idea.'},
+    {t:"tap", prompt:"Tap the 2 conjunctions.", s:"*Although* it was late, we kept reading *because* the story was exciting.", hint:"Both start helper ideas.", explain:"Although and because are subordinating conjunctions."},
+    {t:"choice", prompt:'In "We played games **after** we finished dinner," **after** is a…', options:["preposition","conjunction"], a:1, hint:'Look at what follows: "we finished."', explain:'"After" is followed by a subject and verb ("we finished"), so it is a conjunction.'},
+    {t:"choice", prompt:'In "We left **after** the movie," **after** is a…', options:["preposition","conjunction"], a:0, hint:"What follows is just a noun.", explain:'"After the movie" is a prepositional phrase, so after is a preposition here.'}
+  ]
+},
+{
+  id:"interjections", title:"Interjections", tag:"Words that show feeling", letter:"I", color:"#a21caf",
+  badge:"Interjection Expert", part:"interjection", builds:"Everything so far",
+  test:"Interjections show a burst of feeling and are usually at the start, followed by ! or a comma.",
+  learn:[
+    {h:"Bursts of feeling", body:`<p>An <strong>interjection</strong> is a word that shows sudden feeling or reaction.</p>
+      <div class="ex">${w("Wow")}! &nbsp; ${w("Oops")}! &nbsp; ${w("Ouch")}! &nbsp; ${w("Hooray")}! &nbsp; ${w("Hmm")}, &nbsp; ${w("Ugh")}!</div>`},
+    {h:"Punctuating interjections", body:`<ul class="cols">
+        <li><span class="lab">Strong feeling</span>Use an exclamation point.<br>${w("Wow")}! Look at that comet.</li>
+        <li><span class="lab">Mild feeling</span>Use a comma.<br>${w("Well")}, I'm not sure.</li>
+      </ul>
+      <p>In schoolwork, use interjections sparingly. They're great in dialogue and stories.</p>`},
+    {h:"They stand alone", body:`<p>An interjection isn't grammatically tied to the rest of the sentence. Take it out and the sentence still works.</p>
+      <div class="ex">${w("Yikes")}, the bus is leaving! → The bus is leaving!</div>`},
+    {h:"Same word, different job", body:`<p>A word's part of speech depends on its <strong>job</strong> in the sentence. Look at <em>well</em>:</p>
+      <ul class="cols">
+        <li><span class="lab">Interjection</span>${w("Well")}, that was fun.</li>
+        <li><span class="lab">Adverb</span>She sings ${w("well")}.</li>
+        <li><span class="lab">Noun</span>Water came from the ${w("well")}.</li>
+        <li><span class="lab">Adjective</span>I feel ${w("well")} today.</li>
+      </ul>
+      <p>This idea is the key to the final review lesson.</p>`}
+  ],
+  quiz:[
+    {t:"tap", prompt:"Tap the interjection.", s:"*Oops*, I spilled the paint!", hint:"Which word is a burst of feeling?", explain:'"Oops" shows a quick reaction to a mistake.'},
+    {t:"choice", prompt:"Which word is an interjection?", options:["Hooray","happy","hurry","house"], a:0, hint:"Which word could you shout by itself?", explain:'"Hooray!" shows a burst of joy.'},
+    {t:"choice", prompt:"Which sentence punctuates a strong interjection best?", options:["Wow! What a goal.","Wow what a goal.","Wow; what a goal."], a:0, hint:"Strong feelings get a strong punctuation mark.", explain:"A strong interjection is followed by an exclamation point."},
+    {t:"choice", prompt:'In "**Well**, I guess we can try," what is **well**?', options:["noun","adverb","interjection"], a:2, hint:"It's at the start, followed by a comma, and you could remove it.", explain:'Here "well" is a mild interjection. Remove it and the sentence still works.'},
+    {t:"tap", prompt:"Tap the 2 interjections.", s:"*Hmm*, this map looks wrong. *Uh-oh*, we are lost!", hint:"Look at the start of each sentence.", explain:"Hmm and Uh-oh are interjections."},
+    {t:"choice", prompt:"Which interjection best shows frustration?", options:["Hooray","Ugh","Yum","Bravo"], a:1, hint:"Which one would you say when your game crashes?", explain:'"Ugh!" shows frustration or annoyance.'}
+  ]
+},
+{
+  id:"review", title:"Every Word Has a Job", tag:"Final review", letter:"★", color:"#374151",
+  badge:"Word Jobs Master", part:"word", builds:"All eight parts of speech",
+  test:"Find the verb first. Then ask who or what is doing it, and what each other word is doing.",
+  learn:[
+    {h:"The eight jobs", body:`<table class="recap">
+        <thead><tr><th scope="col">Part of speech</th><th scope="col">Its job</th><th scope="col">Example</th></tr></thead>
+        <tbody>
+        <tr><td>Noun</td><td>names a person, place, thing, or idea</td><td>library</td></tr>
+        <tr><td>Pronoun</td><td>stands in for a noun</td><td>they</td></tr>
+        <tr><td>Verb</td><td>shows action or being</td><td>explore, is</td></tr>
+        <tr><td>Adjective</td><td>describes a noun or pronoun</td><td>purple</td></tr>
+        <tr><td>Adverb</td><td>describes a verb, adjective, or adverb</td><td>quickly</td></tr>
+        <tr><td>Preposition</td><td>shows a relationship (often where/when)</td><td>under</td></tr>
+        <tr><td>Conjunction</td><td>joins words or ideas</td><td>and, because</td></tr>
+        <tr><td>Interjection</td><td>shows sudden feeling</td><td>Wow!</td></tr>
+        </tbody></table>`},
+    {h:"It's the job that counts", body:`<p>The same word can change part of speech depending on how it's used. Look at <em>light</em>:</p>
+      <ul class="cols">
+        <li><span class="lab">Noun</span>Turn on the ${w("light")}.</li>
+        <li><span class="lab">Verb</span>Please ${w("light")} the candle.</li>
+        <li><span class="lab">Adjective</span>a ${w("light")} backpack</li>
+      </ul>
+      <p>So never judge a word by itself. Look at its job in the sentence.</p>`},
+    {h:"A detective's strategy", body:`<ol>
+        <li><strong>Find the verb.</strong> What's happening or being?</li>
+        <li><strong>Find the doer.</strong> Who or what is doing it? (a noun or pronoun)</li>
+        <li><strong>Find the describers.</strong> Words describing nouns are adjectives. Words describing verbs and describers are adverbs.</li>
+        <li><strong>Find the connectors.</strong> Prepositions link to an object. Conjunctions join ideas.</li>
+        <li><strong>Any bursts of feeling?</strong> Interjections.</li>
+      </ol>
+      <p>Ready for the final challenge?</p>`}
+  ],
+  quiz:[
+    {t:"choice", prompt:'"We **play** in the park." What is **play**?', options:["noun","verb","adjective"], a:1, hint:"Is it something we do?", explain:'Here "play" is an action, so it is a verb.'},
+    {t:"choice", prompt:'"We watched a **play** at school." Now what is **play**?', options:["noun","verb","adjective"], a:0, hint:'Notice the "a" in front of it.', explain:'"A play" names a thing (a show), so here it is a noun.'},
+    {t:"choice", prompt:'"She ran **fast**." What is **fast**?', options:["adjective","adverb","verb"], a:1, hint:"What is fast describing: a noun or a verb?", explain:'"Fast" tells how she ran, so it describes a verb. It\'s an adverb here.'},
+    {t:"tap", part:"adverb", prompt:"Tap the adverb.", s:"The tiny kitten purred *softly*.", hint:"How did the kitten purr?", explain:'"Softly" describes how the kitten purred. "Tiny" is an adjective because it describes the kitten.'},
+    {t:"choice", prompt:'"Wow, she climbed **up** the ladder." What is **up**?', options:["preposition","adverb","verb"], a:0, hint:"Does it have an object after it?", explain:'"Up the ladder" is a prepositional phrase. Ladder is the object, so up is a preposition.'},
+    {t:"tap", part:"verb", prompt:"Tap the 2 verbs.", s:"Dad *cooked* while we *washed* the dishes.", hint:"Two people are each doing something.", explain:"Cooked and washed are action verbs. While is a conjunction joining the two ideas."},
+    {t:"choice", prompt:'Which sentence uses **light** as an adjective?', options:["Please light the fire.","The light is bright.","I carried a light box."], a:2, hint:"Which one describes a noun?", explain:'"A light box": light describes the box, so it is an adjective.'},
+    {t:"tap", part:"conjunction", prompt:"Tap the conjunction.", s:"I wanted to swim, *but* the pool was closed.", hint:"Which word joins the two ideas?", explain:'"But" joins two complete ideas, so it is a coordinating conjunction.'}
+  ]
+}
+];
+
+const BONUS = [
+  {id:"first", name:"First Step", desc:"Finish your first lesson.", icon:"1", test:s=>doneCount(s)>=1},
+  {id:"sharp", name:"Sharp Eye", desc:"Earn 3 stars on any lesson.", icon:"★", test:s=>LESSONS.some(l=>(s.l[l.id]||{}).stars===3)},
+  {id:"second", name:"Second Look", desc:"Replay a lesson you already finished.", icon:"↻", test:s=>s.replays>0},
+  {id:"half", name:"Halfway There", desc:"Finish 5 lessons.", icon:"5", test:s=>doneCount(s)>=5},
+  {id:"collector", name:"Star Collector", desc:"Earn 20 stars in total.", icon:"20", test:s=>starCount(s)>=20},
+  {id:"flawless", name:"Flawless", desc:"Earn 3 stars on every lesson.", icon:"✓", test:s=>LESSONS.every(l=>(s.l[l.id]||{}).stars===3)}
+];
+const BONUS_COLOR = "#8a5a00";
+
+/* ------------------------------------------------------------------ *
+ *  STATE & STORAGE (no personal data; this device only)               *
+ * ------------------------------------------------------------------ */
+const KEY = "wordjobs.v1";
+let storageOK = true;
+function blank(){ return {v:1, l:{}, replays:0, settings:{theme:"system", size:"normal", unlockAll:false}}; }
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return blank();
+    const s = JSON.parse(raw), b = blank();
+    return {v:1, l:(s.l && typeof s.l==="object")?s.l:{}, replays:+s.replays||0, settings:Object.assign(b.settings, s.settings||{})};
+  }catch(e){ storageOK = false; return blank(); }
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); storageOK = true; }
+  catch(e){ storageOK = false; }
+}
+let state = load();
+
+const doneCount = s => LESSONS.filter(l=>(s.l[l.id]||{}).done).length;
+const starCount = s => LESSONS.reduce((n,l)=>n+((s.l[l.id]||{}).stars||0),0);
+const isDone = id => !!(state.l[id]||{}).done;
+const isUnlocked = i => state.settings.unlockAll || i===0 || isDone(LESSONS[i-1].id);
+function earnedBadges(s){
+  const out = new Set();
+  LESSONS.forEach(l=>{ if((s.l[l.id]||{}).done) out.add("L:"+l.id); });
+  BONUS.forEach(b=>{ if(b.test(s)) out.add("B:"+b.id); });
+  return out;
+}
+
+/* ------------------------------------------------------------------ *
+ *  HELPERS                                                            *
+ * ------------------------------------------------------------------ */
+const $ = (sel,root=document) => root.querySelector(sel);
+const $$ = (sel,root=document) => Array.from(root.querySelectorAll(sel));
+const esc = s => String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+const plain = html => { const d=document.createElement("div"); d.innerHTML=html; return d.textContent.replace(/\s+/g," ").trim(); };
+const art = p => /^[aeiou]/i.test(p) ? "an" : "a";
+function starsHTML(n, big){
+  let s=""; for(let i=1;i<=3;i++) s += i<=n ? "★" : '<span class="off">★</span>';
+  return `<span class="stars${big?" big":""}" role="img" aria-label="${n} of 3 stars">${s}</span>`;
+}
+const canSpeak = "speechSynthesis" in window && typeof SpeechSynthesisUtterance!=="undefined";
+function speak(text){
+  if(!canSpeak) return;
+  try{
+    if(speechSynthesis.speaking){ speechSynthesis.cancel(); return; }
+    const u = new SpeechSynthesisUtterance(text); u.lang="en-US"; u.rate=.92;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function stopSpeaking(){ if(canSpeak){ try{ speechSynthesis.cancel(); }catch(e){} } }
+const speakBtn = () => canSpeak ? `<button type="button" class="btn small speak" data-speak>🔊<span>Read aloud</span></button>` : "";
+
+function applySettings(){
+  const r = document.documentElement, st = state.settings;
+  if(st.theme==="light"||st.theme==="dark") r.dataset.theme = st.theme; else delete r.dataset.theme;
+  if(st.size==="large") r.dataset.size="large"; else delete r.dataset.size;
+}
+
+const main = $("#main");
+function setView(html, title, nav, focusSel){
+  stopSpeaking();
+  main.innerHTML = html;
+  document.title = (title ? title+" · " : "") + "Word Jobs";
+  $$("nav.main a").forEach(a=>{ if(a.dataset.nav===nav) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  window.scrollTo(0,0);
+  const f = $(focusSel||"h1", main);
+  if(f){ f.setAttribute("tabindex","-1"); f.focus({preventScroll:true}); }
+}
+
+/* ------------------------------------------------------------------ *
+ *  HOME                                                               *
+ * ------------------------------------------------------------------ */
+function renderHome(){
+  const done = doneCount(state), total = LESSONS.length;
+  const nextIdx = LESSONS.findIndex((l,i)=>!isDone(l.id) && isUnlocked(i));
+  const next = nextIdx>=0 ? LESSONS[nextIdx] : null;
+  const badgeN = earnedBadges(state).size, badgeT = LESSONS.length + BONUS.length;
+  const cards = LESSONS.map((l,i)=>{
+    const p = state.l[l.id]||{}, open = isUnlocked(i);
+    let status;
+    if(p.done) status = `<span class="pill done">✓ Done</span>${starsHTML(p.stars||1)}`;
+    else if(open) status = `<span class="pill next">${i===nextIdx?"Up next":"Ready"}</span>`;
+    else status = `<span class="pill lock">🔒 Locked</span><span class="muted" style="font-weight:600">Finish ${esc(LESSONS[i-1].title)} first</span>`;
+    const inner = `<span class="num" aria-hidden="true">${i+1}</span><span><h3>Lesson ${i+1}: ${esc(l.title)}</h3><p>${esc(l.tag)}</p><span class="status">${status}</span></span>`;
+    return `<li>${open ? `<a class="lesson" style="--lc:${l.color}" href="#/lesson/${l.id}">${inner}</a>`
+                       : `<div class="lesson locked" style="--lc:${l.color}" aria-disabled="true">${inner}</div>`}</li>`;
+  }).join("");
+  setView(`
+    <section class="hero">
+      <div class="card">
+        <h1>Every word has a job</h1>
+        <p>In English, every word in a sentence is doing a job: naming, acting, describing, connecting. These nine short lessons teach you all eight jobs, one at a time. Each lesson builds on the one before.</p>
+        <div class="actions" style="margin-top:12px">
+          ${next ? `<a class="btn primary" href="#/lesson/${next.id}">${done?"Continue":"Start"}: ${esc(next.title)} →</a>`
+                 : `<a class="btn primary" href="#/badges">See your badges →</a>`}
+        </div>
+      </div>
+      <div class="card" aria-labelledby="prog-h">
+        <h2 id="prog-h" style="font-size:1.1rem">Your progress</h2>
+        <progress max="${total}" value="${done}" aria-label="Lessons finished">${done} of ${total}</progress>
+        <p class="muted" style="margin:.4em 0 1em">${done} of ${total} lessons finished</p>
+        <div class="stats">
+          <div class="stat"><b>${done}</b><span>lessons</span></div>
+          <div class="stat"><b>${starCount(state)}</b><span>stars of ${total*3}</span></div>
+          <div class="stat"><b>${badgeN}</b><span>badges of ${badgeT}</span></div>
+        </div>
+      </div>
+    </section>
+    <h2>Lessons</h2>
+    <ul class="grid">${cards}</ul>
+  `, "", "home");
+}
+
+/* ------------------------------------------------------------------ *
+ *  LESSON FLOW                                                        *
+ * ------------------------------------------------------------------ */
+let S = null; // current session
+
+function startLesson(id){
+  const idx = LESSONS.findIndex(l=>l.id===id);
+  if(idx<0){ location.hash="#/"; return; }
+  if(!isUnlocked(idx)){
+    setView(`<div class="card"><h1>That lesson is locked</h1><p>Finish <strong>${esc(LESSONS[idx-1].title)}</strong> first. Each lesson builds on the one before it.</p><div class="actions"><a class="btn primary" href="#/lesson/${LESSONS[idx-1].id}">Go to ${esc(LESSONS[idx-1].title)}</a><a class="btn" href="#/">All lessons</a></div></div>`, "Locked", "home");
+    return;
+  }
+  S = {lesson:LESSONS[idx], idx, page:0, qi:0, attempts:0, answered:false, first:[], sel:new Set()};
+  renderLearn();
+}
+
+function renderLearn(){
+  const L = S.lesson, pg = L.learn[S.page], n = L.learn.length;
+  const dots = L.learn.map((_,i)=>`<i class="${i<=S.page?"on":""}"></i>`).join("");
+  setView(`
+    <article class="card lesson-wrap" style="--lc:${L.color}">
+      <p class="crumb">Lesson ${S.idx+1} · ${esc(L.title)}</p>
+      <div class="dots" aria-hidden="true">${dots}</div>
+      <div class="qhead"><span class="qcount">Learn · page ${S.page+1} of ${n}</span>${speakBtn()}</div>
+      <h1>${esc(pg.h)}</h1>
+      ${S.page===0 && L.builds ? `<p class="builds">Builds on: ${esc(L.builds)}</p>` : ""}
+      <div id="learnbody">${pg.body}</div>
+      <div class="actions">
+        ${S.page>0 ? `<button type="button" class="btn" id="back">← Back</button>` : `<a class="btn" href="#/">← All lessons</a>`}
+        <span class="spacer"></span>
+        <button type="button" class="btn primary" id="fwd">${S.page<n-1 ? "Next →" : "Start practice →"}</button>
+      </div>
+    </article>`, L.title, "home");
+  const sp = $("[data-speak]"); if(sp) sp.onclick = ()=>speak(pg.h+". "+plain(pg.body));
+  const b = $("#back"); if(b) b.onclick = ()=>{ S.page--; renderLearn(); };
+  $("#fwd").onclick = ()=>{ if(S.page<n-1){ S.page++; renderLearn(); } else { S.qi=0; S.first=[]; renderQuestion(); } };
+}
+
+function parseSentence(s){
+  return s.split(" ").map(tok=>{
+    const m = tok.match(/^([^A-Za-z0-9*]*)(\*?)([A-Za-z0-9'’-]+)\*?([^A-Za-z0-9]*)$/);
+    if(!m) return {pre:"", word:tok, post:"", target:false};
+    return {pre:m[1], word:m[3], post:m[4], target:m[2]==="*"};
+  });
+}
+
+function renderQuestion(){
+  const L = S.lesson, q = L.quiz[S.qi], n = L.quiz.length;
+  S.attempts = 0; S.answered = false; S.sel = new Set();
+  let inter = "";
+  if(q.t==="tap"){
+    S.toks = parseSentence(q.s);
+    inter = `<div class="sentence" role="group" aria-labelledby="qh">${S.toks.map((t,i)=>
+        `<span class="tok">${esc(t.pre)}<button type="button" class="chip" data-i="${i}" aria-pressed="false">${esc(t.word)}</button>${esc(t.post)}</span>`).join(" ")}</div>
+      <p class="muted" style="font-size:.92rem;margin-top:8px">Tap a word to select it. Tap again to unselect.</p>
+      <div class="actions" id="checkwrap"><button type="button" class="btn primary" id="check">Check answer</button></div>`;
+  } else {
+    const two = q.options.every(o=>o.length<26);
+    inter = `<div class="options${two?" two":""}" role="group" aria-labelledby="qh">${q.options.map((o,i)=>
+        `<button type="button" class="opt" data-i="${i}"><span class="mk" aria-hidden="true">${String.fromCharCode(65+i)}</span><span>${fmt(o)}</span></button>`).join("")}</div>`;
+  }
+  setView(`
+    <article class="card lesson-wrap" style="--lc:${L.color}">
+      <p class="crumb">Lesson ${S.idx+1} · ${esc(L.title)} · Practice</p>
+      <h1 class="sr-only">${esc(L.title)} practice</h1>
+      <div class="qhead"><span class="qcount">Question ${S.qi+1} of ${n}</span>${speakBtn()}</div>
+      <progress max="${n}" value="${S.qi}" aria-label="Practice progress">${S.qi} of ${n}</progress>
+      <h2 id="qh" style="margin-top:16px">${fmt(q.prompt)}</h2>
+      ${inter}
+      <div id="fb" class="feedback" role="status" aria-live="polite"></div>
+      <div class="actions" id="nextwrap" hidden>
+        <span class="spacer"></span>
+        <button type="button" class="btn primary" id="next">${S.qi<n-1 ? "Next question →" : "See results →"}</button>
+      </div>
+    </article>`, L.title+" practice", "home", "#qh");
+
+  const sp = $("[data-speak]");
+  if(sp) sp.onclick = ()=>speak(plain(fmt(q.prompt)) + ". " + (q.t==="tap" ? q.s.replace(/\*/g,"") : q.options.map((o,i)=>String.fromCharCode(65+i)+": "+o.replace(/\*/g,"")).join(". ")));
+  $("#next").onclick = ()=>{ S.qi++; if(S.qi>=n) finishLesson(); else renderQuestion(); };
+
+  if(q.t==="tap"){
+    $$(".chip").forEach(c=>c.onclick = ()=>{
+      if(S.answered) return;
+      const i = +c.dataset.i;
+      if(S.sel.has(i)){ S.sel.delete(i); c.setAttribute("aria-pressed","false"); }
+      else { S.sel.add(i); c.setAttribute("aria-pressed","true"); }
+      c.classList.remove("wrong");
+    });
+    $("#check").onclick = checkTap;
+  } else {
+    $$(".opt").forEach(b=>b.onclick = ()=>chooseOption(b));
+  }
+}
+
+function feedback(cls, html){
+  const fb = $("#fb");
+  fb.className = "feedback"; fb.innerHTML = "";
+  setTimeout(()=>{ fb.className = "feedback "+cls; fb.innerHTML = html; }, 60);
+}
+
+function checkTap(){
+  if(S.answered) return;
+  const L = S.lesson, q = L.quiz[S.qi], part = q.part || L.part;
+  const targets = S.toks.map((t,i)=>t.target?i:-1).filter(i=>i>=0);
+  if(S.sel.size===0){ feedback("info", `<p>Tap at least one word first, then check your answer.</p>`); return; }
+  const wrong = [...S.sel].filter(i=>!S.toks[i].target);
+  const found = targets.filter(i=>S.sel.has(i));
+  if(wrong.length===0 && found.length===targets.length){ return correct(q); }
+  S.attempts++;
+  $$(".chip").forEach(c=>c.classList.toggle("wrong", wrong.includes(+c.dataset.i)));
+  const parts = [];
+  if(wrong.length){
+    const names = wrong.map(i=>`"${esc(S.toks[i].word)}"`);
+    const list = names.length>1 ? names.slice(0,-1).join(", ")+" and "+names.slice(-1) : names[0];
+    parts.push(`${list} ${wrong.length>1?"are not":"is not"} ${art(part)} ${esc(part)} here. Tap ${wrong.length>1?"them":"it"} again to unselect.`);
+  }
+  if(found.length<targets.length) parts.push(`You've found ${found.length} of ${targets.length}. Keep looking!`);
+  feedback("bad", `<p><span class="v">✗ Not quite.</span> ${parts.join(" ")}</p><p><strong>Hint:</strong> ${esc(q.hint||L.test)}</p>`);
+}
+
+function chooseOption(b){
+  if(S.answered || b.getAttribute("aria-disabled")==="true") return;
+  const L = S.lesson, q = L.quiz[S.qi], i = +b.dataset.i;
+  if(i===q.a){ b.classList.add("right"); b.insertAdjacentHTML("beforeend",'<span class="sr-only"> (correct)</span>'); return correct(q); }
+  S.attempts++;
+  b.classList.add("wrong"); b.setAttribute("aria-disabled","true");
+  b.insertAdjacentHTML("beforeend",'<span class="sr-only"> (not correct)</span>');
+  $(".mk", b).textContent = "✗";
+  feedback("bad", `<p><span class="v">✗ Not quite. Try again.</span></p><p><strong>Hint:</strong> ${esc(q.hint||L.test)}</p>`);
+}
+
+const PRAISE = ["Correct!","Nice work!","That's right!","Exactly!","Spot on!"];
+function correct(q){
+  S.answered = true;
+  S.first[S.qi] = S.attempts===0;
+  if(q.t==="tap"){
+    $$(".chip").forEach(c=>{
+      const i = +c.dataset.i; c.setAttribute("aria-disabled","true"); c.classList.remove("wrong");
+      if(S.toks[i].target){ c.classList.add("found"); c.removeAttribute("aria-pressed"); }
+      else c.setAttribute("aria-pressed","false");
+    });
+    const cw = $("#checkwrap"); if(cw) cw.hidden = true;
+  } else {
+    $$(".opt").forEach(o=>o.setAttribute("aria-disabled","true"));
+    const r = $(".opt.right .mk"); if(r) r.textContent = "✓";
+  }
+  const word = S.attempts===0 ? PRAISE[S.qi % PRAISE.length] : "Got it!";
+  feedback("ok", `<p><span class="v">✓ ${word}</span> ${fmt(q.explain)}</p>`);
+  $("#nextwrap").hidden = false;
+  setTimeout(()=>$("#next").focus({preventScroll:false}), 80);
+}
+
+function finishLesson(){
+  const L = S.lesson, n = L.quiz.length;
+  const firstRight = S.first.filter(Boolean).length;
+  const ratio = firstRight / n;
+  const stars = ratio===1 ? 3 : ratio>=0.7 ? 2 : 1;
+  const before = earnedBadges(state);
+  const prev = state.l[L.id];
+  if(prev && prev.done) state.replays = (state.replays||0)+1;
+  const best = Math.max(stars, (prev&&prev.stars)||0);
+  state.l[L.id] = {done:true, stars:best};
+  save();
+  const after = earnedBadges(state);
+  const fresh = [...after].filter(b=>!before.has(b));
+  const nextL = LESSONS[S.idx+1];
+  const msg = stars===3 ? "Every answer right on the first try. Excellent!"
+            : stars===2 ? "Strong work. Try again any time to go for 3 stars."
+            : "You finished it, and that's what counts. A replay can earn more stars.";
+  setView(`
+    <article class="card result lesson-wrap" style="--lc:${L.color}">
+      <p class="crumb">Lesson ${S.idx+1} · ${esc(L.title)}</p>
+      <h1>Lesson complete!</h1>
+      <div class="pop">${starsHTML(stars,true)}</div>
+      <p><strong>${firstRight} of ${n}</strong> right on the first try. ${msg}</p>
+      ${best>stars ? `<p class="muted">Your best on this lesson is still ${best} stars.</p>` : ""}
+      ${fresh.length ? `<div class="newbadges"><h2 style="font-size:1.15rem">New badge${fresh.length>1?"s":""} earned</h2><ul class="badges" style="grid-template-columns:1fr">${fresh.map(id=>badgeCard(id,true)).join("")}</ul></div>` : ""}
+      <div class="actions" style="justify-content:center">
+        ${nextL ? `<a class="btn primary" href="#/lesson/${nextL.id}">Next: ${esc(nextL.title)} →</a>` : `<a class="btn primary" href="#/badges">See all your badges →</a>`}
+        <button type="button" class="btn" id="again">Try again</button>
+        <a class="btn" href="#/">All lessons</a>
+      </div>
+    </article>`, "Lesson complete", "home");
+  $("#again").onclick = ()=>startLesson(L.id);
+}
+
+/* ------------------------------------------------------------------ *
+ *  BADGES                                                             *
+ * ------------------------------------------------------------------ */
+function badgeCard(id, earned){
+  let name, desc, icon, color;
+  if(id.startsWith("L:")){
+    const l = LESSONS.find(x=>x.id===id.slice(2));
+    name = l.badge; desc = `Finish the ${l.title} lesson.`; icon = l.letter; color = l.color;
+  } else {
+    const b = BONUS.find(x=>x.id===id.slice(2));
+    name = b.name; desc = b.desc; icon = b.icon; color = BONUS_COLOR;
+  }
+  return `<li class="badge ${earned?"yes":"no"}" style="--lc:${color}">
+    <span class="bic${earned?" pop":""}" aria-hidden="true">${esc(icon)}</span>
+    <span><span class="state">${earned?"Earned":"Not yet"}</span><h3>${esc(name)}</h3><p>${esc(desc)}</p></span></li>`;
+}
+function renderBadges(){
+  const got = earnedBadges(state);
+  const lessonB = LESSONS.map(l=>badgeCard("L:"+l.id, got.has("L:"+l.id))).join("");
+  const bonusB = BONUS.map(b=>badgeCard("B:"+b.id, got.has("B:"+b.id))).join("");
+  setView(`
+    <h1>Badges</h1>
+    <p>You have <strong>${got.size}</strong> of ${LESSONS.length+BONUS.length} badges and <strong>${starCount(state)}</strong> of ${LESSONS.length*3} stars.</p>
+    <h2>Lesson badges</h2>
+    <ul class="badges">${lessonB}</ul>
+    <h2 style="margin-top:28px">Bonus badges</h2>
+    <ul class="badges">${bonusB}</ul>
+  `, "Badges", "badges");
+}
+
+/* ------------------------------------------------------------------ *
+ *  SETTINGS                                                           *
+ * ------------------------------------------------------------------ */
+function progressCode(){
+  const data = {v:1, l:state.l, r:state.replays||0};
+  return "WJ1-" + btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+}
+function readCode(code){
+  code = (code||"").trim();
+  if(!code.startsWith("WJ1-")) throw new Error("bad");
+  const d = JSON.parse(decodeURIComponent(escape(atob(code.slice(4)))));
+  if(!d || typeof d.l!=="object") throw new Error("bad");
+  const clean = {};
+  LESSONS.forEach(l=>{
+    const x = d.l[l.id];
+    if(x && x.done){ const s = Math.min(3, Math.max(1, Math.round(+x.stars||1))); clean[l.id] = {done:true, stars:s}; }
+  });
+  return {l:clean, r:Math.max(0, +d.r||0)};
+}
+function renderSettings(){
+  const st = state.settings;
+  const radio = (name, val, label) => `<label><input type="radio" name="${name}" value="${val}" ${st[name]===val?"checked":""}> ${label}</label>`;
+  setView(`
+    <h1>Settings</h1>
+    <div class="stack">
+    <section class="card">
+      <h2>Display</h2>
+      <fieldset><legend>Colour theme</legend><div class="radio">${radio("theme","system","Match device")}${radio("theme","light","Light")}${radio("theme","dark","Dark")}</div></fieldset>
+      <fieldset><legend>Text size</legend><div class="radio">${radio("size","normal","Normal")}${radio("size","large","Larger")}</div></fieldset>
+      <label class="check"><input type="checkbox" id="unlock" ${st.unlockAll?"checked":""}> Open all lessons (skip the lesson order)</label>
+      <p class="muted" style="font-size:.92rem">Lessons are designed to be done in order, but a grown-up may want to open them all.</p>
+    </section>
+
+    <section class="card" aria-labelledby="move-h">
+      <h2 id="move-h">Move progress to another device</h2>
+      <p>Progress is saved only in this browser. To continue on another device, copy this code and paste it into Settings there. The code contains only lesson results and stars.</p>
+      <label class="block" for="mycode">Your progress code</label>
+      <textarea id="mycode" readonly>${esc(progressCode())}</textarea>
+      <div class="actions" style="margin-top:10px"><button type="button" class="btn small" id="copy">Copy code</button></div>
+      <label class="block" for="incode">Paste a code from another device</label>
+      <textarea id="incode" spellcheck="false" autocomplete="off"></textarea>
+      <div class="actions" style="margin-top:10px"><button type="button" class="btn small primary" id="load">Load progress</button></div>
+      <p class="muted" style="font-size:.92rem">Loading keeps the best result for each lesson, so nothing is lost.</p>
+      <div id="codemsg" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h2>Privacy</h2>
+      <p>Word Jobs collects no personal information. There are no accounts, names, ads, or tracking, and nothing is ever sent over the internet. Lesson results are stored only in this browser on this device${storageOK?"":" <strong>(this browser is not allowing saving right now, so progress will be lost when the page closes)</strong>"}.</p>
+      <h2 style="margin-top:20px">Start over</h2>
+      <p>This erases all lesson results, stars, and badges on this device.</p>
+      <button type="button" class="btn" id="reset">Reset all progress</button>
+    </section>
+    </div>
+  `, "Settings", "settings");
+
+  $$('input[name="theme"],input[name="size"]').forEach(r=>r.onchange = ()=>{ state.settings[r.name]=r.value; save(); applySettings(); });
+  $("#unlock").onchange = e=>{ state.settings.unlockAll = e.target.checked; save(); };
+  const msg = t => { const m=$("#codemsg"); m.textContent=""; setTimeout(()=>m.innerHTML=t,60); };
+  $("#copy").onclick = async ()=>{
+    const ta = $("#mycode");
+    try{ await navigator.clipboard.writeText(ta.value); msg("<p><strong>Copied.</strong></p>"); }
+    catch(e){ ta.focus(); ta.select(); try{ document.execCommand("copy"); msg("<p><strong>Copied.</strong></p>"); }catch(e2){ msg("<p>Select the code and copy it manually.</p>"); } }
+  };
+  $("#load").onclick = ()=>{
+    try{
+      const d = readCode($("#incode").value);
+      Object.entries(d.l).forEach(([id,x])=>{
+        const cur = state.l[id];
+        state.l[id] = {done:true, stars:Math.max(x.stars, (cur&&cur.stars)||0)};
+      });
+      state.replays = Math.max(state.replays||0, d.r);
+      save();
+      $("#mycode").value = progressCode();
+      msg(`<p><strong>Progress loaded.</strong> ${doneCount(state)} lessons are now finished on this device.</p>`);
+    }catch(e){ msg("<p><strong>That code didn't work.</strong> Check that you copied the whole thing, starting with WJ1-.</p>"); }
+  };
+  $("#reset").onclick = ()=>{
+    if(confirm("Erase all progress, stars, and badges on this device? This cannot be undone.")){
+      const keep = state.settings; state = blank(); state.settings = keep; save();
+      location.hash = "#/";
+    }
+  };
+}
+
+/* ------------------------------------------------------------------ *
+ *  ROUTER                                                             *
+ * ------------------------------------------------------------------ */
+function route(){
+  const parts = (location.hash.replace(/^#\/?/,"")).split("/").filter(Boolean);
+  if(parts[0]==="lesson" && parts[1]) startLesson(parts[1]);
+  else if(parts[0]==="badges") renderBadges();
+  else if(parts[0]==="settings") renderSettings();
+  else renderHome();
+}
+window.addEventListener("hashchange", route);
+applySettings();
+route();
+</script>
+</body>
+</html>

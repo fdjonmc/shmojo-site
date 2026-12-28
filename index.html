@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shmojo · Learning Games</title>
+<meta name="description" content="Fun, interactive games for building reading, math and English grammar skills.">
+<meta name="theme-color" content="#5b3fd6">
+<style>
+:root{--bg:#fbf6ec;--surface:#ffffff;--ink:#1d1b2f;--muted:#55516b;--border:#d9d3e8;--primary:#5b3fd6;--primary-deep:#3f2a9e;--accent:#ff9a52}
+@media (prefers-color-scheme: dark){:root{--bg:#15131f;--surface:#211e2f;--ink:#f3f1fb;--muted:#bdb8d2;--border:#3d3856;--primary:#a995ff;--primary-deep:#7c66e0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:1.05rem;line-height:1.5;min-height:100vh}
+header,main,footer{max-width:960px;margin:0 auto;padding-left:18px;padding-right:18px}
+header{padding-top:32px}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);margin:0 0 .2em;line-height:1.15}
+header p{color:var(--muted);margin:0;max-width:60ch}
+h2{font-size:1.2rem;margin:34px 0 12px}
+.grid{list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.game{display:flex;flex-direction:column;gap:6px;height:100%;background:var(--surface);border:2px solid var(--border);border-radius:20px;padding:18px;text-decoration:none;color:inherit;box-shadow:0 4px 0 var(--border);min-height:150px}
+.game:hover,.game:focus-visible{border-color:var(--primary)}
+.game .em{font-size:2.1rem;line-height:1}
+.game b{font-size:1.12rem}
+.game span{color:var(--muted);font-size:.95rem}
+.game .tag{margin-top:auto;font-weight:800;color:var(--primary);font-size:.9rem}
+footer{padding-top:24px;padding-bottom:40px;color:var(--muted);font-size:.9rem}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Learning Games 🎮</h1>
+  <p>Pick a game and start playing. Each one helps you build a skill, one step at a time.</p>
+</header>
+
+<main>
+  <h2>Grammar</h2>
+  <ul class="grid">
+    <li><a class="game" href="grammar/diagram-quest-v2.html"><span class="em" aria-hidden="true">✏️</span><b>Diagram Quest 2</b><span>Spot parts of speech and diagram sentences, one lesson at a time.</span><span class="tag">Play →</span></a></li>
+    <li><a class="game" href="grammar/diagram-quest.html"><span class="em" aria-hidden="true">🦴</span><b>Diagram Quest (classic)</b><span>The original sentence-diagramming lessons.</span><span class="tag">Play →</span></a></li>
+    <li><a class="game" href="grammar/word-jobs.html"><span class="em" aria-hidden="true">🔎</span><b>Word Jobs</b><span>Nine short lessons on the English parts of speech.</span><span class="tag">Play →</span></a></li>
+    <li><a class="game" href="grammar/punctuation-patrol.html"><span class="em" aria-hidden="true">🚦</span><b>Punctuation Patrol</b><span>Learn where periods, commas, and capital letters go, one lesson at a time.</span><span class="tag">Play →</span></a></li>
+  </ul>
+
+  <h2>Spelling</h2>
+  <ul class="grid">
+    <li><a class="game" href="spelling/spell-quest.html"><span class="em" aria-hidden="true">🐉</span><b>Spell Quest</b><span>A spelling adventure from Grade 1 up to Grade 6.</span><span class="tag">Play →</span></a></li>
+  </ul>
+
+  <h2>Math &amp; Science</h2>
+  <ul class="grid">
+    <li><a class="game" href="candy/candy-lab.html"><span class="em" aria-hidden="true">🍭</span><b>Candy Lab</b><span>Run a candy shop and learn how sugar and temperature work.</span><span class="tag">Play →</span></a></li>
+  </ul>
+
+  <h2>Reading</h2>
+  <ul class="grid">
+    <li><a class="game" href="wnba/court-legends.html"><span class="em" aria-hidden="true">🏀</span><b>Court Legends</b><span>A research challenge about three great women in basketball.</span><span class="tag">Play →</span></a></li>
+  </ul>
+</main>
+
+<footer>
+  <p>No accounts, no ads, no tracking. Progress is saved only on the device you play on.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Court Legends: a research challenge about three great women in basketball.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16181c" media="(prefers-color-scheme: dark)">
+<title>Court Legends</title>
+<style>
+:root{
+  --bg:#f7f3ec; --surface:#ffffff; --surface-2:#efe9de; --text:#1c1d21; --muted:#4d5159;
+  --border:#d3cbbd; --accent:#b4410f; --accent-text:#ffffff; --focus:#1f4fd1;
+  --ok:#17692f; --ok-bg:#e4f3e8; --bad:#a8231b; --bad-bg:#fbe9e7;
+  --shadow:0 1px 2px rgba(0,0,0,.06),0 6px 18px rgba(0,0,0,.06);
+  --radius:16px; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181c; --surface:#202329; --surface-2:#2b2f37; --text:#eef0f3; --muted:#bcc2cc;
+    --border:#454b57; --accent:#ffa36e; --accent-text:#1a0d05; --focus:#9db8ff;
+    --ok:#86dba1; --ok-bg:#1a3123; --bad:#ffa59b; --bad-bg:#3a1f1c;
+    --shadow:0 1px 2px rgba(0,0,0,.4); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181c; --surface:#202329; --surface-2:#2b2f37; --text:#eef0f3; --muted:#bcc2cc;
+  --border:#454b57; --accent:#ffa36e; --accent-text:#1a0d05; --focus:#9db8ff;
+  --ok:#86dba1; --ok-bg:#1a3123; --bad:#ffa59b; --bad-bg:#3a1f1c;
+  --shadow:0 1px 2px rgba(0,0,0,.4); color-scheme:dark;
+}
+:root[data-size="large"]{ font-size:118.75%; }
+
+*{ box-sizing:border-box; }
+[hidden]{ display:none !important; }
+html{ -webkit-text-size-adjust:100%; }
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  font-size:1.0625rem; line-height:1.55;
+  padding-left:env(safe-area-inset-left); padding-right:env(safe-area-inset-right);
+}
+a{ color:var(--accent); text-underline-offset:2px; }
+button,input,select,textarea{ font:inherit; color:inherit; }
+button{ touch-action:manipulation; cursor:pointer; }
+:focus-visible{ outline:3px solid var(--focus); outline-offset:3px; border-radius:6px; }
+.sr-only{ position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.skip{ position:absolute; left:16px; top:-60px; background:var(--accent); color:var(--accent-text); padding:10px 16px; border-radius:10px; z-index:10; text-decoration:none; font-weight:700; }
+.skip:focus{ top:10px; }
+
+header.top{ position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--border); }
+.bar{ max-width:980px; margin:0 auto; padding:8px 16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.brand{ display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font-weight:800; font-size:1.15rem; min-height:44px; }
+.logo{ width:36px; height:36px; flex:none; }
+nav.main{ margin-left:auto; display:flex; gap:4px; }
+nav.main a{ display:inline-flex; align-items:center; min-height:44px; padding:0 12px; border-radius:10px; text-decoration:none; color:var(--text); font-weight:600; }
+nav.main a[aria-current="page"]{ background:var(--surface-2); box-shadow:inset 0 -3px 0 var(--accent); }
+nav.main a:hover{ background:var(--surface-2); }
+
+main{ max-width:980px; margin:0 auto; padding:20px 16px 64px; }
+main:focus{ outline:none; }
+h1{ font-size:clamp(1.6rem,4.8vw,2.3rem); line-height:1.2; margin:.2em 0 .4em; }
+h2{ font-size:clamp(1.2rem,3.4vw,1.45rem); line-height:1.3; margin:.2em 0 .5em; }
+h3{ font-size:1.1rem; margin:.2em 0 .4em; }
+h1:focus,h2:focus{ outline:none; }
+p{ margin:.5em 0 .8em; }
+.muted{ color:var(--muted); }
+.small{ font-size:.92rem; }
+.card{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:clamp(16px,3.5vw,26px); }
+.stack > * + *{ margin-top:16px; }
+
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 20px; border-radius:12px; border:2px solid var(--border); background:var(--surface); font-weight:700; text-decoration:none; color:var(--text); text-align:center; }
+.btn:hover{ background:var(--surface-2); }
+.btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--accent-text); }
+.btn.primary:hover{ filter:brightness(1.08); }
+.btn.small{ min-height:44px; padding:6px 14px; font-size:.95rem; }
+.actions{ display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; align-items:center; }
+.actions .spacer{ flex:1; }
+
+/* home */
+.hero{ display:grid; gap:16px; grid-template-columns:1fr; margin-bottom:24px; }
+@media (min-width:740px){ .hero{ grid-template-columns:1.4fr 1fr; align-items:stretch; } }
+.stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center; }
+.stat b{ display:block; font-size:1.6rem; line-height:1.1; }
+.stat span{ font-size:.85rem; color:var(--muted); }
+progress{ width:100%; height:14px; appearance:none; -webkit-appearance:none; border:none; border-radius:99px; background:var(--surface-2); overflow:hidden; }
+progress::-webkit-progress-bar{ background:var(--surface-2); border-radius:99px; }
+progress::-webkit-progress-value{ background:var(--accent); border-radius:99px; }
+progress::-moz-progress-bar{ background:var(--accent); border-radius:99px; }
+.banner{ border:2px dashed var(--accent); border-radius:12px; padding:10px 14px; margin:0 0 16px; font-weight:600; }
+.grid{ list-style:none; padding:0; margin:0; display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); }
+.mission{ display:flex; gap:14px; align-items:flex-start; height:100%; text-decoration:none; color:var(--text); background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow); border-left:6px solid var(--lc); }
+a.mission:hover{ transform:translateY(-1px); }
+.mission.locked{ opacity:.8; border-left-color:var(--border); box-shadow:none; }
+.mission h3{ margin:0; }
+.mission p{ margin:2px 0 6px; font-size:.95rem; color:var(--muted); }
+.num{ flex:none; width:48px; height:48px; border-radius:12px; display:grid; place-items:center; font-weight:800; background:var(--lc); color:#fff; overflow:hidden; }
+.num img{ width:100%; height:100%; object-fit:cover; }
+.locked .num{ filter:grayscale(1); opacity:.7; }
+.status{ font-size:.9rem; font-weight:700; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.pill{ display:inline-block; padding:2px 10px; border-radius:99px; font-size:.82rem; font-weight:700; border:1.5px solid currentColor; }
+.pill.done{ color:var(--ok); }
+.pill.next{ color:var(--accent); }
+.pill.lock{ color:var(--muted); }
+
+/* mission page */
+.crumb{ font-size:.92rem; color:var(--muted); font-weight:600; margin:0 0 4px; }
+.page-top{ border-top:6px solid var(--lc); }
+.player-hero{ display:grid; gap:18px; grid-template-columns:1fr; align-items:start; }
+@media (min-width:720px){ .player-hero{ grid-template-columns:minmax(220px,300px) 1fr; } }
+figure.photo{ margin:0; }
+.photo .frame{ aspect-ratio:4/5; border-radius:14px; overflow:hidden; background:var(--surface-2); display:grid; place-items:center; border:1px solid var(--border); }
+.photo img{ width:100%; height:100%; object-fit:cover; object-position:center 20%; display:block; }
+.photo .ph{ font-size:3rem; font-weight:900; color:var(--muted); }
+.photo figcaption{ font-size:.82rem; color:var(--muted); margin-top:6px; }
+.tagline{ font-size:1.1rem; font-weight:700; color:var(--muted); margin-top:-.2em; }
+dl.facts{ display:grid; grid-template-columns:auto 1fr; gap:6px 14px; margin:12px 0 0; }
+dl.facts dt{ font-weight:800; font-size:.88rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); padding-top:2px; }
+dl.facts dd{ margin:0; }
+.story p{ max-width:68ch; }
+.mystery{ border:2px dashed var(--lc); border-radius:12px; padding:12px 16px; margin:14px 0; }
+.req{ list-style:none; padding:0; margin:8px 0 0; display:grid; gap:6px; }
+.req li{ display:flex; gap:10px; align-items:flex-start; }
+.req .mk{ flex:none; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; font-size:.8rem; font-weight:900; border:2px solid var(--border); color:var(--muted); }
+.req li.met .mk{ background:var(--ok); border-color:var(--ok); color:var(--surface); }
+.section-h{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+.section-h .muted{ font-size:.92rem; font-weight:600; }
+
+/* resources */
+.res{ list-style:none; padding:0; margin:0; display:grid; gap:10px; grid-template-columns:1fr; }
+@media (min-width:600px){ .res{ grid-template-columns:1fr 1fr; } }
+.res a{ display:flex; gap:12px; align-items:center; min-height:64px; padding:10px 14px; border:2px solid var(--border); border-radius:12px; background:var(--surface); text-decoration:none; color:var(--text); }
+.res a:hover{ border-color:var(--lc); }
+.res .ic{ flex:none; width:40px; height:40px; border-radius:10px; display:grid; place-items:center; font-weight:900; background:var(--surface-2); color:var(--muted); font-size:.9rem; }
+.res a.seen .ic{ background:var(--ok); color:var(--surface); }
+.res b{ display:block; }
+.res .d{ font-size:.88rem; color:var(--muted); display:block; }
+.res .ext{ margin-left:auto; flex:none; font-size:.82rem; font-weight:700; color:var(--muted); }
+
+/* video */
+.video{ max-width:720px; border-radius:14px; overflow:hidden; border:1px solid var(--border); background:#000; aspect-ratio:16/9; position:relative; }
+.video iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+.vbtn{ position:absolute; inset:0; width:100%; height:100%; border:0; padding:0; background:#111 center/cover no-repeat; display:grid; place-items:center; }
+.vbtn .play{ display:flex; align-items:center; gap:10px; background:rgba(0,0,0,.78); color:#fff; padding:12px 20px; border-radius:99px; font-weight:800; font-size:1.05rem; }
+.vbtn .tri{ width:0; height:0; border-left:16px solid #fff; border-top:10px solid transparent; border-bottom:10px solid transparent; }
+.vmeta{ margin-top:8px; font-size:.92rem; }
+
+/* checklists */
+.checks{ list-style:none; padding:0; margin:8px 0 0; display:grid; gap:8px; }
+.check{ display:flex; align-items:flex-start; gap:12px; min-height:44px; padding:10px 14px; border:2px solid var(--border); border-radius:12px; background:var(--surface); cursor:pointer; }
+.check input{ width:24px; height:24px; margin:1px 0 0; flex:none; accent-color:var(--accent); }
+.check:has(input:checked){ border-color:var(--ok); background:var(--ok-bg); }
+.check .opt{ font-size:.82rem; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+
+/* quiz */
+.q{ margin-top:18px; }
+.q h3{ font-size:1.08rem; }
+.options{ display:grid; gap:10px; margin-top:8px; grid-template-columns:1fr; }
+@media (min-width:600px){ .options.two{ grid-template-columns:1fr 1fr; } }
+.optb{ text-align:left; min-height:52px; padding:10px 16px; border:2px solid var(--border); border-radius:12px; background:var(--surface); display:flex; gap:10px; align-items:center; }
+.optb:hover{ border-color:var(--lc); }
+.optb .mk{ flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:.85rem; background:var(--surface-2); color:var(--muted); }
+.optb.wrong{ border-style:dashed; border-color:var(--bad); background:var(--bad-bg); }
+.optb.wrong .mk{ background:var(--bad); color:var(--surface); }
+.optb.right{ border-color:var(--ok); background:var(--ok-bg); font-weight:700; }
+.optb.right .mk{ background:var(--ok); color:var(--surface); }
+.optb[aria-disabled="true"]{ cursor:default; }
+.feedback{ margin-top:10px; border-radius:12px; }
+.feedback:empty{ display:none; }
+.feedback.ok{ background:var(--ok-bg); border:2px solid var(--ok); padding:10px 14px; }
+.feedback.bad{ background:var(--bad-bg); border:2px solid var(--bad); padding:10px 14px; }
+.feedback p{ margin:.2em 0; }
+.feedback .v{ font-weight:800; }
+.feedback.ok .v{ color:var(--ok); }
+.feedback.bad .v{ color:var(--bad); }
+
+.done-box{ text-align:center; }
+.steps{ padding-left:1.3em; }
+.steps li{ margin:.35em 0; }
+.how{ display:grid; gap:12px; grid-template-columns:1fr; }
+@media (min-width:720px){ .how{ grid-template-columns:repeat(3,1fr); } }
+.how .card{ box-shadow:none; }
+kbd{ font-family:inherit; font-weight:700; border:1.5px solid var(--border); border-bottom-width:3px; border-radius:6px; padding:0 6px; background:var(--surface-2); white-space:nowrap; }
+
+/* badges */
+.badges{ list-style:none; padding:0; margin:0; display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); }
+.badge{ display:flex; gap:12px; align-items:center; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:12px 14px; text-align:left; }
+.bic{ flex:none; width:58px; height:58px; border-radius:50%; display:grid; place-items:center; font-weight:900; font-size:1.2rem; color:#fff; background:var(--lc); box-shadow:inset 0 0 0 4px rgba(255,255,255,.35), 0 0 0 3px var(--lc); }
+.badge.no .bic{ background:var(--surface-2); color:var(--muted); box-shadow:inset 0 0 0 2px var(--border); }
+.badge h3{ margin:0; font-size:1rem; }
+.badge p{ margin:2px 0 0; font-size:.88rem; color:var(--muted); }
+.badge .state{ font-size:.8rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em; }
+.badge.yes .state{ color:var(--ok); }
+.badge.no .state{ color:var(--muted); }
+.newbadges{ margin:18px auto 0; max-width:520px; }
+.newbadges .badge{ border-width:2px; }
+
+/* toast */
+.toast{ position:fixed; left:50%; bottom:calc(16px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:20; width:min(440px, calc(100% - 32px)); }
+.toast .badge{ border-width:2px; box-shadow:0 10px 30px rgba(0,0,0,.25); }
+
+/* settings */
+fieldset{ border:1px solid var(--border); border-radius:12px; padding:12px 16px 14px; margin:0 0 16px; }
+legend{ font-weight:800; padding:0 6px; }
+.radio{ display:flex; flex-wrap:wrap; gap:8px; }
+.radio label{ display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:4px 14px 4px 10px; border:2px solid var(--border); border-radius:10px; cursor:pointer; background:var(--surface); }
+.radio input{ width:22px; height:22px; accent-color:var(--accent); margin:0; }
+.radio label:has(input:checked){ border-color:var(--accent); }
+textarea{ width:100%; min-height:90px; padding:10px 12px; border:2px solid var(--border); border-radius:10px; background:var(--surface); font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.9rem; word-break:break-all; }
+label.block{ display:block; font-weight:700; margin:12px 0 6px; }
+footer.foot{ max-width:980px; margin:0 auto; padding:0 16px 32px; font-size:.88rem; color:var(--muted); }
+
+@media (prefers-reduced-motion: no-preference){
+  a.mission,.btn,.optb,.res a{ transition:transform .12s ease, background-color .12s ease, border-color .12s ease; }
+  .pop{ animation:pop .45s ease-out both; }
+  @keyframes pop{ 0%{ transform:scale(.6); opacity:0 } 70%{ transform:scale(1.08); opacity:1 } 100%{ transform:scale(1) } }
+}
+@media (max-width:480px){
+  nav.main a{ padding:0 8px; font-size:.95rem; }
+  .brand .full{ display:none; }
+  dl.facts{ grid-template-columns:1fr; gap:0 0; }
+  dl.facts dd{ margin-bottom:8px; }
+}
+@media (forced-colors: active){
+  .optb.wrong{ border:3px dashed GrayText; }
+  .optb.right, .res a.seen, .check:has(input:checked){ border:3px solid Highlight; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#/">
+      <svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="#d9541a"/><path d="M2 18h32M18 2v32M7 7c5 5 5 17 0 22M29 7c-5 5-5 17 0 22" fill="none" stroke="#1c1d21" stroke-width="2"/></svg>
+      <span>Court Legends</span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#/" data-nav="home">Missions</a>
+      <a href="#/badges" data-nav="badges">Badges</a>
+      <a href="#/settings" data-nav="settings">Settings</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <noscript><div class="card"><h1>Court Legends needs JavaScript</h1><p>Please open this file in a web browser such as Safari, Chrome, Edge or Firefox with JavaScript turned on.</p></div></noscript>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<footer class="foot"><p>Court Legends saves progress only in this browser on this device. It collects no names, accounts or personal data. Photos come from Wikimedia Commons and videos from YouTube, so you need an internet connection to see them.</p></footer>
+
+<script>
+"use strict";
+/* ------------------------------------------------------------------ *
+ *  CONTENT                                                            *
+ * ------------------------------------------------------------------ */
+const WM = "https://upload.wikimedia.org/wikipedia/commons/thumb/";
+function wmPhoto(hash, file, kiddleHash){
+  const enc = encodeURIComponent(file).replace(/'/g,"%27").replace(/\(/g,"%28").replace(/\)/g,"%29");
+  return {
+    src: `${WM}${hash}/${enc}/500px-${enc}`,
+    fallback: `https://kids.kiddle.co/images/thumb/${kiddleHash||hash}/${enc}/300px-${enc}`,
+    page: `https://commons.wikimedia.org/wiki/File:${enc}`
+  };
+}
+
+const PLAYERS = [
+{
+  id:"miller", name:"Cheryl Miller", short:"Cheryl", color:"#7c3aed", initials:"CM",
+  tag:"The pioneer", badge:"Pioneer Pro", badgeIcon:"CM",
+  photo: Object.assign(wmPhoto("5/5f","Cheryl_Miller_in_Final_Four_game_against_Tennessee.jpg"), {alt:"Cheryl Miller dribbling a basketball in a USC uniform during a 1986 college game.", caption:"Cheryl Miller playing for USC in 1986."}),
+  facts:[["Born","January 3, 1964, in Riverside, California"],["Position","Forward"],["Height","6 feet 2 inches"],["College","University of Southern California (USC)"],["Number","31"],["Famous for","Scoring 105 points in one high school game"]],
+  story:[
+    "Cheryl Miller grew up in a family of athletes in southern California. She played backyard basketball against her little brother Reggie, who later became an NBA star. In high school she was so good that she once scored <strong>105 points in a single game</strong>.",
+    "At USC she led her team to back-to-back college championships in 1983 and 1984, and was named the best player of the tournament both times. In 1984 she helped Team USA win an <strong>Olympic gold medal</strong> in Los Angeles. USC retired her number 31, the first time the school had done that for any basketball player, boy or girl.",
+    "Cheryl never stopped working in basketball. She became a coach, and in 1996 she became the first woman to work as an analyst on a nationally televised NBA game. She joined the Basketball Hall of Fame in 1995."
+  ],
+  mystery:"Cheryl Miller never played a single WNBA game, but she still has a big WNBA story. Use the research trail to find out why she didn't play, and what job she did in the WNBA instead.",
+  resources:[
+    {id:"m-kiddle", site:"Kiddle", title:"Cheryl Miller facts for kids", url:"https://kids.kiddle.co/Cheryl_Miller", ic:"K"},
+    {id:"m-brit", site:"Britannica Kids", title:"Cheryl Miller encyclopedia article", url:"https://kids.britannica.com/students/article/Miller-Cheryl/312509", ic:"B"},
+    {id:"m-hof", site:"Basketball Hall of Fame", title:"Cheryl Miller's Hall of Fame page", url:"https://www.hoophall.com/hall-of-famers/cheryl-miller/", ic:"HF"}
+  ],
+  video:{id:"LA53yhSFOpA", title:"Cheryl Miller remembers her 105-point game", channel:"The Rich Eisen Show"},
+  hunt:["Where she grew up and how she started playing","Her biggest wins, medals and records","Why she never played in the WNBA","What job she did in the WNBA","One surprising fun fact"],
+  quiz:[
+    {q:"Why didn't Cheryl Miller play in the WNBA?", o:["She decided to play baseball instead","Knee injuries ended her playing career before the WNBA started","She only played in Europe","She was too young"], a:1, hint:"The WNBA started in 1997. What happened to Cheryl's knees in the late 1980s?", ex:"Knee injuries stopped her playing career years before the WNBA began in 1997.", mystery:true},
+    {q:"What was Cheryl Miller's job in the WNBA?", o:["Referee","Team mascot","Head coach and general manager of the Phoenix Mercury","Owner of the Seattle Storm"], a:2, hint:"She led a team from the sidelines starting in 1997.", ex:"She coached and ran the Phoenix Mercury from 1997 to 2000, and led them to the 1998 WNBA Finals.", mystery:true},
+    {q:"How many points did Cheryl Miller score in one high school game?", o:["35","66","105","150"], a:2, hint:"It's more than 100!", ex:"She scored 105 points in a single high school game."},
+    {q:"What did Cheryl Miller win at the 1984 Olympics?", o:["A gold medal","A silver medal","A bronze medal"], a:0, hint:"Team USA came out on top in Los Angeles.", ex:"She helped Team USA win gold at the 1984 Olympics in Los Angeles."}
+  ]
+},
+{
+  id:"bird", name:"Sue Bird", short:"Sue", color:"#047857", initials:"SB",
+  tag:"The record-breaking point guard", badge:"Floor General", badgeIcon:"SB", birthday:[10,16],
+  photo: Object.assign(wmPhoto("b/b8","Bird-20180912_(cropped).jpg"), {alt:"Sue Bird in her Seattle Storm uniform during a 2018 game.", caption:"Sue Bird playing for the Seattle Storm in 2018."}),
+  facts:[["Born","October 16, 1980, in Syosset, New York"],["Position","Point guard"],["College","University of Connecticut (UConn)"],["WNBA team","Seattle Storm (2002 to 2022)"],["Number","10"],["Famous for","Most assists in WNBA history"]],
+  story:[
+    "Sue Bird grew up on Long Island, New York, and loved all kinds of sports. Besides basketball she played soccer and tennis and ran track. In high school she moved to a famous basketball school in Queens to play against tougher competition.",
+    "At UConn she won two college championships, in 2000 and 2002, and once made a game-winning shot right at the buzzer. The Seattle Storm picked her <strong>first overall</strong> in the 2002 WNBA draft, and she played for them for her whole career.",
+    "A point guard's job is to run the team and set up teammates, and nobody did it better: Sue retired as the WNBA's all-time leader in assists. She won four WNBA titles and <strong>five Olympic gold medals</strong>, and in 2025 she joined the Basketball Hall of Fame."
+  ],
+  mystery:"Sue Bird is the only WNBA player to win championships in three different decades. Find the years she won, and figure out which decades they were in.",
+  resources:[
+    {id:"b-kiddle", site:"Kiddle", title:"Sue Bird facts for kids", url:"https://kids.kiddle.co/Sue_Bird", ic:"K"},
+    {id:"b-wnba", site:"WNBA.com", title:"Sue Bird's official WNBA biography", url:"https://www.wnba.com/player/100720/sue-bird/bio", ic:"W"},
+    {id:"b-hof", site:"Basketball Hall of Fame", title:"Sue Bird's Hall of Fame page", url:"https://www.hoophall.com/hall-of-famers/sue-bird", ic:"HF"},
+    {id:"b-oly", site:"Olympics.com", title:"Sue Bird's Olympic medals", url:"https://www.olympics.com/en/athletes/sue-bird", ic:"O"}
+  ],
+  video:{id:"YeFiy1VgU_4", title:"Sue Bird's Hall of Fame speech", channel:"NBA"},
+  hunt:["Where she grew up and the sports she played","Her college and WNBA championships (with years)","Her Olympic gold medals","What a point guard does, and her assists record","One surprising fun fact"],
+  quiz:[
+    {q:"Sue Bird won WNBA championships in how many different decades?", o:["One","Two","Three","Four"], a:2, hint:"She won in 2004, 2010, 2018 and 2020. Count the decades: 2000s, 2010s, 2020s.", ex:"2004 (2000s), 2010 and 2018 (2010s), and 2020 (2020s): three decades!", mystery:true},
+    {q:"How many Olympic gold medals did Sue Bird win?", o:["One","Three","Five","Seven"], a:2, hint:"She went to the Olympics from 2004 to 2020.", ex:"She won five Olympic gold medals with Team USA."},
+    {q:"Which WNBA team did Sue Bird play for her whole career?", o:["Las Vegas Aces","Seattle Storm","Phoenix Mercury","New York Liberty"], a:1, hint:"Think of a rainy city in Washington State.", ex:"She played all of her WNBA seasons for the Seattle Storm."},
+    {q:"Sue Bird holds the WNBA record for the most career…", o:["Blocks","Rebounds","Assists"], a:2, hint:"A point guard's main job is passing to teammates who score.", ex:"An assist is a pass that leads to a basket. Sue has more than anyone in WNBA history."}
+  ]
+},
+{
+  id:"wilson", name:"A'ja Wilson", short:"A'ja", color:"#b91c1c", initials:"AW",
+  tag:"Today's superstar", badge:"MVP Hunter", badgeIcon:"AW",
+  photo: Object.assign(wmPhoto("0/04","A'ja_Wilson_(53756794398)_(cropped).jpg"), {alt:"A'ja Wilson in her Las Vegas Aces uniform in 2024.", caption:"A'ja Wilson with the Las Vegas Aces in 2024."}),
+  facts:[["Born","August 8, 1996, in Hopkins, South Carolina"],["Say it","AY-zhuh"],["Position","Center and forward"],["Height","6 feet 4 inches"],["College","University of South Carolina"],["WNBA team","Las Vegas Aces (2018 to today)"],["Number","22"]],
+  story:[
+    "A'ja Wilson grew up in South Carolina. Her dad played pro basketball in Europe, and she was named after his favorite song, \"Aja.\" Growing up she found out she has <strong>dyslexia</strong>, which makes reading harder. With help from her family she kept working, and today her foundation helps kids with dyslexia and speaks up against bullying.",
+    "She made her high school varsity team in eighth grade. At the University of South Carolina she led the team to its first national championship in 2017. The Las Vegas Aces picked her first overall in 2018, and she was named Rookie of the Year.",
+    "Since then she has won WNBA championships with the Aces and two Olympic gold medals. In October 2026 she won her <strong>fifth MVP award</strong>, the most in WNBA history, and became the first player ever to win it three years in a row."
+  ],
+  mystery:"A'ja Wilson made history this month. Find out what record she broke in October 2026, and check WNBA.com to see how the 2026 playoffs turned out for the Aces.",
+  resources:[
+    {id:"w-kiddle", site:"Kiddle", title:"A'ja Wilson facts for kids", url:"https://kids.kiddle.co/A'ja_Wilson", ic:"K"},
+    {id:"w-wnba", site:"WNBA.com", title:"A'ja Wilson's official player page", url:"https://www.wnba.com/player/1628932/aja-wilson", ic:"W"},
+    {id:"w-mvp", site:"WNBA.com", title:"News: A'ja Wilson wins a record fifth MVP", url:"https://www.wnba.com/news/wilson-named-2026-most-valuable-player", ic:"W"},
+    {id:"w-sc", site:"StudySC", title:"A'ja Wilson, a famous South Carolinian", url:"https://studysc.org/sc-people/aja-wilson", ic:"SC"}
+  ],
+  video:{id:"uwxD5ZLq_as", title:"A'ja Wilson's 38-point playoff game (2026)", channel:"ESPN"},
+  hunt:["Where she grew up, and how she got her name","A challenge she overcame growing up","Her college championship and WNBA draft","The record she broke in October 2026","One surprising fun fact"],
+  quiz:[
+    {q:"In October 2026, A'ja Wilson won her ___ MVP award, the most in WNBA history.", o:["second","third","fifth","tenth"], a:2, hint:"She won in 2020, 2022, 2024, 2025 and 2026. Count them!", ex:"Five MVP awards, and the first player ever to win three in a row.", mystery:true},
+    {q:"What challenge did A'ja Wilson face growing up?", o:["She was afraid of the ball","Dyslexia, which makes reading harder","She couldn't run fast"], a:1, hint:"Her foundation helps kids with the same challenge.", ex:"She has dyslexia. She worked hard with her family's support, and now helps other kids with it."},
+    {q:"A'ja Wilson was named after…", o:["A city","Her grandmother","A song","A famous coach"], a:2, hint:"It was her dad's favorite.", ex:"She was named after the song \"Aja,\" her father's favorite."},
+    {q:"Which college did A'ja Wilson lead to its first national championship?", o:["UConn","USC","South Carolina"], a:2, hint:"She stayed in her home state.", ex:"She led the University of South Carolina to the 2017 national championship."}
+  ]
+}
+];
+
+const SAFETY = [
+  "I will use the websites in this app, or ask a grown-up before visiting another one.",
+  "I will never type my name, school, address or photos into a website, and I won't sign up for anything.",
+  "I will skip comments, ads and pop-ups, and tell a grown-up if something feels strange or upsetting.",
+  "I will write my report in my own words."
+];
+
+const REPORT = [
+  {t:"A catchy title and my name", req:true},
+  {t:"Introduction (1 paragraph): which three players I wrote about, and why they're worth learning about", req:true},
+  {t:"A section for Cheryl Miller (2 to 3 paragraphs)", req:true},
+  {t:"A section for Sue Bird (2 to 3 paragraphs)", req:true},
+  {t:"A section for A'ja Wilson (2 to 3 paragraphs)", req:true},
+  {t:"Compare them (1 paragraph): how they're alike and different, and who I'd most like to meet", req:true},
+  {t:"Conclusion (1 paragraph): the most interesting thing I learned", req:true},
+  {t:"Sources: a list of the websites and videos I used", req:true},
+  {t:"Links or videos added after the paragraphs they go with", req:false},
+  {t:"An audio recording (1 to 2 minutes), like a TV announcer or a pretend interview", req:false},
+  {t:"I read my report out loud once to catch mistakes", req:true}
+];
+
+const MISSIONS = [
+  {id:"camp", title:"Training Camp", tag:"Safety rules and how to save links", color:"#1f4fd1", icon:"TC", badge:"Rookie", badgeIcon:"R"},
+  ...PLAYERS.map(p=>({id:p.id, title:p.name, tag:p.tag, color:p.color, icon:p.initials, player:p, badge:p.badge, badgeIcon:p.badgeIcon})),
+  {id:"report", title:"Write Your Report", tag:"Turn your research into a report", color:"#374151", icon:"✎", badge:"Star Reporter", badgeIcon:"★"}
+];
+const ALL_RES = PLAYERS.flatMap(p=>p.resources.map(r=>r.id));
+
+const BONUS = [
+  {id:"first", name:"First Click", desc:"Open your first research website.", icon:"1", test:s=>Object.keys(s.res).length>=1},
+  {id:"checker", name:"Fact Checker", desc:"Open 2 or more websites for the same player.", icon:"✓✓", test:s=>PLAYERS.some(p=>p.resources.filter(r=>s.res[r.id]).length>=2)},
+  {id:"scout", name:"Super Scout", desc:"Open every website in the app.", icon:"S", test:s=>ALL_RES.every(id=>s.res[id])},
+  {id:"film", name:"Film Room", desc:"Watch all three videos.", icon:"▶", test:s=>PLAYERS.every(p=>s.vid[p.id])},
+  {id:"mystery", name:"Mystery Solver", desc:"Solve all three player mysteries.", icon:"?", test:s=>PLAYERS.every(p=>(s.m[p.id]||{}).mystery)},
+  {id:"sharp", name:"Sharpshooter", desc:"Get every quick-check question right on the first try for one player.", icon:"◎", test:s=>PLAYERS.some(p=>(s.m[p.id]||{}).perfect)},
+  {id:"hof", name:"Hall of Famer", desc:"Finish all five missions.", icon:"HF", test:s=>MISSIONS.every(m=>(s.m[m.id]||{}).done)}
+];
+const BONUS_COLOR = "#8a5a00";
+
+/* ------------------------------------------------------------------ *
+ *  STATE & STORAGE (no personal data; this device only)               *
+ * ------------------------------------------------------------------ */
+const KEY = "courtlegends.v1";
+let storageOK = true;
+function blank(){ return {v:1, m:{}, res:{}, vid:{}, hunt:{}, safety:{}, report:{}, settings:{theme:"system", size:"normal", unlockAll:false}}; }
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return blank();
+    const s = JSON.parse(raw), b = blank();
+    ["m","res","vid","hunt","safety","report"].forEach(k=>{ if(s[k] && typeof s[k]==="object") b[k]=s[k]; });
+    Object.assign(b.settings, s.settings||{});
+    return b;
+  }catch(e){ storageOK = false; return blank(); }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); storageOK = true; }catch(e){ storageOK = false; } }
+let state = load();
+
+const mState = id => (state.m[id] = state.m[id] || {});
+const isDone = id => !!(state.m[id]||{}).done;
+function isUnlocked(id){
+  if(state.settings.unlockAll || id==="camp") return true;
+  if(id==="report") return PLAYERS.every(p=>isDone(p.id));
+  return isDone("camp");
+}
+function earned(s){
+  const out = new Set();
+  MISSIONS.forEach(m=>{ if((s.m[m.id]||{}).done) out.add("M:"+m.id); });
+  BONUS.forEach(b=>{ if(b.test(s)) out.add("B:"+b.id); });
+  return out;
+}
+const doneCount = () => MISSIONS.filter(m=>isDone(m.id)).length;
+const resCount = () => ALL_RES.filter(id=>state.res[id]).length;
+
+/* ------------------------------------------------------------------ *
+ *  HELPERS                                                            *
+ * ------------------------------------------------------------------ */
+const $ = (sel,root=document) => root.querySelector(sel);
+const $$ = (sel,root=document) => Array.from(root.querySelectorAll(sel));
+const esc = s => String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const main = $("#main");
+
+function applySettings(){
+  const r = document.documentElement, st = state.settings;
+  if(st.theme==="light"||st.theme==="dark") r.dataset.theme = st.theme; else delete r.dataset.theme;
+  if(st.size==="large") r.dataset.size="large"; else delete r.dataset.size;
+}
+function setView(html, title, nav, focusSel){
+  main.innerHTML = html;
+  document.title = (title ? title+" · " : "") + "Court Legends";
+  $$("nav.main a").forEach(a=>{ if(a.dataset.nav===nav) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  window.scrollTo(0,0);
+  const f = $(focusSel||"h1", main);
+  if(f){ f.setAttribute("tabindex","-1"); f.focus({preventScroll:true}); }
+  wirePhotos();
+}
+function wirePhotos(){
+  $$("img[data-fallback]").forEach(img=>{
+    img.onerror = ()=>{
+      if(img.dataset.fallback && img.src!==img.dataset.fallback){ img.src = img.dataset.fallback; img.dataset.fallback=""; }
+      else { const ph=document.createElement("span"); ph.className="ph"; ph.setAttribute("aria-hidden","true"); ph.textContent=img.dataset.initials||""; img.replaceWith(ph); }
+    };
+  });
+}
+function photoImg(p, cls){
+  return `<img ${cls?`class="${cls}"`:""} src="${esc(p.photo.src)}" data-fallback="${esc(p.photo.fallback)}" data-initials="${esc(p.initials)}" alt="${esc(p.photo.alt)}" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin">`;
+}
+
+/* badge award check + toast */
+let toastTimer = null;
+function commit(){
+  const before = earned(stateBefore);
+  save();
+  const after = earned(state);
+  const fresh = [...after].filter(b=>!before.has(b));
+  stateBefore = JSON.parse(JSON.stringify(state));
+  if(fresh.length) showToast(fresh);
+  return fresh;
+}
+let stateBefore = JSON.parse(JSON.stringify(state));
+function showToast(ids){
+  const t = $("#toast");
+  t.innerHTML = "";
+  setTimeout(()=>{
+    t.innerHTML = `<p class="sr-only">New badge earned:</p><ul class="badges" style="grid-template-columns:1fr">${ids.map(id=>badgeCard(id,true)).join("")}</ul>`;
+  },60);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{ t.innerHTML=""; }, 5000);
+}
+
+/* ------------------------------------------------------------------ *
+ *  HOME                                                               *
+ * ------------------------------------------------------------------ */
+function birthdayBanner(){
+  const d = new Date();
+  const p = PLAYERS.find(x=>x.birthday && x.birthday[0]===d.getMonth()+1 && x.birthday[1]===d.getDate());
+  return p ? `<p class="banner">🎂 Happy birthday, ${esc(p.name)}! She was born on this day in ${p.facts[0][1].match(/\d{4}/)[0]}. That's a fun fact for your report.</p>` : "";
+}
+function renderHome(){
+  const done = doneCount(), total = MISSIONS.length;
+  const next = MISSIONS.find(m=>!isDone(m.id) && isUnlocked(m.id));
+  const got = earned(state).size, bt = MISSIONS.length + BONUS.length;
+  const cards = MISSIONS.map((m,i)=>{
+    const open = isUnlocked(m.id), d = isDone(m.id);
+    let status;
+    if(d) status = `<span class="pill done">✓ Done</span>`;
+    else if(open) status = `<span class="pill next">${next && next.id===m.id ? "Up next" : "Ready"}</span>`;
+    else status = `<span class="pill lock">🔒 Locked</span><span class="muted" style="font-weight:600">${m.id==="report" ? "Finish all three players first" : "Finish Training Camp first"}</span>`;
+    const icon = m.player ? photoImg(m.player) : esc(m.icon);
+    const inner = `<span class="num" aria-hidden="true">${icon}</span><span><h3>Mission ${i+1}: ${esc(m.title)}</h3><p>${esc(m.tag)}</p><span class="status">${status}</span></span>`;
+    return `<li>${open ? `<a class="mission" style="--lc:${m.color}" href="#/m/${m.id}">${inner}</a>` : `<div class="mission locked" style="--lc:${m.color}">${inner}</div>`}</li>`;
+  }).join("");
+  setView(`
+    ${birthdayBanner()}
+    <section class="hero">
+      <div class="card">
+        <h1>You're the sports reporter</h1>
+        <p>Your assignment: research three of the greatest women in basketball history, then write a report that teaches your readers who they are and why they matter.</p>
+        <p class="muted">Start with Training Camp. Then research the three players in any order. Last, write your report.</p>
+        <div class="actions" style="margin-top:12px">
+          ${next ? `<a class="btn primary" href="#/m/${next.id}">${done?"Continue":"Start"}: ${esc(next.title)} →</a>` : `<a class="btn primary" href="#/badges">See your badges →</a>`}
+        </div>
+      </div>
+      <div class="card">
+        <h2 style="font-size:1.1rem">Your progress</h2>
+        <progress max="${total}" value="${done}" aria-label="Missions finished">${done} of ${total}</progress>
+        <p class="muted" style="margin:.4em 0 1em">${done} of ${total} missions finished</p>
+        <div class="stats">
+          <div class="stat"><b>${done}</b><span>missions</span></div>
+          <div class="stat"><b>${resCount()}</b><span>sites of ${ALL_RES.length}</span></div>
+          <div class="stat"><b>${got}</b><span>badges of ${bt}</span></div>
+        </div>
+      </div>
+    </section>
+    <h2>Missions</h2>
+    <ul class="grid">${cards}</ul>
+  `, "", "home");
+}
+
+/* ------------------------------------------------------------------ *
+ *  MISSION: TRAINING CAMP                                             *
+ * ------------------------------------------------------------------ */
+function renderCamp(){
+  const allOK = () => SAFETY.every((_,i)=>state.safety[i]);
+  const checks = SAFETY.map((t,i)=>`<li><label class="check"><input type="checkbox" data-i="${i}" ${state.safety[i]?"checked":""}><span>${esc(t)}</span></label></li>`).join("");
+  setView(`
+    <article class="card page-top stack" style="--lc:#1f4fd1">
+      <div>
+        <p class="crumb">Mission 1 · Training Camp</p>
+        <h1>Training Camp</h1>
+        <p>Every good reporter learns the rules before the game starts. Read this page, then check the four promises at the bottom to earn your <strong>Rookie</strong> badge.</p>
+      </div>
+
+      <section aria-labelledby="h-how">
+        <h2 id="h-how">How the challenge works</h2>
+        <ol class="steps">
+          <li>Open each player's mission. Read her story and player card.</li>
+          <li>Follow the <strong>research trail</strong>: open at least 2 websites for each player and take notes in your own words. Spend about 10 to 20 minutes on each player.</li>
+          <li>Watch the video, and use the <strong>fact hunt</strong> checklist to track what you've found.</li>
+          <li>Answer the <strong>quick check</strong> questions to finish the mission.</li>
+          <li>When all three players are done, write your report.</li>
+        </ol>
+        <p class="muted small">Every website you open and every video you watch can earn you bonus badges.</p>
+      </section>
+
+      <section aria-labelledby="h-links">
+        <h2 id="h-links">How to save a link (optional)</h2>
+        <p>Every web page has an address, also called a link or URL. You can paste it into your report so readers can visit the same page.</p>
+        <div class="how">
+          <div class="card"><h3>On a laptop</h3><ol class="steps"><li>Click once in the address bar at the top. The address turns blue.</li><li>Copy: <kbd>Ctrl</kbd> + <kbd>C</kbd> (Windows) or <kbd>⌘</kbd> + <kbd>C</kbd> (Mac).</li><li>Click in your report and paste: <kbd>Ctrl</kbd> + <kbd>V</kbd> or <kbd>⌘</kbd> + <kbd>V</kbd>.</li></ol></div>
+          <div class="card"><h3>On an iPad</h3><ol class="steps"><li>Tap the Share button (a square with an arrow pointing up).</li><li>Tap <strong>Copy</strong>.</li><li>In your report, touch and hold, then tap <strong>Paste</strong>.</li></ol></div>
+          <div class="card"><h3>On a phone</h3><ol class="steps"><li>Tap the Share button.</li><li>Tap <strong>Copy</strong> (or <strong>Copy link</strong>).</li><li>In your report, touch and hold, then tap <strong>Paste</strong>.</li></ol></div>
+        </div>
+        <p><strong>For a YouTube video:</strong> tap <strong>Share</strong> under the video, then <strong>Copy link</strong>.</p>
+        <h3>Picking a good video</h3>
+        <ul>
+          <li>It comes from an official channel, like the WNBA, the NBA, ESPN or the Olympics.</li>
+          <li>It is short, and it shows something you wrote about.</li>
+          <li>Watch the whole thing first. If you're not sure about it, ask a grown-up.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="h-safe">
+        <h2 id="h-safe">Your reporter promises</h2>
+        <p>Check all four to finish Training Camp.</p>
+        <ul class="checks">${checks}</ul>
+        <div id="campmsg" role="status" aria-live="polite"></div>
+      </section>
+
+      <div class="actions">
+        <a class="btn" href="#/">← All missions</a><span class="spacer"></span>
+        <a class="btn primary" id="go" href="#/m/miller" ${allOK()?"":"hidden"}>Start researching →</a>
+      </div>
+    </article>`, "Training Camp", "home");
+  $$(".checks input").forEach(cb=>cb.onchange = ()=>{
+    state.safety[cb.dataset.i] = cb.checked;
+    const ms = mState("camp"); const was = ms.done;
+    if(allOK()) ms.done = true;
+    commit();
+    $("#go").hidden = !allOK();
+    if(allOK() && !was){ $("#campmsg").innerHTML = `<p class="feedback ok"><span class="v">✓ Training Camp complete!</span> The player missions are now open.</p>`; }
+  });
+}
+
+/* ------------------------------------------------------------------ *
+ *  MISSION: PLAYER                                                    *
+ * ------------------------------------------------------------------ */
+const YT = id => `https://www.youtube.com/watch?v=${id}`;
+const isWeb = /^https?:$/.test(location.protocol);
+
+function reqs(p){
+  const ms = state.m[p.id]||{};
+  const opened = p.resources.filter(r=>state.res[r.id]).length;
+  return [
+    {t:`Open at least 2 research websites (${Math.min(opened,2)} of 2)`, met:opened>=2},
+    {t:"Answer all the quick-check questions", met:!!ms.quiz}
+  ];
+}
+function reqHTML(p){
+  return reqs(p).map(r=>`<li class="${r.met?"met":""}"><span class="mk" aria-hidden="true">${r.met?"✓":""}</span><span>${esc(r.t)}<span class="sr-only">${r.met?" (done)":" (not done yet)"}</span></span></li>`).join("");
+}
+function checkPlayerDone(p){
+  const ms = mState(p.id);
+  if(!ms.done && reqs(p).every(r=>r.met)){ ms.done = true; return true; }
+  return false;
+}
+
+function renderPlayer(p){
+  const idx = MISSIONS.findIndex(m=>m.id===p.id);
+  const ms = mState(p.id);
+  const qs = ms.qs || {};
+  const facts = p.facts.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
+  const res = p.resources.map(r=>`<li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" data-res="${r.id}" class="${state.res[r.id]?"seen":""}">
+      <span class="ic" aria-hidden="true">${state.res[r.id]?"✓":esc(r.ic)}</span>
+      <span><b>${esc(r.title)}</b><span class="d">${esc(r.site)}${state.res[r.id]?" · opened":""}</span></span>
+      <span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab${state.res[r.id]?", already opened":""})</span></a></li>`).join("");
+  const hunt = p.hunt.map((t,i)=>{ const k=p.id+":"+i; return `<li><label class="check"><input type="checkbox" data-hunt="${k}" ${state.hunt[k]?"checked":""}><span>${esc(t)}</span></label></li>`; }).join("");
+  const quiz = p.quiz.map((q,qi)=>{
+    const solved = qs[qi] && qs[qi].ok;
+    const two = q.o.every(o=>o.length<28);
+    return `<div class="q" data-q="${qi}">
+      <h3 id="q-${p.id}-${qi}">${qi+1}. ${esc(q.q)}${q.mystery?' <span class="pill next" style="font-size:.75rem">Mystery</span>':""}</h3>
+      <div class="options${two?" two":""}" role="group" aria-labelledby="q-${p.id}-${qi}">${q.o.map((o,oi)=>{
+        const right = solved && oi===q.a;
+        return `<button type="button" class="optb${right?" right":""}" data-o="${oi}" ${solved?'aria-disabled="true"':""}><span class="mk" aria-hidden="true">${right?"✓":String.fromCharCode(65+oi)}</span><span>${esc(o)}</span>${right?'<span class="sr-only"> (correct)</span>':""}</button>`;
+      }).join("")}</div>
+      <div class="feedback${solved?" ok":""}" role="status" aria-live="polite">${solved?`<p><span class="v">✓ Correct.</span> ${esc(q.ex)}</p>`:""}</div>
+    </div>`;
+  }).join("");
+  const v = p.video;
+  setView(`
+    <article class="card page-top stack" style="--lc:${p.color}">
+      <div class="player-hero">
+        <figure class="photo">
+          <div class="frame">${photoImg(p)}</div>
+          <figcaption>${esc(p.photo.caption)} Photo: <a href="${esc(p.photo.page)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</figcaption>
+        </figure>
+        <div>
+          <p class="crumb">Mission ${idx+1} · Player research</p>
+          <h1>${esc(p.name)}</h1>
+          <p class="tagline">${esc(p.tag)}</p>
+          <h2 class="sr-only">Player card</h2>
+          <dl class="facts">${facts}</dl>
+          <div class="card" style="box-shadow:none;margin-top:16px">
+            <h2 style="font-size:1.05rem;margin:0">To finish this mission</h2>
+            <ul class="req" id="req">${reqHTML(p)}</ul>
+          </div>
+        </div>
+      </div>
+
+      <section aria-labelledby="h-story" class="story">
+        <h2 id="h-story">Her story</h2>
+        ${p.story.map(s=>`<p>${s}</p>`).join("")}
+        <div class="mystery"><strong>🔍 Mystery to solve:</strong> ${esc(p.mystery)}</div>
+      </section>
+
+      <section aria-labelledby="h-trail">
+        <div class="section-h"><h2 id="h-trail">Research trail</h2><span class="muted" id="trailcount">${p.resources.filter(r=>state.res[r.id]).length} of ${p.resources.length} opened</span></div>
+        <p>These kid-friendly websites open in a new tab. Read them, take notes in your own words, then come back here.</p>
+        <ul class="res">${res}</ul>
+      </section>
+
+      <section aria-labelledby="h-video">
+        <h2 id="h-video">Watch</h2>
+        <div class="video" id="video">
+          <button type="button" class="vbtn" id="vplay" style="background-image:url('https://i.ytimg.com/vi/${v.id}/hqdefault.jpg')" aria-label="Play video: ${esc(v.title)}${isWeb?"":" (opens YouTube in a new tab)"}">
+            <span class="play"><span class="tri" aria-hidden="true"></span>${state.vid[p.id]?"Watch again":"Play video"}</span>
+          </button>
+        </div>
+        <p class="vmeta"><strong>${esc(v.title)}</strong> · ${esc(v.channel)} on YouTube · <a href="${YT(v.id)}" target="_blank" rel="noopener noreferrer" data-vid="1">Open on YouTube<span class="sr-only"> (opens in a new tab)</span></a></p>
+      </section>
+
+      <section aria-labelledby="h-hunt">
+        <h2 id="h-hunt">Fact hunt</h2>
+        <p>Check off each thing once you've written it in your notes.</p>
+        <ul class="checks">${hunt}</ul>
+      </section>
+
+      <section aria-labelledby="h-quiz">
+        <h2 id="h-quiz">Quick check</h2>
+        <p>Use what you learned. You can try again if you miss one.</p>
+        ${quiz}
+      </section>
+
+      <div id="donebox" role="status" aria-live="polite"></div>
+      <div class="actions">
+        <a class="btn" href="#/">← All missions</a><span class="spacer"></span>
+        ${nextLink(p.id)}
+      </div>
+    </article>`, p.name, "home");
+
+  // resources
+  $$("a[data-res]").forEach(a=>{
+    const mark = ()=>{
+      const id = a.dataset.res;
+      if(!state.res[id]){
+        state.res[id] = true;
+        a.classList.add("seen"); $(".ic",a).textContent="✓";
+        $(".d",a).textContent += " · opened";
+        $("#trailcount").textContent = `${p.resources.filter(r=>state.res[r.id]).length} of ${p.resources.length} opened`;
+        afterProgress(p);
+      }
+    };
+    a.addEventListener("click", mark);
+    a.addEventListener("auxclick", e=>{ if(e.button===1) mark(); });
+  });
+  // video
+  const markVid = ()=>{ if(!state.vid[p.id]){ state.vid[p.id]=true; afterProgress(p); } };
+  $("#vplay").onclick = ()=>{
+    markVid();
+    if(isWeb){
+      const f = document.createElement("iframe");
+      f.src = `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+      f.title = `${v.title} (YouTube video)`;
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      f.allowFullscreen = true;
+      $("#video").innerHTML = ""; $("#video").appendChild(f); f.focus();
+    } else {
+      window.open(YT(v.id), "_blank", "noopener");
+    }
+  };
+  $("a[data-vid]").addEventListener("click", markVid);
+  // hunt
+  $$("input[data-hunt]").forEach(cb=>cb.onchange = ()=>{ state.hunt[cb.dataset.hunt]=cb.checked; commit(); });
+  // quiz
+  $$(".q").forEach(box=>{
+    const qi = +box.dataset.q, q = p.quiz[qi];
+    $$(".optb", box).forEach(b=>b.onclick = ()=>{
+      if(b.getAttribute("aria-disabled")==="true") return;
+      const qsx = ms.qs = ms.qs || {};
+      const rec = qsx[qi] = qsx[qi] || {tries:0, ok:false};
+      if(rec.ok) return;
+      const fb = $(".feedback", box), oi = +b.dataset.o;
+      fb.className = "feedback"; fb.innerHTML = "";
+      if(oi===q.a){
+        rec.ok = true; rec.first = rec.tries===0;
+        b.classList.add("right"); $(".mk",b).textContent="✓"; b.insertAdjacentHTML("beforeend",'<span class="sr-only"> (correct)</span>');
+        $$(".optb",box).forEach(x=>x.setAttribute("aria-disabled","true"));
+        setTimeout(()=>{ fb.className="feedback ok"; fb.innerHTML=`<p><span class="v">✓ ${rec.first?"Correct!":"Got it!"}</span> ${esc(q.ex)}</p>`; },60);
+        if(p.quiz.every((_,i)=>qsx[i] && qsx[i].ok)){
+          ms.quiz = true;
+          ms.mystery = p.quiz.every((qq,i)=>!qq.mystery || qsx[i].ok);
+          if(p.quiz.every((_,i)=>qsx[i].first)) ms.perfect = true;
+        }
+        afterProgress(p);
+      } else {
+        rec.tries++;
+        b.classList.add("wrong"); b.setAttribute("aria-disabled","true"); $(".mk",b).textContent="✗";
+        b.insertAdjacentHTML("beforeend",'<span class="sr-only"> (not correct)</span>');
+        setTimeout(()=>{ fb.className="feedback bad"; fb.innerHTML=`<p><span class="v">✗ Not quite. Try again.</span></p><p><strong>Hint:</strong> ${esc(q.hint)}</p>`; },60);
+        save();
+      }
+    });
+  });
+}
+function afterProgress(p){
+  const finished = checkPlayerDone(p);
+  commit();
+  const r = $("#req"); if(r) r.innerHTML = reqHTML(p);
+  if(finished){
+    const box = $("#donebox");
+    box.innerHTML = "";
+    setTimeout(()=>{
+      box.innerHTML = `<div class="card done-box pop" style="box-shadow:none;border-width:2px;border-color:var(--ok)"><h2>Mission complete!</h2><p>You earned the <strong>${esc(p.badge)}</strong> badge. Great reporting on ${esc(p.short)}.</p></div>`;
+      const n = $("#nextlink"); if(n) n.outerHTML = nextLink(p.id);
+    },60);
+  }
+}
+function nextLink(id){
+  const i = MISSIONS.findIndex(m=>m.id===id);
+  const rest = MISSIONS.slice(i+1).concat(MISSIONS.slice(0,i)).find(m=>!isDone(m.id) && isUnlocked(m.id));
+  return rest ? `<a class="btn primary" id="nextlink" href="#/m/${rest.id}">Next: ${esc(rest.title)} →</a>` : `<a class="btn primary" id="nextlink" href="#/badges">See your badges →</a>`;
+}
+
+/* ------------------------------------------------------------------ *
+ *  MISSION: REPORT                                                    *
+ * ------------------------------------------------------------------ */
+function renderReport(){
+  const reqOK = () => REPORT.every((r,i)=>!r.req || state.report[i]);
+  const items = REPORT.map((r,i)=>`<li><label class="check"><input type="checkbox" data-i="${i}" ${state.report[i]?"checked":""}><span>${r.req?"":'<span class="opt">Optional · </span>'}${esc(r.t)}</span></label></li>`).join("");
+  setView(`
+    <article class="card page-top stack" style="--lc:#374151">
+      <div>
+        <p class="crumb">Mission 5 · Write your report</p>
+        <h1>Write Your Report</h1>
+        <p>Open a new document in Google Docs, Pages or Word. Write about 2 to 3 pages in full paragraphs, in your own words, using your notes from the three player missions.</p>
+      </div>
+      <section aria-labelledby="h-plan">
+        <h2 id="h-plan">Your report plan</h2>
+        <ol class="steps">
+          <li><strong>Title and your name.</strong> Make up a catchy title, like "Queens of the Court."</li>
+          <li><strong>Introduction (1 paragraph).</strong> Which three players will you write about, and why are they worth learning about?</li>
+          <li><strong>One section per player (2 to 3 paragraphs each).</strong> Growing up, biggest achievements, why she matters, and one fun fact.</li>
+          <li><strong>Compare them (1 paragraph).</strong> How are they alike and different? Which one would you most like to meet, and why?</li>
+          <li><strong>Conclusion (1 paragraph).</strong> What was the most interesting thing you learned?</li>
+          <li><strong>Sources.</strong> List the websites and videos you used.</li>
+        </ol>
+        <p><strong>Links and videos (optional):</strong> put each one right after the paragraph it goes with, and add one sentence about what it shows.</p>
+        <p><strong>Audio (optional, but fun):</strong> record 1 to 2 minutes with Voice Memos on an iPad or phone, or the voice recorder on your laptop. Read your introduction like a TV announcer, or answer pretend interview questions as one of the players.</p>
+      </section>
+      <section aria-labelledby="h-check">
+        <h2 id="h-check">Before you hand it in</h2>
+        <p>Check every item that isn't marked optional to finish the challenge.</p>
+        <ul class="checks">${items}</ul>
+        <div id="repmsg" role="status" aria-live="polite"></div>
+      </section>
+      <section aria-labelledby="h-bonus">
+        <h2 id="h-bonus">Bonus ideas (optional)</h2>
+        <ul>
+          <li>Consider making a "stat card" for each player, like a trading card, with her team, number, position and top three achievements.</li>
+          <li>Consider writing three questions you would ask one of the players in a real interview.</li>
+        </ul>
+      </section>
+      <div class="actions"><a class="btn" href="#/">← All missions</a><span class="spacer"></span><a class="btn primary" href="#/badges">See your badges →</a></div>
+    </article>`, "Write Your Report", "home");
+  $$(".checks input").forEach(cb=>cb.onchange = ()=>{
+    state.report[cb.dataset.i] = cb.checked;
+    const ms = mState("report"); const was = ms.done;
+    if(reqOK()) ms.done = true;
+    commit();
+    if(reqOK() && !was) $("#repmsg").innerHTML = `<p class="feedback ok"><span class="v">✓ Challenge complete!</span> Send your finished report to your grown-up. You're a Star Reporter!</p>`;
+  });
+}
+
+/* ------------------------------------------------------------------ *
+ *  BADGES                                                             *
+ * ------------------------------------------------------------------ */
+function badgeCard(id, yes){
+  let name, desc, icon, color;
+  if(id.startsWith("M:")){
+    const m = MISSIONS.find(x=>x.id===id.slice(2));
+    name = m.badge; desc = `Finish the ${m.title} mission.`; icon = m.badgeIcon; color = m.color;
+  } else {
+    const b = BONUS.find(x=>x.id===id.slice(2));
+    name = b.name; desc = b.desc; icon = b.icon; color = BONUS_COLOR;
+  }
+  return `<li class="badge ${yes?"yes":"no"}" style="--lc:${color}"><span class="bic${yes?" pop":""}" aria-hidden="true">${esc(icon)}</span><span><span class="state">${yes?"Earned":"Not yet"}</span><h3>${esc(name)}</h3><p>${esc(desc)}</p></span></li>`;
+}
+function renderBadges(){
+  const got = earned(state);
+  setView(`
+    <h1>Badges</h1>
+    <p>You have <strong>${got.size}</strong> of ${MISSIONS.length+BONUS.length} badges. You've opened <strong>${resCount()}</strong> of ${ALL_RES.length} research websites and watched <strong>${PLAYERS.filter(p=>state.vid[p.id]).length}</strong> of 3 videos.</p>
+    <h2>Mission badges</h2>
+    <ul class="badges">${MISSIONS.map(m=>badgeCard("M:"+m.id, got.has("M:"+m.id))).join("")}</ul>
+    <h2 style="margin-top:28px">Bonus badges</h2>
+    <p class="muted">Earn these by exploring the research websites and videos.</p>
+    <ul class="badges">${BONUS.map(b=>badgeCard("B:"+b.id, got.has("B:"+b.id))).join("")}</ul>
+  `, "Badges", "badges");
+}
+
+/* ------------------------------------------------------------------ *
+ *  SETTINGS                                                           *
+ * ------------------------------------------------------------------ */
+function progressCode(){
+  const d = {v:1, m:state.m, res:state.res, vid:state.vid, hunt:state.hunt, safety:state.safety, report:state.report};
+  return "CL1-" + btoa(unescape(encodeURIComponent(JSON.stringify(d))));
+}
+function mergeCode(code){
+  code = (code||"").trim();
+  if(!code.startsWith("CL1-")) throw new Error("bad");
+  const d = JSON.parse(decodeURIComponent(escape(atob(code.slice(4)))));
+  if(!d || typeof d!=="object") throw new Error("bad");
+  const ids = new Set(MISSIONS.map(m=>m.id));
+  Object.entries(d.m||{}).forEach(([id,x])=>{
+    if(!ids.has(id) || !x || typeof x!=="object") return;
+    const cur = mState(id);
+    ["done","quiz","mystery","perfect"].forEach(k=>{ if(x[k]===true) cur[k]=true; });
+    if(x.qs && typeof x.qs==="object"){ cur.qs = cur.qs||{}; Object.entries(x.qs).forEach(([k,v])=>{ if(v && v.ok && !(cur.qs[k]&&cur.qs[k].ok)) cur.qs[k]={tries:+v.tries||0, ok:true, first:!!v.first}; }); }
+  });
+  ALL_RES.forEach(id=>{ if(d.res && d.res[id]===true) state.res[id]=true; });
+  PLAYERS.forEach(p=>{ if(d.vid && d.vid[p.id]===true) state.vid[p.id]=true; p.hunt.forEach((_,i)=>{ const k=p.id+":"+i; if(d.hunt && d.hunt[k]===true) state.hunt[k]=true; }); });
+  SAFETY.forEach((_,i)=>{ if(d.safety && d.safety[i]===true) state.safety[i]=true; });
+  REPORT.forEach((_,i)=>{ if(d.report && d.report[i]===true) state.report[i]=true; });
+}
+function renderSettings(){
+  const st = state.settings;
+  const radio = (name,val,label) => `<label><input type="radio" name="${name}" value="${val}" ${st[name]===val?"checked":""}> ${label}</label>`;
+  setView(`
+    <h1>Settings</h1>
+    <div class="stack">
+    <section class="card">
+      <h2>Display</h2>
+      <fieldset><legend>Colour theme</legend><div class="radio">${radio("theme","system","Match device")}${radio("theme","light","Light")}${radio("theme","dark","Dark")}</div></fieldset>
+      <fieldset><legend>Text size</legend><div class="radio">${radio("size","normal","Normal")}${radio("size","large","Larger")}</div></fieldset>
+      <label class="check"><input type="checkbox" id="unlock" ${st.unlockAll?"checked":""}><span>Open all missions (skip the mission order)</span></label>
+      <p class="muted small">Missions are designed to be done in order, but a grown-up may want to open them all.</p>
+    </section>
+    <section class="card" aria-labelledby="move-h">
+      <h2 id="move-h">Move progress to another device</h2>
+      <p>Progress is saved only in this browser. To keep going on your laptop, iPad or phone, copy this code and paste it into Settings on the other device. It contains only mission results, never names.</p>
+      <label class="block" for="mycode">Your progress code</label>
+      <textarea id="mycode" readonly>${esc(progressCode())}</textarea>
+      <div class="actions" style="margin-top:10px"><button type="button" class="btn small" id="copy">Copy code</button></div>
+      <label class="block" for="incode">Paste a code from another device</label>
+      <textarea id="incode" spellcheck="false" autocomplete="off"></textarea>
+      <div class="actions" style="margin-top:10px"><button type="button" class="btn small primary" id="load">Load progress</button></div>
+      <p class="muted small">Loading adds to what's here, so nothing is lost.</p>
+      <div id="codemsg" role="status" aria-live="polite"></div>
+    </section>
+    <section class="card">
+      <h2>Privacy</h2>
+      <p>Court Legends collects no personal information. There are no accounts, names, ads or tracking, and the app never sends your progress anywhere. Progress is stored only in this browser on this device${storageOK?"":" <strong>(this browser isn't allowing saving right now, so progress will be lost when the page closes)</strong>"}.</p>
+      <p class="muted small">Player photos load from Wikimedia Commons, and videos load from YouTube only when you tap Play. The research websites open in their own tabs.</p>
+      <h2 style="margin-top:20px">Start over</h2>
+      <p>This erases all missions, checkmarks and badges on this device.</p>
+      <button type="button" class="btn" id="reset">Reset all progress</button>
+    </section>
+    </div>`, "Settings", "settings");
+  $$('input[name="theme"],input[name="size"]').forEach(r=>r.onchange = ()=>{ state.settings[r.name]=r.value; save(); applySettings(); });
+  $("#unlock").onchange = e=>{ state.settings.unlockAll = e.target.checked; save(); };
+  const msg = t => { const m=$("#codemsg"); m.innerHTML=""; setTimeout(()=>m.innerHTML=t,60); };
+  $("#copy").onclick = async ()=>{
+    const ta = $("#mycode");
+    try{ await navigator.clipboard.writeText(ta.value); msg("<p><strong>Copied.</strong></p>"); }
+    catch(e){ ta.focus(); ta.select(); try{ document.execCommand("copy"); msg("<p><strong>Copied.</strong></p>"); }catch(e2){ msg("<p>Select the code and copy it yourself.</p>"); } }
+  };
+  $("#load").onclick = ()=>{
+    try{
+      mergeCode($("#incode").value);
+      PLAYERS.forEach(checkPlayerDone);
+      commit();
+      $("#mycode").value = progressCode();
+      msg(`<p><strong>Progress loaded.</strong> ${doneCount()} of ${MISSIONS.length} missions are now finished on this device.</p>`);
+    }catch(e){ msg("<p><strong>That code didn't work.</strong> Check that you copied the whole thing, starting with CL1-.</p>"); }
+  };
+  $("#reset").onclick = ()=>{
+    if(confirm("Erase all progress and badges on this device? This can't be undone.")){
+      const keep = state.settings; state = blank(); state.settings = keep; save();
+      stateBefore = JSON.parse(JSON.stringify(state));
+      location.hash = "#/";
+    }
+  };
+}
+
+/* ------------------------------------------------------------------ *
+ *  ROUTER                                                             *
+ * ------------------------------------------------------------------ */
+function route(){
+  const parts = location.hash.replace(/^#\/?/,"").split("/").filter(Boolean);
+  if(parts[0]==="m" && parts[1]){
+    const m = MISSIONS.find(x=>x.id===parts[1]);
+    if(!m){ renderHome(); return; }
+    if(!isUnlocked(m.id)){
+      const need = m.id==="report" ? "all three player missions" : "Training Camp";
+      setView(`<div class="card"><h1>That mission is locked</h1><p>Finish ${need} first.</p><div class="actions"><a class="btn primary" href="#/">All missions</a></div></div>`, "Locked", "home");
+      return;
+    }
+    if(m.id==="camp") renderCamp();
+    else if(m.id==="report") renderReport();
+    else renderPlayer(m.player);
+  }
+  else if(parts[0]==="badges") renderBadges();
+  else if(parts[0]==="settings") renderSettings();
+  else renderHome();
+}
+window.addEventListener("hashchange", route);
+applySettings();
+route();
+</script>
+</body>
+</html>

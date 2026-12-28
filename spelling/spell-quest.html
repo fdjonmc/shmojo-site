@@ -1,0 +1,1194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spell Quest</title>
+<meta name="description" content="A spelling adventure for kids, from Grades 1–2 up to Grade 6. Works offline and collects no personal data.">
+<meta name="theme-color" content="#5b3cc4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%89%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#fff8ec; --bg2:#ffe9c7; --card:#ffffff; --ink:#1f2340; --muted:#4a5070;
+  --primary:#5b3cc4; --primary-hover:#4a2fa8; --primary-ink:#ffffff;
+  --accent:#ff7a3d; --good:#11713a; --good-bg:#e1f6e7; --bad:#a8231b; --bad-bg:#fde6e3;
+  --line:#d9cfbd; --focus:#ffbf00; --star:#b07600; --lock:#5f6480;
+  --lvl1:#23854c; --lvl2:#16707f; --lvl3:#6d43c9; --lvl4:#2a62c4; --lvl5:#b33a0b;
+  --radius:18px; --shadow:0 4px 0 rgba(31,35,64,.14);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15172b; --bg2:#1d2040; --card:#22264a; --ink:#f3f1ff; --muted:#c3c6e2;
+    --primary:#9d86ff; --primary-hover:#b3a1ff; --primary-ink:#14122a;
+    --good:#7ee2a2; --good-bg:#16392a; --bad:#ff9f95; --bad-bg:#45201f;
+    --line:#3c4170; --star:#ffcf4d; --lock:#a6aacb;
+    --lvl1:#6fd99a; --lvl2:#6ad2e0; --lvl3:#c2a8ff; --lvl4:#8fb4ff; --lvl5:#ffa577;
+    --shadow:0 4px 0 rgba(0,0,0,.35); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15172b; --bg2:#1d2040; --card:#22264a; --ink:#f3f1ff; --muted:#c3c6e2;
+  --primary:#9d86ff; --primary-hover:#b3a1ff; --primary-ink:#14122a;
+  --good:#7ee2a2; --good-bg:#16392a; --bad:#ff9f95; --bad-bg:#45201f;
+  --line:#3c4170; --star:#ffcf4d; --lock:#a6aacb;
+  --lvl1:#6fd99a; --lvl2:#6ad2e0; --lvl3:#c2a8ff; --lvl4:#8fb4ff; --lvl5:#ffa577;
+  --shadow:0 4px 0 rgba(0,0,0,.35); color-scheme: dark;
+}
+html[data-size="l"]{font-size:118%}
+html[data-size="xl"]{font-size:136%}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", "Trebuchet MS", system-ui, sans-serif;
+  font-size:1.05rem; line-height:1.55; min-height:100vh;
+  -webkit-text-size-adjust:100%;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+body.easy{font-family: Verdana, Tahoma, "Segoe UI", sans-serif; letter-spacing:.05em; word-spacing:.14em; line-height:1.8}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:100;font-weight:700}
+.skip:focus{top:12px}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--ink); outline-offset:2px; box-shadow:0 0 0 7px var(--focus); border-radius:12px}
+h1,h2,h3{line-height:1.2; margin:0 0 .5rem}
+h1{font-size:clamp(1.6rem,4.5vw,2.3rem)}
+h2{font-size:clamp(1.25rem,3.4vw,1.6rem)}
+p{margin:.35rem 0 .8rem}
+a{color:var(--primary)}
+
+/* Top bar */
+.topbar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:2px solid var(--line);
+  padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));}
+.topbar-inner{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.25rem;background:none;border:0;color:var(--ink);cursor:pointer;padding:6px 8px;min-height:48px;font-family:inherit}
+.brand .logo{font-size:1.7rem}
+.hdr-stars{margin-left:auto;font-weight:800;background:var(--bg2);border-radius:999px;padding:6px 14px;white-space:nowrap}
+nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.navbtn{min-height:48px;min-width:48px;padding:6px 12px;border-radius:14px;border:2px solid transparent;background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px}
+.navbtn[aria-current="page"]{background:var(--bg2);border-color:var(--line)}
+.navbtn:hover{background:var(--bg2)}
+@media (max-width:560px){
+  .navbtn .lbl-txt{font-size:.85rem}
+  nav{width:100%} nav ul{justify-content:space-around} .navbtn{flex-direction:column;gap:0;padding:4px 10px}
+  .brand{font-size:1.1rem}
+}
+
+main{max-width:1040px;margin:0 auto;padding:16px max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left))}
+.card{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(16px,3vw,28px)}
+.small{font-size:.92rem;color:var(--muted)}
+.muted{color:var(--muted)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:14px;
+  border:2px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;font-weight:800;cursor:pointer;
+  box-shadow:0 3px 0 var(--ink);touch-action:manipulation;text-decoration:none;transition:transform .08s}
+.btn:hover{background:var(--bg2)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.btn.primary{background:var(--primary);color:var(--primary-ink);border-color:var(--primary);box-shadow:0 3px 0 var(--ink)}
+.btn.primary:hover{background:var(--primary-hover)}
+.btn.big{font-size:1.15rem;padding:14px 24px;min-height:56px}
+.btn.ghost{border-color:var(--line);box-shadow:none}
+.btn[aria-disabled="true"], .btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin-bottom:24px;
+  background:linear-gradient(135deg,var(--card),var(--bg2))}
+.buddy{font-size:clamp(3.5rem,12vw,6rem);line-height:1;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+@media (max-width:520px){.hero{grid-template-columns:1fr;text-align:center}.hero .btn-row{justify-content:center}}
+.bar{height:16px;background:var(--bg2);border:2px solid var(--line);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar > span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--primary));border-radius:999px;transition:width .4s}
+
+/* Levels & lessons */
+.level{margin:28px 0}
+.level-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:3px dashed var(--line);padding-bottom:6px;margin-bottom:14px}
+.level-head .grade{font-size:.95rem;font-weight:700;color:var(--muted)}
+.lesson-grid{list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.lesson-card{width:100%;height:100%;text-align:left;display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:var(--radius);
+  background:var(--card);color:var(--ink);border:2px solid var(--line);border-left:10px solid var(--lc);box-shadow:var(--shadow);
+  font:inherit;cursor:pointer;touch-action:manipulation;min-height:140px;transition:transform .12s}
+.lesson-card:hover{transform:translateY(-3px)}
+.lesson-card .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lesson-card .num{font-weight:800;color:var(--lc)}
+.lesson-card .em{font-size:2rem;line-height:1}
+.lesson-card .ttl{font-weight:800;font-size:1.1rem}
+.lesson-card[aria-disabled="true"]{cursor:not-allowed;opacity:.72;border-left-color:var(--lock)}
+.lesson-card[aria-disabled="true"]:hover{transform:none}
+.pill{display:inline-block;font-size:.85rem;font-weight:800;padding:2px 10px;border-radius:999px;border:2px solid currentColor;margin-top:auto;align-self:flex-start}
+.pill.done{color:var(--good);background:var(--good-bg)}
+.pill.next{color:var(--primary)}
+.pill.locked{color:var(--lock)}
+.stars{color:var(--star);font-size:1.25rem;letter-spacing:2px;white-space:nowrap}
+.stars.big{font-size:clamp(2.6rem,10vw,4rem)}
+
+/* Study */
+.tip{background:var(--bg2);border-style:dashed;margin:14px 0 20px}
+.word-grid{list-style:none;padding:0;margin:12px 0 20px;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}
+.word-chip{width:100%;display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);
+  background:var(--card);color:var(--ink);font:inherit;font-size:1.25rem;font-weight:800;cursor:pointer;text-align:left;touch-action:manipulation}
+.word-chip:hover{border-color:var(--primary)}
+.word-chip .ic{font-size:1.1rem}
+
+/* Quiz */
+.quiz-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.qprog{flex:1;min-width:0}
+.qprog p{margin:0;font-weight:800}
+.score{font-weight:800;white-space:nowrap;margin:0}
+.qcard{text-align:center}
+.mode-tag{display:inline-block;font-size:.9rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.listen{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+.clue{font-size:clamp(1.15rem,3.6vw,1.45rem);font-weight:600;margin:14px auto 18px;max-width:40ch}
+.blank{display:inline-block;width:4.5em;border-bottom:4px solid var(--accent);margin:0 .2em;vertical-align:baseline}
+.answer-input{width:100%;max-width:520px;font:inherit;font-size:clamp(1.6rem,6vw,2.2rem);font-weight:800;text-align:center;letter-spacing:.08em;
+  padding:12px 14px;border-radius:16px;border:3px solid var(--ink);background:var(--card);color:var(--ink)}
+.answer-input:focus-visible{border-color:var(--primary)}
+.lbl{display:block;font-weight:800;margin:8px 0}
+.slots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0 18px;min-height:60px}
+.slot{width:clamp(34px,8vw,48px);height:clamp(46px,10vw,58px);border-bottom:4px solid var(--line);display:flex;align-items:center;justify-content:center;
+  font-size:clamp(1.5rem,5vw,2rem);font-weight:800;border-radius:8px 8px 0 0}
+.slot.filled{background:var(--bg2);border-bottom-color:var(--primary)}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:8px}
+.tile{width:clamp(48px,12vw,60px);height:clamp(52px,13vw,64px);border-radius:14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);
+  font:inherit;font-size:clamp(1.5rem,5vw,1.9rem);font-weight:800;cursor:pointer;box-shadow:0 4px 0 var(--ink);touch-action:manipulation}
+.tile:hover{background:var(--bg2)}
+.tile.used{opacity:.25;box-shadow:none;cursor:default}
+.options{border:0;padding:0;margin:0 auto;max-width:620px}
+.options legend{font-weight:800;margin:0 auto 10px;padding:0}
+.opt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:420px){.opt-grid{grid-template-columns:1fr}}
+.opt{min-height:64px;font:inherit;font-size:clamp(1.3rem,4.5vw,1.6rem);font-weight:800;border-radius:16px;border:2px solid var(--ink);background:var(--card);color:var(--ink);
+  cursor:pointer;box-shadow:0 4px 0 var(--ink);touch-action:manipulation;padding:8px}
+.opt:hover{background:var(--bg2)}
+.opt.correct{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.opt.gone{opacity:.3;text-decoration:line-through}
+.feedback{min-height:1.5em;margin:16px auto 6px;max-width:560px;font-size:1.1rem}
+.fb{border-radius:14px;padding:12px 16px;font-weight:700}
+.fb.good{background:var(--good-bg);color:var(--good);border:2px solid var(--good)}
+.fb.bad{background:var(--bad-bg);color:var(--bad);border:2px solid var(--bad)}
+.fb.info{background:var(--bg2);border:2px solid var(--line)}
+.diff{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:3px;font-size:clamp(1.7rem,6vw,2.4rem);font-weight:800;margin:6px 0;color:var(--ink)}
+.diff span{padding:0 3px;border-radius:6px}
+.diff .fix{background:var(--bad-bg);color:var(--bad);text-decoration:underline wavy;text-underline-offset:6px;outline:2px solid var(--bad)}
+.peekword{font-size:clamp(1.8rem,7vw,2.6rem);font-weight:800;letter-spacing:.06em}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+
+/* Results */
+.results{text-align:center}
+.results .big-emoji{font-size:clamp(4rem,14vw,6rem);line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;list-style:none;padding:0}
+.chips li{background:var(--bg2);border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:800}
+
+/* Badges */
+.badge-grid{list-style:none;padding:0;margin:16px 0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}
+.badge{text-align:center;padding:16px;border-radius:var(--radius);border:2px solid var(--line);background:var(--card);box-shadow:var(--shadow);height:100%}
+.badge .be{font-size:3rem;line-height:1.1}
+.badge.locked .be{filter:grayscale(1);opacity:.35}
+.badge h3{font-size:1.05rem;margin:.4rem 0 .2rem}
+.badge p{font-size:.92rem;color:var(--muted);margin:0 0 .5rem}
+.badge .st{font-weight:800;font-size:.85rem}
+.badge.earned{border-color:var(--star)}
+.badge.earned .st{color:var(--good)}
+.newbadges .badge{animation:pop .6s ease-out}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+
+/* Settings */
+.settings-grid{display:grid;gap:16px}
+fieldset.set{border:2px solid var(--line);border-radius:var(--radius);padding:14px 18px;background:var(--card)}
+fieldset.set legend{font-weight:800;padding:0 6px;font-size:1.1rem}
+.radio-row{display:flex;flex-wrap:wrap;gap:8px}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;width:1px;height:1px}
+.choice span{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:8px 16px;border-radius:14px;border:2px solid var(--line);font-weight:700;cursor:pointer;background:var(--card)}
+.choice input:checked + span{border-color:var(--primary);background:var(--bg2);box-shadow:inset 0 0 0 2px var(--primary)}
+.choice input:checked + span::before{content:"✓";font-weight:900}
+.choice input:focus-visible + span{outline:3px solid var(--ink);box-shadow:0 0 0 7px var(--focus)}
+.switch{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:700;cursor:pointer}
+.switch input{width:28px;height:28px;accent-color:var(--primary);flex:none}
+textarea{width:100%;min-height:90px;font:inherit;font-size:.9rem;border-radius:12px;border:2px solid var(--line);padding:10px;background:var(--card);color:var(--ink)}
+details{border:2px solid var(--line);border-radius:14px;padding:10px 16px;background:var(--card);margin:8px 0}
+summary{font-weight:800;cursor:pointer;min-height:40px;display:flex;align-items:center}
+
+/* Toast & confetti */
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;max-width:min(92vw,480px);pointer-events:none}
+#toast .t{background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:pop .4s}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%}
+.warn{background:var(--bad-bg);color:var(--bad);border:2px solid var(--bad);border-radius:14px;padding:10px 14px;font-weight:700}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media (forced-colors: active){
+  .btn,.tile,.opt,.lesson-card,.word-chip{border:2px solid ButtonText}
+  .bar > span{background:Highlight}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="brand" data-act="nav" data-to="map" aria-label="Spell Quest home"><span class="logo" aria-hidden="true">🐉</span> Spell Quest</button>
+    <span class="hdr-stars" id="hdr-stars" aria-live="off"></span>
+    <nav aria-label="Main">
+      <ul>
+        <li><button class="navbtn" data-act="nav" data-to="map"><span aria-hidden="true">🗺️</span><span class="lbl-txt">Map</span></button></li>
+        <li><button class="navbtn" data-act="nav" data-to="badges"><span aria-hidden="true">🏅</span><span class="lbl-txt">Badges</span></button></li>
+        <li><button class="navbtn" data-act="nav" data-to="settings"><span aria-hidden="true">⚙️</span><span class="lbl-txt">Settings</span></button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section id="screen-map" aria-label="Lesson map"></section>
+  <section id="screen-study" aria-label="Study words" hidden></section>
+  <section id="screen-quiz" aria-label="Spelling challenge" hidden></section>
+  <section id="screen-results" aria-label="Lesson results" hidden></section>
+  <section id="screen-badges" aria-label="Badges" hidden></section>
+  <section id="screen-settings" aria-label="Settings" hidden></section>
+</main>
+
+<div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+'use strict';
+/* ============================================================
+   Spell Quest — offline spelling adventure.
+   No personal data is collected. Progress is stored only in this
+   browser's local storage on this device.
+   ============================================================ */
+
+const LEVELS = [
+  {id:1, grade:'Grades 1–2', title:'Sprout Meadow', emoji:'🌱', color:'var(--lvl1)'},
+  {id:2, grade:'Grade 3',    title:'Puzzle Forest', emoji:'🌲', color:'var(--lvl2)'},
+  {id:3, grade:'Grade 4',    title:'Crystal Caves', emoji:'💎', color:'var(--lvl3)'},
+  {id:4, grade:'Grade 5',    title:'Sky Islands',   emoji:'☁️', color:'var(--lvl4)'},
+  {id:5, grade:'Grade 6',    title:'Dragon Peak',   emoji:'🐉', color:'var(--lvl5)'}
+];
+
+const LESSONS = [
+  {id:'L1', level:1, emoji:'🐱', title:'Short Vowel Sounds',
+   tip:'Short vowels make quick sounds: the a in cat, e in bed, i in fish, o in dog, and u in sun. Say each sound as you spell!',
+   words:[['cat','The ___ curled up on the warm rug.'],['dog','My ___ wags his tail when I get home.'],['sun','The ___ is shining brightly today.'],
+   ['bed','I read a book in ___ every night.'],['fish','A gold ___ swam around the bowl.'],['jump','Can you ___ over the puddle?'],
+   ['milk','I poured ___ on my cereal.'],['frog','The green ___ hopped onto a lily pad.'],['hand','Raise your ___ if you know the answer.'],['stop','The bus will ___ at the corner.']]},
+  {id:'L2', level:1, emoji:'🎂', title:'Magic E & Vowel Teams',
+   tip:'A silent e at the end makes the vowel say its name: cap becomes cape! When two vowels go walking, the first one often does the talking: rain, boat, feet.',
+   words:[['cake','We baked a chocolate ___ for the party.'],['bike','I ride my ___ to the park.'],['home','After school, we walked ___ together.'],
+   ['cute','The puppy is so small and ___.'],['rain','Bring an umbrella in case of ___.'],['feet','My ___ got wet in the snow.'],
+   ['boat','We sailed the little ___ across the lake.'],['play','Let\u2019s ___ tag at recess.'],['tree','A bird built a nest in the ___.'],['snow','We built a fort out of ___.']]},
+  {id:'L3', level:1, emoji:'👀', title:'Sight Word Stars',
+   tip:'Some words don\u2019t follow the rules, so we learn them by sight. Try this: Look at it, Say it, Cover it, Write it, Check it!',
+   words:[['said','Mom ___ we could have pizza tonight.'],['have','I ___ two pet hamsters.'],['they','Where are ___ going after lunch?'],
+   ['were','We ___ late because of the traffic.'],['friend','My best ___ sits next to me in class.'],['there','Put your backpack over ___ by the door.'],
+   ['could','I wish I ___ fly like a bird.'],['again','Can we play that game ___?'],['because','I wore a coat ___ it was cold.'],['what','Do you know ___ time it is?']]},
+  {id:'L4', level:2, emoji:'⛈️', title:'Blends & Digraphs',
+   tip:'Some letters team up to make one new sound: ch, sh, th, wh and ph. Some letters even hide! The k in knock is silent, and gh in laugh sounds like f.',
+   words:[['chicken','The ___ laid an egg in the barn.'],['shadow','My ___ follows me on sunny days.'],['thunder','The ___ was so loud it shook the windows.'],
+   ['whistle','The coach blew her ___ to start the game.'],['splash','The kids love to ___ in the pool.'],['stretch','Always ___ before you go for a run.'],
+   ['phone','Grandpa called us on the ___.'],['laugh','His silly jokes always make me ___.'],['knock','Please ___ on the door before you come in.'],['sprinkle','Let\u2019s ___ cheese on the pasta.']]},
+  {id:'L5', level:2, emoji:'📦', title:'Plurals & Endings',
+   tip:'Most words just add s. Words ending in x, sh or ch add es. A y after a consonant turns into i before es or ed (baby → babies). Short-vowel words double the last letter before ing (hop → hopping).',
+   words:[['boxes','We packed our toys into ___.'],['dishes','I helped wash the ___ after dinner.'],['babies','The ___ were sleeping in the nursery.'],
+   ['stories','Grandma tells the best ___.'],['leaves','The ___ turn orange in the fall.'],['wolves','The ___ howled at the moon.'],
+   ['hopping','The bunny went ___ across the yard.'],['running','She was ___ to catch the bus.'],['smiled','The baby ___ at me.'],['carried','Dad ___ the heavy bags inside.']]},
+  {id:'L6', level:2, emoji:'🌻', title:'Compound Words',
+   tip:'A compound word is two small words glued together. Spell each little word, then stick them together: sun + flower = sunflower!',
+   words:[['sunflower','The ___ grew taller than the fence.'],['rainbow','A ___ appeared after the storm.'],['football','We played ___ in the backyard.'],
+   ['homework','I finished my ___ before dinner.'],['birthday','My ___ party is on Saturday.'],['cupcake','I put sprinkles on my ___.'],
+   ['notebook','Write your answers in your ___.'],['backpack','My ___ is full of books.'],['popcorn','We ate ___ at the movies.'],['toothbrush','Don\u2019t forget to pack your ___.']]},
+  {id:'L7', level:3, emoji:'🔦', title:'Tricky Vowel Teams',
+   tip:'Remember: i before e, except after c (believe, but receive). Watch out for ough, which makes lots of different sounds: though, through, enough, cough!',
+   words:[['believe','I ___ you can do it!'],['receive','Did you ___ my letter?'],['piece','May I have a ___ of pie?'],
+   ['ceiling','A spider crawled across the ___.'],['neighbor','Our ___ waves to us every morning.'],['weird','That was a ___ dream about talking socks.'],
+   ['though','It was sunny, even ___ the forecast said rain.'],['through','The train went ___ the tunnel.'],['enough','Is there ___ cake for everyone?'],['cough','Cover your mouth when you ___.']]},
+  {id:'L8', level:3, emoji:'🧩', title:'Prefixes & Suffixes',
+   tip:'Prefixes go at the front (un, re, dis, mis, pre). Suffixes go at the end (ful, less, ly, ness). Keep the base word whole: mis + spell = misspell, with two s\u2019s!',
+   words:[['unhappy','The puppy looked ___ in the rain.'],['rewrite','Please ___ your answer neatly.'],['disappear','The magician made the coin ___.'],
+   ['misspell','Try not to ___ your own name!'],['preview','We watched a ___ of the new movie.'],['careful','Be ___ with the glass vase.'],
+   ['thankful','I am ___ for my family.'],['hopeless','The puzzle seemed ___ until I found the corner piece.'],['quickly','The cheetah ran ___.'],['kindness','Her ___ made everyone smile.']]},
+  {id:'L9', level:3, emoji:'👯', title:'Sound-Alike Words',
+   tip:'Homophones sound the same but are spelled differently and mean different things. Read the sentence clue to find out which one you need!',
+   words:[['their','The kids put on ___ coats.'],['weather','The ___ is perfect for a picnic.'],['whether','I can\u2019t decide ___ to read or draw.'],
+   ['knight','The ___ rode a white horse.'],['flour','You need ___ to bake bread.'],['brake','Press the ___ to stop your bike.'],
+   ['break','Be careful not to ___ the window.'],['pair','I got a new ___ of sneakers.'],['hour','The movie lasts one ___.'],['waist','The belt was too big for my ___.']]},
+  {id:'L10', level:4, emoji:'🎈', title:'Double Trouble',
+   tip:'Some words hide double letters. Clap out the syllables to find them: to-mor-row, bal-loon, be-gin-ning, nec-es-sar-y (one collar, two sleeves: one c, two s\u2019s!).',
+   words:[['tomorrow','We have a math test ___.'],['address','The letter had the wrong ___ on it.'],['balloon','The red ___ floated up into the sky.'],
+   ['beginning','The ___ of the book was exciting.'],['different','Every snowflake is ___.'],['success','The bake sale was a big ___.'],
+   ['possible','Anything is ___ if you practice.'],['necessary','Sunscreen is ___ at the beach.'],['accident','I spilled the juice by ___.'],['collect','I ___ shells at the beach.']]},
+  {id:'L11', level:4, emoji:'🏰', title:'Silent Letters',
+   tip:'Some letters stay quiet: the s in island, the t in castle, the n in autumn, the b in doubt. Say words in a silly \u201cspelling voice\u201d to remember them: cas-TLE, is-LAND, au-tum-NNN!',
+   words:[['island','Pirates buried treasure on the ___.'],['castle','The queen lived in a stone ___.'],['autumn','Leaves fall from the trees in ___.'],
+   ['knowledge','Reading books builds your ___.'],['wrinkle','Iron the shirt to remove the ___.'],['doubt','I have no ___ that you will win.'],
+   ['listen','Please ___ carefully to the directions.'],['honest','An ___ person tells the truth.'],['column','Add up the numbers in each ___.'],['scissors','Use ___ to cut the paper.']]},
+  {id:'L12', level:4, emoji:'📺', title:'The \u201cShun\u201d Sound',
+   tip:'The \u201cshun\u201d sound at the end of a word is usually spelled tion. When the base word ends in de or se (decide, televise), it is often sion: decision, television.',
+   words:[['station','The train pulled into the ___.'],['vacation','We went to the beach on ___.'],['question','Raise your hand if you have a ___.'],
+   ['attention','Pay ___ to the teacher.'],['invention','The light bulb was an amazing ___.'],['direction','Which ___ is north?'],
+   ['celebration','We had a big ___ for Grandma.'],['television','We watched a show on ___.'],['decision','Choosing a puppy was a hard ___.'],['explosion','The volcano erupted with a huge ___.']]},
+  {id:'L13', level:5, emoji:'🔭', title:'Greek & Latin Roots',
+   tip:'Many big words are built from old Greek and Latin parts: tele = far, scope = see, graph = write, bio = life, geo = earth, therm = heat. Know the parts, spell the word!',
+   words:[['telescope','We saw Saturn through a ___.'],['microscope','Germs are visible under a ___.'],['biography','I read a ___ about a famous scientist.'],
+   ['autograph','The author signed her ___ in my book.'],['geography','In ___ class we studied maps of the world.'],['thermometer','The ___ showed it was freezing outside.'],
+   ['transport','Trucks ___ food to the grocery store.'],['spectator','Every ___ in the stadium cheered.'],['democracy','In a ___, people vote for their leaders.'],['symphony','The orchestra played a beautiful ___.']]},
+  {id:'L14', level:5, emoji:'🛋️', title:'Tricky Endings',
+   tip:'Is it able or ible? ance or ence? A handy trick: if you can take off the ending and still have a whole word (comfort + able), it\u2019s usually able.',
+   words:[['comfortable','This couch is very ___.'],['available','Are there any seats ___?'],['responsible','I am ___ for feeding the cat.'],
+   ['invisible','The ghost in the story was ___.'],['sensible','Wearing a helmet is a ___ choice.'],['appearance','The magician made a surprise ___.'],
+   ['independence','The country celebrated its ___.'],['excellent','You did an ___ job on your project!'],['important','It is ___ to drink water.'],['convenient','The store is in a ___ location.']]},
+  {id:'L15', level:5, emoji:'🏆', title:'Champion Challenge',
+   tip:'These words trip up even grown-ups! Memory tricks help: there\u2019s \u201ca rat\u201d in sep-A-RAT-e, Rhythm Helps Your Two Hips Move, and definitely has \u201cfinite\u201d hiding inside.',
+   words:[['rhythm','Clap your hands to the ___.'],['separate','Keep the eggs ___ from the flour.'],['definitely','I will ___ come to your party.'],
+   ['conscience','My ___ told me to return the lost wallet.'],['guarantee','I ___ you will love this book.'],['mischievous','The ___ kitten unrolled all the toilet paper.'],
+   ['restaurant','We ate dinner at a pizza ___.'],['environment','We should protect the ___.'],['especially','I love fruit, ___ strawberries.'],['vacuum','Please ___ the carpet.']]}
+];
+
+const WORDS = {};
+LESSONS.forEach(l => l.words.forEach(([w,s]) => { WORDS[w] = {s, lesson:l.id, level:l.level}; }));
+const ALL_WORDS = new Set(Object.keys(WORDS));
+const LESSON_BY_ID = Object.fromEntries(LESSONS.map(l => [l.id, l]));
+const MAX_STARS = LESSONS.length * 3;
+const PASS_SCORE = 7;
+const MASTER_TIMES = 3; // a misspelled word keeps coming back until it is spelled right this many times
+const TYPE_SHARE = [0.3, 0.4, 0.5, 0.6, 0.7]; // share of "type it" questions per level
+
+const RANKS = [[0,'Word Hatchling 🥚'],[5,'Letter Scout 🔎'],[12,'Word Explorer 🧭'],[20,'Spelling Ranger 🏹'],[30,'Word Wizard 🧙'],[40,'Spelling Legend 🐉'],[45,'Grand Champion 👑']];
+const BUDDIES = ['🦊','🐼','🐸','🦄','🐙','🐯','🤖','🦖'];
+const PRAISE = ['Awesome!','Nailed it!','Spell-tacular!','You got it!','Brilliant!','Super speller!','Fantastic!','Letter perfect!','Wow, nice!','Boom!'];
+
+const BADGES = [
+  {id:'first',   e:'🥾', n:'First Steps',        d:'Pass your first lesson.'},
+  {id:'nohint',  e:'🧠', n:'Brain Power',        d:'Pass a lesson without hints or peeks.'},
+  {id:'perfect', e:'🎯', n:'Perfect Ten',        d:'Score a perfect 10 in a lesson.'},
+  {id:'streak10',e:'🔥', n:'Hot Streak',         d:'Spell 10 words right in a row.'},
+  {id:'streak25',e:'☄️', n:'Unstoppable',        d:'Spell 25 words right in a row.'},
+  {id:'comeback',e:'💪', n:'Comeback Kid',       d:'Replay a lesson and beat your old stars.'},
+  {id:'hattrick',e:'🎩', n:'Hat Trick',          d:'Pass 3 lessons in one day.'},
+  {id:'doctor',  e:'🩺', n:'Word Doctor',        d:'Finish a Tricky Words Gym workout.'},
+  {id:'lvl1',    e:'🌱', n:'Meadow Medal',       d:'Finish all Grades 1–2 lessons.'},
+  {id:'lvl2',    e:'🌲', n:'Forest Medal',       d:'Finish all Grade 3 lessons.'},
+  {id:'lvl3',    e:'💎', n:'Crystal Medal',      d:'Finish all Grade 4 lessons.'},
+  {id:'lvl4',    e:'☁️', n:'Sky Medal',          d:'Finish all Grade 5 lessons.'},
+  {id:'lvl5',    e:'🐉', n:'Dragon Medal',       d:'Finish all Grade 6 lessons.'},
+  {id:'stars20', e:'⭐', n:'Star Collector',     d:'Earn 20 stars.'},
+  {id:'allstars',e:'🌟', n:'Superstar',          d:'Earn all ' + MAX_STARS + ' stars.'},
+  {id:'champ',   e:'🏆', n:'Spelling Champion',  d:'Pass every lesson in Spell Quest.'}
+];
+const BADGE_BY_ID = Object.fromEntries(BADGES.map(b => [b.id, b]));
+
+/* ---------- helpers ---------- */
+const $  = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const todayKey = () => { const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+const fmt = n => (Math.round(n*10)/10).toString();
+const reducedMotion = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const spelled = w => w.split('').join(', ');
+
+/* ---------- saved progress (this device only) ---------- */
+const KEY = 'spellquest-progress-v1';
+const DEFAULTS = () => ({v:1, lessons:{}, badges:{}, streak:0, bestStreak:0, tricky:{}, days:{},
+  settings:{sound:true, autoSay:true, rate:'normal', theme:'auto', size:'m', easyRead:false, buddy:'🦊', unlockAll:false}});
+let S = DEFAULTS();
+let storageOK = true;
+
+function sanitize(o){
+  const d = DEFAULTS();
+  if (!o || typeof o !== 'object') return d;
+  if (o.lessons && typeof o.lessons === 'object') for (const l of LESSONS){
+    const r = o.lessons[l.id]; if (!r || typeof r !== 'object') continue;
+    d.lessons[l.id] = {stars:Math.max(0,Math.min(3,+r.stars||0)), best:Math.max(0,Math.min(10,+r.best||0)), done:!!r.done, plays:Math.max(0,+r.plays||0)};
+  }
+  if (o.badges && typeof o.badges === 'object') for (const b of BADGES) if (o.badges[b.id]) d.badges[b.id] = String(o.badges[b.id]).slice(0,10);
+  if (o.tricky && typeof o.tricky === 'object') for (const w of Object.keys(o.tricky)) if (ALL_WORDS.has(w)) d.tricky[w] = Math.max(1,Math.min(MASTER_TIMES,+o.tricky[w]||MASTER_TIMES));
+  if (o.days && typeof o.days === 'object') { const t=todayKey(); if (o.days[t]) d.days[t] = +o.days[t]||0; }
+  d.streak = Math.max(0, +o.streak||0); d.bestStreak = Math.max(0, +o.bestStreak||0);
+  const s = o.settings || {};
+  if (typeof s.sound === 'boolean') d.settings.sound = s.sound;
+  if (typeof s.autoSay === 'boolean') d.settings.autoSay = s.autoSay;
+  if (['slow','normal'].includes(s.rate)) d.settings.rate = s.rate;
+  if (['auto','light','dark'].includes(s.theme)) d.settings.theme = s.theme;
+  if (['m','l','xl'].includes(s.size)) d.settings.size = s.size;
+  if (typeof s.easyRead === 'boolean') d.settings.easyRead = s.easyRead;
+  if (BUDDIES.includes(s.buddy)) d.settings.buddy = s.buddy;
+  if (typeof s.unlockAll === 'boolean') d.settings.unlockAll = s.unlockAll;
+  return d;
+}
+function load(){
+  try { const raw = localStorage.getItem(KEY); S = raw ? sanitize(JSON.parse(raw)) : DEFAULTS(); }
+  catch(e){ storageOK = false; S = DEFAULTS(); }
+}
+function save(){
+  if (!storageOK) return;
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){ storageOK = false; }
+}
+
+/* ---------- progress helpers ---------- */
+const isDone = id => !!(S.lessons[id] && S.lessons[id].done);
+const starsOf = id => (S.lessons[id] ? S.lessons[id].stars : 0);
+const totalStars = () => LESSONS.reduce((n,l) => n + starsOf(l.id), 0);
+const doneCount = () => LESSONS.filter(l => isDone(l.id)).length;
+const isUnlocked = i => S.settings.unlockAll || i === 0 || isDone(LESSONS[i].id) || isDone(LESSONS[i-1].id);
+const nextLesson = () => LESSONS.find(l => !isDone(l.id));
+const rankName = () => { const s=totalStars(); let r=RANKS[0][1]; for (const [n,name] of RANKS) if (s>=n) r=name; return r; };
+const trickyList = () => Object.keys(S.tricky).filter(w => ALL_WORDS.has(w)).sort((a,b) => S.tricky[b]-S.tricky[a]);
+
+function award(id, bucket){
+  if (S.badges[id]) return false;
+  S.badges[id] = todayKey();
+  if (bucket) bucket.push(id);
+  return true;
+}
+
+/* ---------- settings appliers ---------- */
+function applySettings(){
+  const root = document.documentElement;
+  if (S.settings.theme === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', S.settings.theme);
+  root.setAttribute('data-size', S.settings.size);
+  document.body.classList.toggle('easy', S.settings.easyRead);
+  updateHeader();
+}
+function updateHeader(){
+  $('#hdr-stars').innerHTML = `<span aria-hidden="true">⭐</span> ${totalStars()}<span class="sr-only"> stars earned</span>`;
+}
+
+/* ---------- speech ---------- */
+let voice = null;
+const canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+function loadVoices(){
+  if (!canSpeak) return;
+  const vs = speechSynthesis.getVoices() || [];
+  const en = vs.filter(v => /^en([-_]|$)/i.test(v.lang));
+  voice = en.find(v => /en[-_]US/i.test(v.lang) && /samantha|google|natural|aria|jenny|zira/i.test(v.name))
+       || en.find(v => /en[-_]US/i.test(v.lang)) || en.find(v => /en[-_](GB|AU|CA)/i.test(v.lang)) || en[0] || null;
+}
+if (canSpeak){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+/* Speaks a list of parts one after another, with a real pause between each part.
+   A new call (or stopSpeech) cancels anything still waiting to be spoken. */
+const PAUSE_MS = 1000;
+let speakToken = 0;
+function stopSpeech(){ speakToken++; if (canSpeak) { try { speechSynthesis.cancel(); } catch(e){} } }
+function speakParts(parts, slow){
+  if (!canSpeak) { toast('🔇 This device can’t read words aloud. Use the sentence clue or 👀 Peek.'); return false; }
+  stopSpeech();
+  const tok = speakToken, rate = slow ? 0.55 : (S.settings.rate === 'slow' ? 0.72 : 0.85);
+  let i = 0;
+  const next = () => {
+    if (tok !== speakToken || i >= parts.length) return;
+    const text = parts[i++];
+    let finished = false, safety = null;
+    const done = () => { if (finished) return; finished = true; clearTimeout(safety); setTimeout(next, PAUSE_MS); };
+    // Safety net for browsers that never fire "end": move on after a generous estimate.
+    safety = setTimeout(done, 1500 + text.length * 110 / rate);
+    try {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = (voice && voice.lang) || 'en-US';
+      if (voice) u.voice = voice;
+      u.rate = rate; u.pitch = 1.05;
+      u.onend = done; u.onerror = done;
+      speechSynthesis.speak(u);
+    } catch(e){ done(); }
+  };
+  next();
+  return true;
+}
+const speak = (text, slow) => speakParts([text], slow);
+// word … (pause) … sentence … (pause) … word
+const sayWord = w => speakParts([w + '.', WORDS[w].s.replace('___', w), w + '.']);
+const sayWordSlow = w => speak(w, true);
+
+/* ---------- sound effects ---------- */
+let actx = null;
+function tones(notes){
+  if (!S.settings.sound) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    let t = actx.currentTime + 0.01;
+    for (const [f,d] of notes){
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t+0.02); g.gain.exponentialRampToValueAtTime(0.0001, t+d);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+d+0.03); t += d*0.85;
+    }
+  } catch(e){}
+}
+const sfx = {
+  good: () => tones([[523,.12],[659,.12],[784,.2]]),
+  bad:  () => tones([[330,.18],[262,.25]]),
+  tap:  () => tones([[880,.05]]),
+  win:  () => tones([[523,.12],[659,.12],[784,.12],[1047,.35]]),
+  badge:() => tones([[784,.1],[988,.1],[1319,.3]])
+};
+
+/* ---------- toast, live region, confetti ---------- */
+let toastTimer = null;
+function toast(msg){
+  const t = $('#toast');
+  t.innerHTML = `<div class="t">${esc(msg)}</div>`;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.innerHTML = ''; }, 3500);
+}
+function announce(msg){ const l=$('#live'); l.textContent=''; setTimeout(() => { l.textContent = msg; }, 50); }
+
+function confetti(){
+  if (reducedMotion()) return;
+  const c = $('#confetti'), ctx = c.getContext('2d');
+  const W = c.width = innerWidth, H = c.height = innerHeight;
+  const colors = ['#ff7a3d','#5b3cc4','#23854c','#ffbf00','#2a62c4','#e84393'];
+  const ps = Array.from({length:140}, () => ({x:Math.random()*W, y:-20-Math.random()*H*0.5, r:4+Math.random()*6, c:pick(colors),
+    vx:-2+Math.random()*4, vy:2+Math.random()*4, a:Math.random()*6, va:-.2+Math.random()*.4}));
+  const start = performance.now();
+  (function frame(now){
+    ctx.clearRect(0,0,W,H);
+    for (const p of ps){ p.x+=p.vx; p.y+=p.vy; p.vy+=0.05; p.a+=p.va;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.a); ctx.fillStyle=p.c; ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6); ctx.restore(); }
+    if (now - start < 2800) requestAnimationFrame(frame); else ctx.clearRect(0,0,W,H);
+  })(start);
+}
+
+/* ---------- screens ---------- */
+const SCREENS = ['map','study','quiz','results','badges','settings'];
+let current = 'map';
+function show(name){
+  current = name;
+  for (const s of SCREENS) $('#screen-'+s).hidden = s !== name;
+  $$('.navbtn').forEach(b => { if (b.dataset.to === name) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+  window.scrollTo(0,0);
+  const h = $('#screen-'+name+' h1');
+  if (h) { h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
+}
+function go(name){
+  stopSpeech();
+  if (name === 'map') renderMap();
+  if (name === 'badges') renderBadges();
+  if (name === 'settings') renderSettings();
+  show(name);
+}
+
+function starsHTML(n, big){
+  return `<span class="stars${big?' big':''}"><span aria-hidden="true">${'★'.repeat(n)}${'☆'.repeat(3-n)}</span><span class="sr-only">${n} of 3 stars</span></span>`;
+}
+
+/* ---------- MAP ---------- */
+function renderMap(){
+  const done = doneCount(), stars = totalStars(), next = nextLesson(), tricky = trickyList();
+  let h = `<div class="card hero">
+    <div class="buddy" aria-hidden="true">${S.settings.buddy}</div>
+    <div>
+      <h1>Spell Quest</h1>
+      <p>Rank: <strong>${esc(rankName())}</strong> · <span aria-hidden="true">⭐</span> ${stars} of ${MAX_STARS} stars</p>
+      <div class="bar" role="progressbar" aria-label="Lessons completed" aria-valuemin="0" aria-valuemax="${LESSONS.length}" aria-valuenow="${done}" aria-valuetext="${done} of ${LESSONS.length} lessons completed"><span style="width:${done/LESSONS.length*100}%"></span></div>
+      <p class="small">${done} of ${LESSONS.length} lessons completed · ${LESSONS.length-done} to go</p>
+      <div class="btn-row">
+        ${next ? `<button class="btn primary big" data-act="study" data-id="${next.id}"><span aria-hidden="true">▶</span> ${done ? 'Continue' : 'Start'}: ${esc(next.title)}</button>`
+               : `<p><strong>🏆 You finished every lesson! Replay any lesson to collect more stars.</strong></p>`}
+        ${tricky.length ? `<button class="btn" data-act="review"><span aria-hidden="true">🏋️</span> Tricky Words Gym (${tricky.length})</button>` : ''}
+      </div>
+    </div>
+  </div>`;
+  if (!storageOK) h += `<p class="warn" role="alert">This browser isn\u2019t letting Spell Quest save progress (private mode can do this). You can still play, but stars will be lost when you close the page.</p>`;
+  let idx = 0;
+  for (const lv of LEVELS){
+    const ls = LESSONS.filter(l => l.level === lv.id);
+    const lvDone = ls.filter(l => isDone(l.id)).length;
+    h += `<section class="level" aria-labelledby="lvh-${lv.id}">
+      <div class="level-head"><h2 id="lvh-${lv.id}"><span aria-hidden="true">${lv.emoji}</span> ${esc(lv.title)}</h2>
+      <span class="grade">${esc(lv.grade)} · ${lvDone} of ${ls.length} done</span></div><ul class="lesson-grid">`;
+    for (const l of ls){
+      const i = LESSONS.indexOf(l), unlocked = isUnlocked(i), dn = isDone(l.id);
+      const isNext = next && next.id === l.id;
+      const status = dn ? `<span class="pill done">✓ Done</span>` : !unlocked ? `<span class="pill locked"><span aria-hidden="true">🔒</span> Locked</span>` : isNext ? `<span class="pill next">★ Up next</span>` : `<span class="pill next">Ready</span>`;
+      h += `<li><button class="lesson-card" style="--lc:${lv.color}" data-act="study" data-id="${l.id}" ${unlocked?'':'aria-disabled="true"'}
+          aria-describedby="ld-${l.id}">
+        <span class="top"><span class="num">Lesson ${i+1}</span><span class="em" aria-hidden="true">${unlocked ? l.emoji : '🔒'}</span></span>
+        <span class="ttl">${esc(l.title)}</span>
+        ${starsHTML(starsOf(l.id))}
+        ${status}
+        <span id="ld-${l.id}" class="sr-only">${dn ? 'Completed.' : unlocked ? 'Not completed yet.' : 'Locked. Finish lesson ' + i + ' first.'}</span>
+      </button></li>`;
+      idx++;
+    }
+    h += `</ul></section>`;
+  }
+  h += `<p class="small" style="text-align:center">Pass a lesson by scoring at least ${PASS_SCORE} out of 10. ⭐ 7+ · ⭐⭐ 9+ · ⭐⭐⭐ a perfect 10.<br>Misspelled words keep coming back until you spell them right ${MASTER_TIMES} times.</p>`;
+  $('#screen-map').innerHTML = h;
+}
+
+/* ---------- STUDY ---------- */
+function openStudy(id){
+  const l = LESSON_BY_ID[id]; if (!l) return;
+  const i = LESSONS.indexOf(l);
+  if (!isUnlocked(i)) { toast(`🔒 Finish Lesson ${i} (${LESSONS[i-1].title}) to unlock this one!`); return; }
+  const lv = LEVELS[l.level-1];
+  let h = `<button class="btn ghost" data-act="nav" data-to="map"><span aria-hidden="true">←</span> Back to map</button>
+  <div style="margin-top:14px"><p class="mode-tag">${esc(lv.title)} · ${esc(lv.grade)} · Lesson ${i+1}</p>
+  <h1><span aria-hidden="true">${l.emoji}</span> ${esc(l.title)}</h1></div>
+  <div class="card tip"><h2><span aria-hidden="true">💡</span> Spelling secret</h2><p>${esc(l.tip)}</p></div>
+  <h2>Your 10 words</h2>
+  <p class="muted">Tap a word to hear it. Try <strong>Look → Say → Cover → Write → Check</strong> on a piece of paper before the challenge!</p>
+  <ul class="word-grid">${l.words.map(([w]) => `<li><button class="word-chip" data-act="say" data-word="${w}" aria-label="Hear ${w}"><span class="ic" aria-hidden="true">🔊</span>${w}</button></li>`).join('')}</ul>
+  <div class="btn-row"><button class="btn primary big" data-act="start" data-id="${l.id}"><span aria-hidden="true">🚀</span> Start the challenge</button></div>
+  ${!canSpeak ? `<p class="small">This device can\u2019t read words aloud, so the challenge will use sentence clues and a 👀 Peek button.</p>` : ''}`;
+  $('#screen-study').innerHTML = h;
+  show('study');
+}
+
+/* ---------- MISSPELLING GENERATOR ---------- */
+const RULES = [['ph','f'],['f','ph'],['ck','k'],['c','k'],['k','c'],['ough','uff'],['ough','o'],['tion','sion'],['sion','tion'],['tion','shun'],
+  ['ous','us'],['ible','able'],['able','ible'],['ence','ance'],['ance','ence'],['ent','ant'],['ant','ent'],['ie','ei'],['ei','ie'],['ee','ea'],
+  ['ea','ee'],['oa','o'],['ai','ay'],['ay','ai'],['er','ur'],['ar','er'],['wh','w'],['kn','n'],['gh',''],['le','el'],['ed','d'],['ies','ys'],
+  ['ves','fs'],['es','s'],['ture','cher'],['y','ey'],['ir','ur'],['ow','ou'],['ey','ay']];
+function misspellings(w, n){
+  const out = new Set(), V = 'aeiou';
+  const gens = [
+    () => { const rs = RULES.filter(([a]) => w.includes(a)); if (!rs.length) return; const r = pick(rs);
+            const idx=[]; let i=w.indexOf(r[0]); while(i>=0){ idx.push(i); i=w.indexOf(r[0],i+1); } const k=pick(idx);
+            return w.slice(0,k) + r[1] + w.slice(k+r[0].length); },
+    () => { const m = [...w.matchAll(/([a-z])\1/g)]; if (!m.length) return; const x = pick(m); return w.slice(0,x.index) + x[1] + w.slice(x.index+2); },
+    () => { const idx=[]; for (let i=1;i<w.length-1;i++) if (!V.includes(w[i]) && w[i]!==w[i-1] && w[i]!==w[i+1]) idx.push(i);
+            if (!idx.length) return; const i = pick(idx); return w.slice(0,i) + w[i] + w.slice(i); },
+    () => { const idx=[]; for (let i=0;i<w.length;i++) if (V.includes(w[i])) idx.push(i); if (!idx.length) return;
+            const i = pick(idx); return w.slice(0,i) + pick([...V].filter(c => c!==w[i])) + w.slice(i+1); },
+    () => { if (w.length<3) return; const i = Math.floor(Math.random()*(w.length-1)); if (w[i]===w[i+1]) return; return w.slice(0,i)+w[i+1]+w[i]+w.slice(i+2); },
+    () => { if (w.length<4) return; const i = 1+Math.floor(Math.random()*(w.length-2)); return w.slice(0,i)+w.slice(i+1); },
+    () => { if (w.endsWith('e') && w.length>3) return w.slice(0,-1); return w + 'e'; }
+  ];
+  const weighted = [gens[0],gens[0],gens[1],gens[2],gens[3],gens[4],gens[5],gens[6]];
+  let tries = 0;
+  while (out.size < n && tries < 400){
+    tries++;
+    const g = pick(weighted)();
+    if (g && g !== w && g.length > 1 && /^[a-z]+$/.test(g) && !ALL_WORDS.has(g)) out.add(g);
+  }
+  let k = 0; while (out.size < n) { out.add(w + 'xyz'[k%3].repeat(1+Math.floor(k/3))); k++; }
+  return [...out];
+}
+
+/* ---------- spelling diff (which letters to fix) ---------- */
+function alignOk(attempt, target){
+  const a = attempt, t = target, n = a.length, m = t.length;
+  const d = Array.from({length:n+1}, () => new Array(m+1).fill(0));
+  for (let i=0;i<=n;i++) d[i][0]=i; for (let j=0;j<=m;j++) d[0][j]=j;
+  for (let i=1;i<=n;i++) for (let j=1;j<=m;j++)
+    d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1] + (a[i-1]===t[j-1]?0:1));
+  const ok = new Array(m).fill(false); let i=n, j=m;
+  while (i>0 || j>0){
+    if (i>0 && j>0 && a[i-1]===t[j-1] && d[i][j]===d[i-1][j-1]) { ok[j-1]=true; i--; j--; }
+    else if (i>0 && j>0 && d[i][j]===d[i-1][j-1]+1) { i--; j--; }
+    else if (j>0 && d[i][j]===d[i][j-1]+1) { j--; }
+    else { i--; }
+  }
+  return ok;
+}
+function diffHTML(attempt, target){
+  const ok = alignOk(attempt, target);
+  return `<span class="diff" aria-hidden="true">${[...target].map((c,k) => `<span class="${ok[k]?'':'fix'}">${c}</span>`).join('')}</span>`;
+}
+
+/* ---------- QUIZ ---------- */
+let Q = null;
+let clickGuard = 0;
+
+function startQuiz(id){
+  let words, lesson, lvl, isReview = id === 'review';
+  if (isReview){
+    words = shuffle(trickyList().slice(0,10));
+    if (!words.length) { toast('No tricky words right now. Great job!'); return; }
+    lesson = {id:'review', title:'Tricky Words Gym', emoji:'🏋️'}; lvl = 5;
+  } else {
+    lesson = LESSON_BY_ID[id]; if (!lesson) return;
+    words = shuffle(lesson.words.map(x => x[0])); lvl = lesson.level;
+  }
+  const n = words.length;
+  const nType = isReview ? n : Math.round(n * TYPE_SHARE[lvl-1]);
+  const rest = n - nType, nPick = Math.floor(rest/2);
+  const queue = words.map((w,i) => ({w, mode: isReview ? 'type' : i < nPick ? 'pick' : i < rest ? 'build' : 'type', kind: isReview ? 'review' : 'main'}));
+  if (!isReview){
+    // Mix in up to 2 still-tricky words from earlier play, at random spots (never first).
+    const lessonWords = new Set(words);
+    const bonus = shuffle(trickyList().filter(w => !lessonWords.has(w))).slice(0, 2);
+    for (const w of bonus) queue.splice(1 + Math.floor(Math.random() * queue.length), 0, {w, mode:'type', kind:'bonus'});
+  }
+  Q = {lesson, isReview, queue, idx:0, score:0, hintsUsed:0, missed:[], mastered:[], newBadges:[], cap: queue.length + 30};
+  if (S.lessons[lesson.id]) Q.prevStars = S.lessons[lesson.id].stars; else Q.prevStars = 0;
+  Q.prevPlayed = !!(S.lessons[lesson.id] && S.lessons[lesson.id].plays);
+  renderQuestion();
+  show('quiz');
+  setTimeout(focusQuestion, 30);
+}
+
+function curItem(){ return Q.queue[Q.idx]; }
+function curTotal(){ return Q.queue.length; }
+
+function renderQuestion(){
+  const item = curItem(), w = item.w, mode = item.mode, total = curTotal();
+  Q.cur = {w, mode, hints:0, answered:false, copying:false, placed:[], tiles:[], options:[], gone:new Set()};
+  const titles = {pick:'Pick the right spelling', build:'Build the word', type:'Type the word'};
+  const sentence = esc(WORDS[w].s).replace('___', '<span class="blank"><span class="sr-only">blank</span></span>');
+  const label = 'Question';
+  const left = S.tricky[w] || 0;
+  const banner = item.kind === 'repeat' || (item.kind === 'review' && left)
+      ? `<p class="fb info recur"><span aria-hidden="true">🔁</span> Comeback word! Spell it right ${left} more time${left===1?'':'s'} to master it.</p>`
+    : item.kind === 'bonus'
+      ? `<p class="fb info recur"><span aria-hidden="true">⭐</span> Bonus review word from earlier. Spell it right ${left} more time${left===1?'':'s'} to master it. No points at stake!</p>`
+    : '';
+  const pct = (Q.idx/total)*100;
+  let h = `<div class="quiz-head">
+      <button class="btn ghost" data-act="quit" aria-label="Quit lesson"><span aria-hidden="true">✕</span> Quit</button>
+      <div class="qprog"><p>${label} ${Q.idx+1} of ${total}</p><div class="bar" aria-hidden="true"><span style="width:${pct}%"></span></div></div>
+      <p class="score">${Q.isReview ? '<span aria-hidden="true">🏋️</span> Workout' : `<span aria-hidden="true">⭐</span> ${fmt(Q.score)}<span class="sr-only"> points</span>`}</p>
+    </div>
+    <div class="card qcard">
+      <p class="mode-tag">${esc(Q.lesson.title)}</p>
+      ${banner}
+      <h1 id="qtitle">${titles[mode]}</h1>
+      <div class="listen">
+        <button class="btn primary big" data-act="hear"><span aria-hidden="true">🔊</span> Hear it</button>
+        <button class="btn" data-act="hear-slow"><span aria-hidden="true">🐢</span> Slowly</button>
+        <button class="btn" data-act="peek" aria-describedby="peek-note"><span aria-hidden="true">👀</span> Peek</button>
+        <span id="peek-note" class="sr-only">Shows the word for a moment. Counts as a hint.</span>
+      </div>
+      <p class="clue"><span class="sr-only">Sentence clue: </span>${sentence}</p>
+      <div id="qbody"></div>
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+      <div class="actions" id="qactions"></div>
+    </div>`;
+  $('#screen-quiz').innerHTML = h;
+  renderBody();
+  if (S.settings.autoSay) sayWord(w);
+}
+
+function focusQuestion(){
+  const c = Q && Q.cur; if (!c) return;
+  if (c.mode === 'type') { const inp = $('#answer'); if (inp) { inp.focus(); return; } }
+  const t = $('#qtitle'); if (t) { t.setAttribute('tabindex','-1'); t.focus(); }
+}
+
+function renderBody(){
+  const c = Q.cur, body = $('#qbody'), acts = $('#qactions');
+  if (c.mode === 'type'){
+    body.innerHTML = `<label for="answer" class="lbl">Type the word you hear:</label>
+      <input id="answer" class="answer-input" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" inputmode="text" aria-describedby="feedback">`;
+    acts.innerHTML = `<button class="btn" data-act="hint"><span aria-hidden="true">💡</span> Hint</button>
+      <button class="btn primary big" data-act="check"><span aria-hidden="true">✔</span> Check</button>`;
+  } else if (c.mode === 'build'){
+    c.tiles = shuffle([...c.w].map((ch,i) => ({id:i, ch, used:false})));
+    if (c.w.length > 2 && c.tiles.map(t=>t.ch).join('') === c.w) c.tiles.reverse();
+    body.innerHTML = `<p class="lbl" id="build-lbl">Tap the letters in the right order. You can also type them on a keyboard.</p>
+      <div class="slots" id="slots" aria-live="polite" aria-atomic="true"></div>
+      <div class="tiles" role="group" aria-labelledby="build-lbl">${c.tiles.map(t => `<button class="tile" data-act="tile" data-tid="${t.id}" aria-label="letter ${t.ch}">${t.ch}</button>`).join('')}</div>`;
+    acts.innerHTML = `<button class="btn" data-act="undo"><span aria-hidden="true">↩</span> Undo</button>
+      <button class="btn" data-act="clear"><span aria-hidden="true">🧹</span> Clear</button>
+      <button class="btn" data-act="hint"><span aria-hidden="true">💡</span> Hint</button>`;
+    renderSlots();
+  } else {
+    c.options = shuffle([c.w, ...misspellings(c.w, 3)]);
+    body.innerHTML = `<fieldset class="options"><legend>Which spelling matches the word you hear?</legend>
+      <div class="opt-grid">${c.options.map((o,i) => `<button class="opt" data-act="opt" data-oi="${i}">${o}</button>`).join('')}</div></fieldset>`;
+    acts.innerHTML = `<button class="btn" data-act="hint"><span aria-hidden="true">💡</span> Hint: remove one</button>`;
+  }
+}
+
+function renderSlots(){
+  const c = Q.cur, el = $('#slots'); if (!el) return;
+  const letters = c.placed.map(id => c.tiles.find(t => t.id === id).ch);
+  el.innerHTML = [...c.w].map((_,i) => `<span class="slot ${letters[i]?'filled':''}" aria-hidden="true">${letters[i]||''}</span>`).join('')
+    + `<span class="sr-only">${letters.length ? 'Your word so far: ' + letters.join(', ') : 'No letters yet'}. ${c.w.length} letters needed.</span>`;
+}
+function placeTile(tid){
+  const c = Q.cur; if (c.answered) return;
+  const t = c.tiles.find(x => x.id === tid); if (!t || t.used) return;
+  t.used = true; c.placed.push(tid); sfx.tap();
+  const b = $(`.tile[data-tid="${tid}"]`); if (b){ b.classList.add('used'); b.setAttribute('aria-disabled','true'); }
+  renderSlots();
+  if (c.placed.length === c.w.length) setTimeout(() => submit(c.placed.map(id => c.tiles.find(x=>x.id===id).ch).join('')), 250);
+}
+function undoTile(){
+  const c = Q.cur; if (c.answered || !c.placed.length) return;
+  const tid = c.placed.pop(); const t = c.tiles.find(x => x.id === tid); t.used = false;
+  const b = $(`.tile[data-tid="${tid}"]`); if (b){ b.classList.remove('used'); b.removeAttribute('aria-disabled'); }
+  renderSlots();
+}
+function clearTiles(){ while (Q.cur.placed.length) undoTile(); }
+
+function useHint(){
+  const c = Q.cur; if (c.answered) return;
+  if (c.mode === 'type'){
+    const inp = $('#answer'); const v = inp.value.trim().toLowerCase();
+    let p = 0; while (p < v.length && p < c.w.length && v[p] === c.w[p]) p++;
+    if (p >= c.w.length - 1) { toast('You\u2019re almost there, just finish it!'); inp.focus(); return; }
+    inp.value = c.w.slice(0, p+1); c.hints++; Q.hintsUsed++;
+    inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length);
+    announce(`Hint: the word starts with ${spelled(inp.value)}.`);
+  } else if (c.mode === 'build'){
+    const letters = c.placed.map(id => c.tiles.find(t=>t.id===id).ch);
+    let p = 0; while (p < letters.length && letters[p] === c.w[p]) p++;
+    if (p >= c.w.length - 1) { toast('Just one letter left. You can do it!'); return; }
+    while (c.placed.length > p) undoTile();
+    const t = c.tiles.find(x => !x.used && x.ch === c.w[p]);
+    c.hints++; Q.hintsUsed++;
+    if (t) placeTile(t.id);
+    announce(`Hint: added the letter ${c.w[p]}.`);
+  } else {
+    const wrong = c.options.map((o,i) => ({o,i})).filter(x => x.o !== c.w && !c.gone.has(x.i));
+    if (wrong.length <= 1) { toast('Only two left. Trust your eyes!'); return; }
+    const x = pick(wrong); c.gone.add(x.i); c.hints++; Q.hintsUsed++;
+    const b = $(`.opt[data-oi="${x.i}"]`); if (b){ b.classList.add('gone'); b.setAttribute('aria-disabled','true'); b.setAttribute('aria-label', x.o + ', removed'); }
+    announce(`Hint: removed ${x.o}.`);
+  }
+}
+
+function peek(){
+  const c = Q.cur; if (c.answered) return;
+  c.hints++; Q.hintsUsed++;
+  const fb = $('#feedback');
+  fb.innerHTML = `<div class="fb info"><span class="sr-only">The word is spelled ${spelled(c.w)}. </span><span class="peekword" aria-hidden="true">${c.w}</span></div>`;
+  setTimeout(() => { if (Q && Q.cur === c && !c.answered) fb.innerHTML = `<p class="small">Peek used. Now spell it from memory!</p>`; }, 1800);
+}
+
+function submit(raw){
+  const c = Q.cur; if (!c || c.answered) return;
+  const ans = String(raw||'').trim().toLowerCase();
+  if (!ans){ $('#feedback').innerHTML = `<p class="fb info">Type the word first, then press Check.</p>`; return; }
+  c.answered = true; clickGuard = Date.now() + 350;
+  if (ans === c.w) onCorrect(); else onWrong(ans);
+}
+
+/* Put another try of word w at a random later spot in the lesson (one copy at a time). */
+function scheduleRepeat(w){
+  if (Q.queue.slice(Q.idx + 1).some(x => x.w === w)) return true;
+  if (Q.queue.length >= Q.cap) return false;
+  const min = Math.min(Q.idx + 2, Q.queue.length), max = Q.queue.length;
+  const pos = min + Math.floor(Math.random() * (max - min + 1));
+  Q.queue.splice(pos, 0, {w, mode:'type', kind:'repeat'});
+  return true;
+}
+
+function onCorrect(){
+  const c = Q.cur, item = curItem();
+  if (item.kind === 'main') Q.score += c.hints ? 0.5 : 1;
+  S.streak++; S.bestStreak = Math.max(S.bestStreak, S.streak);
+  if (S.streak >= 10 && award('streak10', Q.newBadges)) { toast('🔥 New badge: Hot Streak!'); sfx.badge(); }
+  if (S.streak >= 25 && award('streak25', Q.newBadges)) { toast('☄️ New badge: Unstoppable!'); sfx.badge(); }
+  let note = '';
+  if (S.tricky[c.w]){
+    if (!c.hints){
+      S.tricky[c.w]--;
+      if (S.tricky[c.w] <= 0){
+        delete S.tricky[c.w];
+        if (!Q.mastered.includes(c.w)) Q.mastered.push(c.w);
+        note = ` <span aria-hidden="true">🎉</span> Mastered! You’ve spelled it right ${MASTER_TIMES} times.`;
+      } else {
+        const got = MASTER_TIMES - S.tricky[c.w];
+        note = ` That’s ${got} of ${MASTER_TIMES}. ${S.tricky[c.w]} more to master it!`;
+        if (scheduleRepeat(c.w)) note += ' It will pop up again soon.';
+      }
+    } else {
+      note = ' Hints and peeks don’t count toward mastering it, so it will come back.';
+      scheduleRepeat(c.w);
+    }
+  }
+  save();
+  if (c.mode === 'pick') markOptions(c.w);
+  sfx.good();
+  const streakNote = S.streak >= 3 ? ` <span aria-hidden="true">🔥</span> ${S.streak} in a row!` : '';
+  const hintNote = item.kind === 'main' && c.hints ? ' (half point, you used a hint)' : '';
+  $('#feedback').innerHTML = `<p class="fb good"><span aria-hidden="true">✅</span> ${pick(PRAISE)} <strong>${c.w}</strong> is right.${hintNote}${note}${streakNote}</p>`;
+  showNext();
+}
+
+function onWrong(ans){
+  const c = Q.cur;
+  S.streak = 0;
+  if (!S.tricky[c.w]) S.tricky[c.w] = MASTER_TIMES;
+  if (!Q.missed.includes(c.w)) Q.missed.push(c.w);
+  const willReturn = scheduleRepeat(c.w);
+  save();
+  if (c.mode === 'pick') markOptions(c.w, ans);
+  sfx.bad();
+  c.copying = true;
+  const left = S.tricky[c.w];
+  $('#feedback').innerHTML = `<div class="fb bad">
+      <p style="margin:0"><span aria-hidden="true">🤔</span> Not quite! You spelled <strong>${esc(ans)}</strong>. Here’s the right spelling. The letters to watch are highlighted:</p>
+      ${diffHTML(ans, c.w)}
+      <span class="sr-only">${c.w} is spelled ${spelled(c.w)}.</span>
+      <p style="margin:6px 0 0" class="small">${willReturn
+        ? `<span aria-hidden="true">🔁</span> This word will keep coming back until you spell it right ${left} more time${left===1?'':'s'}.`
+        : `<span aria-hidden="true">🏋️</span> This word is saved in your Tricky Words Gym. Spell it right ${left} more time${left===1?'':'s'} to master it.`}</p>
+    </div>`;
+  $('#qbody').innerHTML = (c.mode === 'pick' ? $('#qbody').innerHTML : '') +
+    `<label for="copy" class="lbl">Now type <strong>${c.w}</strong> correctly to lock it into your brain:</label>
+     <input id="copy" class="answer-input" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="feedback">`;
+  $('#qactions').innerHTML = `<button class="btn primary big" data-act="copycheck"><span aria-hidden="true">🔒</span> Lock it in</button>`;
+  $('#copy').focus();
+}
+
+function markOptions(correct, wrongAns){
+  $$('.opt').forEach(b => {
+    b.setAttribute('aria-disabled','true');
+    if (b.textContent === correct){ b.classList.add('correct'); b.setAttribute('aria-label', correct + ', correct'); b.textContent = '✓ ' + correct; }
+    else if (wrongAns && b.textContent === wrongAns){ b.classList.add('wrong'); b.setAttribute('aria-label', wrongAns + ', your choice, incorrect'); b.textContent = '✗ ' + wrongAns; }
+  });
+}
+
+function checkCopy(){
+  const c = Q.cur, inp = $('#copy'); if (!inp || !c.copying) return;
+  const v = inp.value.trim().toLowerCase();
+  if (v === c.w){
+    c.copying = false; inp.setAttribute('readonly',''); clickGuard = Date.now() + 350;
+    sfx.good();
+    $('#feedback').insertAdjacentHTML('beforeend', `<p class="fb good" style="margin-top:10px"><span aria-hidden="true">🔒</span> Locked in! Watch for it to come back.</p>`);
+    showNext();
+  } else {
+    sfx.bad();
+    announce(`Not yet. ${c.w} is spelled ${spelled(c.w)}. Try again.`);
+    inp.select();
+    const ex = $('#copy-err');
+    if (!ex) inp.insertAdjacentHTML('afterend', `<p id="copy-err" class="small" role="alert">Check each letter and try again: <strong>${c.w}</strong></p>`);
+  }
+}
+
+function showNext(){
+  const last = Q.idx + 1 >= curTotal();
+  $('#qactions').innerHTML = `<button class="btn primary big" data-act="next" id="nextbtn">${last ? 'See results' : 'Next word'} <span aria-hidden="true">→</span></button>`;
+  const ans = $('#answer'); if (ans) ans.setAttribute('readonly','');
+  $('#nextbtn').focus();
+}
+
+function nextQuestion(){
+  if (Date.now() < clickGuard) return;
+  Q.idx++;
+  if (Q.idx < curTotal()) { renderQuestion(); focusQuestion(); return; }
+  finishQuiz();
+}
+
+function finishQuiz(){
+  const L = Q.lesson, score = Q.score, nb = Q.newBadges;
+  let passed = false, stars = 0, improved = false;
+  if (Q.isReview){
+    award('doctor', nb);
+  } else {
+    passed = score >= PASS_SCORE;
+    stars = score >= 10 ? 3 : score >= 9 ? 2 : score >= PASS_SCORE ? 1 : 0;
+    const rec = S.lessons[L.id] || {stars:0, best:0, done:false, plays:0};
+    improved = Q.prevPlayed && stars > rec.stars;
+    rec.plays++; rec.best = Math.max(rec.best, score); rec.stars = Math.max(rec.stars, stars); rec.done = rec.done || passed;
+    S.lessons[L.id] = rec;
+    if (passed){
+      const t = todayKey(); S.days = {[t]: ((S.days && S.days[t]) || 0) + 1};
+      award('first', nb);
+      if (Q.hintsUsed === 0) award('nohint', nb);
+      if (score >= 10) award('perfect', nb);
+      if (improved) award('comeback', nb);
+      if (S.days[t] >= 3) award('hattrick', nb);
+      for (const lv of LEVELS) if (LESSONS.filter(l => l.level === lv.id).every(l => isDone(l.id))) award('lvl'+lv.id, nb);
+      if (totalStars() >= 20) award('stars20', nb);
+      if (totalStars() >= MAX_STARS) award('allstars', nb);
+      if (doneCount() === LESSONS.length) award('champ', nb);
+    }
+  }
+  save(); updateHeader();
+  renderResults({passed, stars, score, improved});
+  show('results');
+  if (Q.isReview || passed){ sfx.win(); confetti(); }
+  if (nb.length) setTimeout(sfx.badge, 700);
+}
+
+function renderResults({passed, stars, score, improved}){
+  const L = Q.lesson, nb = Q.newBadges;
+  const i = LESSONS.findIndex(l => l.id === L.id);
+  const stillTricky = [...Q.missed, ...Q.queue.map(x => x.w)].filter((w,k,a) => a.indexOf(w) === k && S.tricky[w]);
+  const nxt = !Q.isReview && passed && i >= 0 && i < LESSONS.length - 1 ? LESSONS[i+1] : null;
+  let head, msg;
+  if (Q.isReview){ head = 'Workout complete!'; msg = `You mastered ${Q.mastered.length} tricky ${Q.mastered.length===1?'word':'words'}. A word leaves your Tricky Words list once you\u2019ve spelled it right ${MASTER_TIMES} times.`; }
+  else if (stars === 3){ head = 'PERFECT!'; msg = 'Every single word, spelled right. Legendary!'; }
+  else if (passed){ head = 'Lesson complete!'; msg = improved ? 'You beat your old score. Way to go!' : 'You passed! Replay any time to collect all 3 stars.'; }
+  else { head = 'So close. Keep going!'; msg = `You need ${PASS_SCORE} points to pass. Practice makes progress. Try again!`; }
+  const emoji = Q.isReview ? '🩺' : stars === 3 ? '🏆' : passed ? '🎉' : '💪';
+  let h = `<div class="card results">
+    <div class="big-emoji" aria-hidden="true">${emoji}</div>
+    <h1>${head}</h1>
+    ${!Q.isReview ? `${starsHTML(stars, true)}<p><strong>${fmt(score)} out of 10 points</strong>${Q.hintsUsed ? ` · ${Q.hintsUsed} hint${Q.hintsUsed>1?'s':''} used` : ' · no hints!'}</p>` : ''}
+    <p>${msg}</p>
+    ${Q.mastered.length ? `<h2><span aria-hidden="true">🎉</span> Words you mastered</h2><ul class="chips">${Q.mastered.map(w=>`<li>${w}</li>`).join('')}</ul>` : ''}
+    ${stillTricky.length ? `<h2>Words to keep practicing</h2><ul class="chips">${stillTricky.map(w=>`<li>${w} <span class="small">· ${S.tricky[w]} more</span></li>`).join('')}</ul><p class="small">These will pop up in your next lessons and in the Tricky Words Gym until you spell each one right ${MASTER_TIMES} times.</p>` : ''}
+    ${nb.length ? `<h2><span aria-hidden="true">🏅</span> New badge${nb.length>1?'s':''}!</h2>
+      <ul class="badge-grid newbadges">${nb.map(id => { const b = BADGE_BY_ID[id]; return `<li class="badge earned"><div class="be" aria-hidden="true">${b.e}</div><h3>${esc(b.n)}</h3><p>${esc(b.d)}</p></li>`; }).join('')}</ul>` : ''}
+    <div class="btn-row" style="justify-content:center">
+      ${nxt ? `<button class="btn primary big" data-act="study" data-id="${nxt.id}">Next: ${esc(nxt.title)} <span aria-hidden="true">→</span></button>` : ''}
+      ${!Q.isReview ? `<button class="btn ${!passed?'primary big':''}" data-act="start" data-id="${L.id}"><span aria-hidden="true">🔄</span> Try again</button>` : ''}
+      <button class="btn" data-act="nav" data-to="map"><span aria-hidden="true">🗺️</span> Map</button>
+    </div>
+  </div>`;
+  $('#screen-results').innerHTML = h;
+}
+
+/* ---------- BADGES ---------- */
+function renderBadges(){
+  const earned = BADGES.filter(b => S.badges[b.id]).length;
+  $('#screen-badges').innerHTML = `<h1><span aria-hidden="true">🏅</span> Badge Collection</h1>
+    <p>You\u2019ve earned <strong>${earned} of ${BADGES.length}</strong> badges. Rank: <strong>${esc(rankName())}</strong>. Best streak: <strong>${S.bestStreak}</strong> words in a row.</p>
+    <div class="bar" role="progressbar" aria-label="Badges earned" aria-valuemin="0" aria-valuemax="${BADGES.length}" aria-valuenow="${earned}"><span style="width:${earned/BADGES.length*100}%"></span></div>
+    <ul class="badge-grid">${BADGES.map(b => { const e = S.badges[b.id]; return `<li class="badge ${e?'earned':'locked'}">
+      <div class="be" aria-hidden="true">${b.e}</div><h3>${esc(b.n)}</h3><p>${esc(b.d)}</p>
+      <span class="st">${e ? '✓ Earned' : 'Not yet'}</span></li>`; }).join('')}</ul>
+    <h2>Ranks</h2><p class="muted">Collect stars to climb the ranks:</p>
+    <ul class="chips" style="justify-content:flex-start">${RANKS.map(([n,name]) => `<li>${esc(name)} · ${n}<span aria-hidden="true">⭐</span><span class="sr-only"> stars</span></li>`).join('')}</ul>`;
+}
+
+/* ---------- SETTINGS ---------- */
+function radio(name, val, label, cur){ return `<label class="choice"><input type="radio" name="${name}" value="${val}" ${cur===val?'checked':''}><span>${label}</span></label>`; }
+function renderSettings(){
+  const s = S.settings;
+  $('#screen-settings').innerHTML = `<h1><span aria-hidden="true">⚙️</span> Settings</h1>
+  <div class="settings-grid">
+    <fieldset class="set"><legend>Pick your buddy</legend><div class="radio-row">${BUDDIES.map(b => radio('buddy', b, `<span style="font-size:1.6rem" aria-hidden="true">${b}</span><span class="sr-only">${({'🦊':'Fox','🐼':'Panda','🐸':'Frog','🦄':'Unicorn','🐙':'Octopus','🐯':'Tiger','🤖':'Robot','🦖':'Dinosaur'})[b]}</span>`, s.buddy)).join('')}</div></fieldset>
+    <fieldset class="set"><legend>Sound</legend>
+      <label class="switch"><input type="checkbox" id="set-sound" ${s.sound?'checked':''}> Sound effects</label>
+      <label class="switch"><input type="checkbox" id="set-autosay" ${s.autoSay?'checked':''}> Say each word automatically</label>
+      <p class="lbl">Reading voice speed</p>
+      <div class="radio-row">${radio('rate','normal','Normal',s.rate)}${radio('rate','slow','Slower',s.rate)}</div>
+      <button class="btn" data-act="testvoice" style="margin-top:8px"><span aria-hidden="true">🔊</span> Test the voice</button>
+      ${!canSpeak ? `<p class="small">This browser can\u2019t read words aloud. Lessons will use sentence clues and the 👀 Peek button instead.</p>` : ''}
+    </fieldset>
+    <fieldset class="set"><legend>Look &amp; feel</legend>
+      <p class="lbl">Colors</p><div class="radio-row">${radio('theme','auto','Match my device',s.theme)}${radio('theme','light','Light',s.theme)}${radio('theme','dark','Dark',s.theme)}</div>
+      <p class="lbl">Text size</p><div class="radio-row">${radio('size','m','Normal',s.size)}${radio('size','l','Large',s.size)}${radio('size','xl','Extra large',s.size)}</div>
+      <label class="switch" style="margin-top:8px"><input type="checkbox" id="set-easy" ${s.easyRead?'checked':''}> Easy-read text (extra spacing, helpful for dyslexia)</label>
+    </fieldset>
+    <fieldset class="set"><legend>For grown-ups</legend>
+      <label class="switch"><input type="checkbox" id="set-unlock" ${s.unlockAll?'checked':''}> Unlock all lessons (let your child jump to any level)</label>
+      <h2 style="font-size:1.15rem;margin-top:14px">Move progress to another device</h2>
+      <p class="small">Progress is saved only in this browser on this device. To continue on another device, copy this code and paste it there under \u201cLoad a progress code\u201d. The code contains only lesson stars, badges and settings. No names or personal information.</p>
+      <label for="export-code" class="lbl">Your progress code</label>
+      <textarea id="export-code" readonly>${esc(exportCode())}</textarea>
+      <div class="btn-row"><button class="btn" data-act="copycode"><span aria-hidden="true">📋</span> Copy code</button></div>
+      <label for="import-code" class="lbl" style="margin-top:12px">Load a progress code</label>
+      <textarea id="import-code" placeholder="Paste a code that starts with SQ1:"></textarea>
+      <div class="btn-row"><button class="btn" data-act="importcode"><span aria-hidden="true">📥</span> Load progress</button></div>
+      <h2 style="font-size:1.15rem;margin-top:14px">Start over</h2>
+      <div class="btn-row"><button class="btn" data-act="reset" style="border-color:var(--bad);color:var(--bad)"><span aria-hidden="true">🗑️</span> Erase all progress</button></div>
+    </fieldset>
+    <details><summary>How to set up Spell Quest on each device</summary>
+      <p><strong>Laptop or desktop (Windows, Mac, Chromebook):</strong> Save the <em>spell-quest.html</em> file somewhere easy to find, then double-click it to open it in your web browser (Chrome, Edge, Safari or Firefox). Bookmark the page so it\u2019s one click away. No internet connection is needed.</p>
+      <p><strong>Android phone or tablet:</strong> Download the file, then open it from your Files or Downloads app and choose Chrome. Use Chrome\u2019s menu → \u201cAdd to Home screen\u201d for an app-style icon.</p>
+      <p><strong>iPhone or iPad:</strong> Apple\u2019s Files app shows HTML files as a preview that can\u2019t run games. The easiest way is to put the file on any simple web host (or use a hosted link), open it in Safari, then tap Share → \u201cAdd to Home Screen\u201d.</p>
+      <p><strong>Progress:</strong> Each device keeps its own progress. Use the progress code above to move it between devices. Clearing your browser\u2019s data erases progress, so copy the code first.</p>
+    </details>
+    <details><summary>Privacy &amp; accessibility</summary>
+      <p>Spell Quest collects no personal data, has no accounts, no ads and no tracking, and never sends anything over the internet. Everything stays on your device.</p>
+      <p>Designed to meet WCAG 2.2 level AA: works with a keyboard, mouse, touch and screen readers; large tap targets; high-contrast colors in light and dark mode; adjustable text size; easy-read spacing; respects \u201creduce motion\u201d; nothing depends on color or sound alone.</p>
+    </details>
+  </div>`;
+}
+function exportCode(){
+  const data = {v:1, lessons:S.lessons, badges:S.badges, streak:S.streak, bestStreak:S.bestStreak, tricky:S.tricky, settings:S.settings};
+  try { return 'SQ1:' + btoa(unescape(encodeURIComponent(JSON.stringify(data)))); } catch(e){ return ''; }
+}
+function importCode(code){
+  code = (code||'').trim();
+  if (!code.startsWith('SQ1:')) throw new Error('bad');
+  const obj = JSON.parse(decodeURIComponent(escape(atob(code.slice(4)))));
+  return sanitize(obj);
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const act = b.dataset.act;
+  if (b.getAttribute('aria-disabled') === 'true' && !['study'].includes(act)) return;
+  switch (act){
+    case 'nav': go(b.dataset.to); break;
+    case 'study': openStudy(b.dataset.id); break;
+    case 'say': speak(b.dataset.word); break;
+    case 'start': startQuiz(b.dataset.id); break;
+    case 'review': startQuiz('review'); break;
+    case 'hear': if (Q) sayWord(Q.cur.w); break;
+    case 'hear-slow': if (Q) sayWordSlow(Q.cur.w); break;
+    case 'peek': if (Q) peek(); break;
+    case 'hint': if (Q) useHint(); break;
+    case 'check': if (Q) submit($('#answer').value); break;
+    case 'tile': if (Q) placeTile(+b.dataset.tid); break;
+    case 'undo': if (Q) undoTile(); break;
+    case 'clear': if (Q) clearTiles(); break;
+    case 'opt': if (Q && !Q.cur.answered && !Q.cur.gone.has(+b.dataset.oi)) submit(Q.cur.options[+b.dataset.oi]); break;
+    case 'copycheck': if (Q) checkCopy(); break;
+    case 'next': if (Q) nextQuestion(); break;
+    case 'finish': finishQuiz(); break;
+    case 'quit':
+      if (confirm('Leave this lesson? Your score for this try won\u2019t be saved.')) { Q = null; go('map'); }
+      break;
+    case 'testvoice': speak('Hello! Let\u2019s go on a spelling adventure!'); break;
+    case 'copycode': {
+      const ta = $('#export-code'); const txt = ta.value;
+      const done = () => toast('📋 Code copied!');
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, () => { ta.select(); document.execCommand('copy'); done(); });
+      else { ta.select(); document.execCommand('copy'); done(); }
+      break;
+    }
+    case 'importcode': {
+      try {
+        const ns = importCode($('#import-code').value);
+        if (!confirm('Replace the progress on this device with the progress from this code?')) break;
+        S = ns; save(); applySettings(); renderSettings(); toast('📥 Progress loaded!');
+        $('#screen-settings h1').focus();
+      } catch(err){ toast('That code didn\u2019t work. Check you copied all of it.'); }
+      break;
+    }
+    case 'reset':
+      if (confirm('Erase ALL stars, badges and progress on this device? This can\u2019t be undone.')) {
+        const keep = S.settings; S = DEFAULTS(); S.settings = keep; S.settings.unlockAll = false; save(); updateHeader(); renderSettings(); toast('Progress erased. A fresh start!');
+        $('#screen-settings h1').focus();
+      }
+      break;
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (!Q || !Q.cur || current !== 'quiz') return;
+  const c = Q.cur, t = e.target;
+  if (e.key === 'Enter' && t && t.id === 'answer'){ e.preventDefault(); if (!c.answered) submit(t.value); return; }
+  if (e.key === 'Enter' && t && t.id === 'copy'){ e.preventDefault(); checkCopy(); return; }
+  if (c.mode !== 'build' || c.answered) return;
+  if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (/^[a-z]$/i.test(e.key)){
+    const tile = c.tiles.find(x => !x.used && x.ch === e.key.toLowerCase());
+    if (tile){ e.preventDefault(); placeTile(tile.id); }
+  } else if (e.key === 'Backspace'){ e.preventDefault(); undoTile(); }
+});
+
+document.addEventListener('change', e => {
+  const t = e.target, s = S.settings;
+  if (t.name === 'buddy') s.buddy = t.value;
+  else if (t.name === 'rate') s.rate = t.value;
+  else if (t.name === 'theme') s.theme = t.value;
+  else if (t.name === 'size') s.size = t.value;
+  else if (t.id === 'set-sound') s.sound = t.checked;
+  else if (t.id === 'set-autosay') s.autoSay = t.checked;
+  else if (t.id === 'set-easy') s.easyRead = t.checked;
+  else if (t.id === 'set-unlock') s.unlockAll = t.checked;
+  else return;
+  save(); applySettings();
+  const code = $('#export-code'); if (code) code.value = exportCode();
+});
+
+/* ---------- start ---------- */
+load();
+applySettings();
+renderMap();
+show('map');
+$('#screen-map h1').blur();
+</script>
+</body>
+</html>
