@@ -1,0 +1,7 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Names the games use to save progress in localStorage, not credentials"
+targetRules = ["generic-api-key"]
+regexes = ['''^[a-z]+(-[a-z]+)*[.-]v[0-9]+$''']
