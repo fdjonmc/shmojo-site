@@ -51,9 +51,22 @@ jobs:
       - name: Scan every commit for secrets
         run: |
           "$RUNNER_TEMP/gitleaks" git --redact --verbose .
+  
+  links:
+    name: Link check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Look for broken links within the site
+        run: |
+          npx --yes linkinator@8.1.0 public --recurse --check-css --check-fragments \
+            --skip-fragment '^/' \
+            --skip '^https?://(?!localhost|127\.0\.0\.1|\[::1\])'
   deploy:
     name: Deploy to Cloudflare
-    needs: [privacy, secrets]
+    needs: [privacy, secrets, links]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: production
@@ -71,3 +84,40 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: 4.177.0
           command: deploy
+
+  live-test:
+    name: Live site test
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Compare the live site with the repo
+        env:
+          SITE: https://www.shmojo.com
+        run: |
+          sleep 15
+          failed=0
+          problem() { echo "::error::$1"; failed=1; }
+
+          while read -r file; do
+            url="$SITE/${file#public/}"
+            echo "Testing $url"
+            if ! curl -fsSL --retry 5 --retry-all-errors --max-time 30 -D headers.txt -o page.html "$url"; then
+              problem "$url did not load"
+              continue
+            fi
+            if ! cmp -s "$file" page.html; then
+              problem "$url is not the same as $file"
+              diff "$file" page.html | head -c 1000 || true
+            fi
+            if grep -qi '^set-cookie:' headers.txt; then
+              problem "$url sets a cookie"
+            fi
+            if ! grep -qi "^content-security-policy: default-src 'self'" headers.txt; then
+              problem "$url is missing the browser rule"
+            fi
+          done < <(git ls-files 'public/*.html')
+
+          exit $failed
