@@ -95,7 +95,7 @@ jobs:
 
       - name: Compare the live site with the repo
         env:
-          SITE: https://www.shmojo.com
+          SITE: https://shmojo.com
         run: |
           sleep 15
           failed=0
