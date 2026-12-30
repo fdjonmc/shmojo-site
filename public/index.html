@@ -30,10 +30,10 @@ nav .ico{width:28px;height:28px} nav a:hover{text-decoration:underline}
 /* newest games: big picture cards */
 .sec{margin-bottom:20px;scroll-margin-top:12px}
 .bigs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
-.bigs li{display:flex} .bigs li:first-child{grid-column:1/-1}
+.bigs li{display:flex} .bigs li:first-child:nth-last-child(odd){grid-column:1/-1}
 .big{display:flex;flex-direction:column;width:100%;background:var(--card);border:2px solid var(--c);border-radius:16px;overflow:hidden;box-shadow:0 4px 0 var(--c);transition:transform .15s}
 .big:hover{transform:translateY(-3px)}
-.art{display:block;width:100%;height:auto;aspect-ratio:1.9} li:first-child .art{aspect-ratio:2.1} .g li:first-child .art{aspect-ratio:2.4}
+.art{display:block;width:100%;height:auto;aspect-ratio:1.9} li:first-child:nth-last-child(odd) .art{aspect-ratio:2.1} .g li:first-child:nth-last-child(odd) .art{aspect-ratio:2.4}
 .t{padding:7px 9px 8px;font-size:.9375rem;font-weight:800;line-height:1.15}
 
 /* classics: small plain buttons */
@@ -42,39 +42,64 @@ nav .ico{width:28px;height:28px} nav a:hover{text-decoration:underline}
 .old:hover{border-color:var(--ink);color:var(--ink)}
 footer{font-size:.8125rem;color:var(--mut)}
 
+/* Category / Newest switch and the Newest picture wall */
+[hidden]{display:none!important}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:12px} .top h1{margin:0;font-size:1.375rem}
+.sw{display:flex;padding:3px;border-radius:14px;background:var(--gs);border:1.5px solid var(--line)}
+.sw button{min-height:44px;padding:0 9px;border:0;border-radius:10px;background:transparent;color:var(--ink);font-family:inherit;font-weight:700;font-size:.875rem;line-height:1;cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--g);color:var(--card)}
+.sw button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.tag{display:block;color:var(--c);font-size:.8125rem;font-weight:700;line-height:1.2}
+.t{overflow-wrap:break-word;hyphens:auto} .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:12px 10px} .wall li{display:flex} .wall .big .art{height:80px;aspect-ratio:auto}
+.nw .olds{margin:16px 0 18px}
+@media (forced-colors:active){.sw button[aria-pressed=true]{outline:3px solid Highlight;outline-offset:-3px}}
+
 @media (min-width:600px){
+  .top{margin-bottom:14px} .top h1{font-size:2.25rem} .sw button{padding:0 22px;font-size:1.0625rem}
+  .nw{grid-column:1/-1} .wall{grid-template-columns:repeat(auto-fill,minmax(max(10rem,(100% - 54px)/4),1fr));gap:18px} .tag{font-size:.875rem}
   body{padding:20px 32px 24px}
   h1{font-size:2.25rem;margin-bottom:12px} h2{font-size:1.25rem}
   nav{gap:14px;margin-bottom:14px} nav a{flex-direction:row;gap:10px;min-height:60px;font-size:1.0625rem}
   main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 20px}
   .sec.g{grid-column:1/-1} .g .bigs{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-  .bigs li:first-child{grid-column:auto} .sec:not(.g) .bigs{grid-template-columns:minmax(0,1fr)}
-  .big .art,li:first-child .art,.g li:first-child .art{aspect-ratio:auto;height:clamp(110px,min(15vw,20.5vh),170px)}
+  .bigs li:first-child:nth-last-child(odd){grid-column:auto} .sec:not(.g) .bigs{grid-template-columns:minmax(0,1fr)}
+  .big .art,li:first-child:nth-last-child(odd) .art,.g li:first-child:nth-last-child(odd) .art{aspect-ratio:auto;height:clamp(110px,min(15vw,20.5vh),170px)}
   .t{font-size:1.125rem;padding:10px 14px 12px}
   .olds{display:flex;flex-wrap:wrap} .old{font-size:.9375rem}
 }
-@media (min-width:600px) and (min-height:800px){.g .bigs{grid-template-columns:1.3fr 1fr 1fr}}
+@media (min-width:600px){.wall .big .art,.wall li:first-child:nth-last-child(odd) .art{height:clamp(90px,12.5vw,150px)}}
+@media (min-width:600px) and (max-width:959px){.g .bigs li:first-child{grid-column:span 2}}
+@media (min-width:960px){.g .bigs{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-reduced-motion:reduce){.big{transition:none}.big:hover{transform:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header><h1>Learning Games</h1></header>
+  <header class="top">
+    <h1>Learning Games</h1>
+    <div class="sw" id="switch" role="group" aria-label="Show games by" hidden>
+      <button type="button" data-view="category" aria-pressed="true">Category</button>
+      <button type="button" data-view="newest" aria-pressed="false">Newest</button>
+    </div>
+  </header>
   <nav aria-label="Subjects">
     <a class="g" href="#grammar"><svg class="ico" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 23l2-7L19 4l5 5L12 21ZM16 7l5 5"/></svg><span>Grammar</span></a>
     <a class="s" href="#spelling"><svg class="ico" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21l5-14 5 14M6 16h6M18 21V7h4a3.500 3.500 0 0 1 0 7h-4 5a3.500 3.500 0 0 1 0 7Z"/></svg><span>Spelling</span></a>
     <a class="m" href="#math-science"><svg class="ico" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3h6M12 3v8L5 23h18L16 11V3M8 18h12"/></svg><span>Math &amp; Science</span></a>
     <a class="r" href="#reading"><svg class="ico" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6q5-2 10 1 5-3 10-1v16q-5-2-10 1-5-3-10-1ZM14 7v16"/></svg><span>Reading</span></a>
   </nav>
+  <!-- "Newest" is built from the category sections below. When a game changes, set data-updated on its <li>. -->
   <main>
     <!-- Grammar: newest games go in "bigs", classics go in "olds" -->
     <section class="sec g" id="grammar" aria-labelledby="grammar-h">
       <h2 id="grammar-h"><svg class="ico" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 23l2-7L19 4l5 5L12 21ZM16 7l5 5"/></svg>Grammar</h2>
       <ul class="bigs">
-        <li><a class="big" href="grammar/punctuation-patrol-road-trip.html"><svg class="art" viewBox="0 19 160 83" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="100" fill="#bfe3ff"/><circle cx="88" cy="36" r="9" fill="#ffd34d"/><path d="M0 62Q30 36 64 58T160 48V100H0Z" fill="#7cc48a"/><path d="M0 76H160V100H0Z" fill="#4a4670"/><path d="M6 88H154" stroke="#fff" stroke-width="3" stroke-dasharray="14 10"/><path d="M127 78V50" stroke="#6b6790" stroke-width="4"/><path d="M121 28h12l8 8v12l-8 8h-12l-8-8V36Z" fill="#d23434" stroke="#fff" stroke-width="2.500"/><circle cx="127" cy="42" r="4" fill="#fff"/><path d="M34 80V66q0-4 4-4h6l9-14q2-3 6-3h18q4 0 6 3l8 13 8 2q5 1 5 6v11Z" fill="#2b5fd9"/><path d="M50 61l7-11q1-1 3-1h6v12ZM70 49h7q2 0 3 1l6 11H70Z" fill="#e8f4ff"/><circle cx="50" cy="81" r="8" fill="#1d1b2f"/><circle cx="50" cy="81" r="3.500" fill="#d9d3e8"/><circle cx="90" cy="81" r="8" fill="#1d1b2f"/><circle cx="90" cy="81" r="3.500" fill="#d9d3e8"/></svg><span class="t">Punctuation Road Trip</span></a></li>
-        <li><a class="big" href="grammar/diagram-quest-v3.html"><svg class="art" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="100" fill="#ddd2ff"/><path d="M0 84Q80 66 160 84V100H0Z" fill="#c3b2fb"/><g stroke="#2d2a45" stroke-width="4" stroke-linecap="round"><path d="M18 50H142M74 28V66M46 50L64 82M104 50L122 82"/></g><rect x="24" y="27" width="40" height="18" rx="6" fill="#2f6fd6"/><rect x="86" y="27" width="46" height="18" rx="6" fill="#d0442c"/><rect x="24" y="66" width="28" height="14" rx="5" fill="#2d8a45"/><rect x="82" y="66" width="28" height="14" rx="5" fill="#ffb45e"/></svg><span class="t">Diagram Quest 3</span></a></li>
-        <li><a class="big" href="grammar/word-jobs-v2.html"><svg class="art" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="100" fill="#ffe2a8"/><path d="M0 80H160V100H0Z" fill="#e9b95f"/><path d="M62 38V30q0-7 7-7h22q7 0 7 7v8" fill="none" stroke="#3c3a55" stroke-width="5"/><rect x="34" y="36" width="92" height="50" rx="8" fill="#c8452f"/><path d="M34 56H126" stroke="#8f2a1a" stroke-width="4"/><rect x="72" y="49" width="16" height="14" rx="3" fill="#ffd34d"/><rect x="8" y="58" width="34" height="28" rx="5" fill="#2f6fd6"/><path d="M17 79l8-15 8 15M20 74h10" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/><rect x="118" y="58" width="34" height="28" rx="5" fill="#2d8a45"/><path d="M129 65v14h6a4 4 0 0 0 0-7h-6 5a3.500 3.500 0 0 0 0-7Z" fill="none" stroke="#fff" stroke-width="3.200" stroke-linejoin="round"/></svg><span class="t">Word Jobs</span></a></li>
+        <li data-updated="2026-12-30T09:13"><a class="big" href="grammar/verbs-on-tour.html"><svg class="art" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="100" fill="#161a36"/><path d="M22 0h12l26 84H8Z" fill="#6b5a3a"/><path d="M126 0h12l14 84h-52Z" fill="#5b3f63"/><path d="M0 82H160V100H0Z" fill="#080b1e"/><path d="M66 25q14-13 28 0" fill="none" stroke="#7f86b5" stroke-width="4"/><rect x="58" y="80" width="10" height="6" fill="#000"/><rect x="92" y="80" width="10" height="6" fill="#000"/><rect x="50" y="24" width="60" height="58" rx="6" fill="#e8532b"/><rect x="54" y="28" width="52" height="10" rx="3" fill="#ffc233"/><g fill="#161a36"><circle cx="61" cy="33" r="3"/><circle cx="70" cy="33" r="3"/><circle cx="79" cy="33" r="3"/></g><circle cx="99" cy="33" r="2.500" fill="#c23a12"/><rect x="54" y="41" width="52" height="37" rx="5" fill="#262f66"/><path d="M54 49H106M54 57H106M54 65H106M54 72H106" stroke="#3a4690" stroke-width="1.500"/><circle cx="70" cy="53" r="6" fill="#fff"/><circle cx="90" cy="53" r="6" fill="#fff"/><circle cx="71" cy="54" r="2.900" fill="#161a36"/><circle cx="91" cy="54" r="2.900" fill="#161a36"/><path d="M70 65q10 8 20 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><g fill="none" stroke="#ffc233" stroke-width="3" stroke-linecap="round"><path d="M118 42q6 10 0 20M126 36q10 16 0 32M42 42q-6 10 0 20M34 36q-10 16 0 32"/></g></svg><span class="t">Verbs on Tour</span></a></li>
+        <li data-updated="2026-12-30T09:12"><a class="big" href="grammar/usual-subjects-v2.html"><svg class="art" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="100" fill="#43204f"/><rect x="10" y="10" width="140" height="78" rx="4" fill="#7c4a2b"/><rect x="15" y="15" width="130" height="68" fill="#d0a26e"/><path d="M37 28L80 24L123 30M37 28L33 62" fill="none" stroke="#b3324a" stroke-width="2"/><rect x="22" y="26" width="30" height="16" fill="#fffdf8"/><rect x="108" y="28" width="30" height="16" fill="#ffd54a"/><rect x="20" y="58" width="28" height="16" fill="#fffdf8"/><path d="M27 34H47M25 66H43" stroke="#43204f" stroke-width="3" stroke-linecap="round"/><path d="M113 36H133" stroke="#43204f" stroke-width="4" stroke-linecap="round"/><g transform="translate(44 26) scale(.72)"><path d="M14 112c0-16 13-24 36-24s36 8 36 24z" fill="#c69a5b"/><path d="M50 90l-15 5 9 17h12l9-17z" fill="#f3e6cd"/><path d="M50 92l-5 5 5 15 5-15z" fill="#b3324a"/><circle cx="24" cy="38" r="10" fill="#8b8494"/><circle cx="76" cy="38" r="10" fill="#8b8494"/><path d="M17 58c0-18 14-28 33-28s33 10 33 28c0 9-7 15-13 20-6 7-12 11-20 11s-14-4-20-11c-6-5-13-11-13-20z" fill="#a39cab"/><path d="M17 60c6-14 20-13 33-7 13-6 27-7 33 7-2 7-7 11-12 11-8 0-14-7-21-7s-13 7-21 7c-5 0-10-4-12-11z" fill="#352a3e"/><path d="M35 74c4-7 10-10 15-10s11 3 15 10c-3 8-9 12-15 12s-12-4-15-12z" fill="#f4eff6"/><circle cx="40" cy="54" r="5.500" fill="#fff"/><circle cx="60" cy="54" r="5.500" fill="#fff"/><circle cx="41.500" cy="54" r="2.900" fill="#1b0f22"/><circle cx="61.500" cy="54" r="2.900" fill="#1b0f22"/><ellipse cx="50" cy="66" rx="4.500" ry="3.400" fill="#1b0f22"/><path d="M44 72q6 5 12 0" fill="none" stroke="#1b0f22" stroke-width="2.400" stroke-linecap="round"/><path d="M10 36c12-7 26-9 40-9s28 2 40 9c-10 4-24 5-40 5s-30-1-40-5z" fill="#7c4a2b"/><path d="M26 32c0-16 6-25 13-25 5 0 7 3 11 3s6-3 11-3c7 0 13 9 13 25-14 4-34 4-48 0z" fill="#965c37"/><path d="M26 26c14 4 34 4 48 0v7c-14 4-34 4-48 0z" fill="#ffd54a"/></g><path d="M122 76l12 14" stroke="#4d2c17" stroke-width="6" stroke-linecap="round"/><circle cx="114" cy="67" r="12" fill="#cfe7f2" stroke="#ffd54a" stroke-width="4"/></svg><span class="t">The Usual Subjects</span></a></li>
+        <li data-updated="2026-12-28T17:08"><a class="big" href="grammar/punctuation-patrol-road-trip.html"><svg class="art" viewBox="0 19 160 83" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="100" fill="#bfe3ff"/><circle cx="88" cy="36" r="9" fill="#ffd34d"/><path d="M0 62Q30 36 64 58T160 48V100H0Z" fill="#7cc48a"/><path d="M0 76H160V100H0Z" fill="#4a4670"/><path d="M6 88H154" stroke="#fff" stroke-width="3" stroke-dasharray="14 10"/><path d="M127 78V50" stroke="#6b6790" stroke-width="4"/><path d="M121 28h12l8 8v12l-8 8h-12l-8-8V36Z" fill="#d23434" stroke="#fff" stroke-width="2.500"/><circle cx="127" cy="42" r="4" fill="#fff"/><path d="M34 80V66q0-4 4-4h6l9-14q2-3 6-3h18q4 0 6 3l8 13 8 2q5 1 5 6v11Z" fill="#2b5fd9"/><path d="M50 61l7-11q1-1 3-1h6v12ZM70 49h7q2 0 3 1l6 11H70Z" fill="#e8f4ff"/><circle cx="50" cy="81" r="8" fill="#1d1b2f"/><circle cx="50" cy="81" r="3.500" fill="#d9d3e8"/><circle cx="90" cy="81" r="8" fill="#1d1b2f"/><circle cx="90" cy="81" r="3.500" fill="#d9d3e8"/></svg><span class="t">Punctuation Road Trip</span></a></li>
+        <li data-updated="2026-12-28T19:01"><a class="big" href="grammar/diagram-quest-v3.html"><svg class="art" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="100" fill="#ddd2ff"/><path d="M0 84Q80 66 160 84V100H0Z" fill="#c3b2fb"/><g stroke="#2d2a45" stroke-width="4" stroke-linecap="round"><path d="M18 50H142M74 28V66M46 50L64 82M104 50L122 82"/></g><rect x="24" y="27" width="40" height="18" rx="6" fill="#2f6fd6"/><rect x="86" y="27" width="46" height="18" rx="6" fill="#d0442c"/><rect x="24" y="66" width="28" height="14" rx="5" fill="#2d8a45"/><rect x="82" y="66" width="28" height="14" rx="5" fill="#ffb45e"/></svg><span class="t">Diagram Quest 3</span></a></li>
+        <li data-updated="2026-12-28T19:10"><a class="big" href="grammar/word-jobs-v2.html"><svg class="art" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="100" fill="#ffe2a8"/><path d="M0 80H160V100H0Z" fill="#e9b95f"/><path d="M62 38V30q0-7 7-7h22q7 0 7 7v8" fill="none" stroke="#3c3a55" stroke-width="5"/><rect x="34" y="36" width="92" height="50" rx="8" fill="#c8452f"/><path d="M34 56H126" stroke="#8f2a1a" stroke-width="4"/><rect x="72" y="49" width="16" height="14" rx="3" fill="#ffd34d"/><rect x="8" y="58" width="34" height="28" rx="5" fill="#2f6fd6"/><path d="M17 79l8-15 8 15M20 74h10" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/><rect x="118" y="58" width="34" height="28" rx="5" fill="#2d8a45"/><path d="M129 65v14h6a4 4 0 0 0 0-7h-6 5a3.500 3.500 0 0 0 0-7Z" fill="none" stroke="#fff" stroke-width="3.200" stroke-linejoin="round"/></svg><span class="t">Word Jobs</span></a></li>
       </ul>
       <ul class="olds">
         <li><a class="old" href="grammar/punctuation-patrol.html"><svg class="ico" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="12" height="24" rx="4"/><circle cx="14" cy="8" r="1.800"/><circle cx="14" cy="14" r="1.800"/><circle cx="14" cy="20" r="1.800"/></svg><span>Punctuation Patrol (classic)</span></a></li>
@@ -87,7 +112,7 @@ footer{font-size:.8125rem;color:var(--mut)}
     <section class="sec s" id="spelling" aria-labelledby="spelling-h">
       <h2 id="spelling-h"><svg class="ico" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21l5-14 5 14M6 16h6M18 21V7h4a3.500 3.500 0 0 1 0 7h-4 5a3.500 3.500 0 0 1 0 7Z"/></svg>Spelling</h2>
       <ul class="bigs">
-        <li><a class="big" href="spelling/spell-quest-v2.html"><svg class="art" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="100" fill="#b9ecdf"/><path d="M0 100V70L28 44 52 68 78 38 108 70 134 48 160 72V100Z" fill="#7ccdb8"/><path d="M36 92Q34 58 64 58L72 42Q78 26 98 28L122 36Q130 40 124 47L104 52Q100 78 88 92Z" fill="#23854c"/><path d="M60 60Q36 48 30 22 58 26 74 52Z" fill="#ffb45e"/><path d="M78 30l-4-13 12 9M92 27l1-13 8 14" fill="#ffd34d"/><circle cx="100" cy="38" r="4.500" fill="#fff"/><circle cx="101.500" cy="38" r="2.300" fill="#1d1b2f"/><path d="M66 92Q66 70 84 62 92 76 80 92Z" fill="#a9dfb6"/><path d="M128 50q14-4 20 6-8-1-9 6-9-1-11-12Z" fill="#ff7a3d"/></svg><span class="t">Spell Quest</span></a></li>
+        <li data-updated="2026-12-28T19:00"><a class="big" href="spelling/spell-quest-v2.html"><svg class="art" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="100" fill="#b9ecdf"/><path d="M0 100V70L28 44 52 68 78 38 108 70 134 48 160 72V100Z" fill="#7ccdb8"/><path d="M36 92Q34 58 64 58L72 42Q78 26 98 28L122 36Q130 40 124 47L104 52Q100 78 88 92Z" fill="#23854c"/><path d="M60 60Q36 48 30 22 58 26 74 52Z" fill="#ffb45e"/><path d="M78 30l-4-13 12 9M92 27l1-13 8 14" fill="#ffd34d"/><circle cx="100" cy="38" r="4.500" fill="#fff"/><circle cx="101.500" cy="38" r="2.300" fill="#1d1b2f"/><path d="M66 92Q66 70 84 62 92 76 80 92Z" fill="#a9dfb6"/><path d="M128 50q14-4 20 6-8-1-9 6-9-1-11-12Z" fill="#ff7a3d"/></svg><span class="t">Spell Quest</span></a></li>
       </ul>
       <ul class="olds">
         <li><a class="old" href="spelling/spell-quest.html"><svg class="ico" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6q5-2 10 1 5-3 10-1v16q-5-2-10 1-5-3-10-1ZM14 7v16"/></svg><span>Spell Quest (classic)</span></a></li>
@@ -97,18 +122,51 @@ footer{font-size:.8125rem;color:var(--mut)}
     <section class="sec m" id="math-science" aria-labelledby="math-science-h">
       <h2 id="math-science-h"><svg class="ico" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3h6M12 3v8L5 23h18L16 11V3M8 18h12"/></svg>Math &amp; Science</h2>
       <ul class="bigs">
-        <li><a class="big" href="candy/candy-lab.html"><svg class="art" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="100" fill="#ffd3e2"/><path d="M0 80H160V100H0Z" fill="#f59dbd"/><path d="M52 52V96" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="52" cy="38" r="27" fill="#c42563"/><path d="M52 38a4 4 0 0 1 8 0 11 11 0 0 1-22 0 17 17 0 0 1 34 0 21 21 0 0 1-21 21" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/><path d="M94 46h42l-5 42h-32Z" fill="#e9f7ff"/><path d="M96 62h38l-3 26h-32Z" fill="#7b4fd0"/><rect x="90" y="40" width="50" height="8" rx="4" fill="#5b6b8c"/><circle cx="108" cy="72" r="4" fill="#cdb6ff"/><circle cx="121" cy="79" r="3" fill="#cdb6ff"/><circle cx="119" cy="30" r="4" fill="#fff"/><circle cx="111" cy="20" r="3" fill="#fff"/></svg><span class="t">Candy Lab</span></a></li>
+        <li data-updated="2026-11-13T12:10"><a class="big" href="candy/candy-lab.html"><svg class="art" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="100" fill="#ffd3e2"/><path d="M0 80H160V100H0Z" fill="#f59dbd"/><path d="M52 52V96" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="52" cy="38" r="27" fill="#c42563"/><path d="M52 38a4 4 0 0 1 8 0 11 11 0 0 1-22 0 17 17 0 0 1 34 0 21 21 0 0 1-21 21" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/><path d="M94 46h42l-5 42h-32Z" fill="#e9f7ff"/><path d="M96 62h38l-3 26h-32Z" fill="#7b4fd0"/><rect x="90" y="40" width="50" height="8" rx="4" fill="#5b6b8c"/><circle cx="108" cy="72" r="4" fill="#cdb6ff"/><circle cx="121" cy="79" r="3" fill="#cdb6ff"/><circle cx="119" cy="30" r="4" fill="#fff"/><circle cx="111" cy="20" r="3" fill="#fff"/></svg><span class="t">Candy Lab</span></a></li>
       </ul>
     </section>
     <!-- Reading: newest games go in "bigs", classics go in "olds" -->
     <section class="sec r" id="reading" aria-labelledby="reading-h">
       <h2 id="reading-h"><svg class="ico" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6q5-2 10 1 5-3 10-1v16q-5-2-10 1-5-3-10-1ZM14 7v16"/></svg>Reading</h2>
       <ul class="bigs">
-        <li><a class="big" href="wnba/court-legends.html"><svg class="art" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="100" fill="#ffd2ad"/><path d="M0 74H160V100H0Z" fill="#c9803f"/><path d="M0 84H160" stroke="#fff" stroke-width="2.500"/><rect x="94" y="8" width="54" height="38" rx="4" fill="#fff" stroke="#3c3a55" stroke-width="3"/><rect x="111" y="20" width="20" height="15" fill="none" stroke="#d23434" stroke-width="3"/><path d="M119 46V76" stroke="#3c3a55" stroke-width="5"/><path d="M106 40H136" stroke="#d23434" stroke-width="4" stroke-linecap="round"/><path d="M108 42l5 18h16l5-18M116 42l3 18M127 42l-3 18" fill="none" stroke="#fff" stroke-width="2"/><circle cx="50" cy="52" r="28" fill="#e2601c"/><path d="M22 52H78M50 24V80M31 32q14 20 0 40M69 32q-14 20 0 40" fill="none" stroke="#3a1c0c" stroke-width="3"/></svg><span class="t">Court Legends</span></a></li>
+        <li data-updated="2026-11-13T08:27"><a class="big" href="wnba/court-legends.html"><svg class="art" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="100" fill="#ffd2ad"/><path d="M0 74H160V100H0Z" fill="#c9803f"/><path d="M0 84H160" stroke="#fff" stroke-width="2.500"/><rect x="94" y="8" width="54" height="38" rx="4" fill="#fff" stroke="#3c3a55" stroke-width="3"/><rect x="111" y="20" width="20" height="15" fill="none" stroke="#d23434" stroke-width="3"/><path d="M119 46V76" stroke="#3c3a55" stroke-width="5"/><path d="M106 40H136" stroke="#d23434" stroke-width="4" stroke-linecap="round"/><path d="M108 42l5 18h16l5-18M116 42l3 18M127 42l-3 18" fill="none" stroke="#fff" stroke-width="2"/><circle cx="50" cy="52" r="28" fill="#e2601c"/><path d="M22 52H78M50 24V80M31 32q14 20 0 40M69 32q-14 20 0 40" fill="none" stroke="#3a1c0c" stroke-width="3"/></svg><span class="t">Court Legends</span></a></li>
       </ul>
     </section>
+    <section class="nw" id="newest" aria-label="Newest games" hidden></section>
   </main>
   <footer>No accounts, no ads, no tracking. Progress is saved only on the device you play on.</footer>
 </div>
+<script>
+(function(){
+  var sw=document.getElementById('switch'),box=document.getElementById('newest'),nav=document.querySelector('nav'),
+      secs=[].slice.call(document.querySelectorAll('main .sec')),btns=[].slice.call(sw.querySelectorAll('button')),KEY='shmojo-view',games=[];
+  var wall=document.createElement('ul'),olds=document.createElement('ul');
+  wall.className='wall';olds.className='olds';
+  secs.forEach(function(sec){
+    var kind=sec.className.replace('sec','').trim(),name=sec.querySelector('h2').textContent.trim();
+    [].forEach.call(sec.querySelectorAll('.bigs li'),function(li){
+      var c=li.cloneNode(true),tag=document.createElement('span'),t=c.querySelector('.t');
+      c.className=kind;tag.className='tag';tag.textContent=name;t.insertBefore(tag,t.firstChild);tag.after(' ');
+      games.push({d:li.getAttribute('data-updated')||'',n:games.length,el:c});
+    });
+    [].forEach.call(sec.querySelectorAll('.olds li'),function(li){olds.appendChild(li.cloneNode(true))});
+  });
+  games.sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:a.n-b.n}).forEach(function(g){wall.appendChild(g.el)});
+  box.appendChild(wall);box.appendChild(olds);
+  function show(v){
+    var n=v==='newest';
+    box.hidden=!n;nav.hidden=n;secs.forEach(function(x){x.hidden=n});
+    btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-view')===v))});
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var v=b.getAttribute('data-view');show(v);
+    try{sessionStorage.setItem(KEY,v)}catch(e){}
+  })});
+  sw.hidden=false;
+  /* remembered only until the tab is closed, so coming back from a game keeps the view */
+  var last=null;try{last=sessionStorage.getItem(KEY)}catch(e){}
+  if(last==='newest'&&!location.hash)show('newest');
+})();
+</script>
 </body>
 </html>
