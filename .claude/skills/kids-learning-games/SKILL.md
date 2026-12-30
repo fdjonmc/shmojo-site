@@ -28,7 +28,7 @@ Offer about four suggestions that suit the topic and the child, and make clear t
 - Retro arcade: pixel art, levels, high scores
 - Nature and animals: habitats, creatures to help
 
-For a shmojo.com game, still ask. The answer sets the game's theme, story, characters, wording and sound, plus its own design, which is what players see when the site's look is "cute". Don't offer glass or modern as answers, because those are looks for the whole site (rule 35).
+For a shmojo.com game, still ask. The answer sets the game's theme, story, characters, wording and sound, plus its own design, which is what players see in the "cute" look. Don't offer the site's other looks, such as modern or glass, as answers. Players choose those themselves, for the whole site (rule 35).
 
 In the same set of questions, ask for the topic or the child's age or level if either is missing. Assume a preteen if the user doesn't say.
 
@@ -106,17 +106,20 @@ Then write a short learning plan: what the child should be able to do by the end
 
 The site's files are in the `shmojo-site` folder, and everything in `public/` gets published. Before building, read the notes at the top of `public/looks/look.js`, `looks.css` and `art.js`, and play the newest game. If the site's code differs from these rules, follow the code and tell the user. If you can't open the folder, ask for access. If that isn't possible, build the game to work on its own and list which of these rules are still to do.
 
-35. Make every game work in all three looks, each in light and dark:
-    - **Cute:** the game's own design, built into its file.
-    - **Glass:** true black and white, glossy tiles, small color accents, and pictures in natural color.
+35. Make every game work in every look on the site, each in light and dark. The looks are listed at the top of `public/looks/look.js`, and the list can grow, so read it each time. It started with:
+    - **Cute:** the game's own design, built into its file. New players start here.
     - **Modern:** cobalt blue, white and pale yellow, with pictures in those colors only.
+    - **Glass:** true black and white, glossy tiles, small color accents, and pictures in natural color.
 
-    The user picks one look for the whole site with `SITE_LOOK` in `look.js`. Never change that setting unless asked, and never give players a control for it. Players choose only light or dark.
+    Players choose the look, with the look button beside the sun/moon button on the home page or in any game's Settings. The latest choice applies to the whole site and is saved only on their device. Light and dark work the same way.
 36. Connect the game to the looks:
     - Put `data-game="file-name"` on `<html>`, using the file's name without `.html`.
     - In the head, before the game's own styles, add `<script src="../looks/look.js"></script>` and then `<link rel="stylesheet" href="../looks/looks.css">`.
     - Never copy the shared files into a game. A game opened without them, such as a downloaded copy, must still work, in cute.
     - In "For grown-ups" notes, don't say the game is a single file or makes no network requests. Say that it sends nothing about the player anywhere.
+    - Offer both choices in the game's Settings: Look, and light, dark or automatic. Build the Look choice from `shmojoLook.list`, never from names typed into the game, using one of the controls described in `look.js`. That file fills in, saves and applies the choice. Hide the Look choice when the shared files are missing.
+    - Save light or dark under `shmojo-theme`, as the newest game does with `siteTheme()`, so that the latest choice wins across the site. Read it again when the player comes back to the page.
+    - A look changes in place, without reloading. Changing it in the middle of a level must never lose the player's place, answers or timer.
 37. Write the game's styles so that the looks can change them:
     - Set colors as variables on `:root`, using the names that part 3 of `looks.css` already fills in, such as `--bg`, `--card`, `--ink`, `--muted`, `--border`, `--primary`, `--primary-ink`, `--good`, `--good-soft`, `--bad`, `--bad-soft` and `--focus`. Don't write colors directly into other rules.
     - Give corners, shadows and fonts a shared value with the cute one as the fallback, such as `border-radius:var(--lk-r-m,12px)`. The shared values are `--lk-r-s`, `--lk-r-m`, `--lk-r-l`, `--lk-r-pill`, `--lk-press`, `--lk-press-down`, `--lk-raise`, `--lk-font-head` and `--lk-font-body`.
@@ -130,13 +133,13 @@ The site's files are in the `shmojo-site` folder, and everything in `public/` ge
     - **During a level:** a thin strip under the header shows the level's name and progress. It replaces any separate Exit, Quit or Back button. It can hold one more thing that is part of play, such as coins. Star totals go on the start screen.
     - Guide, Badges and Settings open over the game, so the child keeps their place. Timers wait while they are open.
     - Rule 34's question comes from `risk()` in `shBar.setup()`.
-41. Use the approved branding. The logo, the axolotl mark and the icons are in `public/brand/`. Link to them, never redraw or recolor them, and let the shared header swap the mark for each look. Follow the light or dark choice made on the home page, saved as `shmojo-theme`, unless the player picks one in the game's Settings.
+41. Use the approved branding. The logo, the axolotl mark and the icons are in `public/brand/`. Link to them, never redraw or recolor them, and let the shared header swap the mark for each look.
 42. Add a new game to the site:
     - Put the file in its subject's folder, with a tile in that section of `public/index.html`. Set the tile's `data-updated`, and a `data-line` of two or three words, which modern shows under the name.
-    - Draw the tile's picture twice: a cute one in `index.html`, and one in `art.js` made with its named paints, so that glass and modern can each color it. Add the second one to the `O`, `plain` and `GAMES` lists there. Without it, glass and modern show the cute picture.
-    - A new version has a new file name, so update the same places for it, copy across any part 7 styles, and move the old version to Classics. Keep the old version working in all three looks.
+    - Draw the tile's picture twice: a cute one in `index.html`, and one in `art.js` made with its named paints, so that the other looks can each color it. Add the second one to the `O`, `plain` and `GAMES` lists there. Without it, the other looks show the cute picture.
+    - A new version has a new file name, so update the same places for it, copy across any part 7 styles, and move the old version to Classics. Keep the old version working in every look.
 
-To preview a look without changing the site, add `?look=glass`, `?look=modern` or `?look=cute` to a page's address. `?look=off` ends the preview.
+To see a look while testing, choose it with the look button or in Settings. To add a look, which is only for when the user asks, follow the notes at the top of `look.js`. The button and every game's Settings pick it up from the list. Then check the home page and every game in it.
 
 ## Delivery checklist
 
@@ -153,9 +156,11 @@ For a new game, check everything. For a revision, check what changed, the levels
 
 For a shmojo.com game, also check:
 
-- Every kind of screen has been seen in cute, glass and modern, each in light and dark, at phone and laptop sizes. That includes questions, right and wrong feedback, results, badges, settings and the "Leave this level?" message.
-- Text is easy to read in all six combinations, and teaching colors haven't changed.
+- Every kind of screen has been seen in every look, each in light and dark, at phone and laptop sizes. That includes questions, right and wrong feedback, results, badges, settings and the "Leave this level?" message.
+- Text is easy to read in every look, light and dark, and teaching colors haven't changed.
 - The header stays in place on every screen, and each of its links and buttons works.
-- The home page tile looks right in all three looks, and links to the game.
-- The game still works when opened without the shared files.
-- `SITE_LOOK` is unchanged, and the only outside files the game loads are the site's own.
+- Settings offers every look, plus light, dark and automatic. A choice made in the game shows on the home page, and a choice made there shows in the game.
+- Changing the look in the middle of a level keeps the player's place and answers.
+- The home page tile looks right in every look, and links to the game.
+- The game still works, in cute and with no Look choice, when opened without the shared files.
+- The only outside files the game loads are the site's own.

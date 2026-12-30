@@ -1377,10 +1377,13 @@ function award(id, bucket){
 }
 
 /* ---------- settings appliers ---------- */
-function siteTheme(){ try{ const t = localStorage.getItem('shmojo-theme'); return t==='light'||t==='dark' ? t : ''; }catch(e){ return ''; } } // sun/moon choice made on the home page, if any
+/* Light or dark is one choice for the whole site, saved on this device. The latest choice wins, whether it was made here,
+   in another game, or with the sun/moon button on the home page. siteTheme() reads it; siteTheme(choice) saves it. */
+function siteTheme(pick){ try{ if(pick) localStorage.setItem('shmojo-theme', pick==='light'||pick==='dark' ? pick : 'auto'); const t = localStorage.getItem('shmojo-theme'); return t==='light'||t==='dark'||t==='auto' ? t : ''; }catch(e){ return ''; } }
 function applySettings(){
   const root = document.documentElement;
-  const theme = S.settings.theme === 'auto' ? siteTheme() : S.settings.theme;
+  const site = siteTheme(); if (site) S.settings.theme = site;
+  const theme = S.settings.theme === 'auto' ? '' : S.settings.theme;
   if (!theme) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', theme);
   root.setAttribute('data-size', S.settings.size);
   root.setAttribute('data-anim', S.settings.anim ? 'on' : 'off');
@@ -2251,6 +2254,7 @@ function renderSettings(){
       ${!canSpeak ? `<p class="small">This browser can\u2019t read words aloud. Lessons will use sentence clues and the 👀 Peek button instead.</p>` : ''}
     </fieldset>
     <fieldset class="set"><legend>Look &amp; feel</legend>
+      ${window.shmojoLook ? `<p class="lbl">Look</p><div class="radio-row">${shmojoLook.list.map(l => radio('look', l.name, l.label, shmojoLook.name)).join('')}</div>` : ''}
       <p class="lbl">Colors</p><div class="radio-row">${radio('theme','auto','Auto',s.theme)}${radio('theme','light','Light',s.theme)}${radio('theme','dark','Dark',s.theme)}</div>
       <p class="lbl">Text size</p><div class="radio-row">${radio('size','m','Normal',s.size)}${radio('size','l','Large',s.size)}${radio('size','xl','Extra large',s.size)}</div>
       <label class="switch" style="margin-top:8px"><input type="checkbox" id="set-anim" ${s.anim?'checked':''}> Animations and confetti</label>
@@ -2373,7 +2377,7 @@ document.addEventListener('change', e => {
   const t = e.target, s = S.settings;
   if (t.name === 'buddy') s.buddy = t.value;
   else if (t.name === 'rate') s.rate = t.value;
-  else if (t.name === 'theme') s.theme = t.value;
+  else if (t.name === 'theme') { s.theme = t.value; siteTheme(t.value); }
   else if (t.name === 'size') s.size = t.value;
   else if (t.id === 'set-sound') s.sound = t.checked;
   else if (t.id === 'set-autosay') s.autoSay = t.checked;
@@ -2393,6 +2397,7 @@ shBar.setup({
 });
 load();
 applySettings();
+['pageshow','storage'].forEach(n => window.addEventListener(n, () => applySettings())); /* pick up a light or dark choice made on another page */
 renderMap();
 show('map');
 $('#screen-map h1').blur();

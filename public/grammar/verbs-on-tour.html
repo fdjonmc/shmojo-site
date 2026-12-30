@@ -1561,10 +1561,12 @@ function openD(id){if(id==='dPass')$('#passBody').innerHTML=VERBTIPS.map(t=>'<di
  if(id==='dBadge')$('#badgeList').innerHTML=badges().map(b=>'<li class="'+(b[2]?'on':'')+'"><b>'+(b[2]?'★ ':'☆ ')+b[0]+'</b>'+b[1]+(b[2]?'<span class="sr"> (earned)</span>':'')+'</li>').join('');
  if(id==='dCode')$('#codeMsg').textContent='';if(id==='dSet')drawSet();$('#'+id).showModal();$('#'+id).scrollTop=0}
 function drawSet(ask){const b=(k,v,t)=>'<button class="btn" aria-pressed="'+(S.set[k]===v)+'" data-set="'+k+'" data-v="'+v+'">'+t+'</button>',g=(t,x)=>'<div class="set"><b>'+t+'</b><div class="row">'+x+'</div></div>';
- $('#setBody').innerHTML=g('Colors',b('theme','auto','Auto')+b('theme','light','Light')+b('theme','dark','Dark'))+g('Text size',b('size','m','Regular')+b('size','l','Large')+b('size','xl','Extra large'))+g('Animation',b('still',false,'On')+b('still',true,'Off'))+g('Sound',b('sound',true,'On')+b('sound',false,'Off'))+g('Tour stops',b('open',false,'Unlock in order')+b('open',true,'Open all stops'))+g('Start over',ask?'<span>Erase all stars, beads and badges?</span><button class="btn" id="wipe">Yes, erase</button><button class="btn" id="noWipe">Keep them</button>':'<button class="btn" id="askWipe">Erase progress</button>')+'<p>Nothing you do here leaves this device.</p>'}
+ $('#setBody').innerHTML=(window.shmojoLook?g('Look',shmojoLook.list.map(l=>'<button class="btn" aria-pressed="'+(l.name===shmojoLook.name)+'" data-look-pick="'+l.name+'">'+l.label+'</button>').join('')):'')+g('Colors',b('theme','auto','Auto')+b('theme','light','Light')+b('theme','dark','Dark'))+g('Text size',b('size','m','Regular')+b('size','l','Large')+b('size','xl','Extra large'))+g('Animation',b('still',false,'On')+b('still',true,'Off'))+g('Sound',b('sound',true,'On')+b('sound',false,'Off'))+g('Tour stops',b('open',false,'Unlock in order')+b('open',true,'Open all stops'))+g('Start over',ask?'<span>Erase all stars, beads and badges?</span><button class="btn" id="wipe">Yes, erase</button><button class="btn" id="noWipe">Keep them</button>':'<button class="btn" id="askWipe">Erase progress</button>')+'<p>Nothing you do here leaves this device.</p>'}
 const dark=matchMedia('(prefers-color-scheme:dark)');
-function siteTheme(){ try{ const t = localStorage.getItem('shmojo-theme'); return t==='light'||t==='dark' ? t : ''; }catch(e){ return ''; } } // sun/moon choice made on the home page, if any
-function look(){const r=document.documentElement,s=S.set,t=s.theme==='auto'?siteTheme()||'auto':s.theme;const d=t==='dark'||(t==='auto'&&dark.matches);r.toggleAttribute('data-dark',d);r.dataset.theme=d?'dark':'light';r.dataset.size=s.size;r.toggleAttribute('data-still',s.still)}
+/* Light or dark is one choice for the whole site, saved on this device. The latest choice wins, whether it was made here,
+   in another game, or with the sun/moon button on the home page. siteTheme() reads it; siteTheme(choice) saves it. */
+function siteTheme(pick){ try{ if(pick) localStorage.setItem('shmojo-theme', pick==='light'||pick==='dark' ? pick : 'auto'); const t = localStorage.getItem('shmojo-theme'); return t==='light'||t==='dark'||t==='auto' ? t : ''; }catch(e){ return ''; } }
+function look(){const r=document.documentElement,s=S.set,site=siteTheme();if(site)s.theme=site;const t=s.theme,d=t==='dark'||(t==='auto'&&dark.matches);r.toggleAttribute('data-dark',d);r.dataset.theme=d?'dark':'light';r.dataset.size=s.size;r.toggleAttribute('data-still',s.still)}
 dark.addEventListener('change',look);
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.d)return openD(d.d);if('x'in d)return t.closest('dialog').close();
@@ -1575,12 +1577,13 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(d.g!==undefined&&!locked){cur.put=cur.put.slice(0,+d.g);return drawBuild(true)}
  if(d.y!==undefined&&cur.kind==='quick')return cur.go(d.y);
  if(d.q!==undefined){$('#dQuick').close();return quick(d.q)}
- if(d.set){const v={true:true,false:false}[d.v];S.set[d.set]=v===undefined?d.v:v;save();look();drawSet();const f=$('[data-set="'+d.set+'"][data-v="'+d.v+'"]');f&&f.focus();if(!$('#home').hidden)home();return}
+ if(d.set){const v={true:true,false:false}[d.v];S.set[d.set]=v===undefined?d.v:v;if(d.set==='theme')siteTheme(d.v);save();look();drawSet();const f=$('[data-set="'+d.set+'"][data-v="'+d.v+'"]');f&&f.focus();if(!$('#home').hidden)home();return}
  if(t.id==='askWipe'){drawSet(true);$('#noWipe').focus()}if(t.id==='noWipe')drawSet();if(t.id==='wipe'){const s=S.set;S=fresh();S.set=s;save();$('#dSet').close();home()}});
 /* Ask before leaving only when answers in this set would be lost */
 shBar.setup({risk:()=>!!run&&!run.learn&&(run.res.length>0||run.answered>0||!!(cur&&cur.miss)),home:()=>{home();$('#home h1').focus({preventScroll:true})},guide:()=>openD('dPass'),badges:()=>openD('dBadge'),settings:()=>openD('dSet')});
 $('#enc').onclick=startEncore;$('#quick').onclick=()=>$('#dQuick').showModal();
 $('#codeForm').onsubmit=e=>{e.preventDefault();try{loadCode($('#codeIn').value);$('#codeMsg').textContent='Loaded! '+doneN()+' of 13 stops finished.';home()}catch(x){$('#codeMsg').textContent=typeof x==='string'?x:'That code didn’t work. Check it and try again.'}};
 look();home();
+['pageshow','storage'].forEach(n => window.addEventListener(n, () => look())); /* pick up a light or dark choice made on another page */
 
 </script></body></html>

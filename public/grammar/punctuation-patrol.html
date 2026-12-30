@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Punctuation Patrol">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='14' y='2' width='36' height='60' rx='12' fill='%232d2a45'/%3E%3Ccircle cx='32' cy='16' r='8' fill='%23e5484d'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23ffc233'/%3E%3Ccircle cx='32' cy='48' r='8' fill='%2334b36a'/%3E%3C/svg%3E">
 <script>
-/* Light or dark: the sun/moon choice made on the home page, if any. Otherwise follow the device. Runs before the page is drawn. */
+/* Light or dark: the site-wide choice, made on the home page or in another game, if any. Otherwise follow the device. Runs before the page is drawn. */
 (function(){
   var device=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
   function apply(){
@@ -21,6 +21,7 @@
   }
   apply();
   if(device&&device.addEventListener)device.addEventListener('change',apply);
+  window.addEventListener('pageshow',apply);window.addEventListener('storage',apply); /* a choice made on another page */
 })();
 </script>
 <!-- The site-wide look. See looks/look.js. Without these two files the page still works, in its own cute look. -->
@@ -259,6 +260,9 @@ dialog::backdrop{background:rgba(20,16,40,.55)}
 .dlg-body{padding:16px}
 .setting{display:flex;gap:12px;align-items:flex-start;padding:12px;border:2px solid var(--border);border-radius:var(--lk-r-m,14px);background:var(--surface);margin-bottom:10px}
 .setting input[type=checkbox]{width:26px;height:26px;accent-color:var(--primary);flex:none;margin:2px 0 0}
+.setting[hidden]{display:none}
+.setting.pickone{align-items:center}
+.setting.pickone select{margin-left:auto;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:var(--lk-r-m,12px);background:var(--surface);color:inherit;font:inherit;font-weight:700}
 .setting label{font-weight:800}
 .setting .hint{display:block;font-weight:500;color:var(--muted);font-size:.93rem}
 .field{display:grid;gap:6px;margin-bottom:10px}
@@ -517,6 +521,7 @@ html{scroll-padding-top:calc(var(--sh-h,0px) + 8px)}
 <dialog id="dlgSettings" aria-labelledby="settingsTitle">
   <div class="dlg-head"><h2 id="settingsTitle">⚙️ Settings</h2><button class="iconbtn" type="button" data-close aria-label="Close settings">✕</button></div>
   <div class="dlg-body">
+    <div class="setting pickone" data-look-row hidden><label for="optLook">Look</label><select id="optLook" data-look-pick></select></div>
     <div class="setting"><input type="checkbox" id="optSound"><label for="optSound">Sound effects<span class="hint">Little beeps when you place marks and check your work.</span></label></div>
     <div class="setting"><input type="checkbox" id="optAssist"><label for="optAssist">Capital helper<span class="hint">In Lessons 1–4, a word wiggles when it comes right after a period but still needs its capital letter.</span></label></div>
     <h3 style="margin-top:18px">Move progress to another device</h3>
