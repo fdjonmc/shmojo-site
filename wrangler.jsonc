@@ -1,0 +1,8 @@
+{
+  "name": "empty-sun-e1c4",
+  "compatibility_date": "2026-12-01",
+  // Only files in this folder are published.
+  "assets": { "directory": "./public" },
+  // Don't log visits.
+  "observability": { "enabled": false }
+}

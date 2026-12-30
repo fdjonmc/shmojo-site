@@ -1,0 +1,123 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  privacy:
+    name: Privacy check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Look for cookies, analytics and outside embeds
+        run: |
+          cookies='document\.cookie|cookieStore|set-cookie'
+          analytics='google[-_ ]?analytics|googletagmanager|gtag\(|cloudflareinsights|plausible\.io|posthog|mixpanel|hotjar|matomo|clarity\.ms|sendBeacon'
+          embeds='<iframe|createElement\(.iframe|<script[^>]+src=.?(https?:)?//|url\(.?https?://|@import'
+
+          status=0
+          git grep -nIiEo ".{0,40}($cookies|$analytics|$embeds).{0,40}" -- ':!.github' || status=$?
+
+          case $status in
+            0) echo "::error::Privacy check failed. See the matches above."; exit 1 ;;
+            1) echo "No cookies, analytics or outside embeds found." ;;
+            *) echo "::error::The search itself failed."; exit 1 ;;
+          esac
+  secrets:
+    name: Secrets check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code and its full history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Install gitleaks
+        env:
+          VERSION: 8.30.1
+          SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          curl -fsSL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz"
+          echo "${SHA256}  gitleaks.tar.gz" | sha256sum --check
+          tar -xzf gitleaks.tar.gz -C "$RUNNER_TEMP" gitleaks
+
+      - name: Scan every commit for secrets
+        run: |
+          "$RUNNER_TEMP/gitleaks" git --redact --verbose .
+  
+  links:
+    name: Link check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Look for broken links within the site
+        run: |
+          npx --yes linkinator@8.1.0 public --recurse --check-css --check-fragments \
+            --skip-fragment '^/' \
+            --skip '^https?://(?!localhost|127\.0\.0\.1|\[::1\])'
+  deploy:
+    name: Deploy to Cloudflare
+    needs: [privacy, secrets, links]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    steps:
+      - name: Get the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Publish the site
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: 4.177.0
+          command: deploy
+
+  live-test:
+    name: Live site test
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Compare the live site with the repo
+        env:
+          SITE: https://shmojo.com
+        run: |
+          sleep 15
+          failed=0
+          problem() { echo "::error::$1"; failed=1; }
+
+          while read -r file; do
+            url="$SITE/${file#public/}"
+            echo "Testing $url"
+            if ! curl -fsSL --retry 5 --retry-all-errors --max-time 30 -D headers.txt -o page.html "$url"; then
+              problem "$url did not load"
+              continue
+            fi
+            if ! cmp -s "$file" page.html; then
+              problem "$url is not the same as $file"
+              diff "$file" page.html | head -c 1000 || true
+            fi
+            if grep -qi '^set-cookie:' headers.txt; then
+              problem "$url sets a cookie"
+            fi
+            if ! grep -qi "^content-security-policy: default-src 'self'" headers.txt; then
+              problem "$url is missing the browser rule"
+            fi
+          done < <(git ls-files 'public/*.html')
+
+          exit $failed
