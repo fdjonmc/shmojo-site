@@ -202,12 +202,19 @@ footer.foot{ max-width:960px; margin:0 auto; padding:0 16px 32px; font-size:.88r
   .opt.wrong, .chip.wrong{ border:3px dashed GrayText; }
   em.hl{ border:1px solid CanvasText; }
 }
+/* Shmojo home button: the logo is ../brand/logo-mark.svg, shared by every game */
+.shmojo-home{display:inline-flex;align-items:center;gap:8px;flex:none;min-width:44px;min-height:44px;padding:0;color:inherit;font:inherit;font-size:1rem;font-weight:700;line-height:1;text-decoration:none;border-radius:12px}
+.shmojo-home[hidden]{display:none}
+.shmojo-home img{display:block;width:44px;height:44px;margin:0;border:0}
+.shmojo-home:hover span{text-decoration:underline}
+@media (max-width:899px){.shmojo-home span{display:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="bar">
+    <a class="shmojo-home" href="../index.html" aria-label="All games, Shmojo home" title="All games"><img src="../brand/logo-mark.svg" alt="" width="44" height="44" onerror="this.parentNode.hidden=true"><span>All games</span></a>
     <a class="brand" href="#/"><span class="logo" aria-hidden="true">Wj</span><span>Word Jobs</span></a>
     <nav class="main" aria-label="Main">
       <a href="#/" data-nav="home">Lessons</a>
@@ -602,9 +609,11 @@ function speak(text){
 function stopSpeaking(){ if(canSpeak){ try{ speechSynthesis.cancel(); }catch(e){} } }
 const speakBtn = () => canSpeak ? `<button type="button" class="btn small speak" data-speak>🔊<span>Read aloud</span></button>` : "";
 
+function siteTheme(){ try{ const t = localStorage.getItem('shmojo-theme'); return t==='light'||t==='dark' ? t : ''; }catch(e){ return ''; } } // sun/moon choice made on the home page, if any
 function applySettings(){
   const r = document.documentElement, st = state.settings;
-  if(st.theme==="light"||st.theme==="dark") r.dataset.theme = st.theme; else delete r.dataset.theme;
+  const theme = st.theme==="light"||st.theme==="dark" ? st.theme : siteTheme();
+  if(theme) r.dataset.theme = theme; else delete r.dataset.theme;
   if(st.size==="large") r.dataset.size="large"; else delete r.dataset.size;
 }
 
@@ -906,7 +915,7 @@ function renderSettings(){
     <div class="stack">
     <section class="card">
       <h2>Display</h2>
-      <fieldset><legend>Colour theme</legend><div class="radio">${radio("theme","system","Match device")}${radio("theme","light","Light")}${radio("theme","dark","Dark")}</div></fieldset>
+      <fieldset><legend>Colour theme</legend><div class="radio">${radio("theme","system","Auto")}${radio("theme","light","Light")}${radio("theme","dark","Dark")}</div></fieldset>
       <fieldset><legend>Text size</legend><div class="radio">${radio("size","normal","Normal")}${radio("size","large","Larger")}</div></fieldset>
       <label class="check"><input type="checkbox" id="unlock" ${st.unlockAll?"checked":""}> Open all lessons (skip the lesson order)</label>
       <p class="muted" style="font-size:.92rem">Lessons are designed to be done in order, but a grown-up may want to open them all.</p>

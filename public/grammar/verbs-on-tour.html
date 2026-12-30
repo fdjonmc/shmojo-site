@@ -99,9 +99,17 @@ summary{min-height:44px;padding:10px 0;font-weight:900;cursor:pointer}details{bo
 .say{grid-template-columns:52px 1fr;gap:10px;min-height:80px}.say .bub{padding:9px 13px;font-size:1.06rem}.stage{padding:18px 12px 22px;gap:16px}.w{padding:4px 9px}.sent{gap:7px}.bins{grid-template-columns:1fr 1fr;gap:9px}.bins .opt{padding:8px 10px;min-width:0}}
 html[data-still] *{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Shmojo home button: the logo is ../brand/logo-mark.svg, shared by every game */
+.shmojo-home{display:inline-flex;align-items:center;gap:8px;flex:none;min-width:44px;min-height:44px;padding:0;color:inherit;font:inherit;font-size:1rem;font-weight:700;line-height:1;text-decoration:none;border-radius:12px}
+.shmojo-home[hidden]{display:none}
+.shmojo-home img{display:block;width:44px;height:44px;margin:0;border:0}
+.shmojo-home:hover span{text-decoration:underline}
+@media (max-width:899px){.shmojo-home span{display:none}}
+.hero .shmojo-row{display:block;padding-top:10px;color:#fff;z-index:1}
+@media (min-width:701px){.hero .shmojo-row{margin-bottom:-34px}}
 </style></head><body>
 <main>
-<section id="home"><div class="hero"><i class="beam a"></i><i class="beam b"></i><i class="beam c"></i><div class="wrap"><div style="padding-bottom:22px"><h1 tabindex="-1">Verbs on Tour</h1><p id="hi"></p><button class="btn pri" id="go"></button></div><div id="heroAmp"></div><div class="brace"><ol class="beads" id="beads" aria-label="Tour bracelet"></ol></div></div></div>
+<section id="home"><div class="hero"><i class="beam a"></i><i class="beam b"></i><i class="beam c"></i><div class="wrap shmojo-row"><a class="shmojo-home" href="../index.html" aria-label="All games, Shmojo home" title="All games"><img src="../brand/logo-mark.svg" alt="" width="44" height="44" onerror="this.parentNode.hidden=true"><span>All games</span></a></div><div class="wrap"><div style="padding-bottom:22px"><h1 tabindex="-1">Verbs on Tour</h1><p id="hi"></p><button class="btn pri" id="go"></button></div><div id="heroAmp"></div><div class="brace"><ol class="beads" id="beads" aria-label="Tour bracelet"></ol></div></div></div>
 <div class="wrap"><div class="side"><button class="gig" id="enc"></button><button class="gig" id="quick"></button></div>
 <div class="tour"><h2>Tour dates</h2><ol class="stops" id="stops"></ol></div>
 <div class="foot"><div class="row"><button class="btn" data-d="dCode">Enter save code</button><button class="btn" data-d="dBadge">Badges</button><button class="btn" data-d="dPass">Backstage pass</button><button class="btn" data-d="dSet">Settings</button></div><p id="homeCode" style="margin-top:14px"></p></div></div></section>
@@ -1422,9 +1430,10 @@ function openD(id){if(id==='dPass')$('#passBody').innerHTML=VERBTIPS.map(t=>'<di
  if(id==='dBadge')$('#badgeList').innerHTML=badges().map(b=>'<li class="'+(b[2]?'on':'')+'"><b>'+(b[2]?'★ ':'☆ ')+b[0]+'</b>'+b[1]+(b[2]?'<span class="sr"> (earned)</span>':'')+'</li>').join('');
  if(id==='dCode')$('#codeMsg').textContent='';if(id==='dSet')drawSet();$('#'+id).showModal();$('#'+id).scrollTop=0}
 function drawSet(ask){const b=(k,v,t)=>'<button class="btn" aria-pressed="'+(S.set[k]===v)+'" data-set="'+k+'" data-v="'+v+'">'+t+'</button>',g=(t,x)=>'<div class="set"><b>'+t+'</b><div class="row">'+x+'</div></div>';
- $('#setBody').innerHTML=g('Colors',b('theme','auto','Match device')+b('theme','light','Light')+b('theme','dark','Dark'))+g('Text size',b('size','m','Regular')+b('size','l','Large')+b('size','xl','Extra large'))+g('Animation',b('still',false,'On')+b('still',true,'Off'))+g('Sound',b('sound',true,'On')+b('sound',false,'Off'))+g('Tour stops',b('open',false,'Unlock in order')+b('open',true,'Open all stops'))+g('Start over',ask?'<span>Erase all stars, beads and badges?</span><button class="btn" id="wipe">Yes, erase</button><button class="btn" id="noWipe">Keep them</button>':'<button class="btn" id="askWipe">Erase progress</button>')+'<p>Nothing you do here leaves this device.</p>'}
+ $('#setBody').innerHTML=g('Colors',b('theme','auto','Auto')+b('theme','light','Light')+b('theme','dark','Dark'))+g('Text size',b('size','m','Regular')+b('size','l','Large')+b('size','xl','Extra large'))+g('Animation',b('still',false,'On')+b('still',true,'Off'))+g('Sound',b('sound',true,'On')+b('sound',false,'Off'))+g('Tour stops',b('open',false,'Unlock in order')+b('open',true,'Open all stops'))+g('Start over',ask?'<span>Erase all stars, beads and badges?</span><button class="btn" id="wipe">Yes, erase</button><button class="btn" id="noWipe">Keep them</button>':'<button class="btn" id="askWipe">Erase progress</button>')+'<p>Nothing you do here leaves this device.</p>'}
 const dark=matchMedia('(prefers-color-scheme:dark)');
-function look(){const r=document.documentElement,s=S.set;r.toggleAttribute('data-dark',s.theme==='dark'||(s.theme==='auto'&&dark.matches));r.dataset.size=s.size;r.toggleAttribute('data-still',s.still)}
+function siteTheme(){ try{ const t = localStorage.getItem('shmojo-theme'); return t==='light'||t==='dark' ? t : ''; }catch(e){ return ''; } } // sun/moon choice made on the home page, if any
+function look(){const r=document.documentElement,s=S.set,t=s.theme==='auto'?siteTheme()||'auto':s.theme;r.toggleAttribute('data-dark',t==='dark'||(t==='auto'&&dark.matches));r.dataset.size=s.size;r.toggleAttribute('data-still',s.still)}
 dark.addEventListener('change',look);
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.d)return openD(d.d);if('x'in d)return t.closest('dialog').close();

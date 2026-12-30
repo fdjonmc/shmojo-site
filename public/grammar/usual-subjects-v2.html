@@ -177,6 +177,13 @@ dialog::backdrop{background:rgba(20,8,26,.65)}
 @media(min-width:761px){.bar{position:static;margin:4px 0 24px;padding:14px 0;border-top:0}.play{padding-top:22px}}
 @media(max-width:480px){.badges{grid-template-columns:minmax(0,1fr)}.end{padding-top:12px}.codebox{margin:12px auto;padding:12px}}
 @media(min-width:761px){.cases li:last-child{grid-column:1/-1}}
+/* Shmojo home button: the logo is ../brand/logo-mark.svg, shared by every game */
+.shmojo-home{display:inline-flex;align-items:center;gap:8px;flex:none;min-width:44px;min-height:44px;padding:0;color:inherit;font:inherit;font-size:1rem;font-weight:700;line-height:1;text-decoration:none;border-radius:12px}
+.shmojo-home[hidden]{display:none}
+.shmojo-home img{display:block;width:44px;height:44px;margin:0;border:0}
+.shmojo-home:hover span{text-decoration:underline}
+@media (max-width:899px){.shmojo-home span{display:none}}
+@media (min-width:900px){.shmojo-home{margin-right:14px}}
 </style></head><body><a class="skip" href="#main">Skip to the game</a><div id="app"><main id="main"><noscript>The Usual Subjects needs JavaScript turned on.</noscript></main></div><dialog id="dlg" aria-labelledby="dt"></dialog><script>
 {"use strict";
 /* ------------------------------------------------------------------ *
@@ -1029,10 +1036,12 @@ try{
 }catch(e){ memoryOnly = true; }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); memoryOnly = false; }catch(e){ memoryOnly = true; } }
 const hostTheme = document.documentElement.getAttribute("data-theme");
+function siteTheme(){ try{ const t = localStorage.getItem('shmojo-theme'); return t==='light'||t==='dark' ? t : ''; }catch(e){ return ''; } } // sun/moon choice made on the home page, if any
 function applySettings(){
  const r = document.documentElement;
- if(S.set.theme==="system"){ if(r.dataset.mine){ hostTheme?r.setAttribute("data-theme",hostTheme):r.removeAttribute("data-theme"); delete r.dataset.mine; } }
- else { r.setAttribute("data-theme",S.set.theme); r.dataset.mine = 1; }
+ const theme = S.set.theme==="system" ? siteTheme() : S.set.theme;
+ if(!theme){ if(r.dataset.mine){ hostTheme?r.setAttribute("data-theme",hostTheme):r.removeAttribute("data-theme"); delete r.dataset.mine; } }
+ else { r.setAttribute("data-theme",theme); r.dataset.mine = 1; }
  r.dataset.size = S.set.size;
  r.toggleAttribute("data-still",S.set.still);
 }
@@ -1151,7 +1160,7 @@ function makeRound(l){
 /* ---- screens ---- */
 const app = $("#app");
 let view = {}, timer = 0;
-const topbar = (where)=>`<header class="top"><span class="name">The Usual Subjects</span>
+const topbar = (where)=>`<header class="top"><a class="shmojo-home" href="../index.html" aria-label="All games, Shmojo home" title="All games"><img src="../brand/logo-mark.svg" alt="" width="44" height="44" onerror="this.parentNode.hidden=true"><span>All games</span></a><span class="name">The Usual Subjects</span>
  ${where==="home"?"":`<button class="tb" data-a="home" aria-label="Case list">${IC.home}<span class="lab">Cases</span></button>`}
  <button class="tb" data-a="guide" aria-label="Field guide">${IC.book}<span class="lab">Field guide</span></button>
  <button class="tb" data-a="badges" aria-label="Badges">${IC.badge}<span class="lab">Badges</span></button>
@@ -1358,7 +1367,7 @@ function badges(){ pop("Badges",`<ul class="badges">${badgesNow().map(b=>`<li cl
 function settings(){
  const o = (id,label,opts)=>`<label for="${id}">${label}<select id="${id}" data-set="${id.slice(2)}">${opts.map(([v,t])=>`<option value="${v}" ${S.set[id.slice(2)]===v?"selected":""}>${t}</option>`).join("")}</select></label>`;
  const c = (id,label)=>`<label for="${id}">${label}<input type="checkbox" id="${id}" data-set="${id.slice(2)}" ${S.set[id.slice(2)]?"checked":""}></label>`;
- pop("Settings",`<div>${o("s-theme","Light or dark",[["system","Match device"],["light","Light"],["dark","Dark"]])}${o("s-size","Text size",[["normal","Regular"],["large","Large"],["xl","Extra large"]])}${c("s-sound","Sound effects")}${c("s-still","Turn off animation")}${c("s-unlock","Open every case now")}</div>
+ pop("Settings",`<div>${o("s-theme","Light or dark",[["system","Auto"],["light","Light"],["dark","Dark"]])}${o("s-size","Text size",[["normal","Regular"],["large","Large"],["xl","Extra large"]])}${c("s-sound","Sound effects")}${c("s-still","Turn off animation")}${c("s-unlock","Open every case now")}</div>
  <div><h3>Resume code</h3><span class="code">${makeCode()}</span></div>
  <details><summary>For grown-ups</summary><p>Ten cases build from one-noun subjects to gerunds, inverted sentences, and dependent clauses. The bank holds ${BANK.flat().length} sentences, and replays show the least-seen ones first.</p><p>Nothing is collected or sent. Progress and settings stay in this browser. The resume code holds only stars and the best speed score.</p><p>Names of real people and characters appear only in made-up practice sentences. They have no connection to this game.</p><p>Fonts: Alfa Slab One and Atkinson Hyperlegible, SIL Open Font License 1.1.</p></details>
  <details><summary>Start over</summary><p>This erases stars and badges on this device. Write down your code first if you want them back.</p><p><button class="btn" data-a="wipe">Erase my progress</button></p></details>`);

@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} [hidden]{display:none!important} img{max-width:100%}</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} [hidden]{display:none!important} img{max-width:100%}
+/* Shmojo home button: the logo is ../brand/logo-mark.svg, shared by every game */
+.shmojo-home{display:inline-flex;align-items:center;gap:8px;flex:none;min-width:44px;min-height:44px;padding:0;color:inherit;font:inherit;font-size:1rem;font-weight:700;line-height:1;text-decoration:none;border-radius:12px}
+.shmojo-home[hidden]{display:none}
+.shmojo-home img{display:block;width:44px;height:44px;margin:0;border:0}
+.shmojo-home:hover span{text-decoration:underline}
+@media (max-width:899px){.shmojo-home span{display:none}}
+</style>
 <title>Candy Lab</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Candy Lab: run a candy shop, cook lollipops, marshmallows, gummies and caramels on a virtual stove.">
@@ -322,6 +329,7 @@ footer.foot{ max-width:980px; margin:0 auto; padding-block:0 32px; font-size:.88
 <body>
 <header class="top">
   <div class="bar gutter">
+    <a class="shmojo-home" href="../index.html" aria-label="All games, Shmojo home" title="All games"><img src="../brand/logo-mark.svg" alt="" width="44" height="44" onerror="this.parentNode.hidden=true"><span>All games</span></a>
     <button type="button" class="brand" data-go="home" aria-label="Candy Lab shop">
       <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="15.5" y="18" width="3" height="15" rx="1.5" fill="#d9c6a5"/><circle cx="17" cy="14" r="12" fill="#b4235a"/><path d="M17 14m-2 0a2 2 0 1 1 4 0a4 4 0 1 1-8 0a6 6 0 1 1 12 0a8 8 0 1 1-16 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
       <span>Candy Lab</span>
@@ -584,9 +592,11 @@ function say(msg, mood){
   box.className = "gran " + (mood||"");
   s.innerHTML = `<b>Gran</b>${msg}`;
 }
+function siteTheme(){ try{ const t = localStorage.getItem('shmojo-theme'); return t==='light'||t==='dark' ? t : ''; }catch(e){ return ''; } } // sun/moon choice made on the home page, if any
 function applySettings(){
   const r = document.documentElement, st = state.settings;
-  if(st.theme==="light"||st.theme==="dark") r.dataset.theme = st.theme; else delete r.dataset.theme;
+  const theme = st.theme==="light"||st.theme==="dark" ? st.theme : siteTheme();
+  if(theme) r.dataset.theme = theme; else delete r.dataset.theme;
   if(st.size==="large") r.dataset.size="large"; else delete r.dataset.size;
   unit = st.unit==="C" ? "C" : "F";
 }
@@ -1346,7 +1356,7 @@ function renderSettings(){
     <section class="card">
       <h2>Display</h2>
       <fieldset><legend>Temperature</legend><div class="radio">${radio("unit","F","Fahrenheit (°F)")}${radio("unit","C","Celsius (°C)")}</div></fieldset>
-      <fieldset><legend>Colour theme</legend><div class="radio">${radio("theme","system","Match device")}${radio("theme","light","Light")}${radio("theme","dark","Dark")}</div></fieldset>
+      <fieldset><legend>Colour theme</legend><div class="radio">${radio("theme","system","Auto")}${radio("theme","light","Light")}${radio("theme","dark","Dark")}</div></fieldset>
       <fieldset style="margin-bottom:0"><legend>Text size</legend><div class="radio">${radio("size","normal","Normal")}${radio("size","large","Larger")}</div></fieldset>
     </section>
     <section class="card" aria-labelledby="move-h">
