@@ -11,6 +11,7 @@ Guidelines for building and revising games that teach any subject. They are defa
 
 - **New game:** follow "Before building a new game", then rules 1 to 34, then the delivery checklist.
 - **Revision, fix or review:** follow "Revising an existing game" first. Apply the numbered rules to what is being changed, and don't rebuild the rest.
+- **Any game for shmojo.com, new or revised:** also follow "Games for shmojo.com" (rules 35 to 42). Where those rules differ from rules 1 to 34, they win. If it isn't clear whether a game is for the site, ask.
 
 ## Before building a new game
 
@@ -26,6 +27,8 @@ Offer about four suggestions that suit the topic and the child, and make clear t
 - Space or science fiction: missions, planets, gadgets
 - Retro arcade: pixel art, levels, high scores
 - Nature and animals: habitats, creatures to help
+
+For a shmojo.com game, still ask. The answer sets the game's theme, story, characters, wording and sound, plus its own design, which is what players see when the site's look is "cute". Don't offer glass or modern as answers, because those are looks for the whole site (rule 35).
 
 In the same set of questions, ask for the topic or the child's age or level if either is missing. Assume a preteen if the user doesn't say.
 
@@ -84,9 +87,9 @@ Then write a short learning plan: what the child should be able to do by the end
 
 ## Privacy and setup
 
-27. Never track users: no cookies, no analytics, no accounts, no network requests, and no personal data collected.
+27. Never track users: no cookies, no analytics, no accounts, no network requests, and no personal data collected. The one exception is that a shmojo.com game loads the site's own shared files (rule 36).
 28. Keep saved progress on the child's device only. Save codes hold progress, never anything personal. The game must still run if the browser blocks storage.
-29. Deliver each game as one downloadable file that is easy to set up and works offline, with fonts, images and code built in. Give setup steps for each device. An iPhone or iPad may not run a game opened from the Files app, so say that a hosted link may be needed there.
+29. Deliver each game as one downloadable file that is easy to set up and works offline, with fonts, images and code built in. A shmojo.com game also links to the site's shared files, but must still work without them (rule 36). Give setup steps for each device. An iPhone or iPad may not run a game opened from the Files app, so say that a hosted link may be needed there.
 
 ## Working with the user
 
@@ -98,6 +101,42 @@ Then write a short learning plan: what the child should be able to do by the end
 ## Leaving a level
 
 34. When leaving would lose progress, ask first. Show a short message inside the game, such as "Leave this level?", that says what is kept and what is lost, with "Keep playing" as the first choice and "Leave" as the second. Ask for every control in the game that leaves the level, including the links to the site's home page and the game's start screen. Never ask when nothing would be lost, such as on the start screen, before the first answer, or after the level is finished and saved.
+
+## Games for shmojo.com
+
+The site's files are in the `shmojo-site` folder, and everything in `public/` gets published. Before building, read the notes at the top of `public/looks/look.js`, `looks.css` and `art.js`, and play the newest game. If the site's code differs from these rules, follow the code and tell the user. If you can't open the folder, ask for access. If that isn't possible, build the game to work on its own and list which of these rules are still to do.
+
+35. Make every game work in all three looks, each in light and dark:
+    - **Cute:** the game's own design, built into its file.
+    - **Glass:** true black and white, glossy tiles, small color accents, and pictures in natural color.
+    - **Modern:** cobalt blue, white and pale yellow, with pictures in those colors only.
+
+    The user picks one look for the whole site with `SITE_LOOK` in `look.js`. Never change that setting unless asked, and never give players a control for it. Players choose only light or dark.
+36. Connect the game to the looks:
+    - Put `data-game="file-name"` on `<html>`, using the file's name without `.html`.
+    - In the head, before the game's own styles, add `<script src="../looks/look.js"></script>` and then `<link rel="stylesheet" href="../looks/looks.css">`.
+    - Never copy the shared files into a game. A game opened without them, such as a downloaded copy, must still work, in cute.
+    - In "For grown-ups" notes, don't say the game is a single file or makes no network requests. Say that it sends nothing about the player anywhere.
+37. Write the game's styles so that the looks can change them:
+    - Set colors as variables on `:root`, using the names that part 3 of `looks.css` already fills in, such as `--bg`, `--card`, `--ink`, `--muted`, `--border`, `--primary`, `--primary-ink`, `--good`, `--good-soft`, `--bad`, `--bad-soft` and `--focus`. Don't write colors directly into other rules.
+    - Give corners, shadows and fonts a shared value with the cute one as the fallback, such as `border-radius:var(--lk-r-m,12px)`. The shared values are `--lk-r-s`, `--lk-r-m`, `--lk-r-l`, `--lk-r-pill`, `--lk-press`, `--lk-press-down`, `--lk-raise`, `--lk-font-head` and `--lk-font-body`.
+    - Reuse the shared class names in part 4 of `looks.css`, such as `.btn`, `.btn.primary`, `.opt`, `.card` and `.badge`, and mark a chosen item with `aria-pressed="true"`.
+    - If a game still needs its own adjustments, add them to part 7 of `looks.css`, limited to that game's `data-game` name. Never change a shared rule to fix one game.
+38. Keep teaching colors the same in every look: right and wrong, stop and go, parts of speech, and any color the child must name or match. Add `data-lk-keep` to a drawing whose colors must not change.
+39. Make pictures that suit every look. Draw characters and scenes as inline SVG with plain hex colors in `fill` and `stroke`, because `art.js` repaints those by itself. Avoid emoji for important pictures: each device draws them differently, and a look can only tint them, not redraw them. For confetti drawn on a canvas, use the colors from `shmojoLook.confetti()` when it returns any.
+40. Use the shared Shmojo header, and keep it in view on every screen (the shared code lets it scroll away on a phone held sideways). Copy the whole block (styles, markup and script) from the newest game, and change only its words, its `--sb-*` colors and its `shBar.setup()` actions.
+    - **Left:** the Shmojo mark with "All games", which opens the home page, then the game's name, which opens the game's start screen. The name matches the home page exactly.
+    - **Right, always in this order:** Levels (only during a level), Guide, Badges, Settings. Levels and Guide can use the game's own words, such as "Cases" or "Field guide", but the icons and order never change. Leave Guide out only if the game has no refresher.
+    - **During a level:** a thin strip under the header shows the level's name and progress. It replaces any separate Exit, Quit or Back button. It can hold one more thing that is part of play, such as coins. Star totals go on the start screen.
+    - Guide, Badges and Settings open over the game, so the child keeps their place. Timers wait while they are open.
+    - Rule 34's question comes from `risk()` in `shBar.setup()`.
+41. Use the approved branding. The logo, the axolotl mark and the icons are in `public/brand/`. Link to them, never redraw or recolor them, and let the shared header swap the mark for each look. Follow the light or dark choice made on the home page, saved as `shmojo-theme`, unless the player picks one in the game's Settings.
+42. Add a new game to the site:
+    - Put the file in its subject's folder, with a tile in that section of `public/index.html`. Set the tile's `data-updated`, and a `data-line` of two or three words, which modern shows under the name.
+    - Draw the tile's picture twice: a cute one in `index.html`, and one in `art.js` made with its named paints, so that glass and modern can each color it. Add the second one to the `O`, `plain` and `GAMES` lists there. Without it, glass and modern show the cute picture.
+    - A new version has a new file name, so update the same places for it, copy across any part 7 styles, and move the old version to Classics. Keep the old version working in all three looks.
+
+To preview a look without changing the site, add `?look=glass`, `?look=modern` or `?look=cute` to a page's address. `?look=off` ends the preview.
 
 ## Delivery checklist
 
@@ -111,3 +150,12 @@ For a new game, check everything. For a revision, check what changed, the levels
 - Save codes restore progress in a fresh browser, and codes from the earlier version still load.
 - No screen is crowded with text.
 - Nothing is sent over the network.
+
+For a shmojo.com game, also check:
+
+- Every kind of screen has been seen in cute, glass and modern, each in light and dark, at phone and laptop sizes. That includes questions, right and wrong feedback, results, badges, settings and the "Leave this level?" message.
+- Text is easy to read in all six combinations, and teaching colors haven't changed.
+- The header stays in place on every screen, and each of its links and buttons works.
+- The home page tile looks right in all three looks, and links to the game.
+- The game still works when opened without the shared files.
+- `SITE_LOOK` is unchanged, and the only outside files the game loads are the site's own.
