@@ -9,7 +9,7 @@ Guidelines for building and revising games that teach any subject. They are defa
 
 ## Start here: new game or revision?
 
-- **New game:** follow "Before building a new game", then rules 1 to 33, then the delivery checklist.
+- **New game:** follow "Before building a new game", then rules 1 to 34, then the delivery checklist.
 - **Revision, fix or review:** follow "Revising an existing game" first. Apply the numbered rules to what is being changed, and don't rebuild the rest.
 
 ## Before building a new game
@@ -37,6 +37,7 @@ Then write a short learning plan: what the child should be able to do by the end
 - Keep the game's existing look and feel unless the user asks to change it. Don't ask the look and feel question again for a small fix.
 - Change only what was asked. If you notice other gaps against these rules, list them briefly and let the user choose.
 - Save the result as a new version with a clear name, such as `game-name-v2.html`, and leave the original unchanged.
+- Make sure the game follows rule 34 (ask before progress is lost). Add it in every revision, even if the user didn't mention it.
 - Keep old progress working. Save codes and saved progress from the earlier version should still load. If that isn't possible, tell the user before building.
 - Retest what changed and the levels around it, then say what changed in a few plain lines.
 
@@ -94,6 +95,10 @@ Then write a short learning plan: what the child should be able to do by the end
 32. Don't change what already works. If a review finds no problem, make no edits.
 33. Before delivering, complete the delivery checklist below and tell the user what was tested and what wasn't, such as real devices or a screen reader.
 
+## Leaving a level
+
+34. When leaving would lose progress, ask first. Show a short message inside the game, such as "Leave this level?", that says what is kept and what is lost, with "Keep playing" as the first choice and "Leave" as the second. Ask for every control in the game that leaves the level, including the links to the site's home page and the game's start screen. Never ask when nothing would be lost, such as on the start screen, before the first answer, or after the level is finished and saved.
+
 ## Delivery checklist
 
 For a new game, check everything. For a revision, check what changed, the levels around it, and save codes.
@@ -102,6 +107,7 @@ For a new game, check everything. For a revision, check what changed, the levels
 - Every answer in the question bank is correct, and no question has a second answer that is also right but marked wrong.
 - Facts about real people, places and events have been checked against a reliable source.
 - Replays bring new questions.
+- Every way out of a level asks first when progress would be lost, and doesn't ask when nothing would be lost.
 - Save codes restore progress in a fresh browser, and codes from the earlier version still load.
 - No screen is crowded with text.
 - Nothing is sent over the network.

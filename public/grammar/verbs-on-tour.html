@@ -50,9 +50,7 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 .stop:disabled b,.stop:disabled .n{color:var(--muted)}.stop.next{background:var(--card);border-radius:12px;box-shadow:inset 0 0 0 3px var(--pri)}
 .st{font-size:1.1rem;letter-spacing:1px;white-space:nowrap}.foot{margin:24px 0 40px}.foot code{font-weight:700}
 /* play */
-#play{min-height:100dvh;display:flex;flex-direction:column}
-.top{display:flex;align-items:center;gap:12px;padding:10px 16px;max-width:1000px;width:100%;margin:0 auto}
-.prog{flex:1;display:flex;gap:4px}.prog i{flex:1;height:10px;border-radius:5px;border:2px solid var(--line)}.prog i.y{background:var(--ink);border-color:var(--ink)}.prog i.now{background:var(--m);border-color:var(--ink)}
+#play{min-height:calc(100dvh - var(--sh-h,0px));display:flex;flex-direction:column}
 .say{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;max-width:860px;width:100%;margin:4px auto 12px;padding:0 16px;min-height:92px}
 .say .bub{background:var(--card);border-radius:16px;padding:11px 16px;border:2px solid var(--line);font-size:1.12rem}
 .bub.ok{background:var(--okb);border-color:var(--ok)}.bub.no{background:var(--nob);border-color:var(--no)}
@@ -99,22 +97,87 @@ summary{min-height:44px;padding:10px 0;font-weight:900;cursor:pointer}details{bo
 .say{grid-template-columns:52px 1fr;gap:10px;min-height:80px}.say .bub{padding:9px 13px;font-size:1.06rem}.stage{padding:18px 12px 22px;gap:16px}.w{padding:4px 9px}.sent{gap:7px}.bins{grid-template-columns:1fr 1fr;gap:9px}.bins .opt{padding:8px 10px;min-width:0}}
 html[data-still] *{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* Shmojo home button: the logo is ../brand/logo-mark.svg, shared by every game */
-.shmojo-home{display:inline-flex;align-items:center;gap:8px;flex:none;min-width:44px;min-height:44px;padding:0;color:inherit;font:inherit;font-size:1rem;font-weight:700;line-height:1;text-decoration:none;border-radius:12px}
-.shmojo-home[hidden]{display:none}
-.shmojo-home img{display:block;width:44px;height:44px;margin:0;border:0}
-.shmojo-home:hover span{text-decoration:underline}
-@media (max-width:899px){.shmojo-home span{display:none}}
-.hero .shmojo-row{display:block;padding-top:10px;color:#fff;z-index:1}
-@media (min-width:701px){.hero .shmojo-row{margin-bottom:-34px}}
+/* ===== Shmojo header: the same block in every game. Only the --sb-* values below it change. ===== */
+.shbar,.shbar *,.sh-dlg,.sh-dlg *{box-sizing:border-box}
+.shbar{position:sticky;top:0;z-index:30;flex:none;width:100%;margin:0;padding:env(safe-area-inset-top) 0 0;background:var(--sb-bg);color:var(--sb-on);font-family:var(--sb-body);font-size:1rem;line-height:1.2;border-bottom:1.5px solid var(--sb-line);text-align:left}
+.sh-row{display:flex;align-items:center;gap:4px;max-width:1240px;margin:0 auto;padding:6px max(16px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left))}
+.shbar .sh-b,.shbar .sh-name{margin:0;border:0;background:transparent;color:inherit;font:inherit;font-weight:700;min-height:44px;min-width:44px;border-radius:10px;box-shadow:none;letter-spacing:normal;text-transform:none;text-decoration:none;transform:none;cursor:pointer}
+.shbar .sh-b{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:7px;padding:0 10px;white-space:nowrap}
+.shbar .sh-b[hidden],.sh-strip[hidden]{display:none}
+.shbar .sh-home{padding:0 8px 0 0}
+.shbar .sh-b img{display:block;width:44px;height:44px;margin:0;border:0}
+.shbar .sh-b svg{display:block;width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.shbar .sh-name{flex:0 0 auto;margin-right:auto;padding:0 8px;text-align:left;white-space:nowrap;color:var(--sb-name,var(--sb-on));font-family:var(--sb-font,inherit);font-weight:var(--sb-weight,800);font-size:1.25rem;line-height:1.1}
+.sh-nav{display:flex;flex:none;gap:4px;margin:0;padding:0;background:none}
+@media (hover:hover){.shbar .sh-b:hover span,.shbar .sh-name:hover{text-decoration:underline;text-underline-offset:3px}}
+.shbar .sh-b:focus-visible,.shbar .sh-name:focus-visible,.sh-dlg button:focus-visible{outline:3px solid currentColor;outline-offset:-3px;box-shadow:none}
+.sh-strip{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;max-width:1240px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 9px max(18px,env(safe-area-inset-left));font-size:.95rem;font-weight:700}
+.sh-strip span{min-width:0}
+.sh-segs{display:flex;flex:1 1 220px;gap:4px;margin:0;padding:0}
+.sh-segs i{flex:1 1 0;min-width:0;height:8px;border-radius:9px;border:1.5px solid currentColor;background:transparent}
+.sh-segs i.on{background:currentColor}
+.sh-extra{margin:0}
+.sh-extra:empty{display:none}
+/* Not enough room for the words: icons only */
+.sh-tight .sh-row{gap:0;padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+.sh-tight .sh-nav{gap:0}
+.sh-tight .sh-b{padding:0}
+.sh-tight .sh-b span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sh-tight .sh-name{flex-shrink:1;padding:0 4px;white-space:normal;font-size:min(1.25rem,20px)}
+@media (max-width:480px){
+  .sh-tight .sh-name{font-size:15px}
+  .sh-strip{font-size:min(.95rem,20px);padding-bottom:7px}
+  .sh-strip .sh-title{flex:1 1 0}
+  .sh-segs{order:9;flex:1 1 100%}
+}
+@media (max-width:359px){.sh-tight .sh-name{font-size:13px;padding:0 2px}}
+/* Phones on their side: let the header scroll away so the game has room */
+@media (max-height:480px){.shbar{position:static}}
+html{scroll-padding-top:calc(var(--sh-h,0px) + 8px)}
+.sh-dlg{margin:auto;border:1.5px solid var(--sb-line);border-radius:18px;background:var(--sb-card);color:var(--sb-ink);font-family:var(--sb-body);font-size:1rem;line-height:1.45;text-align:left;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.sh-dlg::backdrop{background:rgba(12,10,30,.62)}
+.sh-leave{width:min(440px,calc(100% - 28px));max-width:none;padding:24px}
+.sh-leave h2{margin:0 0 8px;color:inherit;font:inherit;font-weight:800;font-size:1.5rem;line-height:1.2}
+.sh-leave p{margin:0 0 18px;color:inherit}
+.sh-acts{display:flex;flex-wrap:wrap;gap:10px}
+.sh-dlg .sh-btn{min-height:48px;margin:0;padding:8px 20px;border:2px solid var(--sb-ink);border-radius:12px;background:transparent;color:var(--sb-ink);font:inherit;font-weight:700;cursor:pointer}
+.sh-dlg .sh-btn.sh-main{background:var(--sb-ink);color:var(--sb-card)}
+.sh-dlg .sh-btn:focus-visible{outline:3px solid var(--sb-ink);outline-offset:3px}
+.sh-sheet{width:min(960px,calc(100% - 20px));max-width:none;max-height:calc(100dvh - 24px);padding:0;overflow:auto;overscroll-behavior:contain}
+.sh-sheet .sh-top{position:sticky;top:0;z-index:5;display:flex;justify-content:flex-end;padding:10px;background:var(--sb-card)}
+.sh-sheet .sh-body{padding:0 20px 24px}
+@media (max-width:480px){.sh-sheet .sh-body{padding:0 14px 20px}}
+@media (forced-colors:active){.sh-segs i.on{background:CanvasText;forced-color-adjust:none}}
+@media print{.shbar{position:static}}
+:root{--sb-bg:var(--stage);--sb-on:#FFF3D6;--sb-name:var(--m);--sb-line:#39407F;--sb-card:var(--card);--sb-ink:var(--ink);--sb-font:Shrik,Georgia,serif;--sb-weight:400;--sb-body:Fig,system-ui,sans-serif}
 </style></head><body>
+<!-- ===== Shmojo header: the same block in every game. Words and actions are set in shBar.setup() ===== -->
+<header class="shbar" id="shbar">
+  <div class="sh-row">
+    <a class="sh-b sh-home" id="sh-home" href="../index.html" aria-label="All games, Shmojo home"><img src="../brand/logo-mark.svg" alt="" width="44" height="44" onerror="this.parentNode.hidden=true"><span>All games</span></a>
+    <button class="sh-name" id="sh-name" type="button" title="Go to the start screen">Verbs on Tour</button>
+    <nav class="sh-nav" aria-label="Game menu">
+      <button class="sh-b" id="sh-levels" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg><span>Tour dates</span></button>
+      <button class="sh-b" id="sh-guide" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.500 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg><span>Backstage pass</span></button>
+      <button class="sh-b" id="sh-badges" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.500"/><path d="M8.500 13.500L7 21l5-2.500L17 21l-1.500-7.500"/></svg><span>Badges</span></button>
+      <button class="sh-b" id="sh-settings" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg><span>Settings</span></button>
+    </nav>
+  </div>
+  <div class="sh-strip" id="sh-strip" hidden><span class="sh-title" id="sh-title"></span><div class="sh-segs" id="sh-segs" aria-hidden="true"></div><span id="sh-count"></span><span class="sh-extra" id="sh-extra"></span></div>
+</header>
+<dialog class="sh-dlg sh-leave" id="sh-leave" aria-labelledby="sh-leave-h" aria-describedby="sh-leave-p">
+  <h2 id="sh-leave-h">Leave this level?</h2>
+  <p id="sh-leave-p">Finished levels are safe, but this one will start over next time.</p>
+  <div class="sh-acts"><button class="sh-btn sh-main" id="sh-stay" type="button">Keep playing</button><button class="sh-btn" id="sh-go" type="button">Leave</button></div>
+</dialog>
+<dialog class="sh-dlg sh-sheet" id="sh-sheet"><div class="sh-top"><button class="sh-btn" id="sh-close" type="button">Close</button></div><div class="sh-body" id="sh-body"></div></dialog>
+<!-- ===== End of Shmojo header ===== -->
 <main>
-<section id="home"><div class="hero"><i class="beam a"></i><i class="beam b"></i><i class="beam c"></i><div class="wrap shmojo-row"><a class="shmojo-home" href="../index.html" aria-label="All games, Shmojo home" title="All games"><img src="../brand/logo-mark.svg" alt="" width="44" height="44" onerror="this.parentNode.hidden=true"><span>All games</span></a></div><div class="wrap"><div style="padding-bottom:22px"><h1 tabindex="-1">Verbs on Tour</h1><p id="hi"></p><button class="btn pri" id="go"></button></div><div id="heroAmp"></div><div class="brace"><ol class="beads" id="beads" aria-label="Tour bracelet"></ol></div></div></div>
+<section id="home"><div class="hero"><i class="beam a"></i><i class="beam b"></i><i class="beam c"></i><div class="wrap"><div style="padding-bottom:22px"><h1 tabindex="-1">Verbs on Tour</h1><p id="hi"></p><button class="btn pri" id="go"></button></div><div id="heroAmp"></div><div class="brace"><ol class="beads" id="beads" aria-label="Tour bracelet"></ol></div></div></div>
 <div class="wrap"><div class="side"><button class="gig" id="enc"></button><button class="gig" id="quick"></button></div>
 <div class="tour"><h2>Tour dates</h2><ol class="stops" id="stops"></ol></div>
-<div class="foot"><div class="row"><button class="btn" data-d="dCode">Enter save code</button><button class="btn" data-d="dBadge">Badges</button><button class="btn" data-d="dPass">Backstage pass</button><button class="btn" data-d="dSet">Settings</button></div><p id="homeCode" style="margin-top:14px"></p></div></div></section>
-<section id="play" hidden><div class="top"><button class="btn" id="quit">Exit</button><div class="prog" id="prog" role="img"></div><button class="btn" data-d="dPass" id="passBtn">Backstage pass</button></div>
-<div class="say"><div id="sayAmp"></div><div class="bub" id="bub" tabindex="-1" aria-live="polite"></div></div>
+<div class="foot"><div class="row"><button class="btn" data-d="dCode">Enter save code</button></div><p id="homeCode" style="margin-top:14px"></p></div></div></section>
+<section id="play" hidden><div class="say"><div id="sayAmp"></div><div class="bub" id="bub" tabindex="-1" aria-live="polite"></div></div>
 <div class="stage" id="stage"></div>
 <div class="cbar"><div class="row"><button class="btn" id="hint">Hint</button><button class="btn pri" id="main">Check</button></div></div></section>
 <section id="result" hidden></section>
@@ -123,9 +186,74 @@ html[data-still] *{animation:none!important;transition:none!important}
 <dialog id="dCode" aria-labelledby="t2"><div class="dh"><h2 id="t2">Enter save code</h2><button class="btn" data-x>Close</button></div><form id="codeForm"><label for="codeIn">Type your code. Capital or small letters both work.</label><p style="margin:8px 0"><input type="text" id="codeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="VT1-XXXX-XXXX-XXXX-XXXX"></p><button class="btn pri">Load code</button></form><p id="codeMsg" role="status" style="margin:12px 0;font-weight:700"></p><p>Loading a code only adds progress. It never erases any.</p></dialog>
 <dialog id="dBadge" aria-labelledby="t3"><div class="dh"><h2 id="t3">Badges</h2><button class="btn" data-x>Close</button></div><ul class="bad-l" id="badgeList"></ul></dialog>
 <dialog id="dSet" aria-labelledby="t4"><div class="dh"><h2 id="t4">Settings</h2><button class="btn" data-x>Close</button></div><div id="setBody"></div></dialog>
-<dialog id="dQuit" aria-labelledby="t5"><div class="dh"><h2 id="t5">Leave this show?</h2></div><p>Your finished stops are safe, but this set will start over next time.</p><div class="row" style="margin-top:16px"><button class="btn pri" data-x>Keep playing</button><button class="btn" id="quitYes">Leave</button></div></dialog>
 <dialog id="dQuick" aria-labelledby="t6"><div class="dh"><h2 id="t6">Lightning round</h2><button class="btn" data-x>Close</button></div><p>One word is marked. Is it the main verb or a helping verb? Tap yes or no.</p><div class="row" style="margin-top:16px"><button class="btn pri" data-q="60">Play 60 seconds</button><button class="btn" data-q="0">No clock, 20 questions</button></div></dialog>
 <script>
+/* ===== Shmojo header: the same block in every game =====
+   shBar.setup({risk, home, levels, guide, badges, settings})
+     risk() returns true only when leaving now would lose progress. home() opens the start screen.
+   shBar.update({title, n, of, count, extra}) shows the level strip, and shBar.update(null) hides it.
+     count replaces the words "3 of 8". extra is HTML for one more thing to keep in view, such as points.
+   shBar.leave(fn) asks first if there is something to lose, then runs fn.
+   shBar.sheet(label, fill, onclose) opens a page over the game. Calling it again while it is open redraws it.
+   shBar.refresh(fn) redraws the page underneath without losing the scroll position or the focus. */
+const shBar = (() => {
+  const el = id => document.getElementById(id), bar = el('shbar'), row = bar.querySelector('.sh-row');
+  const ask = el('sh-leave'), sheetEl = el('sh-sheet'), body = el('sh-body');
+  let o = {}, next = null, after = null, busy = false;
+  const open = () => !!document.querySelector('dialog[open]');
+  function leave(fn){
+    if (!(o.risk && o.risk())) { fn(); return; }
+    next = fn; ask.showModal(); el('sh-stay').focus();
+  }
+  function fit(){
+    if (busy) return; busy = true;
+    bar.classList.remove('sh-tight');
+    bar.classList.toggle('sh-tight', window.innerWidth < 700 || row.scrollWidth > row.clientWidth + 1);
+    document.documentElement.style.setProperty('--sh-h', (getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight : 0) + 'px');
+    busy = false;
+  }
+  function update(s){
+    const was = el('sh-levels').hidden;
+    el('sh-levels').hidden = !s; el('sh-strip').hidden = !s;
+    if (s) {
+      el('sh-title').textContent = s.title || '';
+      el('sh-count').textContent = s.count || (s.of ? s.n + ' of ' + s.of : '');
+      el('sh-extra').innerHTML = s.extra || '';
+      const parts = Math.min(s.of || 0, 20), on = s.of ? Math.round(s.n / s.of * parts) : 0; // very long levels share 20 marks
+      el('sh-segs').innerHTML = Array.from({length:parts}, (_, i) => '<i' + (i < on ? ' class="on"' : '') + '></i>').join('');
+    }
+    if (was === !!s) fit();
+  }
+  function closeSheet(){ if (sheetEl.open) sheetEl.close(); }
+  function sheet(label, fill, onclose){
+    if (sheetEl.open) { fill(body); return; }
+    after = onclose || null; sheetEl.setAttribute('aria-label', label);
+    fill(body); sheetEl.showModal(); sheetEl.scrollTop = 0; el('sh-close').focus();
+  }
+  function refresh(fn){
+    const a = document.activeElement, y = window.scrollY;
+    fn(); window.scrollTo(0, y);
+    if (a && a !== document.body && a.isConnected) a.focus({ preventScroll:true });
+  }
+  sheetEl.addEventListener('close', () => { body.innerHTML = ''; const f = after; after = null; if (f) f(); });
+  sheetEl.addEventListener('click', e => { if (e.target === sheetEl) closeSheet(); });
+  el('sh-close').addEventListener('click', closeSheet);
+  el('sh-stay').addEventListener('click', () => ask.close());
+  el('sh-go').addEventListener('click', () => { const f = next; next = null; ask.close(); if (f) f(); });
+  ask.addEventListener('close', () => { next = null; });
+  el('sh-home').addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button || !(o.risk && o.risk())) return;
+    e.preventDefault(); const to = e.currentTarget.href; leave(() => { location.href = to; });
+  });
+  el('sh-name').addEventListener('click', () => leave(() => o.home()));
+  el('sh-levels').addEventListener('click', () => leave(() => (o.levels || o.home)()));
+  ['guide', 'badges', 'settings'].forEach(k => el('sh-' + k).addEventListener('click', e => { if (o[k]) o[k](e); }));
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { const ro = new ResizeObserver(fit); [bar, el('sh-name'), el('sh-settings')].forEach(e => ro.observe(e)); } // also when the text size changes
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  return { setup(x){ o = x; el('sh-guide').hidden = !x.guide; fit(); }, update, leave, sheet, closeSheet, refresh, open };
+})();
+/* ===== End of Shmojo header ===== */
 "use strict";
 /* Sentence marks: * main verb, ^ helping verb, g_ gerund, p_ participle, i_ infinitive,
    n_ noun that looks like a verb, a_ word that splits a verb, s_ subject inside a split verb, t_ "to" that is a preposition */
@@ -1309,7 +1437,7 @@ function amp(m){const mouth={hi:'M48 92q17 15 34 0',yay:'M46 88h38q-4 22-19 22t-
  return'<svg class="amp" viewBox="0 0 130 150" aria-hidden="true"><path d="M44 14q21-16 42 0" fill="none" stroke="#7A80A8" stroke-width="6" stroke-linecap="round"/><rect x="24" y="136" width="18" height="10" rx="3" fill="#0A0D22"/><rect x="88" y="136" width="18" height="10" rx="3" fill="#0A0D22"/><rect x="8" y="14" width="114" height="124" rx="14" fill="#E5532A"/><rect x="16" y="22" width="98" height="20" rx="6" fill="#FFC233"/>'+[30,48,66].map((x,i)=>'<circle cx="'+x+'" cy="32" r="6" fill="#151936"/><path d="M'+x+' 32l'+[3,-3,0][i]+' -5" stroke="#fff" stroke-width="2"/>').join('')+'<circle cx="100" cy="32" r="4.5" fill="#C23A14"/><rect x="16" y="48" width="98" height="82" rx="10" fill="#262C5C"/><path d="M16 60h98M16 72h98M16 84h98M16 96h98M16 108h98M16 120h98" stroke="#39407F" stroke-width="2"/><circle cx="46" cy="70" r="12" fill="#fff"/><circle cx="84" cy="70" r="12" fill="#fff"/><circle cx="'+(m==='hm'?50:47)+'" cy="'+(m==='hm'?66:71)+'" r="5.5" fill="#151936"/><circle cx="'+(m==='hm'?88:83)+'" cy="'+(m==='hm'?66:71)+'" r="5.5" fill="#151936"/><path d="'+mouth+'" fill="'+(m==='yay'?'#FF9DC6':'none')+'" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
 function say(html,cls,mood){const b=$('#bub');b.className='bub '+(cls||'');b.innerHTML=(cls==='ok'?'<span class="tag">✓ '+['Nailed it!','Yes!','Perfect pitch!','That’s it!'][rnd(4)]+'</span>':cls==='no'?'<span class="tag">Not yet.</span>':'')+html;$('#sayAmp').innerHTML=amp(mood||(cls==='ok'?'yay':cls==='no'?'hm':'hi'))}
 /* ---------- screens ---------- */
-function show(id){['home','play','result'].forEach(x=>$('#'+x).hidden=x!==id);$$('.conf').forEach(c=>c.remove());scrollTo(0,0)}
+function show(id){if(id!=='play')shBar.update(null);['home','play','result'].forEach(x=>$('#'+x).hidden=x!==id);$$('.conf').forEach(c=>c.remove());scrollTo(0,0)}
 const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 const bead=(i,on)=>'<span class="bead '+(on?'on':'')+'" style="--c:'+COL[(i-1)%5]+'">'+LV[i].b+'</span>';
 function home(){run=null;clearInterval(tick);const n=nextStop(),d=dueList();show('home');$('#heroAmp').innerHTML=amp(doneN()?'yay':'hi');
@@ -1325,8 +1453,8 @@ function home(){run=null;clearInterval(tick);const n=nextStop(),d=dueList();show
 let run=null,tick,cur,tries,locked;
 function begin(o){used=new Set();run=Object.assign({i:-1,res:[]},o);save();show('play')}
 function openStop(k){const c=LV[k].cards;let i=0;run={learn:true};show('play');
- const card=()=>{$('#prog').innerHTML=c.map((_,j)=>'<i class="'+(j<i?'y':j===i?'now':'')+'"></i>').join('');$('#prog').setAttribute('aria-label','Lesson card '+(i+1)+' of '+c.length);
-  say('<span class="kick">Stop '+k+': '+LV[k].v+'</span><b>'+LV[k].s+'</b>');$('#stage').innerHTML='<h2 class="h2">'+c[i][0]+'</h2><p class="lt">'+md(c[i][1])+'</p>'+ex(c[i][2]);
+ const card=()=>{shBar.update({title:'Stop '+k+' lesson',n:i+1,of:c.length});
+  say('<span class="kick">'+LV[k].v+'</span><b>'+LV[k].s+'</b>');$('#stage').innerHTML='<h2 class="h2">'+c[i][0]+'</h2><p class="lt">'+md(c[i][1])+'</p>'+ex(c[i][2]);
   $('#hint').hidden=false;$('#hint').textContent=i?'Back':'Skip lesson';$('#hint').onclick=()=>{if(i){i--;card()}else startStop(k)};
   $('#main').textContent=i<c.length-1?'Next':'Start the set';$('#main').onclick=()=>{if(i<c.length-1){i++;card()}else startStop(k)};$('#bub').focus({preventScroll:true})};card()}
 function ex(l){return'<div class="sent ex">'+parse(l).toks.map(chipDone).join('')+'</div>'}
@@ -1340,7 +1468,7 @@ function startStop(k){begin({mode:'stop',k});let q=[];
 function startEncore(){const d=dueList(),all=learned();begin({mode:'encore',due:d.length});let ks=d.slice(0,5);while(ks.length<Math.min(3,all.length)){const e=all.filter(k=>!ks.includes(k)).sort((a,b)=>S.box[a]-S.box[b])[0];ks.push(e)}
  const q=[];for(let i=0;i<10;i++)q.push(ks[i%ks.length]);run.q=q.map(k=>Object.assign(review(k),{rev:false}));save();next()}
 function next(){run.i++;if(run.i>=run.q.length)return finish();cur=run.q[run.i];tries=0;locked=false;cur.miss=0;
- $('#prog').innerHTML=run.q.map((_,j)=>'<i class="'+(j<run.i?'y':j===run.i?'now':'')+'"></i>').join('');$('#prog').setAttribute('aria-label','Question '+(run.i+1)+' of '+run.q.length);
+ shBar.update({title:run.mode==='encore'?'Daily Encore':'Stop '+run.k+': '+LV[run.k].v,n:run.i+1,of:run.q.length});
  const kick=run.mode==='encore'?'Encore: '+LV[cur.k].s:cur.warm?'Warm-up: '+LV[cur.k].s:cur.rev?'Throwback: '+LV[cur.k].s:cur.k===13||run.k===13?'Grand Finale':'';
  cur.kick=kick;say((kick?'<span class="kick">'+kick+'</span>':'')+md(cur.ask));
  $('#hint').textContent='Hint';$('#hint').hidden=false;$('#hint').disabled=false;$('#hint').onclick=hint;
@@ -1419,10 +1547,10 @@ function confetti(){if(S.set.still||matchMedia('(prefers-reduced-motion:reduce)'
 /* ---------- lightning round ---------- */
 function quick(sec){begin({mode:'quick'});sec=+sec;let score=0,n=0,end=Date.now()+sec*1000,ans;const pool=learned();$('#hint').hidden=true;$('#main').hidden=true;
  const over=()=>{clearInterval(tick);const best=sec&&score>S.best;if(sec)S.best=Math.max(S.best,Math.min(63,score));save();showResult('<h1 tabindex="-1">'+(best?'New best score!':'Lightning round over!')+'</h1>'+amp('yay')+'<p><b>'+score+' of '+n+'</b> right.</p><div class="row"><button class="btn pri" id="rAgain">Play again with new questions</button><button class="btn" id="rHome">Home</button></div>',String(sec),0)};
- const prog=()=>{$('#prog').innerHTML='<i class="now" style="flex:'+(sec?Math.max(0,(end-Date.now())/sec/10):n*5)+' 0 0;border:0"></i><i style="border:0;flex:'+(sec?100-(end-Date.now())/sec/10:100-n*5)+' 0 0"></i>'};
+ const prog=()=>{const left=Math.ceil(Math.max(0,end-Date.now())/1000);shBar.update(sec?{title:'Lightning round',n:Math.ceil(left/sec*12),of:12,count:left+' seconds left'}:{title:'Lightning round',n:Math.min(20,n+1),of:20})};
  const q=()=>{if(!sec&&n>=20)return over();const k=pool[rnd(pool.length)];let o=draw('tap',k,1)[0];if(!o){used.clear();o=draw('tap',k,1)[0]}const T=parse(o.l).toks;ans=Math.random()<.5;let c=T.map((t,i)=>i).filter(i=>(T[i].t==='m'||T[i].t==='h')===ans&&!/^(the|a|an)$/i.test(T[i].x));if(!ans){const d=c.filter(i=>'gpina'.includes(T[i].t)&&T[i].t);if(d.length)c=d;}
   const w=c[rnd(c.length)];$('#stage').innerHTML='<p class="from">Score: '+score+'</p><p class="line" id="scard" tabindex="-1">'+T.map((t,i)=>i===w?'<mark>'+esc(bare(t.x))+'</mark>'+esc(t.x.slice(bare(t.x).length)):esc(t.x)).join(' ')+'</p><div class="opts"><button class="opt" data-y="1">Yes, verb</button><button class="opt" data-y="0">No</button></div>';
-  cur={kind:'quick',go:y=>{n++;const good=!!+y===ans,t=T[w];if(good){score++;sfx.tap()}else sfx.no();cur.kind='';const b=bare(t.x);cur={kind:''};say(esc(t.t==='m'?'“'+b+'” is a main verb.':t.t==='h'?'“'+b+'” is a helping verb.':FN[t.t]?'“'+b+'” is in '+(t.t==='i'?'an ':'a ')+FN[t.t]+', not the main verb.':'“'+b+'” isn’t a verb here.'),good?'ok':'no');prog();q();$('#scard')&&$('#scard').focus({preventScroll:true})}}};
+  cur={kind:'quick',go:y=>{n++;run.answered=n;const good=!!+y===ans,t=T[w];if(good){score++;sfx.tap()}else sfx.no();cur.kind='';const b=bare(t.x);cur={kind:''};say(esc(t.t==='m'?'“'+b+'” is a main verb.':t.t==='h'?'“'+b+'” is a helping verb.':FN[t.t]?'“'+b+'” is in '+(t.t==='i'?'an ':'a ')+FN[t.t]+', not the main verb.':'“'+b+'” isn’t a verb here.'),good?'ok':'no');prog();q();$('#scard')&&$('#scard').focus({preventScroll:true})}}};
  say('Is the marked word a **main** or **helping** verb?'.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'));clearInterval(tick);if(sec)tick=setInterval(()=>{if(!run)return clearInterval(tick);if($('dialog[open]')){end+=250;return}prog();if(Date.now()>=end)over()},250);prog();q()}
 /* ---------- dialogs ---------- */
 function badges(){const n=doneN(),m=learned();return[['Opening act','Finish your first stop',n>=1],['Road warrior','Finish 5 stops',n>=5],['Tour legend','Finish all 13 stops',n>=13],['Perfect pitch','Earn 3 stars at any stop',S.stars.includes(3)],['Platinum record','Earn 3 stars at every stop',S.stars.slice(1).every(x=>x===3)],['Crowd favorite','Finish 3 Daily Encores',S.enc>=3],['Encore! Encore!','Finish 15 Daily Encores',S.enc>=15],['Lightning fingers','Score 20 in the lightning round',S.best>=20],['Locked in','Bring 6 skills to review level 3',m.filter(k=>S.box[k]>=3).length>=6],['Verbs for life','Bring all 12 skills to the top review level',m.filter(k=>S.box[k]>=5).length===12]]}
@@ -1444,9 +1572,10 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(d.g!==undefined&&!locked){cur.put=cur.put.slice(0,+d.g);return drawBuild(true)}
  if(d.y!==undefined&&cur.kind==='quick')return cur.go(d.y);
  if(d.q!==undefined){$('#dQuick').close();return quick(d.q)}
- if(d.set){const v={true:true,false:false}[d.v];S.set[d.set]=v===undefined?d.v:v;save();look();drawSet();const f=$('[data-set="'+d.set+'"][data-v="'+d.v+'"]');f&&f.focus();if(!run)home();return}
+ if(d.set){const v={true:true,false:false}[d.v];S.set[d.set]=v===undefined?d.v:v;save();look();drawSet();const f=$('[data-set="'+d.set+'"][data-v="'+d.v+'"]');f&&f.focus();if(!$('#home').hidden)home();return}
  if(t.id==='askWipe'){drawSet(true);$('#noWipe').focus()}if(t.id==='noWipe')drawSet();if(t.id==='wipe'){const s=S.set;S=fresh();S.set=s;save();$('#dSet').close();home()}});
-$('#quit').onclick=()=>{if(run&&run.i>0)$('#dQuit').showModal();else home()};$('#quitYes').onclick=()=>{$('#dQuit').close();home()};
+/* Ask before leaving only when answers in this set would be lost */
+shBar.setup({risk:()=>!!run&&!run.learn&&(run.res.length>0||run.answered>0||!!(cur&&cur.miss)),home:()=>{home();$('#home h1').focus({preventScroll:true})},guide:()=>openD('dPass'),badges:()=>openD('dBadge'),settings:()=>openD('dSet')});
 $('#enc').onclick=startEncore;$('#quick').onclick=()=>$('#dQuick').showModal();
 $('#codeForm').onsubmit=e=>{e.preventDefault();try{loadCode($('#codeIn').value);$('#codeMsg').textContent='Loaded! '+doneN()+' of 13 stops finished.';home()}catch(x){$('#codeMsg').textContent=typeof x==='string'?x:'That code didn’t work. Check it and try again.'}};
 look();home();

@@ -58,22 +58,6 @@ h2{font-size:clamp(1.25rem,3.4vw,1.6rem)}
 p{margin:.35rem 0 .8rem}
 a{color:var(--primary)}
 
-/* Top bar */
-.topbar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:2px solid var(--line);
-  padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));}
-.topbar-inner{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.25rem;background:none;border:0;color:var(--ink);cursor:pointer;padding:6px 8px;min-height:48px;font-family:inherit}
-.brand .logo{font-size:1.7rem}
-.hdr-stars{margin-left:auto;font-weight:800;background:var(--bg2);border-radius:999px;padding:6px 14px;white-space:nowrap}
-nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
-.navbtn{min-height:48px;min-width:48px;padding:6px 12px;border-radius:14px;border:2px solid transparent;background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px}
-.navbtn[aria-current="page"]{background:var(--bg2);border-color:var(--line)}
-.navbtn:hover{background:var(--bg2)}
-@media (max-width:560px){
-  .navbtn .lbl-txt{font-size:.85rem}
-  nav{width:100%} nav ul{justify-content:space-around} .navbtn{flex-direction:column;gap:0;padding:4px 10px}
-  .brand{font-size:1.1rem}
-}
 
 main{max-width:1040px;margin:0 auto;padding:16px max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left))}
 .card{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(16px,3vw,28px)}
@@ -133,10 +117,6 @@ main{max-width:1040px;margin:0 auto;padding:16px max(16px, env(safe-area-inset-r
 .word-chip .ic{font-size:1.1rem}
 
 /* Quiz */
-.quiz-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.qprog{flex:1;min-width:0}
-.qprog p{margin:0;font-weight:800}
-.score{font-weight:800;white-space:nowrap;margin:0}
 .qcard{text-align:center}
 .mode-tag{display:inline-block;font-size:.9rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
 .listen{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
@@ -230,12 +210,8 @@ summary{font-weight:800;cursor:pointer;min-height:40px;display:flex;align-items:
 .lbl{margin:8px 0}
 .center{text-align:center}
 summary{min-height:44px}
-.quiz-head .btn{min-width:48px}
 .word-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,10.4rem),1fr))}
 .word-chip{overflow-wrap:anywhere;min-width:0}
-.quiz-head{flex-wrap:wrap;gap:8px 12px}
-.qprog{flex:1 1 5.5rem}
-.qprog p{white-space:nowrap}
 @media (min-width:561px){.word-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,13.5rem),1fr))}.opt-grid.three .opt{font-size:1.3rem}html[data-size="l"] .opt-grid.three{grid-template-columns:1fr}}
 @media (max-width:560px){.word-chip{font-size:1.05rem;padding:8px 8px;gap:6px}.sortword .word-chip{padding:8px 16px}}
 .card + p{margin-top:16px}
@@ -261,8 +237,6 @@ summary{min-height:44px}
 .stepno{text-align:center;margin:.8rem 0 0}
 .guide{font-size:1.25em}
 .recur{margin:.2rem 0;font-weight:700}
-.quiz-head .score{font-size:1.05rem}
-.quiz-head .btn{padding:8px 12px;flex:none}
 .qcard{padding-top:14px}
 .qcard h1{margin:.2rem 0;font-size:clamp(1.35rem,4.5vw,1.9rem)}
 .qcard h1:focus{outline:none;box-shadow:none}
@@ -301,42 +275,95 @@ dialog#tips::backdrop{background:rgba(10,10,30,.6)}
 .tip-top p{margin:0}
 .results .big-emoji{font-size:clamp(3rem,11vw,5rem)}
 .results details{text-align:left}
-#toast{bottom:auto;top:calc(76px + env(safe-area-inset-top))}
-@media (max-width:560px){.wide-only{display:none} body.in-quiz nav{display:none} body.in-quiz main{padding-top:10px} .listen{gap:8px;margin:8px 0} .listen .btn{padding:8px 12px} .clue{margin:8px auto 10px} .hero{gap:6px} .hero .buddy{font-size:3rem} .hero p{margin:.2rem 0 .4rem} main{padding-left:12px;padding-right:12px}}
+#toast{bottom:auto;top:calc(var(--sh-h,0px) + 12px)}
+@media (max-width:560px){.wide-only{display:none} body.in-quiz main{padding-top:10px} .listen{gap:8px;margin:8px 0} .listen .btn{padding:8px 12px} .clue{margin:8px auto 10px} .hero{gap:6px} .hero .buddy{font-size:3rem} .hero p{margin:.2rem 0 .4rem} main{padding-left:12px;padding-right:12px}}
 html[data-anim="off"] *,html[data-anim="off"] *::before,html[data-anim="off"] *::after{animation:none!important;transition:none!important}
-/* Shmojo home button: the logo is ../brand/logo-mark.svg, shared by every game */
-.shmojo-home{display:inline-flex;align-items:center;gap:8px;flex:none;min-width:44px;min-height:44px;padding:0;color:inherit;font:inherit;font-size:1rem;font-weight:700;line-height:1;text-decoration:none;border-radius:12px}
-.shmojo-home[hidden]{display:none}
-.shmojo-home img{display:block;width:44px;height:44px;margin:0;border:0}
-.shmojo-home:hover span{text-decoration:underline}
-@media (max-width:899px){.shmojo-home span{display:none}}
+/* ===== Shmojo header: the same block in every game. Only the --sb-* values below it change. ===== */
+.shbar,.shbar *,.sh-dlg,.sh-dlg *{box-sizing:border-box}
+.shbar{position:sticky;top:0;z-index:30;flex:none;width:100%;margin:0;padding:env(safe-area-inset-top) 0 0;background:var(--sb-bg);color:var(--sb-on);font-family:var(--sb-body);font-size:1rem;line-height:1.2;border-bottom:1.5px solid var(--sb-line);text-align:left}
+.sh-row{display:flex;align-items:center;gap:4px;max-width:1240px;margin:0 auto;padding:6px max(16px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left))}
+.shbar .sh-b,.shbar .sh-name{margin:0;border:0;background:transparent;color:inherit;font:inherit;font-weight:700;min-height:44px;min-width:44px;border-radius:10px;box-shadow:none;letter-spacing:normal;text-transform:none;text-decoration:none;transform:none;cursor:pointer}
+.shbar .sh-b{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:7px;padding:0 10px;white-space:nowrap}
+.shbar .sh-b[hidden],.sh-strip[hidden]{display:none}
+.shbar .sh-home{padding:0 8px 0 0}
+.shbar .sh-b img{display:block;width:44px;height:44px;margin:0;border:0}
+.shbar .sh-b svg{display:block;width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.shbar .sh-name{flex:0 0 auto;margin-right:auto;padding:0 8px;text-align:left;white-space:nowrap;color:var(--sb-name,var(--sb-on));font-family:var(--sb-font,inherit);font-weight:var(--sb-weight,800);font-size:1.25rem;line-height:1.1}
+.sh-nav{display:flex;flex:none;gap:4px;margin:0;padding:0;background:none}
+@media (hover:hover){.shbar .sh-b:hover span,.shbar .sh-name:hover{text-decoration:underline;text-underline-offset:3px}}
+.shbar .sh-b:focus-visible,.shbar .sh-name:focus-visible,.sh-dlg button:focus-visible{outline:3px solid currentColor;outline-offset:-3px;box-shadow:none}
+.sh-strip{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;max-width:1240px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 9px max(18px,env(safe-area-inset-left));font-size:.95rem;font-weight:700}
+.sh-strip span{min-width:0}
+.sh-segs{display:flex;flex:1 1 220px;gap:4px;margin:0;padding:0}
+.sh-segs i{flex:1 1 0;min-width:0;height:8px;border-radius:9px;border:1.5px solid currentColor;background:transparent}
+.sh-segs i.on{background:currentColor}
+.sh-extra{margin:0}
+.sh-extra:empty{display:none}
+/* Not enough room for the words: icons only */
+.sh-tight .sh-row{gap:0;padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+.sh-tight .sh-nav{gap:0}
+.sh-tight .sh-b{padding:0}
+.sh-tight .sh-b span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sh-tight .sh-name{flex-shrink:1;padding:0 4px;white-space:normal;font-size:min(1.25rem,20px)}
+@media (max-width:480px){
+  .sh-tight .sh-name{font-size:15px}
+  .sh-strip{font-size:min(.95rem,20px);padding-bottom:7px}
+  .sh-strip .sh-title{flex:1 1 0}
+  .sh-segs{order:9;flex:1 1 100%}
+}
+@media (max-width:359px){.sh-tight .sh-name{font-size:13px;padding:0 2px}}
+/* Phones on their side: let the header scroll away so the game has room */
+@media (max-height:480px){.shbar{position:static}}
+html{scroll-padding-top:calc(var(--sh-h,0px) + 8px)}
+.sh-dlg{margin:auto;border:1.5px solid var(--sb-line);border-radius:18px;background:var(--sb-card);color:var(--sb-ink);font-family:var(--sb-body);font-size:1rem;line-height:1.45;text-align:left;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.sh-dlg::backdrop{background:rgba(12,10,30,.62)}
+.sh-leave{width:min(440px,calc(100% - 28px));max-width:none;padding:24px}
+.sh-leave h2{margin:0 0 8px;color:inherit;font:inherit;font-weight:800;font-size:1.5rem;line-height:1.2}
+.sh-leave p{margin:0 0 18px;color:inherit}
+.sh-acts{display:flex;flex-wrap:wrap;gap:10px}
+.sh-dlg .sh-btn{min-height:48px;margin:0;padding:8px 20px;border:2px solid var(--sb-ink);border-radius:12px;background:transparent;color:var(--sb-ink);font:inherit;font-weight:700;cursor:pointer}
+.sh-dlg .sh-btn.sh-main{background:var(--sb-ink);color:var(--sb-card)}
+.sh-dlg .sh-btn:focus-visible{outline:3px solid var(--sb-ink);outline-offset:3px}
+.sh-sheet{width:min(960px,calc(100% - 20px));max-width:none;max-height:calc(100dvh - 24px);padding:0;overflow:auto;overscroll-behavior:contain}
+.sh-sheet .sh-top{position:sticky;top:0;z-index:5;display:flex;justify-content:flex-end;padding:10px;background:var(--sb-card)}
+.sh-sheet .sh-body{padding:0 20px 24px}
+@media (max-width:480px){.sh-sheet .sh-body{padding:0 14px 20px}}
+@media (forced-colors:active){.sh-segs i.on{background:CanvasText;forced-color-adjust:none}}
+@media print{.shbar{position:static}}
+:root{--sb-bg:var(--card);--sb-on:var(--ink);--sb-name:var(--primary);--sb-line:var(--line);--sb-card:var(--bg);--sb-ink:var(--ink);--sb-weight:800;--sb-body:inherit}
+.sh-dlg{font-family:inherit}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="shmojo-home" href="../index.html" aria-label="All games, Shmojo home" title="All games"><img src="../brand/logo-mark.svg" alt="" width="44" height="44" onerror="this.parentNode.hidden=true"><span>All games</span></a>
-    <button class="brand" data-act="nav" data-to="map" aria-label="Spell Quest home"><span class="logo" aria-hidden="true">🐉</span> Spell Quest</button>
-    <span class="hdr-stars" id="hdr-stars" aria-live="off"></span>
-    <nav aria-label="Main">
-      <ul>
-        <li><button class="navbtn" data-act="nav" data-to="map"><span aria-hidden="true">🗺️</span><span class="lbl-txt">Map</span></button></li>
-        <li><button class="navbtn" data-act="nav" data-to="badges"><span aria-hidden="true">🏅</span><span class="lbl-txt">Badges</span></button></li>
-        <li><button class="navbtn" data-act="nav" data-to="settings"><span aria-hidden="true">⚙️</span><span class="lbl-txt">Settings</span></button></li>
-      </ul>
+<!-- ===== Shmojo header: the same block in every game. Words and actions are set in shBar.setup() ===== -->
+<header class="shbar" id="shbar">
+  <div class="sh-row">
+    <a class="sh-b sh-home" id="sh-home" href="../index.html" aria-label="All games, Shmojo home"><img src="../brand/logo-mark.svg" alt="" width="44" height="44" onerror="this.parentNode.hidden=true"><span>All games</span></a>
+    <button class="sh-name" id="sh-name" type="button" title="Go to the start screen">Spell Quest</button>
+    <nav class="sh-nav" aria-label="Game menu">
+      <button class="sh-b" id="sh-levels" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg><span>Map</span></button>
+      <button class="sh-b" id="sh-guide" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.500 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg><span>Spelling ideas</span></button>
+      <button class="sh-b" id="sh-badges" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.500"/><path d="M8.500 13.500L7 21l5-2.500L17 21l-1.500-7.500"/></svg><span>Badges</span></button>
+      <button class="sh-b" id="sh-settings" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg><span>Settings</span></button>
     </nav>
   </div>
+  <div class="sh-strip" id="sh-strip" hidden><span class="sh-title" id="sh-title"></span><div class="sh-segs" id="sh-segs" aria-hidden="true"></div><span id="sh-count"></span><span class="sh-extra" id="sh-extra"></span></div>
 </header>
+<dialog class="sh-dlg sh-leave" id="sh-leave" aria-labelledby="sh-leave-h" aria-describedby="sh-leave-p">
+  <h2 id="sh-leave-h">Leave this level?</h2>
+  <p id="sh-leave-p">Finished levels are safe, but this one will start over next time.</p>
+  <div class="sh-acts"><button class="sh-btn sh-main" id="sh-stay" type="button">Keep playing</button><button class="sh-btn" id="sh-go" type="button">Leave</button></div>
+</dialog>
+<dialog class="sh-dlg sh-sheet" id="sh-sheet"><div class="sh-top"><button class="sh-btn" id="sh-close" type="button">Close</button></div><div class="sh-body" id="sh-body"></div></dialog>
+<!-- ===== End of Shmojo header ===== -->
 
 <main id="main">
   <section id="screen-map" aria-label="Lesson map"></section>
   <section id="screen-study" aria-label="Study words" hidden></section>
   <section id="screen-quiz" aria-label="Spelling challenge" hidden></section>
   <section id="screen-results" aria-label="Lesson results" hidden></section>
-  <section id="screen-badges" aria-label="Badges" hidden></section>
-  <section id="screen-settings" aria-label="Settings" hidden></section>
 </main>
 
 <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
@@ -346,6 +373,72 @@ html[data-anim="off"] *,html[data-anim="off"] *::before,html[data-anim="off"] *:
 
 <script>
 'use strict';
+/* ===== Shmojo header: the same block in every game =====
+   shBar.setup({risk, home, levels, guide, badges, settings})
+     risk() returns true only when leaving now would lose progress. home() opens the start screen.
+   shBar.update({title, n, of, count, extra}) shows the level strip, and shBar.update(null) hides it.
+     count replaces the words "3 of 8". extra is HTML for one more thing to keep in view, such as points.
+   shBar.leave(fn) asks first if there is something to lose, then runs fn.
+   shBar.sheet(label, fill, onclose) opens a page over the game. Calling it again while it is open redraws it.
+   shBar.refresh(fn) redraws the page underneath without losing the scroll position or the focus. */
+const shBar = (() => {
+  const el = id => document.getElementById(id), bar = el('shbar'), row = bar.querySelector('.sh-row');
+  const ask = el('sh-leave'), sheetEl = el('sh-sheet'), body = el('sh-body');
+  let o = {}, next = null, after = null, busy = false;
+  const open = () => !!document.querySelector('dialog[open]');
+  function leave(fn){
+    if (!(o.risk && o.risk())) { fn(); return; }
+    next = fn; ask.showModal(); el('sh-stay').focus();
+  }
+  function fit(){
+    if (busy) return; busy = true;
+    bar.classList.remove('sh-tight');
+    bar.classList.toggle('sh-tight', window.innerWidth < 700 || row.scrollWidth > row.clientWidth + 1);
+    document.documentElement.style.setProperty('--sh-h', (getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight : 0) + 'px');
+    busy = false;
+  }
+  function update(s){
+    const was = el('sh-levels').hidden;
+    el('sh-levels').hidden = !s; el('sh-strip').hidden = !s;
+    if (s) {
+      el('sh-title').textContent = s.title || '';
+      el('sh-count').textContent = s.count || (s.of ? s.n + ' of ' + s.of : '');
+      el('sh-extra').innerHTML = s.extra || '';
+      const parts = Math.min(s.of || 0, 20), on = s.of ? Math.round(s.n / s.of * parts) : 0; // very long levels share 20 marks
+      el('sh-segs').innerHTML = Array.from({length:parts}, (_, i) => '<i' + (i < on ? ' class="on"' : '') + '></i>').join('');
+    }
+    if (was === !!s) fit();
+  }
+  function closeSheet(){ if (sheetEl.open) sheetEl.close(); }
+  function sheet(label, fill, onclose){
+    if (sheetEl.open) { fill(body); return; }
+    after = onclose || null; sheetEl.setAttribute('aria-label', label);
+    fill(body); sheetEl.showModal(); sheetEl.scrollTop = 0; el('sh-close').focus();
+  }
+  function refresh(fn){
+    const a = document.activeElement, y = window.scrollY;
+    fn(); window.scrollTo(0, y);
+    if (a && a !== document.body && a.isConnected) a.focus({ preventScroll:true });
+  }
+  sheetEl.addEventListener('close', () => { body.innerHTML = ''; const f = after; after = null; if (f) f(); });
+  sheetEl.addEventListener('click', e => { if (e.target === sheetEl) closeSheet(); });
+  el('sh-close').addEventListener('click', closeSheet);
+  el('sh-stay').addEventListener('click', () => ask.close());
+  el('sh-go').addEventListener('click', () => { const f = next; next = null; ask.close(); if (f) f(); });
+  ask.addEventListener('close', () => { next = null; });
+  el('sh-home').addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button || !(o.risk && o.risk())) return;
+    e.preventDefault(); const to = e.currentTarget.href; leave(() => { location.href = to; });
+  });
+  el('sh-name').addEventListener('click', () => leave(() => o.home()));
+  el('sh-levels').addEventListener('click', () => leave(() => (o.levels || o.home)()));
+  ['guide', 'badges', 'settings'].forEach(k => el('sh-' + k).addEventListener('click', e => { if (o[k]) o[k](e); }));
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { const ro = new ResizeObserver(fit); [bar, el('sh-name'), el('sh-settings')].forEach(e => ro.observe(e)); } // also when the text size changes
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  return { setup(x){ o = x; el('sh-guide').hidden = !x.guide; fit(); }, update, leave, sheet, closeSheet, refresh, open };
+})();
+/* ===== End of Shmojo header ===== */
 /* ============================================================
    Spell Quest, version 2. An offline spelling adventure.
    No personal data is collected. Progress is stored only in this
@@ -1289,10 +1382,6 @@ function applySettings(){
   root.setAttribute('data-size', S.settings.size);
   root.setAttribute('data-anim', S.settings.anim ? 'on' : 'off');
   document.body.classList.toggle('easy', S.settings.easyRead);
-  updateHeader();
-}
-function updateHeader(){
-  $('#hdr-stars').innerHTML = `<span aria-hidden="true">⭐</span> ${totalStars()}<span class="sr-only"> stars earned</span>`;
 }
 
 /* ---------- speech ---------- */
@@ -1368,6 +1457,7 @@ const sfx = {
 let toastTimer = null;
 function toast(msg){
   const t = $('#toast');
+  ($('dialog[open]') || document.body).appendChild(t); // stay on top of an open page
   t.innerHTML = `<div class="t">${esc(msg)}</div>`;
   clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.innerHTML = ''; }, 3500);
 }
@@ -1422,15 +1512,15 @@ function rcDecode(prefix, sizes, text){
   return sizes.map(n => { const v = parseInt(bits.slice(p, p + n), 2); p += n; return v; });
 }
 /* ---------- screens ---------- */
-const SCREENS = ['map','study','quiz','results','badges','settings'];
+const SCREENS = ['map','study','quiz','results'];
 let current = 'map';
 function show(name){
   current = name;
   document.body.classList.toggle('in-quiz', name === 'quiz');
   confettiRun++;
-  for (const s of ['study','quiz','results','badges','settings']) if (s !== name) $('#screen-'+s).innerHTML = '';
+  for (const s of ['study','quiz','results']) if (s !== name) $('#screen-'+s).innerHTML = '';
   for (const s of SCREENS) $('#screen-'+s).hidden = s !== name;
-  $$('.navbtn').forEach(b => { if (b.dataset.to === name) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+  if (name === 'map' || name === 'results') shBar.update(null);
   window.scrollTo(0,0);
   const h = $('#screen-'+name+' h1');
   if (h) { h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
@@ -1438,8 +1528,6 @@ function show(name){
 function go(name){
   stopSpeech();
   if (name === 'map') renderMap();
-  if (name === 'badges') renderBadges();
-  if (name === 'settings') renderSettings();
   show(name);
 }
 
@@ -1539,7 +1627,7 @@ function submitCode(){
   const inp = $('#code-in'), msg = $('#code-msg');
   if (!inp.value.trim()){ msg.textContent = 'Type your code first.'; inp.focus(); return; }
   if (loadCode(inp.value)){
-    save(); updateHeader(); renderMap();
+    save(); renderMap();
     $('#code-msg').textContent = '✅ Loaded! Your best stars and badges are all here.';
     $('#code-in').focus();
   } else {
@@ -1596,10 +1684,9 @@ function cardHTML(id, i, hide){
 }
 let TIP = null, tipReturn = null;
 function openTip(){
-  if (!Q) return;
   stopSpeech();
-  const it = curItem();
-  TIP = {id: it.lesson || WORDS[it.w].lesson, i:0, hide:it.w};
+  if (Q && current === 'quiz') { const it = curItem(); TIP = {id: it.lesson || WORDS[it.w].lesson, i:0, hide:Q.cur.answered ? '' : it.w}; }
+  else TIP = {id: current === 'study' && ST ? ST.id : current === 'results' && Q && CARDS[Q.lesson.id] ? Q.lesson.id : (nextLesson() || LESSONS[0]).id, i:0, hide:''};
   tipReturn = document.activeElement;
   renderTip(); $('#tips').showModal(); $('#tips .idea-h').focus();
 }
@@ -1623,8 +1710,8 @@ function openStudy(id, toWords){
 function renderStudy(){
   const l = LESSON_BY_ID[ST.id], i = LESSONS.indexOf(l), lv = LEVELS[l.level-1], n = CARDS[ST.id].length;
   const atWords = ST.step >= n;
-  let h = `<button class="btn ghost" data-act="nav" data-to="map"><span aria-hidden="true">←</span> Back to map</button>
-  <div class="study-top"><p class="mode-tag">${esc(lv.title)} · ${esc(lv.grade)}</p>
+  shBar.update({title:`Lesson ${i+1}: ${l.title}`, n:Math.min(ST.step, n)+1, of:n+1, count:`Learn ${Math.min(ST.step, n)+1} of ${n+1}`});
+  let h = `<div class="study-top"><p class="mode-tag">${esc(lv.title)} · ${esc(lv.grade)}</p>
   <h1><span aria-hidden="true">${l.emoji}</span> ${esc(l.title)}</h1></div>`;
   if (!atWords){
     h += `<div class="card">${cardHTML(ST.id, ST.step)}
@@ -1734,19 +1821,13 @@ function renderQuestion(){
       ? `<p class="recur"><span aria-hidden="true">🔁</span> Comeback word! ${left} more to master it.</p>`
     : item.kind === 'bonus'
       ? `<p class="recur"><span aria-hidden="true">⭐</span> Bonus word from earlier. ${left} more to master it.</p>` : '';
-  const pct = (Q.idx/total)*100;
   const flames = Math.max(0, Math.ceil(BOSS_GRADE.max - Q.score));
   const score = Q.isReview ? '<span aria-hidden="true">🏋️</span><span class="sr-only">Workout</span>'
     : Q.lesson.boss ? `<span aria-hidden="true">🐲🔥</span> ${flames}<span class="sr-only"> dragon flames left</span>`
     : `<span aria-hidden="true">⭐</span> ${fmt(Q.score)}<span class="sr-only"> points</span>`;
   const sub = item.lesson || (w && WORDS[w].lesson);
-  let h = `<div class="quiz-head">
-      <button class="btn ghost" data-act="quit" aria-label="Quit lesson"><span aria-hidden="true">✕</span><span class="wide-only" aria-hidden="true"> Quit</span></button>
-      <div class="qprog"><p>${Q.idx+1} of ${total}<span class="sr-only"> questions</span></p><div class="bar" aria-hidden="true"><span style="width:${pct}%"></span></div></div>
-      <button class="btn ghost" data-act="tip" aria-haspopup="dialog"><span aria-hidden="true">💡</span> Ideas</button>
-      <p class="score">${score}</p>
-    </div>
-    <div class="card qcard">
+  shBar.update({title: Q.isReview ? Q.lesson.title : `Lesson ${LESSONS.indexOf(Q.lesson)+1}: ${Q.lesson.title}`, n:Q.idx+1, of:total, extra:score});
+  let h = `<div class="card qcard">
       ${Q.lesson.boss || Q.isReview ? `<p class="mode-tag">${esc(LESSON_BY_ID[sub].title)}</p>` : ''}
       ${banner}
       <h1 id="qtitle">${buddyHTML()} ${titles[mode]}</h1>`;
@@ -2098,7 +2179,7 @@ function finishQuiz(){
       awardDerived(nb);
     }
   }
-  save(); updateHeader();
+  save();
   renderResults({passed, stars, score, improved});
   show('results');
   if (Q.isReview || passed){ sfx.win(); confetti(); }
@@ -2140,7 +2221,7 @@ function renderResults({passed, stars, score, improved}){
 /* ---------- BADGES ---------- */
 function renderBadges(){
   const earned = BADGES.filter(b => S.badges[b.id]).length;
-  $('#screen-badges').innerHTML = `<h1><span aria-hidden="true">🏅</span> Badge Collection</h1>
+  shBar.sheet('Badges', el => { el.innerHTML = `<h1><span aria-hidden="true">🏅</span> Badge Collection</h1>
     <p>You\u2019ve earned <strong>${earned} of ${BADGES.length}</strong> badges. Rank: <strong>${esc(rankName())}</strong>. Best streak: <strong>${S.bestStreak}</strong> words in a row.</p>
     <div class="bar" role="progressbar" aria-label="Badges earned" aria-valuemin="0" aria-valuemax="${BADGES.length}" aria-valuenow="${earned}"><span style="width:${earned/BADGES.length*100}%"></span></div>
     <h2 class="sr-only">All badges</h2>
@@ -2148,14 +2229,14 @@ function renderBadges(){
       <div class="be" aria-hidden="true">${b.e}</div><h3>${esc(b.n)}</h3><p>${esc(b.d)}</p>
       <span class="st">${e ? '✓ Earned' : 'Not yet'}</span></li>`; }).join('')}</ul>
     <h2>Ranks</h2><p class="muted">Collect stars to climb the ranks:</p>
-    <ul class="chips" style="justify-content:flex-start">${RANKS.map(([n,name]) => `<li>${esc(name)} · ${n}<span aria-hidden="true">⭐</span><span class="sr-only"> stars</span></li>`).join('')}</ul>`;
+    <ul class="chips" style="justify-content:flex-start">${RANKS.map(([n,name]) => `<li>${esc(name)} · ${n}<span aria-hidden="true">⭐</span><span class="sr-only"> stars</span></li>`).join('')}</ul>`; }, offPage);
 }
 
 /* ---------- SETTINGS ---------- */
 function radio(name, val, label, cur){ return `<label class="choice"><input type="radio" name="${name}" value="${val}" ${cur===val?'checked':''}><span>${label}</span></label>`; }
 function renderSettings(){
   const s = S.settings;
-  $('#screen-settings').innerHTML = `<h1><span aria-hidden="true">⚙️</span> Settings</h1>
+  shBar.sheet('Settings', el => { el.innerHTML = `<h1><span aria-hidden="true">⚙️</span> Settings</h1>
   <div class="settings-grid">
     <fieldset class="set"><legend>Pick your buddy</legend><div class="radio-row">${BUDDIES.map(b => radio('buddy', b, `<span style="font-size:1.6rem" aria-hidden="true">${b}</span><span class="sr-only">${({'🦊':'Fox','🐼':'Panda','🐸':'Frog','🦄':'Unicorn','🐙':'Octopus','🐯':'Tiger','🤖':'Robot','🦖':'Dinosaur'})[b]}</span>`, s.buddy)).join('')}</div></fieldset>
     <fieldset class="set"><legend>Sound</legend>
@@ -2197,8 +2278,10 @@ function renderSettings(){
       <p>Designed with WCAG 2.2 level AA in mind: works with a keyboard, mouse, touch and screen readers; large tap targets; high-contrast colors in light and dark mode; adjustable text size; easy-read spacing; respects \u201creduce motion\u201d; nothing depends on color or sound alone.</p>
     </details>
     <p class="small center">Spell Quest, version 2</p>
-  </div>`;
+  </div>`; }, offPage);
 }
+/* After Badges or Settings close: the map shows any changes, and a lesson stays where it was. */
+function offPage(){ stopSpeech(); if (current === 'map') shBar.refresh(renderMap); }
 function exportCode(){
   const data = {v:1, lessons:S.lessons, badges:S.badges, streak:S.streak, bestStreak:S.bestStreak, tricky:S.tricky, settings:S.settings};
   try { return 'SQ1:' + btoa(unescape(encodeURIComponent(JSON.stringify(data)))); } catch(e){ return ''; }
@@ -2211,7 +2294,6 @@ function importCode(code){
 }
 
 /* ---------- events ---------- */
-const LEAVE_MSG = 'Leave this lesson? Your score for this try won’t be saved.';
 function copyText(txt){
   const ok = () => toast('📋 Code copied!'), no = () => toast('Couldn’t copy. Please write the code down.');
   const old = () => {
@@ -2231,7 +2313,6 @@ document.addEventListener('click', e => {
   if (b.getAttribute('aria-disabled') === 'true' && !['study'].includes(act)) return;
   switch (act){
     case 'nav':
-      if (Q && current === 'quiz'){ if (!confirm(LEAVE_MSG)) break; Q = null; }
       go(b.dataset.to); break;
     case 'study': openStudy(b.dataset.id); break;
     case 'say': speak(b.dataset.word); break;
@@ -2241,7 +2322,6 @@ document.addEventListener('click', e => {
     case 'ideaback': stepStudy(ST.step - 1); break;
     case 'ideafirst': stepStudy(0); break;
     case 'ideaskip': stepStudy(CARDS[ST.id].length); break;
-    case 'tip': openTip(); break;
     case 'tipnext': TIP.i = (TIP.i + 1) % CARDS[TIP.id].length; renderTip(); $('#tips .idea-h').focus(); break;
     case 'tipclose': $('#tips').close(); break;
     case 'gword': if (Q) tapGoof(+b.dataset.gi); break;
@@ -2261,26 +2341,23 @@ document.addEventListener('click', e => {
     case 'copycheck': if (Q) checkCopy(); break;
     case 'next': if (Q) nextQuestion(); break;
     case 'finish': finishQuiz(); break;
-    case 'quit':
-      if (confirm(LEAVE_MSG)) { Q = null; go('map'); }
-      break;
     case 'testvoice': speak('Hello! Let\u2019s go on a spelling adventure!'); break;
     case 'copycode': copyText($('#export-code').value); break;
     case 'reset':
       if (confirm('Erase ALL stars, badges and progress on this device? This can\u2019t be undone.')) {
-        const keep = S.settings; S = DEFAULTS(); S.migrated = true; S.settings = keep; S.settings.unlockAll = false; save(); updateHeader(); renderSettings(); toast('Progress erased. A fresh start!');
-        $('#screen-settings h1').focus();
+        const keep = S.settings; S = DEFAULTS(); S.migrated = true; S.settings = keep; S.settings.unlockAll = false; save(); renderSettings(); toast('Progress erased. A fresh start!');
+        const h = $('#sh-body h1'); h.setAttribute('tabindex','-1'); h.focus();
       }
       break;
   }
 });
 
 document.addEventListener('keydown', e => {
-  if (!Q || !Q.cur || current !== 'quiz') return;
+  if (!Q || !Q.cur || current !== 'quiz' || shBar.open()) return;
   const c = Q.cur, t = e.target;
   if (e.key === 'Enter' && t && t.id === 'answer'){ e.preventDefault(); if (!c.answered) submit(t.value); return; }
   if (e.key === 'Enter' && t && t.id === 'copy'){ e.preventDefault(); checkCopy(); return; }
-  if (!(c.mode === 'build' || c.mode === 'fix') || !c.units.length || c.answered || $('#tips').open) return;
+  if (!(c.mode === 'build' || c.mode === 'fix') || !c.units.length || c.answered) return;
   if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (/^[a-z]$/i.test(e.key)){
@@ -2306,6 +2383,11 @@ document.addEventListener('change', e => {
 });
 
 /* ---------- start ---------- */
+/* Ask before leaving only when answers in this lesson would be lost */
+shBar.setup({
+  risk: () => !!Q && current === 'quiz' && !!(Q.idx || Q.cur.answered || Q.cur.miss || Q.cur.hints || Q.cur.slip || Q.cur.i),
+  home: () => { Q = null; go('map'); }, guide: openTip, badges: () => { stopSpeech(); renderBadges(); }, settings: () => { stopSpeech(); renderSettings(); }
+});
 load();
 applySettings();
 renderMap();

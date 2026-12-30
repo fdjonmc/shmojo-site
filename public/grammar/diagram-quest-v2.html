@@ -21,7 +21,6 @@
   --line:#2d2a45; --slot:#706b88; --focus:#0a5bd3;
   --c-noun:#d6e7ff; --c-verb:#ffd9d2; --c-adj:#d4f2d9; --c-adv:#ffe7c2; --c-prep:#eadcff; --c-conj:#e7e7ea;
   --d-noun:#2f6fd6; --d-verb:#d0442c; --d-adj:#2d8a45; --d-adv:#c26a00; --d-prep:#7a48d6; --d-conj:#6b6b75;
-  --hdr:64px;
 }
 @media (prefers-color-scheme: dark){
   :root{
@@ -50,24 +49,9 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .skip{position:absolute;left:10px;top:-80px;z-index:100;background:var(--primary);color:var(--primary-ink);padding:10px 16px;border-radius:10px;font-weight:800}
 .skip:focus{top:10px}
 
-/* Header */
-.topbar{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:2px solid var(--border);padding-top:env(safe-area-inset-top)}
-.bar-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:8px max(12px,env(safe-area-inset-left))}
-.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 8px 4px 4px;min-height:44px;font-weight:900;font-size:1.15rem;cursor:pointer;border-radius:12px;letter-spacing:-.01em}
-.brand svg{width:34px;height:34px;flex:none}
-.tools{margin-left:auto;display:flex;gap:6px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:4px;font-weight:800;padding:6px 10px;border-radius:999px;background:var(--surface-2);min-height:40px}
+/* Close buttons */
 .iconbtn{min-height:44px;min-width:44px;border:2px solid var(--border);background:var(--surface);border-radius:12px;padding:6px 12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:800}
 .iconbtn:hover{border-color:var(--primary)}
-.peekbtn{min-height:44px;border:2px solid var(--accent-ink);background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:6px 14px;cursor:pointer;font-weight:900;display:inline-flex;align-items:center;gap:6px;box-shadow:0 3px 0 var(--accent-ink)}
-.peekbtn[aria-expanded="true"]{transform:translateY(2px);box-shadow:0 1px 0 var(--accent-ink)}
-@media (max-width:620px){
-  .brand .name{font-size:1rem}
-  .iconbtn .lbl{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-  .iconbtn{padding:6px}
-  .pill{padding:6px 8px}
-}
-@media (max-width:400px){ .brand .name{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)} }
 
 main{max-width:1000px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left)) 96px}
 @media (min-width:1100px){ body.peek-open main{margin-left:24px;margin-right:430px} }
@@ -142,12 +126,6 @@ progress::-moz-progress-bar{background:var(--primary)}
 .g-prep.tag,.g-prep.qtag{background:var(--c-prep);border-color:var(--d-prep)} .g-conj.tag,.g-conj.qtag{background:var(--c-conj);border-color:var(--d-conj)}
 
 /* Play */
-.play-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
-.play-top .titles{flex:1;min-width:200px}
-.dots{list-style:none;display:flex;gap:8px;padding:0;margin:0}
-.dots li{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);background:var(--surface)}
-.dots li.done{background:var(--good);border-color:var(--good)}
-.dots li.now{background:var(--primary);border-color:var(--primary);transform:scale(1.25)}
 .sentence-card{background:var(--surface);border:2px solid var(--border);border-radius:20px;padding:14px 18px;margin-bottom:10px}
 .sentence{font-size:clamp(1.3rem,4.4vw,1.9rem);font-weight:800;margin:0}
 .howto{color:var(--muted);font-weight:700;margin:6px 2px 10px}
@@ -241,7 +219,7 @@ progress::-moz-progress-bar{background:var(--primary)}
 .newbadges .badge{width:170px}
 
 /* Peek panel */
-.peek{position:fixed;z-index:35;right:0;top:var(--hdr);bottom:0;width:min(420px,100%);background:var(--surface);border-left:4px solid var(--accent);box-shadow:-10px 0 30px rgba(0,0,0,.18);display:flex;flex-direction:column}
+.peek{position:fixed;z-index:35;right:0;top:var(--sh-h,0px);bottom:0;width:min(420px,100%);background:var(--surface);border-left:4px solid var(--accent);box-shadow:-10px 0 30px rgba(0,0,0,.18);display:flex;flex-direction:column}
 .peek-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:2px solid var(--border)}
 .peek-head h2{font-size:1.2rem;margin:0;flex:1}
 .peek-body{overflow-y:auto;padding:14px 16px 28px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
@@ -292,33 +270,84 @@ details.grownups summary{font-weight:800;cursor:pointer;min-height:32px}
 .confetti i{position:absolute;top:-24px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.9rem;text-align:center}
-/* Shmojo home button: the logo is ../brand/logo-mark.svg, shared by every game */
-.shmojo-home{display:inline-flex;align-items:center;gap:8px;flex:none;min-width:44px;min-height:44px;padding:0;color:inherit;font:inherit;font-size:1rem;font-weight:700;line-height:1;text-decoration:none;border-radius:12px}
-.shmojo-home[hidden]{display:none}
-.shmojo-home img{display:block;width:44px;height:44px;margin:0;border:0}
-.shmojo-home:hover span{text-decoration:underline}
-@media (max-width:899px){.shmojo-home span{display:none}}
-@media (max-width:419px){.bar-inner{gap:4px;padding-left:8px;padding-right:8px}.brand{padding:2px;min-width:44px;justify-content:center}.tools{gap:4px}.peekbtn{padding:6px 8px}}
-@media (max-width:349px){.tools .pill{display:none}}
+/* ===== Shmojo header: the same block in every game. Only the --sb-* values below it change. ===== */
+.shbar,.shbar *,.sh-dlg,.sh-dlg *{box-sizing:border-box}
+.shbar{position:sticky;top:0;z-index:30;flex:none;width:100%;margin:0;padding:env(safe-area-inset-top) 0 0;background:var(--sb-bg);color:var(--sb-on);font-family:var(--sb-body);font-size:1rem;line-height:1.2;border-bottom:1.5px solid var(--sb-line);text-align:left}
+.sh-row{display:flex;align-items:center;gap:4px;max-width:1240px;margin:0 auto;padding:6px max(16px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left))}
+.shbar .sh-b,.shbar .sh-name{margin:0;border:0;background:transparent;color:inherit;font:inherit;font-weight:700;min-height:44px;min-width:44px;border-radius:10px;box-shadow:none;letter-spacing:normal;text-transform:none;text-decoration:none;transform:none;cursor:pointer}
+.shbar .sh-b{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:7px;padding:0 10px;white-space:nowrap}
+.shbar .sh-b[hidden],.sh-strip[hidden]{display:none}
+.shbar .sh-home{padding:0 8px 0 0}
+.shbar .sh-b img{display:block;width:44px;height:44px;margin:0;border:0}
+.shbar .sh-b svg{display:block;width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.shbar .sh-name{flex:0 0 auto;margin-right:auto;padding:0 8px;text-align:left;white-space:nowrap;color:var(--sb-name,var(--sb-on));font-family:var(--sb-font,inherit);font-weight:var(--sb-weight,800);font-size:1.25rem;line-height:1.1}
+.sh-nav{display:flex;flex:none;gap:4px;margin:0;padding:0;background:none}
+@media (hover:hover){.shbar .sh-b:hover span,.shbar .sh-name:hover{text-decoration:underline;text-underline-offset:3px}}
+.shbar .sh-b:focus-visible,.shbar .sh-name:focus-visible,.sh-dlg button:focus-visible{outline:3px solid currentColor;outline-offset:-3px;box-shadow:none}
+.sh-strip{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;max-width:1240px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 9px max(18px,env(safe-area-inset-left));font-size:.95rem;font-weight:700}
+.sh-strip span{min-width:0}
+.sh-segs{display:flex;flex:1 1 220px;gap:4px;margin:0;padding:0}
+.sh-segs i{flex:1 1 0;min-width:0;height:8px;border-radius:9px;border:1.5px solid currentColor;background:transparent}
+.sh-segs i.on{background:currentColor}
+.sh-extra{margin:0}
+.sh-extra:empty{display:none}
+/* Not enough room for the words: icons only */
+.sh-tight .sh-row{gap:0;padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+.sh-tight .sh-nav{gap:0}
+.sh-tight .sh-b{padding:0}
+.sh-tight .sh-b span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sh-tight .sh-name{flex-shrink:1;padding:0 4px;white-space:normal;font-size:min(1.25rem,20px)}
+@media (max-width:480px){
+  .sh-tight .sh-name{font-size:15px}
+  .sh-strip{font-size:min(.95rem,20px);padding-bottom:7px}
+  .sh-strip .sh-title{flex:1 1 0}
+  .sh-segs{order:9;flex:1 1 100%}
+}
+@media (max-width:359px){.sh-tight .sh-name{font-size:13px;padding:0 2px}}
+/* Phones on their side: let the header scroll away so the game has room */
+@media (max-height:480px){.shbar{position:static}}
+html{scroll-padding-top:calc(var(--sh-h,0px) + 8px)}
+.sh-dlg{margin:auto;border:1.5px solid var(--sb-line);border-radius:18px;background:var(--sb-card);color:var(--sb-ink);font-family:var(--sb-body);font-size:1rem;line-height:1.45;text-align:left;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.sh-dlg::backdrop{background:rgba(12,10,30,.62)}
+.sh-leave{width:min(440px,calc(100% - 28px));max-width:none;padding:24px}
+.sh-leave h2{margin:0 0 8px;color:inherit;font:inherit;font-weight:800;font-size:1.5rem;line-height:1.2}
+.sh-leave p{margin:0 0 18px;color:inherit}
+.sh-acts{display:flex;flex-wrap:wrap;gap:10px}
+.sh-dlg .sh-btn{min-height:48px;margin:0;padding:8px 20px;border:2px solid var(--sb-ink);border-radius:12px;background:transparent;color:var(--sb-ink);font:inherit;font-weight:700;cursor:pointer}
+.sh-dlg .sh-btn.sh-main{background:var(--sb-ink);color:var(--sb-card)}
+.sh-dlg .sh-btn:focus-visible{outline:3px solid var(--sb-ink);outline-offset:3px}
+.sh-sheet{width:min(960px,calc(100% - 20px));max-width:none;max-height:calc(100dvh - 24px);padding:0;overflow:auto;overscroll-behavior:contain}
+.sh-sheet .sh-top{position:sticky;top:0;z-index:5;display:flex;justify-content:flex-end;padding:10px;background:var(--sb-card)}
+.sh-sheet .sh-body{padding:0 20px 24px}
+@media (max-width:480px){.sh-sheet .sh-body{padding:0 14px 20px}}
+@media (forced-colors:active){.sh-segs i.on{background:CanvasText;forced-color-adjust:none}}
+@media print{.shbar{position:static}}
+:root{--sb-bg:var(--surface);--sb-on:var(--ink);--sb-name:var(--primary-text);--sb-line:var(--border);--sb-card:var(--surface);--sb-ink:var(--ink);--sb-weight:900;--sb-body:var(--font)}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<header class="topbar" id="topbar">
-  <div class="bar-inner">
-    <a class="shmojo-home" href="../index.html" aria-label="All games, Shmojo home" title="All games"><img src="../brand/logo-mark.svg" alt="" width="44" height="44" onerror="this.parentNode.hidden=true"><span>All games</span></a>
-    <button class="brand" id="homeBtn" type="button" aria-label="Diagram Quest, go to lesson map">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#5b3fd6"/><path d="M10 36h44M30 22v26M38 36l10 14" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
-      <span class="name">Diagram Quest</span>
-    </button>
-    <div class="tools">
-      <span class="pill" title="Stars earned"><span aria-hidden="true">⭐</span><span id="starCount">0</span><span class="sr-only"> stars earned</span></span>
-      <button class="iconbtn" id="badgesBtn" type="button"><span aria-hidden="true">🏅</span><span class="lbl">Badges</span></button>
-      <button class="iconbtn" id="settingsBtn" type="button"><span aria-hidden="true">⚙️</span><span class="lbl">Settings</span></button>
-      <button class="peekbtn" id="peekBtn" type="button" aria-expanded="false" aria-controls="peek"><span aria-hidden="true">👀</span><span id="peekLbl">Peek</span></button>
-    </div>
+<!-- ===== Shmojo header: the same block in every game. Words and actions are set in shBar.setup() ===== -->
+<header class="shbar" id="shbar">
+  <div class="sh-row">
+    <a class="sh-b sh-home" id="sh-home" href="../index.html" aria-label="All games, Shmojo home"><img src="../brand/logo-mark.svg" alt="" width="44" height="44" onerror="this.parentNode.hidden=true"><span>All games</span></a>
+    <button class="sh-name" id="sh-name" type="button" title="Go to the start screen">Diagram Quest 2</button>
+    <nav class="sh-nav" aria-label="Game menu">
+      <button class="sh-b" id="sh-levels" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg><span>Map</span></button>
+      <button class="sh-b" id="sh-guide" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.500 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg><span>Peek</span></button>
+      <button class="sh-b" id="sh-badges" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.500"/><path d="M8.500 13.500L7 21l5-2.500L17 21l-1.500-7.500"/></svg><span>Badges</span></button>
+      <button class="sh-b" id="sh-settings" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg><span>Settings</span></button>
+    </nav>
   </div>
+  <div class="sh-strip" id="sh-strip" hidden><span class="sh-title" id="sh-title"></span><div class="sh-segs" id="sh-segs" aria-hidden="true"></div><span id="sh-count"></span><span class="sh-extra" id="sh-extra"></span></div>
 </header>
+<dialog class="sh-dlg sh-leave" id="sh-leave" aria-labelledby="sh-leave-h" aria-describedby="sh-leave-p">
+  <h2 id="sh-leave-h">Leave this level?</h2>
+  <p id="sh-leave-p">Finished levels are safe, but this one will start over next time.</p>
+  <div class="sh-acts"><button class="sh-btn sh-main" id="sh-stay" type="button">Keep playing</button><button class="sh-btn" id="sh-go" type="button">Leave</button></div>
+</dialog>
+<dialog class="sh-dlg sh-sheet" id="sh-sheet"><div class="sh-top"><button class="sh-btn" id="sh-close" type="button">Close</button></div><div class="sh-body" id="sh-body"></div></dialog>
+<!-- ===== End of Shmojo header ===== -->
 
 <aside id="peek" class="peek" hidden aria-labelledby="peekTitle">
   <div class="peek-head">
@@ -398,11 +427,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
 
   <!-- LEARN -->
   <section id="scr-learn" hidden aria-labelledby="learnTitle">
-    <div class="play-top">
-      <button class="btn ghost" type="button" data-go="home">← Map</button>
-    </div>
     <ol class="stages" id="learnStages" aria-label="Lesson steps"></ol>
-    <p class="eyebrow" id="learnEyebrow">Lesson 1</p>
     <h1 id="learnTitle" tabindex="-1"></h1>
     <div class="learn-grid">
       <div class="card" id="learnBody"></div>
@@ -414,7 +439,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
       </div>
       <p class="tip" id="learnTip"></p>
       <p class="huntbox" id="huntBox"></p>
-      <p class="howto">Need a refresher? Tap <strong>👀 Peek</strong> at the top anytime.</p>
+      <p class="howto">Need a refresher? Open <strong>Peek</strong>, the book button at the top, anytime.</p>
       <div class="row">
         <button class="btn primary big" id="startHuntBtn" type="button">Start the Word Hunt 🔎</button>
         <button class="btn" id="skipHuntBtn" type="button" hidden>Skip to diagrams →</button>
@@ -424,11 +449,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
 
   <!-- WORD HUNT (quiz) -->
   <section id="scr-quiz" hidden aria-labelledby="quizTitle">
-    <div class="play-top">
-      <button class="btn ghost" type="button" data-go="home">← Map</button>
-      <div class="titles"><p class="eyebrow" id="quizEyebrow">Lesson 1</p><h1 id="quizTitle" tabindex="-1" style="font-size:1.4rem;margin:0"></h1></div>
-      <div><span class="sr-only" id="qDotsLabel"></span><ol class="dots" id="qDots" aria-hidden="true"></ol></div>
-    </div>
+    <h1 class="sr-only" id="quizTitle" tabindex="-1"></h1>
     <ol class="stages" id="quizStages" aria-label="Lesson steps"></ol>
     <div class="sentence-card"><p class="eyebrow" id="qKind">Word Hunt</p><p class="qprompt" id="qPrompt"></p></div>
     <p class="howto" id="qHow"></p>
@@ -444,11 +465,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
 
   <!-- PLAY (diagram) -->
   <section id="scr-play" hidden aria-labelledby="playTitle">
-    <div class="play-top">
-      <button class="btn ghost" type="button" data-go="home">← Map</button>
-      <div class="titles"><p class="eyebrow" id="playEyebrow">Lesson 1</p><h1 id="playTitle" tabindex="-1" style="font-size:1.4rem;margin:0"></h1></div>
-      <div><span class="sr-only" id="dotsLabel"></span><ol class="dots" id="dots" aria-hidden="true"></ol></div>
-    </div>
+    <h1 class="sr-only" id="playTitle" tabindex="-1"></h1>
     <ol class="stages" id="playStages" aria-label="Lesson steps"></ol>
     <div class="sentence-card"><p class="eyebrow">Diagram this sentence</p><p class="sentence" id="sentence"></p></div>
     <p class="howto" id="howto">Tap or click a word, then tap its spot on the diagram. Tap a filled spot to send its word back.</p>
@@ -519,6 +536,72 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
 <noscript><p style="padding:20px;font-weight:700">Diagram Quest needs JavaScript turned on to run.</p></noscript>
 
 <script>
+/* ===== Shmojo header: the same block in every game =====
+   shBar.setup({risk, home, levels, guide, badges, settings})
+     risk() returns true only when leaving now would lose progress. home() opens the start screen.
+   shBar.update({title, n, of, count, extra}) shows the level strip, and shBar.update(null) hides it.
+     count replaces the words "3 of 8". extra is HTML for one more thing to keep in view, such as points.
+   shBar.leave(fn) asks first if there is something to lose, then runs fn.
+   shBar.sheet(label, fill, onclose) opens a page over the game. Calling it again while it is open redraws it.
+   shBar.refresh(fn) redraws the page underneath without losing the scroll position or the focus. */
+const shBar = (() => {
+  const el = id => document.getElementById(id), bar = el('shbar'), row = bar.querySelector('.sh-row');
+  const ask = el('sh-leave'), sheetEl = el('sh-sheet'), body = el('sh-body');
+  let o = {}, next = null, after = null, busy = false;
+  const open = () => !!document.querySelector('dialog[open]');
+  function leave(fn){
+    if (!(o.risk && o.risk())) { fn(); return; }
+    next = fn; ask.showModal(); el('sh-stay').focus();
+  }
+  function fit(){
+    if (busy) return; busy = true;
+    bar.classList.remove('sh-tight');
+    bar.classList.toggle('sh-tight', window.innerWidth < 700 || row.scrollWidth > row.clientWidth + 1);
+    document.documentElement.style.setProperty('--sh-h', (getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight : 0) + 'px');
+    busy = false;
+  }
+  function update(s){
+    const was = el('sh-levels').hidden;
+    el('sh-levels').hidden = !s; el('sh-strip').hidden = !s;
+    if (s) {
+      el('sh-title').textContent = s.title || '';
+      el('sh-count').textContent = s.count || (s.of ? s.n + ' of ' + s.of : '');
+      el('sh-extra').innerHTML = s.extra || '';
+      const parts = Math.min(s.of || 0, 20), on = s.of ? Math.round(s.n / s.of * parts) : 0; // very long levels share 20 marks
+      el('sh-segs').innerHTML = Array.from({length:parts}, (_, i) => '<i' + (i < on ? ' class="on"' : '') + '></i>').join('');
+    }
+    if (was === !!s) fit();
+  }
+  function closeSheet(){ if (sheetEl.open) sheetEl.close(); }
+  function sheet(label, fill, onclose){
+    if (sheetEl.open) { fill(body); return; }
+    after = onclose || null; sheetEl.setAttribute('aria-label', label);
+    fill(body); sheetEl.showModal(); sheetEl.scrollTop = 0; el('sh-close').focus();
+  }
+  function refresh(fn){
+    const a = document.activeElement, y = window.scrollY;
+    fn(); window.scrollTo(0, y);
+    if (a && a !== document.body && a.isConnected) a.focus({ preventScroll:true });
+  }
+  sheetEl.addEventListener('close', () => { body.innerHTML = ''; const f = after; after = null; if (f) f(); });
+  sheetEl.addEventListener('click', e => { if (e.target === sheetEl) closeSheet(); });
+  el('sh-close').addEventListener('click', closeSheet);
+  el('sh-stay').addEventListener('click', () => ask.close());
+  el('sh-go').addEventListener('click', () => { const f = next; next = null; ask.close(); if (f) f(); });
+  ask.addEventListener('close', () => { next = null; });
+  el('sh-home').addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button || !(o.risk && o.risk())) return;
+    e.preventDefault(); const to = e.currentTarget.href; leave(() => { location.href = to; });
+  });
+  el('sh-name').addEventListener('click', () => leave(() => o.home()));
+  el('sh-levels').addEventListener('click', () => leave(() => (o.levels || o.home)()));
+  ['guide', 'badges', 'settings'].forEach(k => el('sh-' + k).addEventListener('click', e => { if (o[k]) o[k](e); }));
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { const ro = new ResizeObserver(fit); [bar, el('sh-name'), el('sh-settings')].forEach(e => ro.observe(e)); } // also when the text size changes
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  return { setup(x){ o = x; el('sh-guide').hidden = !x.guide; fit(); }, update, leave, sheet, closeSheet, refresh, open };
+})();
+/* ===== End of Shmojo header ===== */
 (function(){
 'use strict';
 /* ---------- helpers ---------- */
@@ -936,6 +1019,7 @@ function svgMarkup(d, cls, aria, role){
 /* ---------- screens ---------- */
 function show(id){
   $$('main > section').forEach(s => { s.hidden = s.id !== id; });
+  if (id === 'scr-home' || id === 'scr-done') shBar.update(null);
   window.scrollTo(0, 0);
   const h = $('#' + id + ' h1'); if (h) h.focus({ preventScroll: true });
 }
@@ -944,10 +1028,10 @@ document.addEventListener('click', e => {
   if (go) { renderHome(); show('scr-home'); }
 });
 
-function updateHeader(){ $('#starCount').textContent = starTotal(); }
+/* the level strip in the header */
+const lessonBar = (i, step, n, of) => shBar.update({ title: 'Lesson ' + (i + 1) + ': ' + LESSONS[i].title, n, of, count: step + (n ? ' ' + n + ' of ' + of : '') });
 
 function renderHome(){
-  updateHeader();
   const dc = doneCount(), st = starTotal(), bc = Object.keys(P.badges).length;
   $('#progLabel').textContent = 'Lessons complete: ' + dc + ' of ' + LESSONS.length;
   const pr = $('#mainProgress'); pr.max = LESSONS.length; pr.value = dc;
@@ -978,7 +1062,6 @@ $('#lessonList').addEventListener('click', e => {
   openLesson(+b.dataset.l);
 });
 $('#continueBtn').addEventListener('click', e => openLesson(+e.currentTarget.dataset.l));
-$('#homeBtn').addEventListener('click', () => { renderHome(); show('scr-home'); });
 
 function openLesson(i){
   if (!unlocked(i)) { toast('🔒 Finish Lesson ' + i + ' to unlock this one!'); return; }
@@ -989,7 +1072,7 @@ let learnIdx = 0;
 function renderLearn(i){
   const l = LESSONS[i]; learnIdx = i;
   $('#learnStages').innerHTML = stagesHTML(0);
-  $('#learnEyebrow').textContent = 'Lesson ' + (i + 1) + ' of ' + LESSONS.length;
+  lessonBar(i, 'Learn', 0, l.quiz.boss ? 6 : 5);
   $('#learnTitle').textContent = l.emoji + ' ' + l.title;
   $('#learnBody').innerHTML = l.learn;
   $('#learnTip').textContent = l.tip;
@@ -1063,10 +1146,8 @@ function loadRound(){
   const l = LESSONS[run.li], r = Q.rounds[Q.ri], info = POS[r.pos];
   Q.solved = false; r.items.forEach(it => { it.state = null; });
   $('#quizStages').innerHTML = stagesHTML(1);
-  $('#quizEyebrow').textContent = 'Lesson ' + (run.li + 1) + ': ' + l.title;
+  lessonBar(run.li, 'Word Hunt', Q.ri + 1, Q.rounds.length);
   $('#quizTitle').textContent = 'Word Hunt: round ' + (Q.ri + 1) + ' of ' + Q.rounds.length;
-  $('#qDots').innerHTML = Q.rounds.map((_, k) => '<li class="' + (k < Q.ri ? 'done' : k === Q.ri ? 'now' : '') + '"></li>').join('');
-  $('#qDotsLabel').textContent = Q.ri + ' of ' + Q.rounds.length + ' rounds done.';
   const n = r.items.filter(it => it.target).length;
   const tag = word => '<span class="qtag g-' + info.g + '">' + esc(word) + '</span>';
   let kind, prompt, how;
@@ -1190,8 +1271,6 @@ function roundSolved(hadWrong){
   const last = Q.ri === Q.rounds.length - 1;
   $('#qNextBtn').textContent = last ? 'On to diagramming! ✏️' : 'Next round →';
   $('#qActions').hidden = true; $('#qNextRow').hidden = false;
-  $('#qDots').children[Q.ri].className = 'done';
-  $('#qDotsLabel').textContent = (Q.ri + 1) + ' of ' + Q.rounds.length + ' rounds done.';
   renderRound();
   $('#qNextBtn').focus({ preventScroll: true });
 }
@@ -1228,10 +1307,8 @@ function labelsOn(){ return P.settings.labels && !LESSONS[run.li].hideLabels; }
 function loadPuzzle(){
   const l = LESSONS[run.li], pz = l.puzzles[run.pi];
   $('#playStages').innerHTML = stagesHTML(2);
-  $('#playEyebrow').textContent = 'Lesson ' + (run.li + 1) + ': ' + l.title;
+  lessonBar(run.li, 'Diagram', run.pi + 1, l.puzzles.length);
   $('#playTitle').textContent = 'Diagram puzzle ' + (run.pi + 1) + ' of ' + l.puzzles.length;
-  $('#dots').innerHTML = l.puzzles.map((_, k) => '<li class="' + (k < run.pi ? 'done' : k === run.pi ? 'now' : '') + '"></li>').join('');
-  $('#dotsLabel').textContent = run.pi + ' of ' + l.puzzles.length + ' puzzles solved.';
   $('#sentence').textContent = pz.s;
   const d = renderDiagram(pz.d, true, labelsOn());
   const chips = d.slots.map((s, k) => ({ id: k, text: s.expect, at: null }));
@@ -1253,7 +1330,7 @@ function loadPuzzle(){
   requestAnimationFrame(updateScrollHint);
 }
 function updateScrollHint(){ const w = $('#diagramWrap'); $('#scrollHint').hidden = !(w.scrollWidth > w.clientWidth + 4); }
-window.addEventListener('resize', () => { if (!$('#scr-play').hidden) updateScrollHint(); setHdr(); });
+window.addEventListener('resize', () => { if (!$('#scr-play').hidden) updateScrollHint(); });
 
 function slotAria(s){
   const word = s.chip != null ? G.chips[s.chip].text : null;
@@ -1351,8 +1428,6 @@ function solved(){
   const last = run.pi === LESSONS[run.li].puzzles.length - 1;
   $('#nextBtn').textContent = last ? 'Finish lesson 🏁' : 'Next puzzle →';
   $('#actions').hidden = true; $('#nextRow').hidden = false;
-  $('#dots').children[run.pi].className = 'done';
-  $('#dotsLabel').textContent = (run.pi + 1) + ' of ' + LESSONS[run.li].puzzles.length + ' puzzles solved.';
   $('#nextBtn').focus({ preventScroll: true });
 }
 function hint(){
@@ -1393,7 +1468,7 @@ function finishLesson(){
   const improved = !!prev && stars > prev.stars;
   P.lessons[l.id] = { stars: Math.max(stars, prev ? prev.stars : 0) };
   const fresh = awardBadges({ hints: run.hints + run.qHints, improved, skipped: run.skipped, huntClean: !run.skipped && run.qMistakes === 0 && run.qHints === 0 });
-  save(); updateHeader();
+  save();
   $('#doneTitle').textContent = l.emoji + ' Lesson ' + (run.li + 1) + ' complete!';
   $('#doneStars').innerHTML = [0, 1, 2].map(k => '<span class="' + (k < stars ? '' : 'off') + '">★</span>').join('');
   $('#doneStarsText').textContent = 'You earned ' + stars + ' of 3 stars.';
@@ -1411,17 +1486,16 @@ $('#doneNext').addEventListener('click', () => { renderLearn(run.li + 1); show('
 $('#doneReplay').addEventListener('click', () => { renderLearn(run.li); show('scr-learn'); });
 
 /* ---------- peek panel ---------- */
-const peek = $('#peek'), peekBtn = $('#peekBtn');
+const peek = $('#peek'), peekBtn = $('#sh-guide');
+peekBtn.setAttribute('aria-expanded', 'false'); peekBtn.setAttribute('aria-controls', 'peek');
 function setPeek(open){
   peek.hidden = !open;
   peekBtn.setAttribute('aria-expanded', String(open));
-  $('#peekLbl').textContent = open ? 'Hide' : 'Peek';
   document.body.classList.toggle('peek-open', open);
   if (open) $('#peekTitle').focus({ preventScroll: true });
   else if (peek.contains(document.activeElement) || document.activeElement === document.body) peekBtn.focus({ preventScroll: true });
   if (!$('#scr-play').hidden) setTimeout(updateScrollHint, 50);
 }
-peekBtn.addEventListener('click', () => setPeek(peek.hidden));
 $('#peekClose').addEventListener('click', () => setPeek(false));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !peek.hidden && !document.querySelector('dialog[open]')) setPeek(false); });
 $('.peek-jump').addEventListener('click', e => {
@@ -1437,12 +1511,12 @@ function closeDlg(d){ if (typeof d.close === 'function') d.close(); else d.remov
 $$('dialog').forEach(d => {
   d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) closeDlg(d); });
 });
-$('#badgesBtn').addEventListener('click', () => {
+function openBadges(){
   const n = Object.keys(P.badges).length;
   $('#badgeSummary').textContent = 'You’ve earned ' + n + ' of ' + BADGES.length + ' badges. Words spotted so far: ' + P.wordsFound + '.' + (n === BADGES.length ? ' You collected them all! 🎉' : '');
   $('#badgeGrid').innerHTML = BADGES.map(b => badgeHTML(b, !!P.badges[b.id])).join('');
   openDlg($('#dlgBadges'));
-});
+}
 function makeCode(){
   const o = { l: {}, b: Object.keys(P.badges), s: P.bestStreak || 0, w: P.wordsFound || 0 };
   LESSONS.forEach(l => { if (P.lessons[l.id]) o.l[l.id] = P.lessons[l.id].stars; });
@@ -1463,12 +1537,12 @@ function loadCode(str){
   if (typeof o.w === 'number') P.wordsFound = Math.max(P.wordsFound || 0, Math.min(Math.floor(o.w), 99999));
   awardBadges(null); save();
 }
-$('#settingsBtn').addEventListener('click', () => {
+function openSettings(){
   $('#optSound').checked = !!P.settings.sound;
   $('#optLabels').checked = !!P.settings.labels;
   $('#codeOut').value = makeCode(); $('#codeIn').value = ''; $('#codeMsg').textContent = '';
   openDlg($('#dlgSettings'));
-});
+}
 $('#optSound').addEventListener('change', e => { P.settings.sound = e.target.checked; save(); if (e.target.checked) tone(SND.tick); });
 $('#optLabels').addEventListener('change', e => {
   P.settings.labels = e.target.checked; save();
@@ -1492,8 +1566,15 @@ $('#resetAll').addEventListener('click', () => {
 });
 
 /* ---------- init ---------- */
-function setHdr(){ document.documentElement.style.setProperty('--hdr', $('#topbar').offsetHeight + 'px'); }
-load(); setHdr(); renderHome();
+/* Ask before leaving only when answers in this lesson would be lost */
+function lessonAtRisk(){
+  if (!run) return false;
+  if (!$('#scr-quiz').hidden) return Q.ri > 0 || Q.solved || run.qMistakes + run.qHints > 0 || Q.rounds[Q.ri].items.some(it => it.state === 'correct');
+  if (!$('#scr-play').hidden) return !run.skipped || run.pi > 0 || G.solved || run.mistakes + run.hints > 0 || G.chips.some(c => c.at != null);
+  return false;
+}
+shBar.setup({ risk: lessonAtRisk, home: () => { renderHome(); show('scr-home'); }, guide: () => setPeek(peek.hidden), badges: openBadges, settings: openSettings });
+load(); renderHome();
 })();
 </script>
 </body>
