@@ -27,8 +27,8 @@
 :root[data-size=xl]{font-size:137.5%}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+html{height:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 h1,h2,.slab{font-family:"Alfa Slab One",Rockwell,Georgia,serif;font-weight:400;line-height:1.1;margin:0;letter-spacing:.005em}
 h3{margin:0;font-size:1.0625rem}
 p{margin:0}
@@ -38,13 +38,9 @@ button{cursor:pointer;touch-action:manipulation}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:absolute;left:12px;top:-80px;background:var(--sub);color:var(--subink);padding:10px 16px;z-index:9;border-radius:8px}
 .skip:focus{top:8px}
-#app{min-height:100%;display:flex;flex-direction:column}
-.top{background:var(--plum);color:var(--onplum);display:flex;align-items:center;gap:6px;padding:6px max(12px,calc(50vw - 520px))}
-.top :focus-visible,.hero :focus-visible{outline-color:var(--sub)}
-.top .name{font-family:"Alfa Slab One",Rockwell,serif;font-size:1rem;margin-right:auto}
-.tb{background:none;border:0;color:var(--onplum);min-height:44px;min-width:44px;padding:0 10px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700}
-.tb:hover{background:var(--plum2)}
-.tb svg,.btn svg{width:22px;height:22px;flex:none}
+#app{flex:1;display:flex;flex-direction:column}
+.hero :focus-visible{outline-color:var(--sub)}
+.btn svg{width:22px;height:22px;flex:none}
 .wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 16px}
 .btn{min-height:48px;padding:10px 20px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
 .btn:hover{border-color:var(--ink)}
@@ -85,9 +81,6 @@ button{cursor:pointer;touch-action:manipulation}
 .foot{color:var(--mut);font-size:.875rem;margin-top:22px}
 /* play */
 .play{flex:1;display:flex;flex-direction:column;max-width:820px;padding-top:12px}
-.dots{display:flex;gap:5px;margin:0 0 14px;padding:0;list-style:none}
-.dots li{flex:1;height:8px;border-radius:4px;background:var(--soft);border:1px solid var(--line)}
-.dots .y{background:var(--ok);border-color:var(--ok)}.dots .m{background:var(--paper);border:2px solid var(--no)}.dots .now{background:var(--ink);border-color:var(--ink)}
 .ask{font-size:clamp(1.25rem,3.6vw,1.625rem);outline:none}
 .sub{color:var(--mut);margin-top:4px}
 .sheet{background:var(--paper);border-radius:4px;padding:22px 18px;margin:14px 0;box-shadow:0 2px 0 var(--line);position:relative}
@@ -137,8 +130,6 @@ mark{background:var(--sub);color:var(--subink);border-radius:5px;padding:0 5px;f
 .code{font-size:1.625rem;font-weight:700;letter-spacing:.06em;display:block;user-select:all;overflow-wrap:anywhere}
 .end .row{justify-content:center}
 /* speed */
-.clock{height:12px;border-radius:6px;background:var(--soft);overflow:hidden;margin-bottom:12px;border:1px solid var(--line)}
-.clock div{height:100%;background:var(--ink)}
 .big2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .big2 .btn{min-height:72px;font-size:1.25rem}
 /* dialogs */
@@ -163,7 +154,6 @@ dialog::backdrop{background:rgba(20,8,26,.65)}
   .cases{grid-template-columns:minmax(0,1fr);gap:10px}.extra{grid-template-columns:minmax(0,1fr)}
   .hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}
   .hero .say{padding:20px 0}.hero p{font-size:1rem}
-  .tb .lab{display:none}
 }
 @media(max-width:480px){.guide{grid-template-columns:72px minmax(0,1fr)}.bar .btn:not(.go){padding:10px 14px}.bar .go{min-width:7rem}}
 @media(prefers-reduced-motion:no-preference){
@@ -177,14 +167,148 @@ dialog::backdrop{background:rgba(20,8,26,.65)}
 @media(min-width:761px){.bar{position:static;margin:4px 0 24px;padding:14px 0;border-top:0}.play{padding-top:22px}}
 @media(max-width:480px){.badges{grid-template-columns:minmax(0,1fr)}.end{padding-top:12px}.codebox{margin:12px auto;padding:12px}}
 @media(min-width:761px){.cases li:last-child{grid-column:1/-1}}
-/* Shmojo home button: the logo is ../brand/logo-mark.svg, shared by every game */
-.shmojo-home{display:inline-flex;align-items:center;gap:8px;flex:none;min-width:44px;min-height:44px;padding:0;color:inherit;font:inherit;font-size:1rem;font-weight:700;line-height:1;text-decoration:none;border-radius:12px}
-.shmojo-home[hidden]{display:none}
-.shmojo-home img{display:block;width:44px;height:44px;margin:0;border:0}
-.shmojo-home:hover span{text-decoration:underline}
-@media (max-width:899px){.shmojo-home span{display:none}}
-@media (min-width:900px){.shmojo-home{margin-right:14px}}
-</style></head><body><a class="skip" href="#main">Skip to the game</a><div id="app"><main id="main"><noscript>The Usual Subjects needs JavaScript turned on.</noscript></main></div><dialog id="dlg" aria-labelledby="dt"></dialog><script>
+/* ===== Shmojo header: the same block in every game. Only the --sb-* values below it change. ===== */
+.shbar,.shbar *,.sh-dlg,.sh-dlg *{box-sizing:border-box}
+.shbar{position:sticky;top:0;z-index:30;flex:none;width:100%;margin:0;padding:env(safe-area-inset-top) 0 0;background:var(--sb-bg);color:var(--sb-on);font-family:var(--sb-body);font-size:1rem;line-height:1.2;border-bottom:1.5px solid var(--sb-line);text-align:left}
+.sh-row{display:flex;align-items:center;gap:4px;max-width:1240px;margin:0 auto;padding:6px max(16px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left))}
+.shbar .sh-b,.shbar .sh-name{margin:0;border:0;background:transparent;color:inherit;font:inherit;font-weight:700;min-height:44px;min-width:44px;border-radius:10px;box-shadow:none;letter-spacing:normal;text-transform:none;text-decoration:none;transform:none;cursor:pointer}
+.shbar .sh-b{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:7px;padding:0 10px;white-space:nowrap}
+.shbar .sh-b[hidden],.sh-strip[hidden]{display:none}
+.shbar .sh-home{padding:0 8px 0 0}
+.shbar .sh-b img{display:block;width:44px;height:44px;margin:0;border:0}
+.shbar .sh-b svg{display:block;width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.shbar .sh-name{flex:0 0 auto;margin-right:auto;padding:0 8px;text-align:left;white-space:nowrap;color:var(--sb-name,var(--sb-on));font-family:var(--sb-font,inherit);font-weight:var(--sb-weight,800);font-size:1.25rem;line-height:1.1}
+.sh-nav{display:flex;flex:none;gap:4px;margin:0;padding:0;background:none}
+@media (hover:hover){.shbar .sh-b:hover span,.shbar .sh-name:hover{text-decoration:underline;text-underline-offset:3px}}
+.shbar .sh-b:focus-visible,.shbar .sh-name:focus-visible,.sh-dlg button:focus-visible{outline:3px solid currentColor;outline-offset:-3px;box-shadow:none}
+.sh-strip{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;max-width:1240px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 9px max(18px,env(safe-area-inset-left));font-size:.95rem;font-weight:700}
+.sh-strip span{min-width:0}
+.sh-segs{display:flex;flex:1 1 220px;gap:4px;margin:0;padding:0}
+.sh-segs i{flex:1 1 0;min-width:0;height:8px;border-radius:9px;border:1.5px solid currentColor;background:transparent}
+.sh-segs i.on{background:currentColor}
+.sh-extra{margin:0}
+.sh-extra:empty{display:none}
+/* Not enough room for the words: icons only */
+.sh-tight .sh-row{gap:0;padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+.sh-tight .sh-nav{gap:0}
+.sh-tight .sh-b{padding:0}
+.sh-tight .sh-b span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sh-tight .sh-name{flex-shrink:1;padding:0 4px;white-space:normal;font-size:min(1.25rem,20px)}
+@media (max-width:480px){
+  .sh-tight .sh-name{font-size:15px}
+  .sh-strip{font-size:min(.95rem,20px);padding-bottom:7px}
+  .sh-strip .sh-title{flex:1 1 0}
+  .sh-segs{order:9;flex:1 1 100%}
+}
+@media (max-width:359px){.sh-tight .sh-name{font-size:13px;padding:0 2px}}
+/* Phones on their side: let the header scroll away so the game has room */
+@media (max-height:480px){.shbar{position:static}}
+html{scroll-padding-top:calc(var(--sh-h,0px) + 8px)}
+.sh-dlg{margin:auto;border:1.5px solid var(--sb-line);border-radius:18px;background:var(--sb-card);color:var(--sb-ink);font-family:var(--sb-body);font-size:1rem;line-height:1.45;text-align:left;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.sh-dlg::backdrop{background:rgba(12,10,30,.62)}
+.sh-leave{width:min(440px,calc(100% - 28px));max-width:none;padding:24px}
+.sh-leave h2{margin:0 0 8px;color:inherit;font:inherit;font-weight:800;font-size:1.5rem;line-height:1.2}
+.sh-leave p{margin:0 0 18px;color:inherit}
+.sh-acts{display:flex;flex-wrap:wrap;gap:10px}
+.sh-dlg .sh-btn{min-height:48px;margin:0;padding:8px 20px;border:2px solid var(--sb-ink);border-radius:12px;background:transparent;color:var(--sb-ink);font:inherit;font-weight:700;cursor:pointer}
+.sh-dlg .sh-btn.sh-main{background:var(--sb-ink);color:var(--sb-card)}
+.sh-dlg .sh-btn:focus-visible{outline:3px solid var(--sb-ink);outline-offset:3px}
+.sh-sheet{width:min(960px,calc(100% - 20px));max-width:none;max-height:calc(100dvh - 24px);padding:0;overflow:auto;overscroll-behavior:contain}
+.sh-sheet .sh-top{position:sticky;top:0;z-index:5;display:flex;justify-content:flex-end;padding:10px;background:var(--sb-card)}
+.sh-sheet .sh-body{padding:0 20px 24px}
+@media (max-width:480px){.sh-sheet .sh-body{padding:0 14px 20px}}
+@media (forced-colors:active){.sh-segs i.on{background:CanvasText;forced-color-adjust:none}}
+@media print{.shbar{position:static}}
+:root{--sb-bg:var(--plum);--sb-on:var(--onplum);--sb-line:var(--plum2);--sb-card:var(--paper);--sb-ink:var(--ink);--sb-font:"Alfa Slab One",Rockwell,Georgia,serif;--sb-weight:400;--sb-body:"Atkinson Hyperlegible",system-ui,sans-serif}
+</style></head><body><a class="skip" href="#main">Skip to the game</a>
+<!-- ===== Shmojo header: the same block in every game. Words and actions are set in shBar.setup() ===== -->
+<header class="shbar" id="shbar">
+  <div class="sh-row">
+    <a class="sh-b sh-home" id="sh-home" href="../index.html" aria-label="All games, Shmojo home"><img src="../brand/logo-mark.svg" alt="" width="44" height="44" onerror="this.parentNode.hidden=true"><span>All games</span></a>
+    <button class="sh-name" id="sh-name" type="button" title="Go to the start screen">The Usual Subjects</button>
+    <nav class="sh-nav" aria-label="Game menu">
+      <button class="sh-b" id="sh-levels" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg><span>Cases</span></button>
+      <button class="sh-b" id="sh-guide" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.500 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg><span>Field guide</span></button>
+      <button class="sh-b" id="sh-badges" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.500"/><path d="M8.500 13.500L7 21l5-2.500L17 21l-1.500-7.500"/></svg><span>Badges</span></button>
+      <button class="sh-b" id="sh-settings" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg><span>Settings</span></button>
+    </nav>
+  </div>
+  <div class="sh-strip" id="sh-strip" hidden><span class="sh-title" id="sh-title"></span><div class="sh-segs" id="sh-segs" aria-hidden="true"></div><span id="sh-count"></span><span class="sh-extra" id="sh-extra"></span></div>
+</header>
+<dialog class="sh-dlg sh-leave" id="sh-leave" aria-labelledby="sh-leave-h" aria-describedby="sh-leave-p">
+  <h2 id="sh-leave-h">Leave this level?</h2>
+  <p id="sh-leave-p">Finished levels are safe, but this one will start over next time.</p>
+  <div class="sh-acts"><button class="sh-btn sh-main" id="sh-stay" type="button">Keep playing</button><button class="sh-btn" id="sh-go" type="button">Leave</button></div>
+</dialog>
+<dialog class="sh-dlg sh-sheet" id="sh-sheet"><div class="sh-top"><button class="sh-btn" id="sh-close" type="button">Close</button></div><div class="sh-body" id="sh-body"></div></dialog>
+<!-- ===== End of Shmojo header ===== -->
+<div id="app"><main id="main"><noscript>The Usual Subjects needs JavaScript turned on.</noscript></main></div><dialog id="dlg" aria-labelledby="dt"></dialog><script>
+/* ===== Shmojo header: the same block in every game =====
+   shBar.setup({risk, home, levels, guide, badges, settings})
+     risk() returns true only when leaving now would lose progress. home() opens the start screen.
+   shBar.update({title, n, of, count, extra}) shows the level strip, and shBar.update(null) hides it.
+     count replaces the words "3 of 8". extra is HTML for one more thing to keep in view, such as points.
+   shBar.leave(fn) asks first if there is something to lose, then runs fn.
+   shBar.sheet(label, fill, onclose) opens a page over the game. Calling it again while it is open redraws it.
+   shBar.refresh(fn) redraws the page underneath without losing the scroll position or the focus. */
+const shBar = (() => {
+  const el = id => document.getElementById(id), bar = el('shbar'), row = bar.querySelector('.sh-row');
+  const ask = el('sh-leave'), sheetEl = el('sh-sheet'), body = el('sh-body');
+  let o = {}, next = null, after = null, busy = false;
+  const open = () => !!document.querySelector('dialog[open]');
+  function leave(fn){
+    if (!(o.risk && o.risk())) { fn(); return; }
+    next = fn; ask.showModal(); el('sh-stay').focus();
+  }
+  function fit(){
+    if (busy) return; busy = true;
+    bar.classList.remove('sh-tight');
+    bar.classList.toggle('sh-tight', window.innerWidth < 700 || row.scrollWidth > row.clientWidth + 1);
+    document.documentElement.style.setProperty('--sh-h', (getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight : 0) + 'px');
+    busy = false;
+  }
+  function update(s){
+    const was = el('sh-levels').hidden;
+    el('sh-levels').hidden = !s; el('sh-strip').hidden = !s;
+    if (s) {
+      el('sh-title').textContent = s.title || '';
+      el('sh-count').textContent = s.count || (s.of ? s.n + ' of ' + s.of : '');
+      el('sh-extra').innerHTML = s.extra || '';
+      const parts = Math.min(s.of || 0, 20), on = s.of ? Math.round(s.n / s.of * parts) : 0; // very long levels share 20 marks
+      el('sh-segs').innerHTML = Array.from({length:parts}, (_, i) => '<i' + (i < on ? ' class="on"' : '') + '></i>').join('');
+    }
+    if (was === !!s) fit();
+  }
+  function closeSheet(){ if (sheetEl.open) sheetEl.close(); }
+  function sheet(label, fill, onclose){
+    if (sheetEl.open) { fill(body); return; }
+    after = onclose || null; sheetEl.setAttribute('aria-label', label);
+    fill(body); sheetEl.showModal(); sheetEl.scrollTop = 0; el('sh-close').focus();
+  }
+  function refresh(fn){
+    const a = document.activeElement, y = window.scrollY;
+    fn(); window.scrollTo(0, y);
+    if (a && a !== document.body && a.isConnected) a.focus({ preventScroll:true });
+  }
+  sheetEl.addEventListener('close', () => { body.innerHTML = ''; const f = after; after = null; if (f) f(); });
+  sheetEl.addEventListener('click', e => { if (e.target === sheetEl) closeSheet(); });
+  el('sh-close').addEventListener('click', closeSheet);
+  el('sh-stay').addEventListener('click', () => ask.close());
+  el('sh-go').addEventListener('click', () => { const f = next; next = null; ask.close(); if (f) f(); });
+  ask.addEventListener('close', () => { next = null; });
+  el('sh-home').addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button || !(o.risk && o.risk())) return;
+    e.preventDefault(); const to = e.currentTarget.href; leave(() => { location.href = to; });
+  });
+  el('sh-name').addEventListener('click', () => leave(() => o.home()));
+  el('sh-levels').addEventListener('click', () => leave(() => (o.levels || o.home)()));
+  ['guide', 'badges', 'settings'].forEach(k => el('sh-' + k).addEventListener('click', e => { if (o[k]) o[k](e); }));
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { const ro = new ResizeObserver(fit); [bar, el('sh-name'), el('sh-settings')].forEach(e => ro.observe(e)); } // also when the text size changes
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  return { setup(x){ o = x; el('sh-guide').hidden = !x.guide; fit(); }, update, leave, sheet, closeSheet, refresh, open };
+})();
+/* ===== End of Shmojo header ===== */
 {"use strict";
 /* ------------------------------------------------------------------ *
  *  SENTENCE BANK                                                      *
@@ -1160,17 +1284,13 @@ function makeRound(l){
 /* ---- screens ---- */
 const app = $("#app");
 let view = {}, timer = 0;
-const topbar = (where)=>`<header class="top"><a class="shmojo-home" href="../index.html" aria-label="All games, Shmojo home" title="All games"><img src="../brand/logo-mark.svg" alt="" width="44" height="44" onerror="this.parentNode.hidden=true"><span>All games</span></a><span class="name">The Usual Subjects</span>
- ${where==="home"?"":`<button class="tb" data-a="home" aria-label="Case list">${IC.home}<span class="lab">Cases</span></button>`}
- <button class="tb" data-a="guide" aria-label="Field guide">${IC.book}<span class="lab">Field guide</span></button>
- <button class="tb" data-a="badges" aria-label="Badges">${IC.badge}<span class="lab">Badges</span></button>
- <button class="tb" data-a="settings" aria-label="Settings">${IC.gear}<span class="lab">Settings</span></button></header>`;
+const bar = (n,of)=>shBar.update({title:`Case ${view.l+1}: ${LEVELS[view.l].name}`,n,of}); // the level strip in the header
 function paint(html,focus){ hush(); app.innerHTML = html; if(focus){ scrollTo(0,0); const e=$(focus); if(e) e.focus({preventScroll:true}); } }
 
 function home(focus){
- clearInterval(timer); view = {s:"home"};
+ clearInterval(timer); view = {s:"home"}; shBar.update(null);
  const next = S.stars.findIndex((n,i)=>!n&&open(i)), i = next<0?-1:next;
- paint(topbar("home")+`<div class="hero"><div class="wrap"><div class="say"><h1 id="h" tabindex="-1">The Usual Subjects</h1>
+ paint(`<div class="hero"><div class="wrap"><div class="say"><h1 id="h" tabindex="-1">The Usual Subjects</h1>
  <p>Every sentence has a suspect. Can you find the subject?</p>
  <button class="btn go" data-a="${i<0?"level":"learn"}" data-l="${i<0?BOSS:i}">${i<0?"Replay the boss":solved()?`Open case ${i+1}`:"Start case 1"}</button></div>${scene()}</div></div>
  <main id="main" class="wrap home"><h2>Your cases <span class="sr">: ${solved()} of ${N} solved</span></h2>
@@ -1184,9 +1304,9 @@ function home(focus){
 function learn(l,c=0){
  clearInterval(timer); view = {s:"learn",l,c};
  const L = LEVELS[l], k = L.learn[c], last = c===L.learn.length-1;
- paint(topbar()+`<main id="main" class="wrap play learn"><p class="sub">Case ${l+1}: ${L.name}</p>
+ shBar.update({title:`Case ${l+1} clues`,n:c+1,of:L.learn.length});
+ paint(`<main id="main" class="wrap play learn"><p class="sub">${L.name}</p>
  <div class="sheet"><h2 id="h" tabindex="-1">${k[0]}</h2><div class="guide">${raccoon(last?"yay":"hi")}<p>${k[1]}</p></div>${k[2]?`<p class="ex">${mark(k[2])}</p>`:""}</div>
- <p class="sub">Clue ${c+1} of ${L.learn.length}</p>
  <div class="bar"><button class="btn" data-a="${c?"back":"level"}" data-l="${l}">${c?"Back":"Skip the clues"}</button><button class="btn go" data-a="${last?"level":"next"}" data-l="${l}">${last?"Start the case":"Next"}</button></div></main>`,"#h");
 }
 /* Draw a marked-up example: subject highlighted, verb double-underlined, ~x dotted decoy */
@@ -1196,7 +1316,6 @@ function mark(s){
   return k?`<mark>${w}</mark>`:g==="v"?`<span class="vb">${w}</span>`:g==="x"?`<span class="dc">${w}</span>`:w; })).join("");
 }
 function start(l){ clearInterval(timer); view = {s:"play",l,qs:makeRound(l),n:0,log:[]}; ask(); }
-const dots = ()=>`<ol class="dots" aria-label="Question ${view.n+1} of ${view.qs.length}">${view.qs.map((_,i)=>`<li class="${i<view.log.length?(view.log[i]?"y":"m"):i===view.n?"now":""}"></li>`).join("")}</ol>`;
 const PROMPT = {
  tap:q=>q.subs.length>1||view.l===4?["Tap every subject.","There may be one, or more."]:q.clause||view.l===7?["Tap the main subject.",""]:view.l===6?["Tap the subject.","If it’s hidden, choose “you.”"]:["Tap the subject.",view.l===2||view.l===8?"Tap the simple subject, the one main word.":""]};
 function ask(){
@@ -1235,7 +1354,8 @@ function draw(fresh){
    <div class="tiles" role="group" aria-label="Pieces left">${it.order.filter(i=>!view.sel.includes(i)).map(i=>`<button class="btn" data-a="piece" data-i="${i}">${esc(p[i])}</button>`).join("")}</div>`;
  }
  const done = over||view.cardOver, ready = it.t==="build"?view.sel.length===q.b[0].length:view.sel.length>0;
- const html = topbar()+`<main id="main" class="wrap play">${dots()}<h2 class="ask" id="h" tabindex="-1">${head}</h2>${sub?`<p class="sub">${sub}</p>`:""}${body}
+ bar(view.n+1,view.qs.length);
+ const html = `<main id="main" class="wrap play"><h2 class="ask" id="h" tabindex="-1">${head}</h2>${sub?`<p class="sub">${sub}</p>`:""}${body}
  <div class="bar"><div class="${view.msg?"fb "+(view.tone||""):""}" id="fb" role="status">${view.msg||""}</div>
  ${speak&&canSay?`<button class="btn" data-a="say" aria-label="Read aloud">${IC.say}</button>`:""}
  ${!done&&(it.t==="tap"||it.t==="full")&&!view.hint?`<button class="btn" data-a="hint">${IC.lens}Hint</button>`:""}
@@ -1316,8 +1436,8 @@ function results(){
  const {l,log} = view, right = log.filter(Boolean).length, f = right/log.length, st = f>=.9?3:f>=.7?2:1, before = badgesNow();
  if(S.stars[l]) S.replay = 1;
  S.stars[l] = Math.max(S.stars[l],st); save(); sfx("win");
- const nb = gained(before), nx = l+1<N; view = {s:"end",l};
- paint(topbar()+`<main id="main" class="wrap end">${raccoon("yay")}${starsHTML(st)}<h1 id="h" tabindex="-1">${LEVELS[l].boss?"Professor Decoy is caught!":"Case solved!"}</h1>
+ const nb = gained(before), nx = l+1<N; view = {s:"end",l}; shBar.update(null);
+ paint(`<main id="main" class="wrap end">${raccoon("yay")}${starsHTML(st)}<h1 id="h" tabindex="-1">${LEVELS[l].boss?"Professor Decoy is caught!":"Case solved!"}</h1>
  <p>You got <strong>${right} of ${log.length}</strong> on the first try. ${st<3?"A replay brings new sentences and more stars.":"Brilliant detective work."}</p>
  ${nb.length?`<p><strong>New badge${nb.length>1?"s":""}:</strong> ${nb.join(", ")}</p>`:""}
  ${codeBox()}<div class="row"><button class="btn" data-a="level" data-l="${l}">Play again with new sentences</button><button class="btn go" data-a="${nx?"learn":"home"}" data-l="${l+1}">${nx?"Next case":"Back to all cases"}</button></div></main>`,"#h");
@@ -1327,30 +1447,32 @@ function results(){
 function speed(){
  clearInterval(timer); used = new Set();
  const pool = BANK.filter((_,i)=>S.stars[i]).flat().filter(q=>decoys(q).length&&q.subs.length);
- view = {s:"speed",pool,score:0,left:60,last:""}; paint(topbar()+`<main id="main" class="wrap play"><div class="sheet"><h2 id="h" tabindex="-1">Speed round</h2><p class="sub">You have 60 seconds. Is the highlighted word the subject or a decoy? Misses don’t cost anything.</p></div><div class="bar"><button class="btn" data-a="home">Not now</button><button class="btn go" data-a="race">Go!</button></div></main>`,"#h");
+ view = {s:"speed",pool,score:0,left:60,last:""}; shBar.update({title:"Speed round"}); paint(`<main id="main" class="wrap play"><div class="sheet"><h2 id="h" tabindex="-1">Speed round</h2><p class="sub">You have 60 seconds. Is the highlighted word the subject or a decoy? Misses don’t cost anything.</p></div><div class="bar"><button class="btn" data-a="home">Not now</button><button class="btn go" data-a="race">Go!</button></div></main>`,"#h");
 }
 function race(){
- const end = Date.now()+6e4; view.on = true; card(true);
- timer = setInterval(()=>{ view.left = Math.max(0,Math.ceil((end-Date.now())/1000)); const b=$("#clk"); if(b){ b.style.width = view.left/60*100+"%"; $("#left").textContent = view.left+" seconds"; }
-  if(!view.left){ clearInterval(timer); raceEnd(); } },250);
+ let end = Date.now()+6e4, was = Date.now(); view.on = true; clock(); card(true);
+ timer = setInterval(()=>{ const now = Date.now(); if(shBar.open()) end += now-was; was = now; // the clock waits while a pop-up is open
+  const left = Math.max(0,Math.ceil((end-now)/1000)); if(left!==view.left){ view.left = left; clock(); }
+  if(!left){ clearInterval(timer); raceEnd(); } },250);
 }
+const clock = ()=>shBar.update({title:"Speed round",n:Math.ceil(view.left/5),of:12,count:view.left+" seconds left"});
 function card(first){
  if(used.size>=view.pool.length) used = new Set();
  const q = take(view.pool,1)[0], real = Math.random()<.5; view.c = {q,real,i:real?pick(q.subs):pick(decoys(q))};
- const html = topbar()+`<main id="main" class="wrap play"><div class="row" style="justify-content:space-between;margin-bottom:6px"><strong>Caught: ${view.score}</strong><span id="left">${view.left} seconds</span></div><div class="clock"><div id="clk" style="width:${view.left/60*100}%"></div></div>
+ const html = `<main id="main" class="wrap play"><p class="sub"><strong>Caught: ${view.score}</strong></p>
  <h2 class="ask" id="h" tabindex="-1">Subject or decoy?</h2><div class="sheet still"><p class="line" id="ln">${boldAt(q,view.c.i)}</p></div>
  <div class="big2"><button class="btn" data-a="quick" data-v="1" aria-describedby="ln">Subject</button><button class="btn" data-a="quick" data-v="0" aria-describedby="ln">Decoy</button></div><p class="msg" role="status">${view.last}</p></main>`;
  const v = document.activeElement&&document.activeElement.dataset.v; app.innerHTML = html; if(first) scrollTo(0,0); ($(`[data-a=quick][data-v="${v}"]`)||$("#h")).focus({preventScroll:true});
 }
 function quick(v){
- const c = view.c, ok = (v==="1")===c.real; if(ok) view.score++; sfx(ok?"yes":"no");
+ const c = view.c, ok = (v==="1")===c.real; view.tried = true; if(ok) view.score++; sfx(ok?"yes":"no");
  const s = list(c.q.subs.map(i=>q2(low(c.q.t[i]))));
  view.last = ok?"✓ Yes!":`✗ The last subject was ${s}.`; card();
 }
 function raceEnd(){
  const n = Math.min(63,view.score), before = badgesNow(), best = n>S.speed; S.speed = Math.max(S.speed,n); save(); sfx("win");
- const nb = gained(before); view = {s:"end"};
- paint(topbar()+`<main id="main" class="wrap end">${raccoon("yay")}<h1 id="h" tabindex="-1">Time! You caught ${n}.</h1><p>${best?"That’s a new best!":`Your best is ${S.speed}.`}</p>${nb.length?`<p><strong>New badge${nb.length>1?"s":""}:</strong> ${nb.join(", ")}</p>`:""}${codeBox()}<div class="row"><button class="btn" data-a="home">All cases</button><button class="btn go" data-a="speed">Go again</button></div></main>`,"#h");
+ const nb = gained(before); view = {s:"end"}; shBar.update(null);
+ paint(`<main id="main" class="wrap end">${raccoon("yay")}<h1 id="h" tabindex="-1">Time! You caught ${n}.</h1><p>${best?"That’s a new best!":`Your best is ${S.speed}.`}</p>${nb.length?`<p><strong>New badge${nb.length>1?"s":""}:</strong> ${nb.join(", ")}</p>`:""}${codeBox()}<div class="row"><button class="btn" data-a="home">All cases</button><button class="btn go" data-a="speed">Go again</button></div></main>`,"#h");
 }
 
 /* ---- pop-ups ---- */
@@ -1399,9 +1521,6 @@ document.addEventListener("click",e=>{
   case "speed": speed(); break;
   case "race": race(); break;
   case "quick": quick(b.dataset.v); break;
-  case "guide": guide(); break;
-  case "badges": badges(); break;
-  case "settings": settings(); break;
   case "close": dlg.close(); break;
   case "wipe": { const set = S.set; S = blank(); S.set = set; save(); dlg.close(); home(true); break; }
   case "copy": { const say2 = t=>{ $("#copied").textContent = t; }, el = $("#mycode");
@@ -1418,5 +1537,8 @@ document.addEventListener("submit",e=>{
  S.stars = S.stars.map((n,i)=>Math.max(n,d.stars[i])); S.replay = S.replay||d.replay; S.speed = Math.max(S.speed,d.speed); save(); home();
  $("#cmsg").textContent = `Welcome back, detective! ${solved()} of ${N} cases solved.`;
 });
+/* Ask before leaving only when answers in this case, or a speed round, would be lost */
+shBar.setup({risk:()=>view.s==="play"?!!(view.log.length||view.miss||view.over||view.card||view.cardOver):!!(view.s==="speed"&&view.tried),
+ home:()=>home(true),guide,badges,settings});
 applySettings(); home();
 }</script></body></html>

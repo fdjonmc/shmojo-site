@@ -48,14 +48,8 @@ button{ touch-action:manipulation; cursor:pointer; }
 .skip:focus{ top:10px; }
 
 /* header */
-header.top{ position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--border); }
 .bar{ max-width:960px; margin:0 auto; padding:8px 16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
-.brand{ display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font-weight:800; font-size:1.15rem; min-height:44px; }
 .logo{ width:34px; height:34px; border-radius:10px; background:var(--accent); color:var(--accent-text); display:grid; place-items:center; font-weight:900; font-size:.95rem; }
-nav.main{ margin-left:auto; display:flex; gap:4px; }
-nav.main a{ display:inline-flex; align-items:center; min-height:44px; padding:0 12px; border-radius:10px; text-decoration:none; color:var(--text); font-weight:600; }
-nav.main a[aria-current="page"]{ background:var(--surface-2); box-shadow:inset 0 -3px 0 var(--accent); }
-nav.main a:hover{ background:var(--surface-2); }
 
 main{ max-width:960px; margin:0 auto; padding:20px 16px 64px; }
 main:focus{ outline:none; }
@@ -194,8 +188,6 @@ footer.foot{ max-width:960px; margin:0 auto; padding:0 16px 32px; font-size:.88r
   @keyframes pop{ 0%{ transform:scale(.6); opacity:0 } 70%{ transform:scale(1.08); opacity:1 } 100%{ transform:scale(1) } }
 }
 @media (max-width:480px){
-  nav.main a{ padding:0 9px; font-size:.95rem; }
-  .brand span.full{ display:none; }
 }
 @media (forced-colors: active){
   .chip[aria-pressed="true"], .chip.found{ border:3px solid Highlight; }
@@ -285,16 +277,11 @@ dialog.job h2{ margin:0 0 .3em; }
 
 @media (max-width:389px){ .bins.three{ grid-template-columns:1fr; } .bins.three .binbtn{ font-size:1rem; } .bins.three .binlist{ min-height:56px; flex-direction:row; flex-wrap:wrap; } .bins.three .binlist .card-w{ width:auto; padding:4px 12px; } }
 @media (max-width:480px){
-  header.top{ position:static; }
   .bar{ padding:4px 12px; gap:4px; }
-  .brand{ font-size:1rem; gap:6px; }
-  nav.main{ gap:0; }
-  nav.main a{ padding:0 7px; font-size:.92rem; }
   main{ padding:12px 12px 32px; }
   .stars.big{ font-size:2.1rem; }
   .hidephone{ display:none; }
 }
-@media (max-width:380px){ .brand span:last-child{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); } }
 @media (max-width:480px){ .tools .btn span{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); } .tools .btn.jobbtn span{ position:static; width:auto; height:auto; clip:auto; } .tools .btn{ min-width:44px; } }
 
 @media (prefers-reduced-motion: no-preference){
@@ -316,29 +303,85 @@ dialog.job h2{ margin:0 0 .3em; }
   .card-w[aria-pressed="true"]{ outline:3px solid Highlight; }
   .binbtn{ border:2px solid ButtonText; }
 }
-/* Shmojo home button: the logo is ../brand/logo-mark.svg, shared by every game */
-.shmojo-home{display:inline-flex;align-items:center;gap:8px;flex:none;min-width:44px;min-height:44px;padding:0;color:inherit;font:inherit;font-size:1rem;font-weight:700;line-height:1;text-decoration:none;border-radius:12px}
-.shmojo-home[hidden]{display:none}
-.shmojo-home img{display:block;width:44px;height:44px;margin:0;border:0}
-.shmojo-home:hover span{text-decoration:underline}
-@media (max-width:899px){.shmojo-home span{display:none}}
-@media (min-width:381px) and (max-width:480px){.brand .logo{display:none}}
-@media (max-width:380px){nav.main a{padding:0 5px}}
+/* ===== Shmojo header: the same block in every game. Only the --sb-* values below it change. ===== */
+.shbar,.shbar *,.sh-dlg,.sh-dlg *{box-sizing:border-box}
+.shbar{position:sticky;top:0;z-index:30;flex:none;width:100%;margin:0;padding:env(safe-area-inset-top) 0 0;background:var(--sb-bg);color:var(--sb-on);font-family:var(--sb-body);font-size:1rem;line-height:1.2;border-bottom:1.5px solid var(--sb-line);text-align:left}
+.sh-row{display:flex;align-items:center;gap:4px;max-width:1240px;margin:0 auto;padding:6px max(16px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left))}
+.shbar .sh-b,.shbar .sh-name{margin:0;border:0;background:transparent;color:inherit;font:inherit;font-weight:700;min-height:44px;min-width:44px;border-radius:10px;box-shadow:none;letter-spacing:normal;text-transform:none;text-decoration:none;transform:none;cursor:pointer}
+.shbar .sh-b{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:7px;padding:0 10px;white-space:nowrap}
+.shbar .sh-b[hidden],.sh-strip[hidden]{display:none}
+.shbar .sh-home{padding:0 8px 0 0}
+.shbar .sh-b img{display:block;width:44px;height:44px;margin:0;border:0}
+.shbar .sh-b svg{display:block;width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.shbar .sh-name{flex:0 0 auto;margin-right:auto;padding:0 8px;text-align:left;white-space:nowrap;color:var(--sb-name,var(--sb-on));font-family:var(--sb-font,inherit);font-weight:var(--sb-weight,800);font-size:1.25rem;line-height:1.1}
+.sh-nav{display:flex;flex:none;gap:4px;margin:0;padding:0;background:none}
+@media (hover:hover){.shbar .sh-b:hover span,.shbar .sh-name:hover{text-decoration:underline;text-underline-offset:3px}}
+.shbar .sh-b:focus-visible,.shbar .sh-name:focus-visible,.sh-dlg button:focus-visible{outline:3px solid currentColor;outline-offset:-3px;box-shadow:none}
+.sh-strip{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;max-width:1240px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 9px max(18px,env(safe-area-inset-left));font-size:.95rem;font-weight:700}
+.sh-strip span{min-width:0}
+.sh-segs{display:flex;flex:1 1 220px;gap:4px;margin:0;padding:0}
+.sh-segs i{flex:1 1 0;min-width:0;height:8px;border-radius:9px;border:1.5px solid currentColor;background:transparent}
+.sh-segs i.on{background:currentColor}
+.sh-extra{margin:0}
+.sh-extra:empty{display:none}
+/* Not enough room for the words: icons only */
+.sh-tight .sh-row{gap:0;padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+.sh-tight .sh-nav{gap:0}
+.sh-tight .sh-b{padding:0}
+.sh-tight .sh-b span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sh-tight .sh-name{flex-shrink:1;padding:0 4px;white-space:normal;font-size:min(1.25rem,20px)}
+@media (max-width:480px){
+  .sh-tight .sh-name{font-size:15px}
+  .sh-strip{font-size:min(.95rem,20px);padding-bottom:7px}
+  .sh-strip .sh-title{flex:1 1 0}
+  .sh-segs{order:9;flex:1 1 100%}
+}
+@media (max-width:359px){.sh-tight .sh-name{font-size:13px;padding:0 2px}}
+/* Phones on their side: let the header scroll away so the game has room */
+@media (max-height:480px){.shbar{position:static}}
+html{scroll-padding-top:calc(var(--sh-h,0px) + 8px)}
+.sh-dlg{margin:auto;border:1.5px solid var(--sb-line);border-radius:18px;background:var(--sb-card);color:var(--sb-ink);font-family:var(--sb-body);font-size:1rem;line-height:1.45;text-align:left;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.sh-dlg::backdrop{background:rgba(12,10,30,.62)}
+.sh-leave{width:min(440px,calc(100% - 28px));max-width:none;padding:24px}
+.sh-leave h2{margin:0 0 8px;color:inherit;font:inherit;font-weight:800;font-size:1.5rem;line-height:1.2}
+.sh-leave p{margin:0 0 18px;color:inherit}
+.sh-acts{display:flex;flex-wrap:wrap;gap:10px}
+.sh-dlg .sh-btn{min-height:48px;margin:0;padding:8px 20px;border:2px solid var(--sb-ink);border-radius:12px;background:transparent;color:var(--sb-ink);font:inherit;font-weight:700;cursor:pointer}
+.sh-dlg .sh-btn.sh-main{background:var(--sb-ink);color:var(--sb-card)}
+.sh-dlg .sh-btn:focus-visible{outline:3px solid var(--sb-ink);outline-offset:3px}
+.sh-sheet{width:min(960px,calc(100% - 20px));max-width:none;max-height:calc(100dvh - 24px);padding:0;overflow:auto;overscroll-behavior:contain}
+.sh-sheet .sh-top{position:sticky;top:0;z-index:5;display:flex;justify-content:flex-end;padding:10px;background:var(--sb-card)}
+.sh-sheet .sh-body{padding:0 20px 24px}
+@media (max-width:480px){.sh-sheet .sh-body{padding:0 14px 20px}}
+@media (forced-colors:active){.sh-segs i.on{background:CanvasText;forced-color-adjust:none}}
+@media print{.shbar{position:static}}
+:root{--sb-bg:var(--bg);--sb-on:var(--text);--sb-line:var(--border);--sb-card:var(--bg);--sb-ink:var(--text);--sb-weight:800;--sb-body:inherit}
+.sh-dlg{font-family:inherit}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="bar">
-    <a class="shmojo-home" href="../index.html" aria-label="All games, Shmojo home" title="All games"><img src="../brand/logo-mark.svg" alt="" width="44" height="44" onerror="this.parentNode.hidden=true"><span>All games</span></a>
-    <a class="brand" href="#/"><span class="logo" aria-hidden="true">Wj</span><span>Word Jobs</span></a>
-    <nav class="main" aria-label="Main">
-      <a href="#/" data-nav="home">Lessons</a>
-      <a href="#/badges" data-nav="badges">Badges</a>
-      <a href="#/settings" data-nav="settings">Settings</a>
+<!-- ===== Shmojo header: the same block in every game. Words and actions are set in shBar.setup() ===== -->
+<header class="shbar" id="shbar">
+  <div class="sh-row">
+    <a class="sh-b sh-home" id="sh-home" href="../index.html" aria-label="All games, Shmojo home"><img src="../brand/logo-mark.svg" alt="" width="44" height="44" onerror="this.parentNode.hidden=true"><span>All games</span></a>
+    <button class="sh-name" id="sh-name" type="button" title="Go to the start screen">Word Jobs</button>
+    <nav class="sh-nav" aria-label="Game menu">
+      <button class="sh-b" id="sh-levels" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg><span>Lessons</span></button>
+      <button class="sh-b" id="sh-guide" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.500 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg><span>Job card</span></button>
+      <button class="sh-b" id="sh-badges" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.500"/><path d="M8.500 13.500L7 21l5-2.500L17 21l-1.500-7.500"/></svg><span>Badges</span></button>
+      <button class="sh-b" id="sh-settings" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg><span>Settings</span></button>
     </nav>
   </div>
+  <div class="sh-strip" id="sh-strip" hidden><span class="sh-title" id="sh-title"></span><div class="sh-segs" id="sh-segs" aria-hidden="true"></div><span id="sh-count"></span><span class="sh-extra" id="sh-extra"></span></div>
 </header>
+<dialog class="sh-dlg sh-leave" id="sh-leave" aria-labelledby="sh-leave-h" aria-describedby="sh-leave-p">
+  <h2 id="sh-leave-h">Leave this level?</h2>
+  <p id="sh-leave-p">Finished levels are safe, but this one will start over next time.</p>
+  <div class="sh-acts"><button class="sh-btn sh-main" id="sh-stay" type="button">Keep playing</button><button class="sh-btn" id="sh-go" type="button">Leave</button></div>
+</dialog>
+<dialog class="sh-dlg sh-sheet" id="sh-sheet"><div class="sh-top"><button class="sh-btn" id="sh-close" type="button">Close</button></div><div class="sh-body" id="sh-body"></div></dialog>
+<!-- ===== End of Shmojo header ===== -->
 <main id="main" tabindex="-1">
   <noscript><div class="card"><h1>Word Jobs needs JavaScript</h1><p>Please open this file in a web browser such as Safari, Chrome, Edge or Firefox with JavaScript turned on.</p></div></noscript>
 </main>
@@ -346,6 +389,72 @@ dialog.job h2{ margin:0 0 .3em; }
 <footer class="foot"><p>Works offline. Progress stays on this device. Nothing is collected or sent.</p></footer>
 
 <script>
+/* ===== Shmojo header: the same block in every game =====
+   shBar.setup({risk, home, levels, guide, badges, settings})
+     risk() returns true only when leaving now would lose progress. home() opens the start screen.
+   shBar.update({title, n, of, count, extra}) shows the level strip, and shBar.update(null) hides it.
+     count replaces the words "3 of 8". extra is HTML for one more thing to keep in view, such as points.
+   shBar.leave(fn) asks first if there is something to lose, then runs fn.
+   shBar.sheet(label, fill, onclose) opens a page over the game. Calling it again while it is open redraws it.
+   shBar.refresh(fn) redraws the page underneath without losing the scroll position or the focus. */
+const shBar = (() => {
+  const el = id => document.getElementById(id), bar = el('shbar'), row = bar.querySelector('.sh-row');
+  const ask = el('sh-leave'), sheetEl = el('sh-sheet'), body = el('sh-body');
+  let o = {}, next = null, after = null, busy = false;
+  const open = () => !!document.querySelector('dialog[open]');
+  function leave(fn){
+    if (!(o.risk && o.risk())) { fn(); return; }
+    next = fn; ask.showModal(); el('sh-stay').focus();
+  }
+  function fit(){
+    if (busy) return; busy = true;
+    bar.classList.remove('sh-tight');
+    bar.classList.toggle('sh-tight', window.innerWidth < 700 || row.scrollWidth > row.clientWidth + 1);
+    document.documentElement.style.setProperty('--sh-h', (getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight : 0) + 'px');
+    busy = false;
+  }
+  function update(s){
+    const was = el('sh-levels').hidden;
+    el('sh-levels').hidden = !s; el('sh-strip').hidden = !s;
+    if (s) {
+      el('sh-title').textContent = s.title || '';
+      el('sh-count').textContent = s.count || (s.of ? s.n + ' of ' + s.of : '');
+      el('sh-extra').innerHTML = s.extra || '';
+      const parts = Math.min(s.of || 0, 20), on = s.of ? Math.round(s.n / s.of * parts) : 0; // very long levels share 20 marks
+      el('sh-segs').innerHTML = Array.from({length:parts}, (_, i) => '<i' + (i < on ? ' class="on"' : '') + '></i>').join('');
+    }
+    if (was === !!s) fit();
+  }
+  function closeSheet(){ if (sheetEl.open) sheetEl.close(); }
+  function sheet(label, fill, onclose){
+    if (sheetEl.open) { fill(body); return; }
+    after = onclose || null; sheetEl.setAttribute('aria-label', label);
+    fill(body); sheetEl.showModal(); sheetEl.scrollTop = 0; el('sh-close').focus();
+  }
+  function refresh(fn){
+    const a = document.activeElement, y = window.scrollY;
+    fn(); window.scrollTo(0, y);
+    if (a && a !== document.body && a.isConnected) a.focus({ preventScroll:true });
+  }
+  sheetEl.addEventListener('close', () => { body.innerHTML = ''; const f = after; after = null; if (f) f(); });
+  sheetEl.addEventListener('click', e => { if (e.target === sheetEl) closeSheet(); });
+  el('sh-close').addEventListener('click', closeSheet);
+  el('sh-stay').addEventListener('click', () => ask.close());
+  el('sh-go').addEventListener('click', () => { const f = next; next = null; ask.close(); if (f) f(); });
+  ask.addEventListener('close', () => { next = null; });
+  el('sh-home').addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button || !(o.risk && o.risk())) return;
+    e.preventDefault(); const to = e.currentTarget.href; leave(() => { location.href = to; });
+  });
+  el('sh-name').addEventListener('click', () => leave(() => o.home()));
+  el('sh-levels').addEventListener('click', () => leave(() => (o.levels || o.home)()));
+  ['guide', 'badges', 'settings'].forEach(k => el('sh-' + k).addEventListener('click', e => { if (o[k]) o[k](e); }));
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { const ro = new ResizeObserver(fit); [bar, el('sh-name'), el('sh-settings')].forEach(e => ro.observe(e)); } // also when the text size changes
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  return { setup(x){ o = x; el('sh-guide').hidden = !x.guide; fit(); }, update, leave, sheet, closeSheet, refresh, open };
+})();
+/* ===== End of Shmojo header ===== */
 "use strict";
 /* ------------------------------------------------------------------ *
  *  QUESTION BANKS                                                     *
@@ -1208,10 +1317,10 @@ function applySettings(){
 
 const main = $("#main");
 function setView(html, title, nav, focusSel){
-  stopSpeaking(); closeJob();
+  stopSpeaking(); closeJob(); shBar.closeSheet();
+  if(nav==="home") shBar.update(null); // lessons put the level strip back after drawing
   main.innerHTML = html;
   document.title = (title ? title+" · " : "") + "Word Jobs";
-  $$("nav.main a").forEach(a=>{ if(a.dataset.nav===nav) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   window.scrollTo(0,0);
   const f = $(focusSel||"h1", main);
   if(f){ f.setAttribute("tabindex","-1"); f.focus({preventScroll:true}); }
@@ -1220,7 +1329,7 @@ function setView(html, title, nav, focusSel){
 /* ------------------------------------------------------------------ *
  *  JOB CARD: a refresher over the page, so nothing underneath changes *
  * ------------------------------------------------------------------ */
-const toolBtns = () => `<div class="tools"><button type="button" class="btn small jobbtn" id="jobbtn" aria-haspopup="dialog">📋 <span>Job card</span></button>${canSpeak ? `<button type="button" class="btn small" data-speak>🔊<span> Read aloud</span></button>` : ""}</div>`;
+const toolBtns = () => `<div class="tools">${canSpeak ? `<button type="button" class="btn small" data-speak>🔊<span> Read aloud</span></button>` : ""}</div>`;
 function closeJob(){ const d = $("#jobdlg"); if(d && d.open) d.close(); }
 function openJob(L){
   const d = $("#jobdlg"), i = LESSONS.indexOf(L);
@@ -1237,7 +1346,6 @@ function openJob(L){
   $("#jobclose").focus({preventScroll:true}); d.scrollTop = 0;
 }
 function wireTools(L, text){
-  $("#jobbtn").onclick = ()=>openJob(L);
   const sp = $("[data-speak]"); if(sp) sp.onclick = ()=>speak(text());
 }
 
@@ -1245,6 +1353,7 @@ function wireTools(L, text){
  *  HOME                                                               *
  * ------------------------------------------------------------------ */
 function renderHome(){
+  S = null;
   const done = doneCount(state), total = LESSONS.length;
   const nextIdx = LESSONS.findIndex((l,i)=>!isDone(l.id) && isUnlocked(i));
   const next = nextIdx>=0 ? LESSONS[nextIdx] : null;
@@ -1336,34 +1445,35 @@ function startLesson(id){
   renderLearn();
 }
 function startPractice(){
-  S.qi = 0; S.first = []; S.quiz = pickRound(S.lesson);
+  S.playing = true; S.qi = 0; S.attempts = 0; S.answered = false; S.first = []; S.quiz = pickRound(S.lesson);
   renderQuestion();
 }
 
 function renderLearn(){
   const L = S.lesson, pg = L.learn[S.page], n = L.learn.length;
-  const dots = L.learn.map((_,i)=>`<i class="${i<=S.page?"on":""}"></i>`).join("");
   const first = S.page===0, lastPg = S.page===n-1;
   setView(`
     <article class="card lesson-wrap" style="--lc:${L.color}">
-      <p class="crumb">Lesson ${S.idx+1} · ${esc(L.title)}</p>
-      <div class="dots" aria-hidden="true">${dots}</div>
-      <div class="qhead"><span class="qcount">Learn · card ${S.page+1} of ${n}</span>${toolBtns()}</div>
+      <div class="qhead">${toolBtns()}</div>
       ${first ? `<div class="guide" style="margin:8px 0 4px">${L.boss?cheese(60):vega("hi",76)}<div class="bubble"><p>${esc(L.hello)}</p></div></div>` : ""}
       <h1>${esc(pg.h)}</h1>
       <div class="learnbody">${pg.body}</div>
       <div class="actions">
-        ${S.page>0 ? `<button type="button" class="btn" id="back">← Back</button>` : `<a class="btn" href="#/">← All lessons</a>`}
+        ${S.page>0 ? `<button type="button" class="btn" id="back">← Back</button>` : ""}
         <span class="spacer"></span>
         <button type="button" class="btn primary" id="fwd">${lastPg ? "Clock in to practice →" : "Next →"}</button>
       </div>
       ${first && isDone(L.id) ? `<div class="actions"><button type="button" class="btn small" id="skipq">Skip to new questions</button></div>` : ""}
     </article>`, L.title, "home");
+  strip(S.page+1, n, "Learn");
   wireTools(L, ()=>pg.h+". "+plain(pg.body));
   const b = $("#back"); if(b) b.onclick = ()=>{ S.page--; renderLearn(); };
   const k = $("#skipq"); if(k) k.onclick = startPractice;
   $("#fwd").onclick = ()=>{ sfx("tap"); if(!lastPg){ S.page++; renderLearn(); } else startPractice(); };
 }
+
+/* the level strip in the header */
+function strip(n, of, step){ shBar.update({title:`Lesson ${S.idx+1}: ${S.lesson.title}`, n, of, count:`${step?step+" ":""}${n} of ${of}`}); }
 
 /* ---- sentence parsing ---- */
 const TARGETS = {n:["n"],p:["p"],V:["v","h","l"],h:["h"],l:["l"],a:["a"],r:["r"],e:["e"],c:["c"],i:["i"]};
@@ -1437,7 +1547,7 @@ function renderQuestion(){
   setView(`
     <article class="card lesson-wrap" style="--lc:${L.color}">
       <h1 class="sr-only">${esc(L.title)} practice</h1>
-      <div class="qhead"><span class="qcount">${L.boss?"Boss level":esc(L.title)} · ${S.qi+1} of ${n}</span>${toolBtns()}</div>
+      <div class="qhead">${toolBtns()}</div>
       ${punchCard()}
       <div class="ask"><span id="face">${L.boss?cheese(52):vega("hi",64)}</span><h2 id="qh">${fmt(promptOf(q))}</h2></div>
       ${inter}
@@ -1447,6 +1557,7 @@ function renderQuestion(){
         <button type="button" class="btn primary" id="next">${S.qi<n-1 ? "Next question →" : "See results →"}</button>
       </div>
     </article>`, L.title+" practice", "home", "#qh");
+  strip(S.qi+1, n);
   wireTools(L, ()=>bare(promptOf(q))+" "+(q.t==="choice"||(q.t==="fix"&&S.stage===2) ? S.opts.map((o,i)=>String.fromCharCode(65+i)+": "+o[0]).join(". ") : q.t==="sort" ? "Bins: "+q.bins.join(", ")+". Words: "+S.cards.map(c=>bare(c.t)).join(", ")
      : q.t==="build" ? S.order.map(i=>S.tiles[i]).join(", ") : SOUND(q)));
   $("#next").onclick = ()=>{ S.qi++; if(S.qi>=n) finishLesson(); else renderQuestion(); };
@@ -1626,6 +1737,7 @@ function checkBuild(){
  * ------------------------------------------------------------------ */
 function finishLesson(){
   const L = S.lesson, n = S.quiz.length;
+  S.playing = false; // saved, so nothing is left to lose
   const firstRight = S.first.filter(Boolean).length, ratio = firstRight / n;
   const stars = ratio===1 ? 3 : ratio>=0.7 ? 2 : 1;
   const before = earnedBadges(state), prev = state.l[L.id];
@@ -1650,11 +1762,10 @@ function finishLesson(){
       </div>
       ${codePanel()}
       ${fresh.length ? `<div class="newbadges"><h2 style="font-size:1.15rem">New badge${fresh.length>1?"s":""} earned</h2><ul class="badges" style="grid-template-columns:1fr">${fresh.map(id=>badgeCard(id,true)).join("")}</ul></div>` : ""}
-      <div class="actions" style="justify-content:center"><a class="btn" href="#/">All lessons</a><button type="button" class="btn" id="jobbtn" aria-haspopup="dialog">📋 Job card</button></div>
+      <div class="actions" style="justify-content:center"><a class="btn" href="#/">All lessons</a></div>
       ${stars===3 ? `<div class="confetti" aria-hidden="true">${Array.from({length:14},(_,i)=>`<b style="left:${(i*7+2).toFixed(1)}%;background:${LESSONS[i%8].color};animation-delay:${(i*7%10)/10}s">${letters[i%6]}</b>`).join("")}</div>` : ""}
     </article>`, L.boss?"Inspection complete":"Shift complete", "home");
   wireCopy();
-  $("#jobbtn").onclick = ()=>openJob(L);
   $("#again").onclick = startPractice;
   const c = $(".confetti"); if(c) setTimeout(()=>c.remove(), 3600);
 }
@@ -1679,14 +1790,13 @@ function renderBadges(){
   const got = earnedBadges(state);
   const lessonB = LESSONS.map(l=>badgeCard("L:"+l.id, got.has("L:"+l.id))).join("");
   const bonusB = BONUS.map(b=>badgeCard("B:"+b.id, got.has("B:"+b.id))).join("");
-  setView(`
+  shBar.sheet("Badges", el=>{ el.innerHTML = `
     <h1>Badges</h1>
     <p>You have <strong>${got.size}</strong> of ${LESSONS.length+BONUS.length} badges and <strong>${starCount(state)}</strong> of ${LESSONS.length*3} stars.</p>
     <h2>Lesson badges</h2>
     <ul class="badges">${lessonB}</ul>
     <h2 style="margin-top:28px">Bonus badges</h2>
-    <ul class="badges">${bonusB}</ul>
-  `, "Badges", "badges");
+    <ul class="badges">${bonusB}</ul>`; }, offPage);
 }
 
 /* ------------------------------------------------------------------ *
@@ -1696,7 +1806,7 @@ function renderSettings(){
   const st = state.settings;
   const radio = (name, val, label) => `<label><input type="radio" name="${name}" value="${val}" ${st[name]===val?"checked":""}> ${label}</label>`;
   const check = (id, on, label) => `<label class="check"><input type="checkbox" id="${id}" ${on?"checked":""}> ${label}</label>`;
-  setView(`
+  shBar.sheet("Settings", el=>{ el.innerHTML = `
     <h1>Settings</h1>
     <div class="stack">
     <section class="card">
@@ -1721,8 +1831,7 @@ function renderSettings(){
       <button type="button" class="btn" id="reset">Reset all progress</button>
     </section>
     <p class="muted" style="font-size:.88rem">Word Jobs, version 2</p>
-    </div>
-  `, "Settings", "settings");
+    </div>`; }, offPage);
   $$('input[name="theme"],input[name="size"]').forEach(r=>r.onchange = ()=>{ state.settings[r.name]=r.value; save(); applySettings(); });
   $("#unlock").onchange = e=>{ state.settings.unlockAll = e.target.checked; save(); };
   $("#sound").onchange = e=>{ state.settings.sound = e.target.checked; save(); sfx("yes"); };
@@ -1731,7 +1840,7 @@ function renderSettings(){
   $("#reset").onclick = ()=>{
     if(confirm("Erase all progress, stars, and badges on this device? This cannot be undone.")){
       const keep = state.settings; state = blank(); state.settings = keep; state.m = 1; save();
-      location.hash = "#/";
+      S = null; goHome();
     }
   };
 }
@@ -1742,11 +1851,32 @@ function renderSettings(){
 function route(){
   const parts = (location.hash.replace(/^#\/?/,"")).split("/").filter(Boolean);
   if(parts[0]==="lesson" && parts[1]) startLesson(parts[1]);
-  else if(parts[0]==="badges") renderBadges();
-  else if(parts[0]==="settings") renderSettings();
-  else renderHome();
+  else {
+    renderHome();
+    if(parts[0]==="badges") renderBadges(); // older links to these pages still work
+    if(parts[0]==="settings") renderSettings();
+  }
 }
-window.addEventListener("hashchange", route);
+/* After Badges or Settings close: the lesson list shows any new progress, and a lesson stays where it was. */
+function offPage(){
+  if(/^#\/(badges|settings)/.test(location.hash)) history.replaceState(null, "", "#/");
+  if($("#main .grid")) shBar.refresh(renderHome);
+}
+document.addEventListener("click", e=>{ // badges open over the page, so the results stay put
+  const a = e.target.closest('main a[href="#/badges"]'); if(a){ e.preventDefault(); renderBadges(); }
+});
+function goHome(){ if(/^#?\/?$/.test(location.hash)) renderHome(); else location.hash = "#/"; }
+/* Links inside the page, such as "All lessons", also ask first if answers would be lost. */
+let here = location.hash;
+window.addEventListener("hashchange", ()=>{
+  const to = location.hash;
+  if(to===here) return;
+  if(atRisk()){ history.replaceState(null, "", here || "#/"); shBar.leave(()=>{ S = null; location.hash = to || "#/"; }); return; }
+  here = to; route();
+});
+/* Ask before leaving only when answers in this round would be lost */
+function atRisk(){ return !!(S && S.playing && (S.qi>0 || S.attempts>0 || S.answered)); }
+shBar.setup({risk:atRisk, home:()=>{ S = null; goHome(); }, guide:()=>openJob(S ? S.lesson : LESSONS[LESSONS.length-1]), badges:renderBadges, settings:renderSettings});
 applySettings();
 route();
 </script>
