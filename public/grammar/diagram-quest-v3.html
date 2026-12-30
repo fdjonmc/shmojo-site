@@ -353,12 +353,21 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
 }
 @media (max-width:400px){ .bar-inner{gap:4px;padding-left:8px;padding-right:8px} .brand{padding:2px;min-width:44px;justify-content:center} .peekbtn{padding:6px 8px;font-size:1rem} .tools{gap:4px} }
 @media (max-width:400px){ html:not([data-size="m"]) .bar-inner{font-size:16px} html:not([data-size="m"]) .bar-inner button{font-size:16px} .pill{padding:6px} }
+/* Shmojo home button: the logo is ../brand/logo-mark.svg, shared by every game */
+.shmojo-home{display:inline-flex;align-items:center;gap:8px;flex:none;min-width:44px;min-height:44px;padding:0;color:inherit;font:inherit;font-size:1rem;font-weight:700;line-height:1;text-decoration:none;border-radius:12px}
+.shmojo-home[hidden]{display:none}
+.shmojo-home img{display:block;width:44px;height:44px;margin:0;border:0}
+.shmojo-home:hover span{text-decoration:underline}
+@media (max-width:899px){.shmojo-home span{display:none}}
+@media (max-width:419px){.bar-inner{gap:4px;padding-left:8px;padding-right:8px}.brand{padding:2px;min-width:44px;justify-content:center}.tools{gap:4px}.peekbtn{padding:6px 8px}}
+@media (max-width:349px){.tools .pill{display:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <header class="topbar" id="topbar">
   <div class="bar-inner">
+    <a class="shmojo-home" href="../index.html" aria-label="All games, Shmojo home" title="All games"><img src="../brand/logo-mark.svg" alt="" width="44" height="44" onerror="this.parentNode.hidden=true"><span>All games</span></a>
     <button class="brand" id="homeBtn" type="button" aria-label="Diagram Quest, go to lesson map">
       <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#5b3fd6"/><path d="M10 36h44M30 22v26M38 36l10 14" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
       <span class="name">Diagram Quest</span>
@@ -572,7 +581,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
     <div class="setting"><input type="checkbox" id="optSound"><label for="optSound">Sound effects<span class="hint">Little beeps and boops when you pick, place, and check words.</span></label></div>
     <div class="setting"><input type="checkbox" id="optLabels"><label for="optLabels">Show spot labels<span class="hint">Empty diagram spots show their job (like “subject”). The Boss Level always hides them.</span></label></div>
     <div class="setting"><input type="checkbox" id="optAnim"><label for="optAnim">Animations<span class="hint" id="animHint">Confetti, wiggles, and bounces.</span></label></div>
-    <div class="setting pickone"><label for="optTheme">Colors</label><select id="optTheme"><option value="auto">Match my device</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+    <div class="setting pickone"><label for="optTheme">Colors</label><select id="optTheme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
     <div class="setting pickone"><label for="optSize">Text size</label><select id="optSize"><option value="m">Regular</option><option value="l">Large</option><option value="xl">Extra large</option></select></div>
     <h3 style="margin-top:18px">Your resume code</h3>
     <div class="resume">
@@ -1295,9 +1304,11 @@ function markSeen(ids){
 
 /* ---------- look and feel settings ---------- */
 const darkQuery = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+function siteTheme(){ try{ const t = localStorage.getItem('shmojo-theme'); return t==='light'||t==='dark' ? t : ''; }catch(e){ return ''; } } // sun/moon choice made on the home page, if any
 function applySettings(){
   const st = P.settings, el = document.documentElement;
-  const dark = st.theme === 'dark' || (st.theme !== 'light' && !!(darkQuery && darkQuery.matches));
+  const theme = st.theme === 'dark' || st.theme === 'light' ? st.theme : siteTheme();
+  const dark = theme === 'dark' || (theme !== 'light' && !!(darkQuery && darkQuery.matches));
   el.setAttribute('data-theme', dark ? 'dark' : 'light');
   el.setAttribute('data-size', st.size);
   el.classList.toggle('anim', !reduceMotion());

@@ -280,12 +280,21 @@ details.grownups summary{font-weight:800;cursor:pointer;min-height:32px}
 .confetti i{position:absolute;top:-24px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.9rem;text-align:center}
+/* Shmojo home button: the logo is ../brand/logo-mark.svg, shared by every game */
+.shmojo-home{display:inline-flex;align-items:center;gap:8px;flex:none;min-width:44px;min-height:44px;padding:0;color:inherit;font:inherit;font-size:1rem;font-weight:700;line-height:1;text-decoration:none;border-radius:12px}
+.shmojo-home[hidden]{display:none}
+.shmojo-home img{display:block;width:44px;height:44px;margin:0;border:0}
+.shmojo-home:hover span{text-decoration:underline}
+@media (max-width:899px){.shmojo-home span{display:none}}
+@media (max-width:419px){.bar-inner{gap:4px;padding-left:8px;padding-right:8px}.brand{padding:2px;min-width:44px;justify-content:center}.tools{gap:4px}.peekbtn{padding:6px 8px}}
+@media (max-width:349px){.tools .pill{display:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <header class="topbar" id="topbar">
   <div class="bar-inner">
+    <a class="shmojo-home" href="../index.html" aria-label="All games, Shmojo home" title="All games"><img src="../brand/logo-mark.svg" alt="" width="44" height="44" onerror="this.parentNode.hidden=true"><span>All games</span></a>
     <button class="brand" id="homeBtn" type="button" aria-label="Punctuation Patrol, go to lesson map">
       <svg viewBox="0 0 36 56" aria-hidden="true"><rect x="2" y="2" width="32" height="52" rx="10" fill="#2d2a45"/><circle cx="18" cy="14" r="7" fill="#e5484d"/><circle cx="18" cy="28" r="7" fill="#ffc233"/><circle cx="18" cy="42" r="7" fill="#34b36a"/></svg>
       <span class="name">Punctuation Patrol</span>

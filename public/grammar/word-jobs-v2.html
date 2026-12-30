@@ -316,12 +316,21 @@ dialog.job h2{ margin:0 0 .3em; }
   .card-w[aria-pressed="true"]{ outline:3px solid Highlight; }
   .binbtn{ border:2px solid ButtonText; }
 }
+/* Shmojo home button: the logo is ../brand/logo-mark.svg, shared by every game */
+.shmojo-home{display:inline-flex;align-items:center;gap:8px;flex:none;min-width:44px;min-height:44px;padding:0;color:inherit;font:inherit;font-size:1rem;font-weight:700;line-height:1;text-decoration:none;border-radius:12px}
+.shmojo-home[hidden]{display:none}
+.shmojo-home img{display:block;width:44px;height:44px;margin:0;border:0}
+.shmojo-home:hover span{text-decoration:underline}
+@media (max-width:899px){.shmojo-home span{display:none}}
+@media (min-width:381px) and (max-width:480px){.brand .logo{display:none}}
+@media (max-width:380px){nav.main a{padding:0 5px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="bar">
+    <a class="shmojo-home" href="../index.html" aria-label="All games, Shmojo home" title="All games"><img src="../brand/logo-mark.svg" alt="" width="44" height="44" onerror="this.parentNode.hidden=true"><span>All games</span></a>
     <a class="brand" href="#/"><span class="logo" aria-hidden="true">Wj</span><span>Word Jobs</span></a>
     <nav class="main" aria-label="Main">
       <a href="#/" data-nav="home">Lessons</a>
@@ -1188,9 +1197,11 @@ function cheese(size=56){
     <path d="M28 54h6l-1.500 3 2.500 7h-8l2.500-7z" fill="#a8231b"/></svg>`;
 }
 
+function siteTheme(){ try{ const t = localStorage.getItem('shmojo-theme'); return t==='light'||t==='dark' ? t : ''; }catch(e){ return ''; } } // sun/moon choice made on the home page, if any
 function applySettings(){
   const r = document.documentElement, st = state.settings;
-  if(st.theme==="light"||st.theme==="dark") r.dataset.theme = st.theme; else delete r.dataset.theme;
+  const theme = st.theme==="light"||st.theme==="dark" ? st.theme : siteTheme();
+  if(theme) r.dataset.theme = theme; else delete r.dataset.theme;
   if(st.size==="large") r.dataset.size="large"; else delete r.dataset.size;
   if(!st.anim) r.dataset.anim="off"; else delete r.dataset.anim;
 }
@@ -1690,7 +1701,7 @@ function renderSettings(){
     <div class="stack">
     <section class="card">
       <h2>Display and sound</h2>
-      <fieldset><legend>Color theme</legend><div class="radio">${radio("theme","system","Match device")}${radio("theme","light","Light")}${radio("theme","dark","Dark")}</div></fieldset>
+      <fieldset><legend>Color theme</legend><div class="radio">${radio("theme","system","Auto")}${radio("theme","light","Light")}${radio("theme","dark","Dark")}</div></fieldset>
       <fieldset><legend>Text size</legend><div class="radio">${radio("size","normal","Normal")}${radio("size","large","Larger")}</div></fieldset>
       <fieldset><legend>Sound and motion</legend><div class="radio">${check("sound",st.sound,"Sound effects")}${check("anim",st.anim,"Animations")}</div></fieldset>
       ${check("unlock",st.unlockAll,"Open all lessons (skip the lesson order)")}

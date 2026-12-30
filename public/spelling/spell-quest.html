@@ -225,6 +225,12 @@ summary{font-weight:800;cursor:pointer;min-height:40px;display:flex;align-items:
   .btn,.tile,.opt,.lesson-card,.word-chip{border:2px solid ButtonText}
   .bar > span{background:Highlight}
 }
+/* Shmojo home button: the logo is ../brand/logo-mark.svg, shared by every game */
+.shmojo-home{display:inline-flex;align-items:center;gap:8px;flex:none;min-width:44px;min-height:44px;padding:0;color:inherit;font:inherit;font-size:1rem;font-weight:700;line-height:1;text-decoration:none;border-radius:12px}
+.shmojo-home[hidden]{display:none}
+.shmojo-home img{display:block;width:44px;height:44px;margin:0;border:0}
+.shmojo-home:hover span{text-decoration:underline}
+@media (max-width:899px){.shmojo-home span{display:none}}
 </style>
 </head>
 <body>
@@ -232,6 +238,7 @@ summary{font-weight:800;cursor:pointer;min-height:40px;display:flex;align-items:
 
 <header class="topbar">
   <div class="topbar-inner">
+    <a class="shmojo-home" href="../index.html" aria-label="All games, Shmojo home" title="All games"><img src="../brand/logo-mark.svg" alt="" width="44" height="44" onerror="this.parentNode.hidden=true"><span>All games</span></a>
     <button class="brand" data-act="nav" data-to="map" aria-label="Spell Quest home"><span class="logo" aria-hidden="true">🐉</span> Spell Quest</button>
     <span class="hdr-stars" id="hdr-stars" aria-live="off"></span>
     <nav aria-label="Main">
@@ -451,9 +458,11 @@ function award(id, bucket){
 }
 
 /* ---------- settings appliers ---------- */
+function siteTheme(){ try{ const t = localStorage.getItem('shmojo-theme'); return t==='light'||t==='dark' ? t : ''; }catch(e){ return ''; } } // sun/moon choice made on the home page, if any
 function applySettings(){
   const root = document.documentElement;
-  if (S.settings.theme === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', S.settings.theme);
+  const theme = S.settings.theme === 'auto' ? siteTheme() : S.settings.theme;
+  if (!theme) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', theme);
   root.setAttribute('data-size', S.settings.size);
   document.body.classList.toggle('easy', S.settings.easyRead);
   updateHeader();
@@ -1062,7 +1071,7 @@ function renderSettings(){
       ${!canSpeak ? `<p class="small">This browser can\u2019t read words aloud. Lessons will use sentence clues and the 👀 Peek button instead.</p>` : ''}
     </fieldset>
     <fieldset class="set"><legend>Look &amp; feel</legend>
-      <p class="lbl">Colors</p><div class="radio-row">${radio('theme','auto','Match my device',s.theme)}${radio('theme','light','Light',s.theme)}${radio('theme','dark','Dark',s.theme)}</div>
+      <p class="lbl">Colors</p><div class="radio-row">${radio('theme','auto','Auto',s.theme)}${radio('theme','light','Light',s.theme)}${radio('theme','dark','Dark',s.theme)}</div>
       <p class="lbl">Text size</p><div class="radio-row">${radio('size','m','Normal',s.size)}${radio('size','l','Large',s.size)}${radio('size','xl','Extra large',s.size)}</div>
       <label class="switch" style="margin-top:8px"><input type="checkbox" id="set-easy" ${s.easyRead?'checked':''}> Easy-read text (extra spacing, helpful for dyslexia)</label>
     </fieldset>

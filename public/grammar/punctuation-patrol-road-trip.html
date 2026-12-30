@@ -242,6 +242,13 @@ summary{cursor:pointer;min-height:44px;padding-top:8px;font-weight:900}
 .conf i{position:absolute;top:-24px;width:11px;height:16px;border-radius:4px;animation:fall 3s linear forwards}
 @keyframes fall{to{transform:translateY(112vh) rotate(700deg)}}
 html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+/* Shmojo home button: the logo is ../brand/logo-mark.svg, shared by every game */
+.shmojo-home{display:inline-flex;align-items:center;gap:8px;flex:none;min-width:44px;min-height:44px;padding:0;color:inherit;font:inherit;font-size:1rem;font-weight:700;line-height:1;text-decoration:none;border-radius:12px}
+.shmojo-home[hidden]{display:none}
+.shmojo-home img{display:block;width:44px;height:44px;margin:0;border:0}
+.shmojo-home:hover span{text-decoration:underline}
+@media (max-width:899px){.shmojo-home span{display:none}}
+.shmojo-row{padding-bottom:6px}
 </style>
 </head>
 <body>
@@ -283,7 +290,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 </aside>
 <main id="main" tabindex="-1">
 <section id="scr-home" aria-labelledby="homeTitle">
-  <div class="homehead"><div class="wrap in">
+  <div class="homehead"><div class="wrap shmojo-row"><a class="shmojo-home" href="../index.html" aria-label="All games, Shmojo home" title="All games"><img src="../brand/logo-mark.svg" alt="" width="44" height="44" onerror="this.parentNode.hidden=true"><span>All games</span></a></div><div class="wrap in">
     <div class="homedot" id="homeDot"></div>
     <div><h1 id="homeTitle" tabindex="-1">Punctuation Patrol</h1><p id="homeMsg"></p><p id="homeStats"></p></div>
     <div class="row homebtns"><button class="btn" id="resumeBtn" type="button">Enter save code</button><button class="btn" id="badgesBtn" type="button">Badges</button><button class="btn" id="settingsBtn" type="button">Settings</button></div>
@@ -319,7 +326,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 </div></dialog>
 
 <dialog id="dlgSettings" aria-labelledby="settingsTitle"><div class="dh"><h2 id="settingsTitle">Settings</h2><button class="btn x" type="button" data-close aria-label="Close settings">✕</button></div><div class="db">
-  <div class="set" role="group" aria-labelledby="setLook"><h3 id="setLook">Day or night</h3><div class="row"><button class="btn" type="button" data-set="theme" data-v="auto">Match my device</button><button class="btn" type="button" data-set="theme" data-v="light">Day</button><button class="btn" type="button" data-set="theme" data-v="dark">Night</button></div></div>
+  <div class="set" role="group" aria-labelledby="setLook"><h3 id="setLook">Day or night</h3><div class="row"><button class="btn" type="button" data-set="theme" data-v="auto">Auto</button><button class="btn" type="button" data-set="theme" data-v="light">Day</button><button class="btn" type="button" data-set="theme" data-v="dark">Night</button></div></div>
   <div class="set" role="group" aria-labelledby="setSize"><h3 id="setSize">Text size</h3><div class="row"><button class="btn" type="button" data-set="size" data-v="m">Regular</button><button class="btn" type="button" data-set="size" data-v="l">Large</button><button class="btn" type="button" data-set="size" data-v="xl">Extra large</button></div></div>
   <div class="set">
     <label class="chk"><input type="checkbox" id="optMotion"><span>Moving pictures<small>The car drives, signs drop in, and cards slide. Turn this off to keep things still.</small></span></label>
@@ -785,9 +792,11 @@ function confetti(){
   document.body.appendChild(box); setTimeout(() => box.remove(), 4200);
 }
 function markup(text){ return esc(text).replace(/([.,])(?=\s|$)/g, (m, c) => '<span class="pm ' + (c === '.' ? 'p' : 'c') + '">' + c + '</span>'); }
+function siteTheme(){ try{ const t = localStorage.getItem('shmojo-theme'); return t==='light'||t==='dark' ? t : ''; }catch(e){ return ''; } } // sun/moon choice made on the home page, if any
 function applyLook(){
   const h = document.documentElement, s = P.settings;
-  if (s.theme === 'light' || s.theme === 'dark') h.setAttribute('data-theme', s.theme); else h.removeAttribute('data-theme');
+  const theme = s.theme === 'light' || s.theme === 'dark' ? s.theme : siteTheme();
+  if (theme) h.setAttribute('data-theme', theme); else h.removeAttribute('data-theme');
   h.setAttribute('data-size', s.size || 'm');
   h.classList.toggle('calm', calm());
 }

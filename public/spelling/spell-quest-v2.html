@@ -304,6 +304,12 @@ dialog#tips::backdrop{background:rgba(10,10,30,.6)}
 #toast{bottom:auto;top:calc(76px + env(safe-area-inset-top))}
 @media (max-width:560px){.wide-only{display:none} body.in-quiz nav{display:none} body.in-quiz main{padding-top:10px} .listen{gap:8px;margin:8px 0} .listen .btn{padding:8px 12px} .clue{margin:8px auto 10px} .hero{gap:6px} .hero .buddy{font-size:3rem} .hero p{margin:.2rem 0 .4rem} main{padding-left:12px;padding-right:12px}}
 html[data-anim="off"] *,html[data-anim="off"] *::before,html[data-anim="off"] *::after{animation:none!important;transition:none!important}
+/* Shmojo home button: the logo is ../brand/logo-mark.svg, shared by every game */
+.shmojo-home{display:inline-flex;align-items:center;gap:8px;flex:none;min-width:44px;min-height:44px;padding:0;color:inherit;font:inherit;font-size:1rem;font-weight:700;line-height:1;text-decoration:none;border-radius:12px}
+.shmojo-home[hidden]{display:none}
+.shmojo-home img{display:block;width:44px;height:44px;margin:0;border:0}
+.shmojo-home:hover span{text-decoration:underline}
+@media (max-width:899px){.shmojo-home span{display:none}}
 </style>
 </head>
 <body>
@@ -311,6 +317,7 @@ html[data-anim="off"] *,html[data-anim="off"] *::before,html[data-anim="off"] *:
 
 <header class="topbar">
   <div class="topbar-inner">
+    <a class="shmojo-home" href="../index.html" aria-label="All games, Shmojo home" title="All games"><img src="../brand/logo-mark.svg" alt="" width="44" height="44" onerror="this.parentNode.hidden=true"><span>All games</span></a>
     <button class="brand" data-act="nav" data-to="map" aria-label="Spell Quest home"><span class="logo" aria-hidden="true">🐉</span> Spell Quest</button>
     <span class="hdr-stars" id="hdr-stars" aria-live="off"></span>
     <nav aria-label="Main">
@@ -1274,9 +1281,11 @@ function award(id, bucket){
 }
 
 /* ---------- settings appliers ---------- */
+function siteTheme(){ try{ const t = localStorage.getItem('shmojo-theme'); return t==='light'||t==='dark' ? t : ''; }catch(e){ return ''; } } // sun/moon choice made on the home page, if any
 function applySettings(){
   const root = document.documentElement;
-  if (S.settings.theme === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', S.settings.theme);
+  const theme = S.settings.theme === 'auto' ? siteTheme() : S.settings.theme;
+  if (!theme) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', theme);
   root.setAttribute('data-size', S.settings.size);
   root.setAttribute('data-anim', S.settings.anim ? 'on' : 'off');
   document.body.classList.toggle('easy', S.settings.easyRead);
@@ -2158,7 +2167,7 @@ function renderSettings(){
       ${!canSpeak ? `<p class="small">This browser can\u2019t read words aloud. Lessons will use sentence clues and the 👀 Peek button instead.</p>` : ''}
     </fieldset>
     <fieldset class="set"><legend>Look &amp; feel</legend>
-      <p class="lbl">Colors</p><div class="radio-row">${radio('theme','auto','Match my device',s.theme)}${radio('theme','light','Light',s.theme)}${radio('theme','dark','Dark',s.theme)}</div>
+      <p class="lbl">Colors</p><div class="radio-row">${radio('theme','auto','Auto',s.theme)}${radio('theme','light','Light',s.theme)}${radio('theme','dark','Dark',s.theme)}</div>
       <p class="lbl">Text size</p><div class="radio-row">${radio('size','m','Normal',s.size)}${radio('size','l','Large',s.size)}${radio('size','xl','Extra large',s.size)}</div>
       <label class="switch" style="margin-top:8px"><input type="checkbox" id="set-anim" ${s.anim?'checked':''}> Animations and confetti</label>
       <label class="switch"><input type="checkbox" id="set-easy" ${s.easyRead?'checked':''}> Easy-read text (extra spacing, helpful for dyslexia)</label>
