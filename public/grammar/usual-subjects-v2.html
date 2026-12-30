@@ -1163,10 +1163,13 @@ try{
 }catch(e){ memoryOnly = true; }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); memoryOnly = false; }catch(e){ memoryOnly = true; } }
 const hostTheme = document.documentElement.getAttribute("data-theme");
-function siteTheme(){ try{ const t = localStorage.getItem('shmojo-theme'); return t==='light'||t==='dark' ? t : ''; }catch(e){ return ''; } } // sun/moon choice made on the home page, if any
+/* Light or dark is one choice for the whole site, saved on this device. The latest choice wins, whether it was made here,
+   in another game, or with the sun/moon button on the home page. siteTheme() reads it; siteTheme(choice) saves it. */
+function siteTheme(pick){ try{ if(pick) localStorage.setItem('shmojo-theme', pick==='light'||pick==='dark' ? pick : 'auto'); const t = localStorage.getItem('shmojo-theme'); return t==='light'||t==='dark'||t==='auto' ? t : ''; }catch(e){ return ''; } }
 function applySettings(){
  const r = document.documentElement;
- const theme = S.set.theme==="system" ? siteTheme() : S.set.theme;
+ const site = siteTheme(); if(site) S.set.theme = site==="auto" ? "system" : site;
+ const theme = S.set.theme==="system" ? "" : S.set.theme;
  if(!theme){ if(r.dataset.mine){ hostTheme?r.setAttribute("data-theme",hostTheme):r.removeAttribute("data-theme"); delete r.dataset.mine; } }
  else { r.setAttribute("data-theme",theme); r.dataset.mine = 1; }
  r.dataset.size = S.set.size;
@@ -1492,7 +1495,7 @@ function badges(){ pop("Badges",`<ul class="badges">${badgesNow().map(b=>`<li cl
 function settings(){
  const o = (id,label,opts)=>`<label for="${id}">${label}<select id="${id}" data-set="${id.slice(2)}">${opts.map(([v,t])=>`<option value="${v}" ${S.set[id.slice(2)]===v?"selected":""}>${t}</option>`).join("")}</select></label>`;
  const c = (id,label)=>`<label for="${id}">${label}<input type="checkbox" id="${id}" data-set="${id.slice(2)}" ${S.set[id.slice(2)]?"checked":""}></label>`;
- pop("Settings",`<div>${o("s-theme","Light or dark",[["system","Auto"],["light","Light"],["dark","Dark"]])}${o("s-size","Text size",[["normal","Regular"],["large","Large"],["xl","Extra large"]])}${c("s-sound","Sound effects")}${c("s-still","Turn off animation")}${c("s-unlock","Open every case now")}</div>
+ pop("Settings",`<div>${window.shmojoLook ? `<label for="s-look">Look<select id="s-look" data-look-pick>${shmojoLook.list.map(l=>`<option value="${l.name}" ${l.name===shmojoLook.name?"selected":""}>${l.label}</option>`).join("")}</select></label>` : ""}${o("s-theme","Light or dark",[["system","Auto"],["light","Light"],["dark","Dark"]])}${o("s-size","Text size",[["normal","Regular"],["large","Large"],["xl","Extra large"]])}${c("s-sound","Sound effects")}${c("s-still","Turn off animation")}${c("s-unlock","Open every case now")}</div>
  <div><h3>Resume code</h3><span class="code">${makeCode()}</span></div>
  <details><summary>For grown-ups</summary><p>Ten cases build from one-noun subjects to gerunds, inverted sentences, and dependent clauses. The bank holds ${BANK.flat().length} sentences, and replays show the least-seen ones first.</p><p>Nothing is collected or sent. Progress and settings stay in this browser. The resume code holds only stars and the best speed score.</p><p>Names of real people and characters appear only in made-up practice sentences. They have no connection to this game.</p><p>Fonts: Alfa Slab One and Atkinson Hyperlegible, SIL Open Font License 1.1.</p></details>
  <details><summary>Start over</summary><p>This erases stars and badges on this device. Write down your code first if you want them back.</p><p><button class="btn" data-a="wipe">Erase my progress</button></p></details>`);
@@ -1533,7 +1536,7 @@ document.addEventListener("click",e=>{
 });
 dlg.addEventListener("click",e=>{ if(e.target===dlg) dlg.close(); });
 dlg.addEventListener("close",()=>{ if(view.s==="home") home(); });
-document.addEventListener("change",e=>{ const k = e.target.dataset.set; if(!k) return; S.set[k] = e.target.type==="checkbox"?e.target.checked:e.target.value; save(); applySettings(); });
+document.addEventListener("change",e=>{ const k = e.target.dataset.set; if(!k) return; S.set[k] = e.target.type==="checkbox"?e.target.checked:e.target.value; if(k==="theme") siteTheme(e.target.value); save(); applySettings(); });
 document.addEventListener("submit",e=>{
  e.preventDefault(); const v = $("#code").value, d = readCode(v);
  if(!d){ $("#cmsg").textContent = v.trim()?"That code doesn’t match. Check each letter and number. Your progress is safe.":"Type your code first."; return; }
@@ -1544,4 +1547,5 @@ document.addEventListener("submit",e=>{
 shBar.setup({risk:()=>view.s==="play"?!!(view.log.length||view.miss||view.over||view.card||view.cardOver):!!(view.s==="speed"&&view.tried),
  home:()=>home(true),guide,badges,settings});
 applySettings(); home();
+['pageshow','storage'].forEach(n => window.addEventListener(n, () => applySettings())); /* pick up a light or dark choice made on another page */
 }</script></body></html>

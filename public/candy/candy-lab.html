@@ -705,10 +705,13 @@ function say(msg, mood){
   box.className = "gran " + (mood||"");
   s.innerHTML = `<b>Gran</b>${msg}`;
 }
-function siteTheme(){ try{ const t = localStorage.getItem('shmojo-theme'); return t==='light'||t==='dark' ? t : ''; }catch(e){ return ''; } } // sun/moon choice made on the home page, if any
+/* Light or dark is one choice for the whole site, saved on this device. The latest choice wins, whether it was made here,
+   in another game, or with the sun/moon button on the home page. siteTheme() reads it; siteTheme(choice) saves it. */
+function siteTheme(pick){ try{ if(pick) localStorage.setItem('shmojo-theme', pick==='light'||pick==='dark' ? pick : 'auto'); const t = localStorage.getItem('shmojo-theme'); return t==='light'||t==='dark'||t==='auto' ? t : ''; }catch(e){ return ''; } }
 function applySettings(){
   const r = document.documentElement, st = state.settings;
-  const theme = st.theme==="light"||st.theme==="dark" ? st.theme : siteTheme();
+  const site = siteTheme(); if(site) st.theme = site==="auto" ? "system" : site;
+  const theme = st.theme==="light"||st.theme==="dark" ? st.theme : "";
   if(theme) r.dataset.theme = theme; else delete r.dataset.theme;
   if(st.size==="large") r.dataset.size="large"; else delete r.dataset.size;
   unit = st.unit==="C" ? "C" : "F";
@@ -1476,6 +1479,7 @@ function renderSettings(){
     <section class="card">
       <h2>Display</h2>
       <fieldset><legend>Temperature</legend><div class="radio">${radio("unit","F","Fahrenheit (°F)")}${radio("unit","C","Celsius (°C)")}</div></fieldset>
+      ${window.shmojoLook ? `<fieldset><legend>Look</legend><div class="radio">${shmojoLook.list.map(l => `<label><input type="radio" name="look" value="${l.name}" ${l.name===shmojoLook.name?"checked":""}> ${l.label}</label>`).join("")}</div></fieldset>` : ""}
       <fieldset><legend>Colour theme</legend><div class="radio">${radio("theme","system","Auto")}${radio("theme","light","Light")}${radio("theme","dark","Dark")}</div></fieldset>
       <fieldset style="margin-bottom:0"><legend>Text size</legend><div class="radio">${radio("size","normal","Normal")}${radio("size","large","Larger")}</div></fieldset>
     </section>
@@ -1499,7 +1503,7 @@ function renderSettings(){
       <div class="actions" style="margin-top:8px" id="resetwrap"><button type="button" class="btn" id="reset">Reset the shop</button></div>
     </section>
     </div>`; }, offPage);
-  $$('input[type=radio]').forEach(r=>r.onchange = ()=>{ const was = unit; state.settings[r.name]=r.value; save(); applySettings(); if(unit!==was) swapUnits(was); });
+  $$('input[name="theme"],input[name="size"],input[name="unit"]').forEach(r=>r.onchange = ()=>{ const was = unit; state.settings[r.name]=r.value; if(r.name==="theme") siteTheme(r.value); save(); applySettings(); if(unit!==was) swapUnits(was); });
   const msg = t => { const m=$("#codemsg"); m.innerHTML=""; setTimeout(()=>m.innerHTML=t,60); };
   $("#copy").onclick = ()=>{
     const ta = $("#mycode"), fb = ()=>{ ta.focus(); ta.select(); msg("<p>The code is selected. Copy it with your device's Copy command.</p>"); };
@@ -1552,6 +1556,7 @@ shBar.setup({risk:()=>!!(K && K.pi>=0 && (K.pi>0 || K.touched)), home:()=>go("ho
  *  BOOT                                                                *
  * ================================================================== */
 applySettings();
+['pageshow','storage'].forEach(n => window.addEventListener(n, () => applySettings())); /* pick up a light or dark choice made on another page */
 function boot(data){ const v = data && data.view; go(v==="decor" ? v : "home"); if(["book","badges","settings"].includes(v)) go(v); }
 try{ window.claude?.hot?.snapshot?.(()=>({view: curView==="order" ? "home" : curView})); }catch(e){}
 const hot = window.claude && window.claude.hot;

@@ -1309,10 +1309,13 @@ function cheese(size=56){
     <path d="M28 54h6l-1.500 3 2.500 7h-8l2.500-7z" fill="#a8231b"/></svg>`;
 }
 
-function siteTheme(){ try{ const t = localStorage.getItem('shmojo-theme'); return t==='light'||t==='dark' ? t : ''; }catch(e){ return ''; } } // sun/moon choice made on the home page, if any
+/* Light or dark is one choice for the whole site, saved on this device. The latest choice wins, whether it was made here,
+   in another game, or with the sun/moon button on the home page. siteTheme() reads it; siteTheme(choice) saves it. */
+function siteTheme(pick){ try{ if(pick) localStorage.setItem('shmojo-theme', pick==='light'||pick==='dark' ? pick : 'auto'); const t = localStorage.getItem('shmojo-theme'); return t==='light'||t==='dark'||t==='auto' ? t : ''; }catch(e){ return ''; } }
 function applySettings(){
   const r = document.documentElement, st = state.settings;
-  const theme = st.theme==="light"||st.theme==="dark" ? st.theme : siteTheme();
+  const site = siteTheme(); if(site) st.theme = site==="auto" ? "system" : site;
+  const theme = st.theme==="light"||st.theme==="dark" ? st.theme : "";
   if(theme) r.dataset.theme = theme; else delete r.dataset.theme;
   if(st.size==="large") r.dataset.size="large"; else delete r.dataset.size;
   if(!st.anim) r.dataset.anim="off"; else delete r.dataset.anim;
@@ -1814,6 +1817,7 @@ function renderSettings(){
     <div class="stack">
     <section class="card">
       <h2>Display and sound</h2>
+      ${window.shmojoLook ? `<fieldset><legend>Look</legend><div class="radio">${shmojoLook.list.map(l => `<label><input type="radio" name="look" value="${l.name}" ${l.name===shmojoLook.name?"checked":""}> ${l.label}</label>`).join("")}</div></fieldset>` : ""}
       <fieldset><legend>Color theme</legend><div class="radio">${radio("theme","system","Auto")}${radio("theme","light","Light")}${radio("theme","dark","Dark")}</div></fieldset>
       <fieldset><legend>Text size</legend><div class="radio">${radio("size","normal","Normal")}${radio("size","large","Larger")}</div></fieldset>
       <fieldset><legend>Sound and motion</legend><div class="radio">${check("sound",st.sound,"Sound effects")}${check("anim",st.anim,"Animations")}</div></fieldset>
@@ -1835,7 +1839,7 @@ function renderSettings(){
     </section>
     <p class="muted" style="font-size:.88rem">Word Jobs, version 2</p>
     </div>`; }, offPage);
-  $$('input[name="theme"],input[name="size"]').forEach(r=>r.onchange = ()=>{ state.settings[r.name]=r.value; save(); applySettings(); });
+  $$('input[name="theme"],input[name="size"]').forEach(r=>r.onchange = ()=>{ state.settings[r.name]=r.value; if(r.name==="theme") siteTheme(r.value); save(); applySettings(); });
   $("#unlock").onchange = e=>{ state.settings.unlockAll = e.target.checked; save(); };
   $("#sound").onchange = e=>{ state.settings.sound = e.target.checked; save(); sfx("yes"); };
   $("#anim").onchange = e=>{ state.settings.anim = e.target.checked; save(); applySettings(); };
@@ -1881,6 +1885,7 @@ window.addEventListener("hashchange", ()=>{
 function atRisk(){ return !!(S && S.playing && (S.qi>0 || S.attempts>0 || S.answered)); }
 shBar.setup({risk:atRisk, home:()=>{ S = null; goHome(); }, guide:()=>openJob(S ? S.lesson : LESSONS[LESSONS.length-1]), badges:renderBadges, settings:renderSettings});
 applySettings();
+['pageshow','storage'].forEach(n => window.addEventListener(n, () => applySettings())); /* pick up a light or dark choice made on another page */
 route();
 </script>
 </body>

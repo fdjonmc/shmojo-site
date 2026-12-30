@@ -381,7 +381,8 @@ html{scroll-padding-top:calc(var(--sh-h,0px) + 8px)}
 </div></dialog>
 
 <dialog id="dlgSettings" aria-labelledby="settingsTitle"><div class="dh"><h2 id="settingsTitle">Settings</h2><button class="btn x" type="button" data-close aria-label="Close settings">✕</button></div><div class="db">
-  <div class="set" role="group" aria-labelledby="setLook"><h3 id="setLook">Day or night</h3><div class="row"><button class="btn" type="button" data-set="theme" data-v="auto">Auto</button><button class="btn" type="button" data-set="theme" data-v="light">Day</button><button class="btn" type="button" data-set="theme" data-v="dark">Night</button></div></div>
+  <div class="set" role="group" aria-labelledby="setLook" data-look-row hidden><h3 id="setLook">Look</h3><div class="row" id="lookRow"></div></div>
+  <div class="set" role="group" aria-labelledby="setDay"><h3 id="setDay">Day or night</h3><div class="row"><button class="btn" type="button" data-set="theme" data-v="auto">Auto</button><button class="btn" type="button" data-set="theme" data-v="light">Day</button><button class="btn" type="button" data-set="theme" data-v="dark">Night</button></div></div>
   <div class="set" role="group" aria-labelledby="setSize"><h3 id="setSize">Text size</h3><div class="row"><button class="btn" type="button" data-set="size" data-v="m">Regular</button><button class="btn" type="button" data-set="size" data-v="l">Large</button><button class="btn" type="button" data-set="size" data-v="xl">Extra large</button></div></div>
   <div class="set">
     <label class="chk"><input type="checkbox" id="optMotion"><span>Moving pictures<small>The car drives, signs drop in, and cards slide. Turn this off to keep things still.</small></span></label>
@@ -913,10 +914,13 @@ function confetti(){
   document.body.appendChild(box); setTimeout(() => box.remove(), 4200);
 }
 function markup(text){ return esc(text).replace(/([.,])(?=\s|$)/g, (m, c) => '<span class="pm ' + (c === '.' ? 'p' : 'c') + '">' + c + '</span>'); }
-function siteTheme(){ try{ const t = localStorage.getItem('shmojo-theme'); return t==='light'||t==='dark' ? t : ''; }catch(e){ return ''; } } // sun/moon choice made on the home page, if any
+/* Light or dark is one choice for the whole site, saved on this device. The latest choice wins, whether it was made here,
+   in another game, or with the sun/moon button on the home page. siteTheme() reads it; siteTheme(choice) saves it. */
+function siteTheme(pick){ try{ if(pick) localStorage.setItem('shmojo-theme', pick==='light'||pick==='dark' ? pick : 'auto'); const t = localStorage.getItem('shmojo-theme'); return t==='light'||t==='dark'||t==='auto' ? t : ''; }catch(e){ return ''; } }
 function applyLook(){
   const h = document.documentElement, s = P.settings;
-  const theme = s.theme === 'light' || s.theme === 'dark' ? s.theme : siteTheme();
+  const site = siteTheme(); if (site) s.theme = site;
+  const theme = s.theme === 'light' || s.theme === 'dark' ? s.theme : '';
   if (theme) h.setAttribute('data-theme', theme); else h.removeAttribute('data-theme');
   h.setAttribute('data-size', s.size || 'm');
   h.classList.toggle('calm', calm());
@@ -1470,7 +1474,7 @@ shBar.setup({
   home: () => show('scr-home'), guide: () => setPeek(peek.hidden), badges: openBadges,
   settings: () => { syncSettings(); openDlg($('#dlgSettings')); }
 });
-$$('[data-set]').forEach(b => b.addEventListener('click', () => { P.settings[b.dataset.set] = b.dataset.v; save(); applyLook(); syncSettings(); renderHome(); }));
+$$('[data-set]').forEach(b => b.addEventListener('click', () => { P.settings[b.dataset.set] = b.dataset.v; if (b.dataset.set === 'theme') siteTheme(b.dataset.v); save(); applyLook(); syncSettings(); renderHome(); }));
 $('#optSound').addEventListener('change', e => { P.settings.sound = e.target.checked; save(); if (e.target.checked) tone(SND.comma); });
 $('#optAssist').addEventListener('change', e => { P.settings.assist = e.target.checked; save(); });
 $('#optMotion').addEventListener('change', e => { P.settings.motion = e.target.checked; save(); applyLook(); });
@@ -1483,7 +1487,9 @@ $('#resetAll').addEventListener('click', () => {
 /* ---------- start ---------- */
 let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (mode === 'home') renderHome(); else mirror(); }, 120); });
 if (window.matchMedia) { const mq = matchMedia('(prefers-reduced-motion: reduce)'); if (mq.addEventListener) mq.addEventListener('change', applyLook); }
+if (window.shmojoLook) $('#lookRow').innerHTML = shmojoLook.list.map(l => `<button class="btn" type="button" data-look-pick="${l.name}">${l.label}</button>`).join('');
 load(); applyLook(); paintSigns(document); renderHome();
+['pageshow','storage'].forEach(n => window.addEventListener(n, () => applyLook())); /* pick up a light or dark choice made on another page */
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (mode === 'home') renderHome(); });
 })();
 </script>

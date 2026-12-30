@@ -151,6 +151,11 @@ function landscape(svg){
 const shaded0=(g,e)=>{const v=g.getAttribute('fill'),b=/circle|ellipse/.test(e.tagName),st=[[0,hex(mix(rgb(v),[255,255,255],.3))],[1,v]];return b?rg(st):lg(st)};
 
 /* ---- recognize and paint ---- */
+/* The first version of every painted picture is kept, so that switching looks, or going back to cute, starts from the original. */
+const OUTER=['viewBox','preserveAspectRatio','stroke','style'],ids=new Map(),firsts={},seen=new WeakMap(),coat=()=>look+dark;
+function unpaint(svg){
+ const o=done.get(svg)||firsts[svg.getAttribute('data-lk')];if(!o)return;
+ svg.innerHTML=o.html;OUTER.forEach((n,i)=>o.at[i]===null?svg.removeAttribute(n):svg.setAttribute(n,o.at[i]));svg.removeAttribute('data-lk');done.delete(svg)}
 function kindOf(svg){
  for(const k in REDRAWN)if(svg.matches(REDRAWN[k][0]))return k;
  const a=svg.closest('a[href]');
@@ -162,11 +167,15 @@ function paint(svg){
  let o=done.get(svg);
  if(!o){
   if(svg.hasAttribute('data-lk-keep')||svg.closest('.sign,.shbar,.sh-dlg,[data-lk=defs]'))return;
+  o=firsts[svg.getAttribute('data-lk')];if(o)done.set(svg,o)}                 /* a copy of a painted picture */
+ if(!o){
   const kind=kindOf(svg);
-  if(!kind&&svg.hasAttribute('data-lk'))return;                               /* a copy of a painted picture */
   if(!kind&&!/(fill|stroke)="#/.test(svg.innerHTML))return;                   /* an icon in the text color */
   if(!kind&&svg.innerHTML.indexOf('#C92A2A')>=0)return;                       /* a road sign */
-  o={kind,html:svg.innerHTML,box:svg.getAttribute('viewBox')||''};done.set(svg,o);svg.setAttribute('data-lk',kind||'shaded')}
+  const at=OUTER.map(n=>svg.getAttribute(n)),key=JSON.stringify([kind,at,svg.innerHTML]);
+  let id=ids.get(key);if(!id){id=String(ids.size+1);ids.set(key,id);firsts[id]={kind,at,html:svg.innerHTML,box:at[0]||''}}
+  o=firsts[id];done.set(svg,o);svg.setAttribute('data-lk',id)}
+ seen.set(svg,coat());
  const[k,v]=o.kind.split(':');
  if(k==='tile'){
   const sc=(SCENES[look]||{})[v],pad=sc?(look==='modern'?40:24):0;
@@ -200,16 +209,21 @@ function all(){
  if(root.dataset.game==='verbs-on-tour')backdrop('--lk-stage',stage);
  flush();defs.lastChild.innerHTML=look==='modern'?tint():'';mo.takeRecords()}
 const stale=r=>{const s=r.type==='childList'&&r.target.closest&&r.target.closest('svg');if(s&&s!==defs){if(done.delete(s))s.removeAttribute('data-lk');return s}};
+const painted=()=>!!PAL[root.dataset.look]; /* a look without a palette above keeps the cute pictures */
+function restore(){mo.takeRecords().forEach(stale);each(unpaint);root.style.removeProperty('--lk-stage');mo.takeRecords()}
+const update=()=>painted()?all():restore();
 const mo=new MutationObserver(list=>{
  let modeChanged=false,add=open;open=[];
  list.forEach(r=>{if(r.type==='attributes')modeChanged=true;else{const s=stale(r);if(s)add.push(s);r.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.localName==='svg')add.push(n);if(n.querySelectorAll)n.querySelectorAll('svg').forEach(x=>add.push(x))}})}});
- if(modeChanged)return all();
+ if(modeChanged)return update();
+ if(!painted()){add.forEach(unpaint);mo.takeRecords();return}
  add=add.filter(s=>{ /* while the page is still arriving, wait for a picture's last shape */
   if(document.readyState!=='loading')return true;
   let n=s;while(n&&!n.nextSibling)n=n.parentNode;if(n)return true;open.push(s);return false});
- if(add.length){add.forEach(s=>{if(s.isConnected&&!done.has(s))paint(s)});flush();mo.takeRecords()}
+ if(add.length){add.forEach(s=>{if(s.isConnected&&!(done.has(s)&&seen.get(s)===coat()))paint(s)});flush();mo.takeRecords()}
 });
 mo.observe(document,{childList:true,subtree:true,attributes:true,attributeFilter:['data-mode']});
-start(root.dataset.look,root.dataset.mode==='dark'?1:0);
-document.addEventListener('DOMContentLoaded',all);
+if(painted())start(root.dataset.look,root.dataset.mode==='dark'?1:0);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',update);else update();
+window.shmojoArt=update; /* look.js calls this when the look changes */
 })();

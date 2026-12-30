@@ -587,6 +587,7 @@ html{scroll-padding-top:calc(var(--sh-h,0px) + 8px)}
     <div class="setting"><input type="checkbox" id="optSound"><label for="optSound">Sound effects<span class="hint">Little beeps and boops when you pick, place, and check words.</span></label></div>
     <div class="setting"><input type="checkbox" id="optLabels"><label for="optLabels">Show spot labels<span class="hint">Empty diagram spots show their job (like “subject”). The Boss Level always hides them.</span></label></div>
     <div class="setting"><input type="checkbox" id="optAnim"><label for="optAnim">Animations<span class="hint" id="animHint">Confetti, wiggles, and bounces.</span></label></div>
+    <div class="setting pickone" data-look-row hidden><label for="optLook">Look</label><select id="optLook" data-look-pick></select></div>
     <div class="setting pickone"><label for="optTheme">Colors</label><select id="optTheme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
     <div class="setting pickone"><label for="optSize">Text size</label><select id="optSize"><option value="m">Regular</option><option value="l">Large</option><option value="xl">Extra large</option></select></div>
     <h3 style="margin-top:18px">Your resume code</h3>
@@ -1376,10 +1377,13 @@ function markSeen(ids){
 
 /* ---------- look and feel settings ---------- */
 const darkQuery = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
-function siteTheme(){ try{ const t = localStorage.getItem('shmojo-theme'); return t==='light'||t==='dark' ? t : ''; }catch(e){ return ''; } } // sun/moon choice made on the home page, if any
+/* Light or dark is one choice for the whole site, saved on this device. The latest choice wins, whether it was made here,
+   in another game, or with the sun/moon button on the home page. siteTheme() reads it; siteTheme(choice) saves it. */
+function siteTheme(pick){ try{ if(pick) localStorage.setItem('shmojo-theme', pick==='light'||pick==='dark' ? pick : 'auto'); const t = localStorage.getItem('shmojo-theme'); return t==='light'||t==='dark'||t==='auto' ? t : ''; }catch(e){ return ''; } }
 function applySettings(){
   const st = P.settings, el = document.documentElement;
-  const theme = st.theme === 'dark' || st.theme === 'light' ? st.theme : siteTheme();
+  const site = siteTheme(); if (site) st.theme = site;
+  const theme = st.theme;
   const dark = theme === 'dark' || (theme !== 'light' && !!(darkQuery && darkQuery.matches));
   el.setAttribute('data-theme', dark ? 'dark' : 'light');
   el.setAttribute('data-size', st.size);
@@ -2292,7 +2296,7 @@ function openSettings(){
   openDlg($('#dlgSettings'));
 }
 $('#optAnim').addEventListener('change', e => { P.settings.anim = e.target.checked; save(); applySettings(); });
-$('#optTheme').addEventListener('change', e => { P.settings.theme = e.target.value; save(); applySettings(); });
+$('#optTheme').addEventListener('change', e => { P.settings.theme = e.target.value; siteTheme(e.target.value); save(); applySettings(); });
 $('#optSize').addEventListener('change', e => { P.settings.size = e.target.value; save(); applySettings(); updateScrollHint(); });
 $('#optSound').addEventListener('change', e => { P.settings.sound = e.target.checked; save(); if (e.target.checked) tone(SND.tick); });
 $('#optLabels').addEventListener('change', e => {
@@ -2315,6 +2319,7 @@ function lessonAtRisk(){
 }
 shBar.setup({ risk: lessonAtRisk, home: () => { renderHome(); show('scr-home'); }, guide: () => setPeek(peek.hidden), badges: openBadges, settings: openSettings });
 load(); applySettings(); renderHome();
+['pageshow','storage'].forEach(n => window.addEventListener(n, () => applySettings())); /* pick up a light or dark choice made on another page */
 })();
 </script>
 </body>

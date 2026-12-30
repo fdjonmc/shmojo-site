@@ -721,10 +721,13 @@ function speak(text){
 function stopSpeaking(){ if(canSpeak){ try{ speechSynthesis.cancel(); }catch(e){} } }
 const speakBtn = () => canSpeak ? `<button type="button" class="btn small speak" data-speak>🔊<span>Read aloud</span></button>` : "";
 
-function siteTheme(){ try{ const t = localStorage.getItem('shmojo-theme'); return t==='light'||t==='dark' ? t : ''; }catch(e){ return ''; } } // sun/moon choice made on the home page, if any
+/* Light or dark is one choice for the whole site, saved on this device. The latest choice wins, whether it was made here,
+   in another game, or with the sun/moon button on the home page. siteTheme() reads it; siteTheme(choice) saves it. */
+function siteTheme(pick){ try{ if(pick) localStorage.setItem('shmojo-theme', pick==='light'||pick==='dark' ? pick : 'auto'); const t = localStorage.getItem('shmojo-theme'); return t==='light'||t==='dark'||t==='auto' ? t : ''; }catch(e){ return ''; } }
 function applySettings(){
   const r = document.documentElement, st = state.settings;
-  const theme = st.theme==="light"||st.theme==="dark" ? st.theme : siteTheme();
+  const site = siteTheme(); if(site) st.theme = site==="auto" ? "system" : site;
+  const theme = st.theme==="light"||st.theme==="dark" ? st.theme : "";
   if(theme) r.dataset.theme = theme; else delete r.dataset.theme;
   if(st.size==="large") r.dataset.size="large"; else delete r.dataset.size;
 }
@@ -1028,6 +1031,7 @@ function renderSettings(){
     <div class="stack">
     <section class="card">
       <h2>Display</h2>
+      ${window.shmojoLook ? `<fieldset><legend>Look</legend><div class="radio">${shmojoLook.list.map(l => `<label><input type="radio" name="look" value="${l.name}" ${l.name===shmojoLook.name?"checked":""}> ${l.label}</label>`).join("")}</div></fieldset>` : ""}
       <fieldset><legend>Colour theme</legend><div class="radio">${radio("theme","system","Auto")}${radio("theme","light","Light")}${radio("theme","dark","Dark")}</div></fieldset>
       <fieldset><legend>Text size</legend><div class="radio">${radio("size","normal","Normal")}${radio("size","large","Larger")}</div></fieldset>
       <label class="check"><input type="checkbox" id="unlock" ${st.unlockAll?"checked":""}> Open all lessons (skip the lesson order)</label>
@@ -1056,7 +1060,7 @@ function renderSettings(){
     </section>
     </div>`; }, offPage);
 
-  $$('input[name="theme"],input[name="size"]').forEach(r=>r.onchange = ()=>{ state.settings[r.name]=r.value; save(); applySettings(); });
+  $$('input[name="theme"],input[name="size"]').forEach(r=>r.onchange = ()=>{ state.settings[r.name]=r.value; if(r.name==="theme") siteTheme(r.value); save(); applySettings(); });
   $("#unlock").onchange = e=>{ state.settings.unlockAll = e.target.checked; save(); };
   const msg = t => { const m=$("#codemsg"); m.textContent=""; setTimeout(()=>m.innerHTML=t,60); };
   $("#copy").onclick = async ()=>{
@@ -1118,6 +1122,7 @@ window.addEventListener("hashchange", ()=>{
 function atRisk(){ return !!(S && S.playing && (S.qi>0 || S.attempts>0 || S.answered)); }
 shBar.setup({risk:atRisk, home:()=>{ S = null; goHome(); }, badges:renderBadges, settings:renderSettings});
 applySettings();
+['pageshow','storage'].forEach(n => window.addEventListener(n, () => applySettings())); /* pick up a light or dark choice made on another page */
 route();
 </script>
 </body>

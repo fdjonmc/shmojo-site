@@ -1,6 +1,6 @@
 /* How the Glass and Modern looks change the pages. The cute look is built into each page, and nothing here touches it.
 
-   look.js puts these on <html>:   data-look = glass or modern   data-mode = light or dark   data-skin = present for both
+   look.js puts these on <html>:   data-look = the look in use, such as glass or modern   data-mode = light or dark   data-skin = present for every look but cute
    Each page adds:                 data-game = the file's name (home, verbs-on-tour, ...)
 
    1. Fonts   2. The paint box of each look   3. Handing the paint to every page   4. Parts all games share
