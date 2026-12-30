@@ -1,0 +1,293 @@
+/* How the Glass and Modern looks change the pages. The cute look is built into each page, and nothing here touches it.
+
+   look.js puts these on <html>:   data-look = glass or modern   data-mode = light or dark   data-skin = present for both
+   Each page adds:                 data-game = the file's name (home, verbs-on-tour, ...)
+
+   1. Fonts   2. The paint box of each look   3. Handing the paint to every page   4. Parts all games share
+   5. The header   6. The home page   7. One game at a time
+   Teaching colors (stop, pause, go, parts of speech, right, wrong) keep their meaning in every look. */
+
+/* ===== 1. Fonts (kept in this folder, never fetched from another site) ===== */
+@font-face{font-family:"Lk Inter";src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Lk Jakarta";src:url(jakarta.woff2) format("woff2");font-weight:200 800;font-display:swap}
+
+/* ===== 2. The paint box of each look =====
+   k-pri / k-on      the main color for text and small parts, and what is written on it
+   k-key...          the main button and anything selected: fill, text, shadow
+   k-tile...         raised tiles: fill and shadow       k-edge   lines that must be seen, such as a text box */
+html[data-look=glass]{color-scheme:light;
+  --k-bg:#fff;--k-ink:#17181c;--k-mut:#5d6069;--k-card:#fff;--k-soft:#f3f4f7;--k-hair:#20243a24;--k-edge:#7c808b;
+  --k-pri:#17181c;--k-on:#fff;--k-acc:#c8360f;--k-dot:#f4502a;--k-seg:#d9dbe2;--k-focus:#2563dd;--k-star:#a85f00;
+  --k-key:#101114;--k-keyink:#fff;--k-keysh:inset 0 0 0 1px #ffffff2b,inset 0 11px 14px -10px #ffffff8c,inset 0 -11px 14px -10px #ffffff70,0 0 0 1.5px #000,0 8px 18px -10px #000000a0;
+  --k-tile:linear-gradient(180deg,#fff,#fdfdfe);--k-tilesh:inset 0 0 0 1.5px #fff,inset 0 -10px 16px -10px #20243a24,inset 0 0 10px #20243a0a,0 0 0 1px #20243a1f,0 2px 5px #20243a12;
+  --k-ok:#14693a;--k-okbg:#e4f6ea;--k-no:#ad2318;--k-nobg:#fdeae7;--k-warn:#8a5200;--k-warnbg:#fff3d9;
+  --k-font:"Lk Inter",Inter,-apple-system,"SF Pro Text",system-ui,sans-serif;--k-track:-.012em;--k-headtrack:-.035em;
+  --lk-r-s:12px;--lk-r-m:18px;--lk-r-l:26px;--lk-r-pill:999px;--lk-bar:#fff;--lk-confetti:#f4502a,#ffc83f,#2563dd,#2fa552,#17181c}
+html[data-look=glass][data-mode=dark]{color-scheme:dark;
+  --k-bg:#000;--k-ink:#fff;--k-mut:#b4b7c0;--k-card:#17181c;--k-soft:#24262c;--k-hair:#ffffff2e;--k-edge:#8d919d;
+  --k-pri:#fff;--k-on:#101114;--k-acc:#ff8a68;--k-dot:#ff6a43;--k-seg:#ffffff3d;--k-focus:#8ab8ff;--k-star:#ffc83f;
+  --k-key:linear-gradient(180deg,#fff,#eef0f4);--k-keyink:#101114;--k-keysh:inset 0 0 0 1.5px #fff,inset 0 -10px 14px -10px #20243a59,0 0 0 1px #fff,0 0 22px -6px #ffffff70;
+  --k-tile:#17181c;--k-tilesh:inset 0 0 0 1px #ffffff1c,inset 0 10px 16px -12px #ffffff66,inset 0 -10px 16px -12px #ffffff3d,0 0 0 1px #000,0 10px 22px -12px #000;
+  --k-ok:#84e3a5;--k-okbg:#12331f;--k-no:#ffa398;--k-nobg:#451a16;--k-warn:#ffcf7a;--k-warnbg:#382810;
+  --lk-bar:#000;--lk-confetti:#ff6a43,#ffc83f,#7ab4ff,#7ce0a0,#fff}
+html[data-look=modern]{color-scheme:light;
+  --k-bg:#e9ecf4;--k-ink:#12151d;--k-mut:#525969;--k-card:#fff;--k-soft:#e9edf8;--k-hair:#1b2a661f;--k-edge:#77809a;
+  --k-pri:#2347e4;--k-on:#fff;--k-acc:#2347e4;--k-dot:#2950ee;--k-seg:#c9d1e6;--k-focus:#12151d;--k-star:#2950ee;
+  --k-key:linear-gradient(180deg,#3c63f6,#2347e4);--k-keyink:#fff;--k-keysh:inset 0 1px 0 #ffffff59,0 8px 18px -8px #2347e4;
+  --k-tile:#fff;--k-tilesh:inset 0 0 0 1px #1b2a6624,0 1px 2px #1b2a6612,0 10px 28px -14px #1b2a6640;
+  --k-ok:#14693a;--k-okbg:#e0f5e7;--k-no:#ad2318;--k-nobg:#fde8e5;--k-warn:#6b5600;--k-warnbg:#fdf6b0;
+  --k-font:"Lk Jakarta","Plus Jakarta Sans","Avenir Next",system-ui,sans-serif;--k-track:-.01em;--k-headtrack:-.03em;--k-gap:.05em;
+  --lk-r-s:12px;--lk-r-m:18px;--lk-r-l:26px;--lk-r-pill:999px;--lk-bar:#e9ecf4;--lk-confetti:#2950ee,#8eacff,#f5e25e,#1b2d80,#fff}
+html[data-look=modern][data-mode=dark]{color-scheme:dark;
+  --k-bg:#05070c;--k-ink:#f4f6fc;--k-mut:#a3abbd;--k-card:#12151d;--k-soft:#222736;--k-hair:#ffffff24;--k-edge:#7f8aa8;
+  --k-pri:#9db9ff;--k-on:#0a1030;--k-acc:#9db9ff;--k-dot:#5f86ff;--k-seg:#2b3246;--k-focus:#f7e873;--k-star:#f7e873;
+  --k-tile:#12151d;--k-tilesh:inset 0 0 0 1px #ffffff14,0 14px 30px -16px #000;
+  --k-ok:#84e3a5;--k-okbg:#12331f;--k-no:#ffa398;--k-nobg:#451a16;--k-warn:#f7e873;--k-warnbg:#37330f;
+  --lk-bar:#05070c}
+
+/* ===== 3. Handing the paint to every page. The games were built with different names for the same thing. ===== */
+html[data-skin][data-game]{
+  --lk-font-body:var(--k-font);--lk-font-head:var(--k-font);--lk-press:var(--k-tilesh);--lk-press-down:var(--k-tilesh);--lk-raise:0 24px 60px -12px #0009;
+  --bg:var(--k-bg);--card:var(--k-card);--surface:var(--k-card);--paper:var(--k-card);
+  --surface-2:var(--k-soft);--bg2:var(--k-soft);--soft:var(--k-soft);
+  --ink:var(--k-ink);--text:var(--k-ink);--muted:var(--k-mut);--mut:var(--k-mut);
+  --border:var(--k-hair);--edge:var(--k-hair);--slot:var(--k-edge);--dash:var(--k-edge);--focus:var(--k-focus);
+  --primary:var(--k-pri);--primary-deep:var(--k-pri);--primary-ink:var(--k-on);--primary-text:var(--k-pri);--primary-soft:var(--k-soft);--primary-hover:var(--k-pri);
+  --accent:var(--k-pri);--accent-text:var(--k-on);--accent-ink:var(--k-on);
+  --good:var(--k-ok);--good-soft:var(--k-okbg);--good-bg:var(--k-okbg);--ok:var(--k-ok);--ok-bg:var(--k-okbg);--okbg:var(--k-okbg);--okb:var(--k-okbg);
+  --bad:var(--k-no);--bad-soft:var(--k-nobg);--bad-bg:var(--k-nobg);--no:var(--k-no);--nobg:var(--k-nobg);--nob:var(--k-nobg);
+  --warn:var(--k-warn);--warn-bg:var(--k-warnbg);--star:var(--k-star);--star-line:var(--k-star);--lock:var(--k-mut);
+  --radius:26px;--shadow:var(--k-tilesh);
+  --sb-bg:var(--k-card);--sb-on:var(--k-ink);--sb-name:var(--k-ink);--sb-line:var(--k-hair);--sb-card:var(--k-card);--sb-ink:var(--k-ink);--sb-font:var(--k-font);--sb-body:var(--k-font);--sb-weight:600}
+html[data-skin] body{letter-spacing:var(--k-track);word-spacing:var(--k-gap,0);font-weight:500}
+html[data-skin] body.easy{letter-spacing:.05em}
+html[data-skin] :is(h1,h2,h3){font-family:var(--k-font);font-weight:600;letter-spacing:var(--k-headtrack)}
+html[data-skin] body.easy :is(h1,h2,h3){font-family:inherit;letter-spacing:.02em}
+html[data-skin] :where(b,strong,label,legend,summary,button,small,code,span){font-weight:600}
+html[data-skin] :where(small,.d,.hint,.bh){font-weight:500}
+html[data-skin] :where(span){font-weight:inherit}
+
+/* ===== 4. Parts all games share =====
+   :where() keeps these rules weak on purpose, so a game's own rules for right, wrong, locked and so on still win. */
+/* raised tiles */
+html[data-skin] :where(.card,.panel,.lesson-card,.lesson,.mission,.case,.stats>.stat:not(:has(b)),.stage,.sentence-card,.prompt-card,.wordgrid,.findsentence,.tellsentence,.bigword,.choice-sentence,div.road,.diagram-wrap,.examples>li,.badge,.setting,.homegrid .tile,.scard,.rcard,.decor>li,.res a,.check,.radio label,.choice>span,fieldset,details,.sheet,.optgrid .qword,.word-chip,.gword,.jar,.hz,.gig,.bub,.save,.savecode,.pos,.rule,.flow>li,.legend figure){border-color:transparent}
+html[data-skin] :where(.card,.panel,.lesson-card,.lesson,.mission,.case,.stats>.stat:not(:has(b)),.sentence-card,.prompt-card,.wordgrid,.findsentence,.tellsentence,.bigword,.choice-sentence,div.road,.diagram-wrap,.examples>li,.badge,.setting,.homegrid .tile,.scard,.rcard,.decor>li,.res a,.check,.radio label,.choice>span,fieldset,details,.sheet,.word-chip,.gword,.jar,.hz,.gig,.bub,.how .card){background:var(--k-tile);box-shadow:var(--k-tilesh)}
+html[data-skin] :where(.sheet .details,details details,.card details,.card fieldset,.card .card){box-shadow:none;border-color:var(--k-hair)}
+/* buttons, words and answers */
+html[data-skin] :where(.btn,.opt,.optb,.qword,.chip,.tile,.card-w,.opts button,.scoops button,.tool,.w,.answer-input,.box,.x,.peek-jump>*,.choice>span){background:var(--k-tile);box-shadow:var(--k-tilesh);color:var(--k-ink);border-color:transparent;font-weight:600}
+html[data-skin] :where(.btn,.tool,.x){border-radius:22px}
+html[data-skin] :where(.opt,.optb,.qword,.tile,.card-w,.w,.chip){border-radius:18px}
+html[data-skin] .btn.ghost{border-color:transparent;box-shadow:var(--k-tilesh);color:var(--k-ink)}
+html[data-skin] :where(.btn,.opt,.optb,.qword,.tile,.chip,.jar,.hz,.lesson-card,.lesson,.mission,.case):hover{filter:none}
+@media (hover:hover){html[data-skin] :where(.btn,.opt,.optb,.qword,.tile,.chip,.jar,.hz,.word-chip,.gword,.card-w):not(:disabled,[aria-disabled=true]):hover{box-shadow:var(--k-tilesh),0 0 0 2px var(--k-edge)}}
+/* locked lessons: flat, with only a thin edge */
+html[data-skin] :is(.lesson,.mission,.lesson-card,.case):is(.locked,.is-locked,[aria-disabled=true],:disabled){border-color:transparent;box-shadow:inset 0 0 0 1px var(--k-hair);background:none}
+/* the main button, and anything chosen */
+html[data-skin] :is(.btn.primary,.btn.go,.btn.pri,.pri,button.big:not(.btn,.line),.btn[aria-pressed=true],.qword[aria-pressed=true]:not(.correct,.wrong),.chip[aria-pressed=true]:not(.wrong,.found),.opts button[aria-pressed=true],.peek-jump [aria-pressed=true],.opt[aria-pressed=true],.stage.now,.skip){
+  background:var(--k-key);color:var(--k-keyink);border-color:transparent;box-shadow:var(--k-keysh)}
+html[data-skin] :is(.btn.primary,.btn.go,.pri):hover{background:var(--k-key);filter:brightness(1.06)}
+html[data-skin] :is(.qword,.chip)[aria-pressed=true]{transform:none}
+html[data-skin] .qword[aria-pressed=true]:not(.correct,.wrong)::before{content:"✓";margin-right:6px}
+html[data-skin] .btn:is(:disabled,[aria-disabled=true]){box-shadow:var(--k-tilesh)}
+/* small parts */
+html[data-skin] :where(input[type=text],input:not([type]),textarea,select){border-color:var(--k-edge);background:var(--k-card);color:var(--k-ink);border-radius:16px}
+html[data-skin] :where(input[type=checkbox],input[type=radio]){accent-color:var(--k-dot)}
+html[data-look=glass] :where(input[type=checkbox],input[type=radio]){accent-color:var(--k-pri)}
+html[data-skin] :where(progress){border-color:transparent;background:var(--k-seg)}
+html[data-skin] progress::-webkit-progress-bar{background:transparent}
+html[data-skin] progress::-webkit-progress-value{background:var(--k-dot)}
+html[data-skin] progress::-moz-progress-bar{background:var(--k-dot)}
+html[data-skin] :where(.stars,.starsTxt,.bigstars){color:var(--k-star)}
+html[data-skin] :is(.bigstars,.stars) .off{color:var(--k-seg)}
+html[data-skin] .badge.earned{border-color:var(--k-star);box-shadow:var(--k-tilesh)}
+html[data-skin] :where(dialog){background:var(--k-bg);color:var(--k-ink);border-radius:30px;border-color:transparent}
+html[data-skin] :is(.dlg-head,.dh){background:var(--k-card)}
+html[data-skin] dialog::backdrop{background:#05070cb0}
+html[data-skin] :where(.tip,.huntbox,.resume,.savecard,.codebox){border-color:var(--k-dot)}
+html[data-skin] .toast{letter-spacing:var(--k-track)}
+/* emoji pictures: natural in Glass, one blue in Modern to match its drawings (the filter is in art.js) */
+html[data-look=modern] :where(.em,.be,.trophy,.big-emoji,.buddy,.guide:not(:has(*)),.ti,.face,.jar .e,.hz .e,.decor .e,.ticket .f,.window>span:not(.neon,.shelf),.level-head h2>span,h1>span[aria-hidden]){filter:url(#lk-tint)}
+html[data-skin] :is(.badge.locked .be,.lesson-card.is-locked .em){filter:grayscale(1)}
+
+/* ===== 5. The header ===== */
+html[data-skin] .sh-home img{content:url(mark-dark.svg);border-radius:14px}
+html[data-look=glass][data-mode=dark] .sh-home img{content:url(mark-white.svg)}
+html[data-look=modern][data-mode=dark] .sh-home img{content:url(mark-blue.svg)}
+html[data-skin] .shbar{border-bottom:1px solid var(--k-hair)}
+html[data-skin] .shbar :is(.sh-b,.sh-name,.sh-strip){font-weight:500}
+html[data-skin] .sh-strip{font-weight:500}
+html[data-skin] .shbar .sh-name{font-weight:600;letter-spacing:var(--k-headtrack);font-family:var(--k-font)}
+html[data-skin] .sh-segs i{border:0;background:var(--k-seg)}
+html[data-skin] .sh-segs i.on{background:var(--k-pri)}
+html[data-look=modern] .sh-segs i.on{background:var(--k-dot)}
+html[data-look=modern] .sh-nav .sh-b{background:var(--k-soft);border-radius:22px}
+html[data-look=modern] .sh-tight .sh-nav .sh-b{background:none}
+html[data-look=glass] .shbar{width:auto;margin:8px 8px 0;border:0;border-radius:26px;top:8px;background:#ffffffe0;-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);box-shadow:inset 0 0 0 1.5px #ffffffd9,inset 0 -9px 14px -10px #20243a2e,0 0 0 1px #20243a17,0 8px 22px -10px #20243a4d}
+html[data-look=glass][data-mode=dark] .shbar{background:#101114e0;box-shadow:inset 0 0 0 1px #ffffff2b,inset 0 10px 14px -11px #ffffff73,0 10px 24px -10px #000}
+@media (min-width:600px){html[data-look=glass] .shbar{margin:12px 14px 0;top:12px;border-radius:30px}}
+html[data-skin] .sh-dlg{border:0;border-radius:30px;letter-spacing:var(--k-track)}
+html[data-skin] .sh-dlg .sh-btn{border-color:transparent;border-radius:22px;font-weight:600;background:var(--k-tile);box-shadow:var(--k-tilesh)}
+html[data-skin] .sh-dlg .sh-btn.sh-main{background:var(--k-key);color:var(--k-keyink);box-shadow:var(--k-keysh)}
+
+/* ===== 6. The home page ===== */
+html[data-skin][data-game=home]{--page:var(--k-bg);--logo:var(--k-ink);--tile:var(--k-card);--on:var(--k-pri);--on-ink:var(--k-on);--mix:var(--k-bg);--ring:var(--k-focus);--gap:var(--k-bg);--dim:none;
+  --g:var(--k-bg);--s:var(--k-bg);--m:var(--k-bg);--r:var(--k-bg);--gt:var(--k-ink);--st:var(--k-ink);--mt:var(--k-ink);--rt:var(--k-ink)}
+html[data-look=modern][data-game=home] .logo.light,html[data-look=glass][data-game=home] .logo.light{display:block}
+html[data-skin][data-game=home] .logo.dark{display:none}
+html[data-skin][data-game=home][data-mode=dark] .logo.light{display:none}
+html[data-skin][data-game=home][data-mode=dark] .logo.dark{display:block;content:url(logo-white.svg)}
+[data-skin][data-game=home] h1{font-weight:500;letter-spacing:-.04em}
+[data-skin][data-game=home] :is(.sw,.mode,nav a,.old){background:var(--k-tile);box-shadow:var(--k-tilesh);border-color:transparent;color:var(--k-ink);font-weight:500}
+[data-skin][data-game=home] .sw{border-radius:26px;padding:4px}
+[data-skin][data-game=home] .sw button{border-radius:22px;font-weight:500}
+[data-skin][data-game=home] .sw button[aria-pressed=true]{background:var(--k-key);color:var(--k-keyink);box-shadow:var(--k-keysh)}
+[data-skin][data-game=home] .mode{border-radius:50%}
+[data-skin][data-game=home] nav a{border-radius:24px;min-height:84px}
+[data-skin][data-game=home] nav .ico{width:44px;height:44px}
+[data-skin][data-game=home] :is(.sec,.nw){color:var(--k-ink)}
+[data-skin][data-game=home] main{padding-bottom:8px}
+[data-skin][data-game=home] h2{font-weight:500}
+[data-skin][data-game=home] h2 .ico{display:none}
+[data-skin][data-game=home] :is(h3,.cl){font-weight:500}
+[data-skin][data-game=home] .old{border-radius:22px}
+[data-skin][data-game=home] .big{position:relative;height:100%;overflow:hidden;border-radius:28px;background:var(--k-tile);box-shadow:var(--k-tilesh);color:var(--k-ink);font-weight:600;letter-spacing:-.02em}
+[data-skin][data-game=home] a.big:hover{text-decoration:none}
+[data-skin][data-game=home] .big:hover .t{text-decoration:underline;text-underline-offset:4px}
+[data-skin][data-game=home] .wall li{background:none}
+[data-skin][data-game=home] .wall .big{padding:0}
+[data-skin][data-game=home] .art{border-radius:0}
+[data-skin][data-game=home] .t{padding:0}
+[data-skin][data-game=home] .tag{font-size:.875rem;font-weight:500;letter-spacing:0;color:var(--k-mut)}
+[data-skin][data-game=home] footer{color:var(--k-mut)}
+@media (min-width:600px){[data-skin][data-game=home] nav a{min-height:76px}
+ [data-skin][data-game=home] .sec:not(.g){padding-left:8px;padding-right:8px}
+ [data-skin][data-game=home] .sec:nth-of-type(3n+2){padding-left:var(--side)}
+ [data-skin][data-game=home] .sec:nth-of-type(3n+1){padding-right:var(--side)}}
+/* Modern: name and a short line at the top left, picture under it; blue scenes fill their tile */
+[data-look=modern][data-game=home] .big{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:0;border-radius:26px}
+[data-look=modern][data-game=home] .bigs .big{min-height:190px}
+[data-look=modern][data-game=home] .bigs li:first-child:nth-last-child(odd) .big{min-height:240px}
+@media (min-width:600px){[data-look=modern][data-game=home] .bigs .big,[data-look=modern][data-game=home] .bigs li:first-child:nth-last-child(odd) .big{min-height:270px}[data-look=modern][data-game=home] .g .bigs .big,[data-look=modern][data-game=home] .g .bigs li:first-child:nth-last-child(odd) .big{min-height:236px}}
+[data-look=modern][data-game=home] .t{position:relative;z-index:1;display:block;padding:16px 14px 0 18px}
+[data-look=modern][data-game=home] .bigs .t::after{content:attr(data-line);display:block;margin-top:3px;font-size:.875rem;font-weight:500;letter-spacing:0;color:var(--k-mut)}
+[data-look=modern][data-game=home] .art{box-sizing:content-box;margin:0;padding:8px 0}
+[data-look=modern][data-game=home] li[data-scene=yes] .art{position:absolute;inset:0;height:100%!important;padding:0}
+[data-look=modern][data-game=home] li[data-scene=yes] :is(.t,.tag){color:#fff}
+[data-look=modern][data-game=home] li[data-scene=yes] .t::after{color:#fff}
+@media (max-width:599px){[data-look=modern][data-game=home] .g li:not(:first-child) .t{font-size:1rem;padding:14px 10px 0 14px}[data-look=modern][data-game=home] .g li:not(:first-child) .t::after{display:none}}
+/* Glass: name centered under the picture; the newest game sits on glossy black; scenes get a frosted name tag */
+[data-look=glass][data-game=home] .big{padding:16px 8px 16px;text-align:center}
+[data-look=glass][data-game=home] .t{font-weight:500}
+[data-look=glass][data-game=home] .wall .big{padding:16px 8px}
+[data-look=glass][data-game=home] li[data-newest] .big{background:var(--k-key);color:var(--k-keyink);box-shadow:var(--k-keysh)}
+[data-look=glass][data-game=home] li[data-newest] .tag{color:inherit}
+[data-look=glass][data-game=home] li[data-newest] .big::after{content:"New";position:absolute;right:12px;top:12px;padding:5px 11px 5px 25px;border-radius:15px;font-size:.875rem;font-weight:500;line-height:1.3;letter-spacing:0;background:radial-gradient(circle at 14px 50%,var(--k-dot) 4px,#f4502a40 4.5px 7px,#0000 7.5px),#8d919d4d}
+[data-look=glass][data-game=home] li[data-scene=yes] .big{padding:3px}
+[data-look=glass][data-game=home] li[data-scene=yes] .art{margin:0;border-radius:25px}
+[data-look=glass][data-game=home] li[data-scene=yes] .t{position:absolute;left:14px;top:14px;display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:4px 18px;border-radius:22px;text-align:left;background:#ffffffd9;-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);box-shadow:inset 0 0 0 1.5px #ffffffd9,inset 0 -9px 14px -10px #20243a2e,0 0 0 1px #20243a17,0 8px 22px -10px #20243a4d}
+[data-look=glass][data-mode=dark][data-game=home] li[data-scene=yes] .t{background:#101114d9;box-shadow:inset 0 0 0 1px #ffffff2b,inset 0 10px 14px -11px #ffffff73,0 10px 24px -10px #000}
+[data-look=glass][data-game=home] footer{margin:0 var(--side);padding-left:0;padding-right:0;border-top:1px solid var(--k-hair)}
+[data-look=glass][data-game=home] .bigs li[data-scene=yes] .art{height:234px!important}
+@media (min-width:600px){[data-look=glass][data-game=home] .bigs li[data-scene=yes] .art{height:264px!important}}
+[data-look=glass][data-game=home] .wall li[data-scene=yes] .art{height:100%;min-height:200px}
+
+/* ===== 7. One game at a time ===== */
+
+/* --- Spell Quest --- */
+html[data-skin]:is([data-game=spell-quest],[data-game=spell-quest-v2]){--line:var(--k-hair)}
+html[data-look=modern]:is([data-game=spell-quest],[data-game=spell-quest-v2]){--lvl1:var(--k-pri);--lvl2:var(--k-pri);--lvl3:var(--k-pri);--lvl4:var(--k-pri);--lvl5:var(--k-pri)}
+html[data-skin][data-game^=spell-quest] .hero{background:var(--k-tile)}
+html[data-skin][data-game^=spell-quest] .bar{border-color:transparent;background:var(--k-seg)}
+html[data-skin][data-game^=spell-quest] .bar>span{background:var(--k-dot)}
+html[data-skin][data-game^=spell-quest] .level-head{border-bottom:1px solid var(--k-hair)}
+
+/* --- Candy Lab: the shop front. An awning the player bought keeps its color; candy keeps the color that was ordered. --- */
+html[data-look=glass][data-game=candy-lab]{--wall:#fff4ea;--wall-2:#f0c79c;--glass:#e6f4fd;--door:#8a5230;--pot:#33363d;--pot-rim:#6a6e79}
+html[data-look=glass][data-game=candy-lab][data-mode=dark]{--wall:#2a2320;--wall-2:#5b4031;--glass:#1c2c38;--door:#6b3f26;--pot:#2a2c32;--pot-rim:#777b87}
+html[data-look=modern][data-game=candy-lab]{--wall:#dfe8ff;--wall-2:#9db7ff;--glass:#f4f8ff;--door:#2340b8;--pot:#1b2d80;--pot-rim:#4a6df0}
+html[data-look=modern][data-game=candy-lab][data-mode=dark]{--wall:#16215a;--wall-2:#2a43ad;--glass:#0c1436;--door:#2f56f2;--pot:#121d5a;--pot-rim:#5073e6}
+html[data-look=modern][data-game=candy-lab] .store[style*="#e8467c"]{--aw1:#2f56f2!important;--aw2:#fff!important}
+html[data-look=modern][data-game=candy-lab] .signboard{border-color:#f7e873}
+html[data-look=modern][data-game=candy-lab] .door .opensign{color:#2347e4}
+html[data-skin][data-game=candy-lab] .store{border:0;border-radius:30px;box-shadow:var(--k-tilesh)}
+html[data-skin][data-game=candy-lab] .awning{box-shadow:inset 0 14px 18px -10px #ffffff80,inset 0 -10px 16px -8px #00000030}
+html[data-skin][data-game=candy-lab] .window{border-radius:18px 18px 0 0;box-shadow:inset 0 10px 24px -10px #ffffffb0}
+html[data-look=modern][data-game=candy-lab] .gran .av{background:var(--k-soft)}
+html[data-look=modern][data-game=candy-lab] .gran .av{filter:none}
+
+/* --- The Usual Subjects --- */
+html[data-skin][data-game=usual-subjects-v2]{--line:var(--k-edge);--plum:#f6f3ff;--onplum:var(--k-ink);--plum2:var(--k-hair)}
+html[data-look=glass][data-game=usual-subjects-v2][data-mode=dark]{--plum:#0c0c10}
+html[data-look=modern][data-game=usual-subjects-v2]{--sub:#f7e873;--plum:#2c57f0;--onplum:#fff;--verb:var(--k-pri)}
+html[data-look=modern][data-game=usual-subjects-v2][data-mode=dark]{--plum:#1a2f96}
+html[data-look=modern][data-game=usual-subjects-v2] .hero .btn.go{background:linear-gradient(180deg,#fdf6b0,#f5e25e);color:#12151d;box-shadow:0 10px 22px -10px #06104a}
+html[data-look=modern][data-game=usual-subjects-v2] .hero{--k-focus:#fff}
+html[data-skin][data-game=usual-subjects-v2] .hero :focus-visible{outline-color:var(--onplum)}
+html[data-skin][data-game=usual-subjects-v2] :is(.case,.sheet){border-radius:22px}
+html[data-skin][data-game=usual-subjects-v2] .tiles .btn{border-radius:18px}
+html[data-skin][data-game=usual-subjects-v2] .case .no{font-family:var(--k-font);font-weight:600}
+html[data-skin][data-game=usual-subjects-v2] .case.next{border-color:var(--k-dot);box-shadow:var(--k-tilesh)}
+html[data-skin][data-game=usual-subjects-v2] .w{border-bottom-color:transparent}
+html[data-skin][data-game=usual-subjects-v2] .hero .scene{border-radius:26px 26px 0 0}
+
+/* --- Verbs on Tour: the stage is a drawing from art.js. Anything to read on it sits on a card. --- */
+html[data-skin][data-game=verbs-on-tour]{--line:var(--k-edge);--pri:var(--k-dot);--stage:var(--k-soft);--stage2:var(--k-card)}
+html[data-skin][data-game=verbs-on-tour] .hero{color:var(--k-ink);background:linear-gradient(180deg,var(--k-bg),#f1edff)}
+html[data-look=glass][data-game=verbs-on-tour][data-mode=dark] .hero{background:linear-gradient(180deg,#060608,#17171c)}
+html[data-look=modern][data-game=verbs-on-tour] .hero{color:#fff;background:linear-gradient(180deg,#1436cc,#2f57ee)}
+html[data-look=modern][data-game=verbs-on-tour][data-mode=dark] .hero{background:linear-gradient(180deg,#0a1246,#1f38ab)}
+html[data-skin][data-game=verbs-on-tour] .hero h1{color:inherit;font-weight:600}
+html[data-skin][data-game=verbs-on-tour] .hero :focus-visible{outline-color:currentColor}
+html[data-skin][data-game=verbs-on-tour] .stage :focus-visible{outline-color:var(--k-ink)}
+html[data-look=modern][data-game=verbs-on-tour] .hero .pri{background:linear-gradient(180deg,#fdf6b0,#f5e25e);color:#12151d;box-shadow:0 10px 22px -10px #06104a}
+html[data-look=modern][data-game=verbs-on-tour] .beam{opacity:.34;filter:brightness(1.6) saturate(.35)}
+html[data-look=glass][data-game=verbs-on-tour] .beam{opacity:.5}
+html[data-skin][data-game=verbs-on-tour] .brace{background:var(--k-bg)}
+html[data-skin][data-game=verbs-on-tour] .beads{background:linear-gradient(var(--k-edge),var(--k-edge)) center/100% 2px no-repeat}
+html[data-skin][data-game=verbs-on-tour] .bead:not(.on){background:var(--k-card);border-color:var(--k-edge);color:var(--k-mut)}
+html[data-skin][data-game=verbs-on-tour] .stop .n{font-family:var(--k-font);font-weight:500;color:var(--k-acc)}
+html[data-skin][data-game=verbs-on-tour] .stop.next{background:var(--k-tile);box-shadow:var(--k-tilesh),inset 0 0 0 2px var(--k-dot);border-bottom-color:transparent;border-radius:22px}
+html[data-skin][data-game=verbs-on-tour] .stop:disabled .n{color:var(--k-mut)}
+html[data-skin][data-game=verbs-on-tour] .gig.due{border-color:var(--k-dot)}
+html[data-skin][data-game=verbs-on-tour] .stage{margin:0 16px;border:3px solid var(--k-card);border-radius:32px;color:var(--k-ink);background:var(--lk-stage,none) center bottom/cover no-repeat,var(--k-soft);box-shadow:var(--k-tilesh);padding-bottom:110px;min-height:330px}
+html[data-look=modern][data-game=verbs-on-tour] .stage{border-width:0}
+@media (max-width:599px){html[data-skin][data-game=verbs-on-tour] .stage{margin:0 8px;padding-bottom:90px}}
+html[data-skin][data-game=verbs-on-tour] .stage>:is(.lt,.line,.from,.h2){padding:8px 20px;border-radius:22px;background:var(--k-card);box-shadow:var(--k-tilesh);color:var(--k-ink)}
+html[data-skin][data-game=verbs-on-tour] .stage .h2{font-weight:600}
+html[data-skin][data-game=verbs-on-tour] .stage .w:not(.m,.h,.g,.p,.i,[aria-pressed=true]){background:var(--k-tile);box-shadow:var(--k-tilesh);color:var(--k-ink);padding:4px 12px}
+html[data-skin][data-game=verbs-on-tour] .w[aria-pressed=true]{background:var(--k-key);color:var(--k-keyink);border-color:transparent;box-shadow:var(--k-keysh);text-decoration:none}
+html[data-skin][data-game=verbs-on-tour] .w[aria-pressed=true]{flex-direction:row;gap:7px}
+html[data-skin][data-game=verbs-on-tour] .w[aria-pressed=true]::before{content:"✓"}
+html[data-look=modern][data-game=verbs-on-tour] .w[aria-pressed=true]{background:linear-gradient(180deg,#fdf6b0,#f5e25e);color:#12151d;box-shadow:0 10px 22px -10px #06104a}
+html[data-skin][data-game=verbs-on-tour] :is(.w,.opt):hover:not(:disabled,[aria-pressed=true]){background:var(--k-tile)}
+html[data-skin][data-game=verbs-on-tour] .opt.right{background:var(--k-key);color:var(--k-keyink)}
+html[data-skin][data-game=verbs-on-tour] .gap{color:var(--k-ink);border-bottom-color:var(--k-edge)}
+html[data-skin][data-game=verbs-on-tour] .gap.full{color:var(--k-acc)}
+html[data-skin][data-game=verbs-on-tour] .line mark{background:var(--k-soft);color:var(--k-ink)}
+html[data-skin][data-game=verbs-on-tour] .clock{font-family:var(--k-font);font-weight:600;color:var(--k-ink);background:var(--k-card);border-radius:18px;padding:2px 14px}
+html[data-skin][data-game=verbs-on-tour] .ex{color:var(--k-ink)}
+html[data-skin][data-game=verbs-on-tour] .code{font-weight:600}
+
+/* --- Punctuation Road Trip --- */
+html[data-skin][data-game=punctuation-patrol-road-trip]{--blue:var(--k-dot);--blue-d:var(--k-dot);--blue-ink:#fff;--blue-text:var(--k-acc);--gap:var(--k-soft);--hl:var(--k-soft);--star:#ffc83f;--night:0;--road:#26282d}
+html[data-look=glass][data-game=punctuation-patrol-road-trip][data-mode=dark]{--road:#2b2d34}
+html[data-look=modern][data-game=punctuation-patrol-road-trip]{--road:#13226b;--star:#f7e873;--hl:#dbe5ff}
+html[data-look=modern][data-game=punctuation-patrol-road-trip][data-mode=dark]{--road:#0a1033;--hl:#2a3a7a}
+html[data-game=punctuation-patrol-road-trip][data-look=glass] :is(.scene,.map){background:linear-gradient(180deg,#fff,#f1efff 50%,#dfe9ff)}
+html[data-game=punctuation-patrol-road-trip][data-look=glass][data-mode=dark] :is(.scene,.map){background:linear-gradient(180deg,#050507,#17142c 70%,#3a2c55)}
+html[data-game=punctuation-patrol-road-trip][data-look=modern] :is(.scene,.map){background:linear-gradient(180deg,#2149e6,#2c57f0 42%,#7ea3ff 75%,#dfe9ff)}
+html[data-game=punctuation-patrol-road-trip][data-look=modern][data-mode=dark] :is(.scene,.map){background:linear-gradient(180deg,#0c1650,#2743c4 60%,#5f84f5)}
+html[data-skin][data-game=punctuation-patrol-road-trip] :is(.say,.tagbox){box-shadow:var(--k-tilesh);font-weight:600}
+html[data-skin][data-game=punctuation-patrol-road-trip] .homehead{box-shadow:var(--k-tilesh)}
+html[data-skin][data-game=punctuation-patrol-road-trip] .line{border-color:transparent;box-shadow:var(--k-tilesh);font-weight:600}
+html[data-skin][data-game=punctuation-patrol-road-trip] .pin{background:linear-gradient(180deg,#fff,#eef1fb);box-shadow:0 8px 18px -8px #0008}
+html[data-skin][data-game=punctuation-patrol-road-trip] .stop.now .pin{border-color:var(--k-dot);box-shadow:0 0 0 4px #fff,0 10px 20px -6px #0008}
+html[data-skin][data-game=punctuation-patrol-road-trip] .w{box-shadow:none;background:none}
+html[data-skin][data-game=punctuation-patrol-road-trip] .w:not(.err,.fixed,.nudge):hover{background:var(--k-soft)}
+html[data-skin][data-game=punctuation-patrol-road-trip] .tool:not([aria-pressed=true]){border-color:transparent}
+html[data-skin][data-game=punctuation-patrol-road-trip] .done .place{background:linear-gradient(180deg,#fff,#eef1fb)}
+html[data-skin][data-game=verbs-on-tour] .say .bub:not(.ok,.no){border-color:transparent}
+
+/* --- Punctuation Patrol: its lesson pictures are road signs and lights, so their colors stay --- */
+html[data-look=modern][data-game=punctuation-patrol] .em{filter:none}
+html[data-skin][data-game=punctuation-patrol] .is-locked .em{filter:grayscale(1)}
